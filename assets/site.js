@@ -1,4 +1,4 @@
-/* HaKING (haking.tr) — v5.0 Kinetic Editorial Interaction Engine (Zero external runtime deps) */
+/* HaKING (haking.tr) — v6.0 Kinetic Interactive Studio & Mobile-Native Engine (Zero external runtime deps) */
 (() => {
   'use strict';
 
@@ -21,32 +21,53 @@
   }
 
   /* -----------------------------------------------------------------------
-     1. Theme Switcher (Warm Archival Daylight <-> Warm Obsidian Graphite)
+     0. Tactile Toast Notification Feedback
+     ----------------------------------------------------------------------- */
+  function showToast(message) {
+    const stack = $('#toast-stack');
+    if (!stack || !message) return;
+    const item = document.createElement('div');
+    item.className = 'toast-item';
+    item.textContent = message;
+    stack.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(6px)';
+      item.style.transition = 'opacity 180ms ease, transform 180ms ease';
+      setTimeout(() => item.remove(), 200);
+    }, 2200);
+  }
+
+  /* -----------------------------------------------------------------------
+     1. Theme Switcher (Midnight Obsidian <-> Warm Archival Paper)
      ----------------------------------------------------------------------- */
   function applyTheme(theme) {
     const html = document.documentElement;
     html.setAttribute('data-theme', theme);
     const metaTheme = $('#meta-theme-color') || $('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#121415' : '#f6f3ec');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0d0f11' : '#f5f2eb');
     $$('[data-theme-toggle]').forEach((btn) => {
       const isDark = theme === 'dark';
       btn.setAttribute('aria-pressed', String(isDark));
-      btn.setAttribute('aria-label', isDark ? 'Açık kağıt temasına geç' : 'Koyu grafit temasına geç');
+      btn.setAttribute('aria-label', isDark ? 'Açık kağıt temasına geç' : 'Koyu obsidyen temasına geç');
       const lbl = $('[data-theme-icon]', btn);
       if (lbl) lbl.textContent = isDark ? '☀' : '☾';
     });
   }
 
+  function toggleTheme(announce = true) {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(STORAGE_THEME, next);
+    applyTheme(next);
+    if (announce) showToast(next === 'dark' ? 'Koyu Obsidyen tema aktif' : 'Açık Arşiv Kâğıdı tema aktif');
+  }
+
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_THEME);
-    const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const initial = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     applyTheme(initial);
     $$('[data-theme-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(STORAGE_THEME, next);
-        applyTheme(next);
-      });
+      btn.addEventListener('click', () => toggleTheme(true));
     });
   }
 
@@ -70,7 +91,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. Ambient Interactive Hero Constellation Canvas (Zero-Jank, Auto-Pauses)
+     3. Interactive Ambient Hero Constellation Canvas + Click Pulse Ripples
      ----------------------------------------------------------------------- */
   function initHeroCanvas() {
     const canvas = $('#hero-canvas');
@@ -83,6 +104,7 @@
     let height = 0;
     let dpr = 1;
     let nodes = [];
+    const ripples = [];
     let rafId = 0;
     let isVisible = true;
     const pointer = { x: -9999, y: -9999, active: false };
@@ -96,12 +118,12 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = width < 720 ? 22 : 42;
+      const count = width < 720 ? 20 : 44;
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36,
         r: 1.4 + (i % 3) * 0.65,
         tone: i % 5 === 0 ? 'accent' : i % 4 === 0 ? 'forest' : 'ink',
       }));
@@ -114,9 +136,25 @@
       }
       ctx.clearRect(0, 0, width, height);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const colAccent = isDark ? 'rgba(228,106,70,' : 'rgba(184,59,26,';
-      const colForest = isDark ? 'rgba(67,184,140,' : 'rgba(22,92,69,';
-      const colInk = isDark ? 'rgba(238,234,225,' : 'rgba(22,24,25,';
+      const colAccent = isDark ? 'rgba(239,111,72,' : 'rgba(184,59,26,';
+      const colForest = isDark ? 'rgba(61,209,155,' : 'rgba(22,92,69,';
+      const colInk = isDark ? 'rgba(243,241,235,' : 'rgba(22,24,25,';
+
+      // Draw expanding click pulse waves
+      for (let i = ripples.length - 1; i >= 0; i -= 1) {
+        const rp = ripples[i];
+        rp.r += 4.2;
+        rp.alpha *= 0.96;
+        if (rp.alpha < 0.015 || rp.r > 260) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `${colAccent}${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];
@@ -129,14 +167,14 @@
           const dx = pointer.x - n.x;
           const dy = pointer.y - n.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 170 && dist > 1) {
-            n.x += (dx / dist) * 0.32;
-            n.y += (dy / dist) * 0.32;
+          if (dist < 180 && dist > 1) {
+            n.x += (dx / dist) * 0.34;
+            n.y += (dy / dist) * 0.34;
           }
         }
       }
 
-      const maxDist = width < 720 ? 115 : 145;
+      const maxDist = width < 720 ? 115 : 150;
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j += 1) {
@@ -154,8 +192,8 @@
         }
         if (pointer.active) {
           const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-          if (dp < 160) {
-            const alpha = (1 - dp / 160) * 0.28;
+          if (dp < 165) {
+            const alpha = (1 - dp / 165) * 0.3;
             ctx.strokeStyle = `${colAccent}${alpha.toFixed(3)})`;
             ctx.lineWidth = 1.1;
             ctx.beginPath();
@@ -168,7 +206,7 @@
 
       for (const n of nodes) {
         const col = n.tone === 'accent' ? colAccent : n.tone === 'forest' ? colForest : colInk;
-        ctx.fillStyle = `${col}${n.tone === 'ink' ? (isDark ? 0.28 : 0.2) : 0.55})`;
+        ctx.fillStyle = `${col}${n.tone === 'ink' ? (isDark ? 0.28 : 0.2) : 0.58})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -181,14 +219,21 @@
       if (!rafId && isVisible && !document.hidden) rafId = requestAnimationFrame(draw);
     };
 
-    if (section && hasFinePointer()) {
-      section.addEventListener('pointermove', (e) => {
+    if (section) {
+      if (hasFinePointer()) {
+        section.addEventListener('pointermove', (e) => {
+          const r = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - r.left;
+          pointer.y = e.clientY - r.top;
+          pointer.active = true;
+        }, { passive: true });
+        section.addEventListener('pointerleave', () => { pointer.active = false; });
+      }
+      section.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('a, button, input, select')) return;
         const r = canvas.getBoundingClientRect();
-        pointer.x = e.clientX - r.left;
-        pointer.y = e.clientY - r.top;
-        pointer.active = true;
+        ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 6, alpha: 0.48 });
       }, { passive: true });
-      section.addEventListener('pointerleave', () => { pointer.active = false; });
     }
 
     if ('IntersectionObserver' in window) {
@@ -199,16 +244,14 @@
       io.observe(canvas);
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) start();
-    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
     window.addEventListener('resize', resize, { passive: true });
     resize();
     start();
   }
 
   /* -----------------------------------------------------------------------
-     4. Kinetic Pointer Effects (Spotlight, Subtle 3D Tilt & Magnetic Buttons)
+     4. Kinetic Pointer Effects (Spotlight, Subtle 3D Tilt & Magnetic CTAs)
      ----------------------------------------------------------------------- */
   function initKineticPointers() {
     if (prefersReducedMotion() || !hasFinePointer()) return;
@@ -223,8 +266,9 @@
 
     $$('[data-tilt]').forEach((el) => {
       let frame = 0;
-      const maxTilt = el.classList.contains('hero-stage') ? 3.2 : 4.2;
+      const maxTilt = el.classList.contains('hero-stage') ? 2.6 : 4.0;
       el.addEventListener('pointermove', (e) => {
+        if (el.dataset.activeMode === 'cli') return;
         if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
@@ -247,14 +291,12 @@
         const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
         btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px, 0)`;
       }, { passive: true });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transform = '';
-      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });
   }
 
   /* -----------------------------------------------------------------------
-     5. Animated Metric Counters (easeOutExpo on Viewport Entry)
+     5. Animated Metric Counters & Desktop Right-Edge Section Spy Rail
      ----------------------------------------------------------------------- */
   function initAnimatedCounters() {
     const counters = $$('[data-count-to]');
@@ -285,8 +327,324 @@
     counters.forEach((c) => obs.observe(c));
   }
 
+  function initSectionRail() {
+    const rail = $('[data-section-rail]');
+    if (!rail || !('IntersectionObserver' in window)) return;
+    const links = $$('[data-rail-link]', rail);
+    const sections = links.map((a) => document.getElementById(a.dataset.railLink)).filter(Boolean);
+    if (!sections.length) return;
+
+    const setActive = (id) => {
+      links.forEach((a) => a.classList.toggle('is-active', a.dataset.railLink === id));
+    };
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) setActive(en.target.id);
+        });
+      },
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0.01 }
+    );
+    sections.forEach((s) => obs.observe(s));
+    setActive(sections[0].id);
+  }
+
   /* -----------------------------------------------------------------------
-     6. Global Command Search Palette (Ctrl+K / Search Button)
+     6. Dual-Mode Hero Stage (Live Swipeable Preview + Interactive HaKING CLI)
+     ----------------------------------------------------------------------- */
+  let switchHeroStageMode = null;
+
+  function initHeroStage() {
+    const stage = $('[data-hero-stage]');
+    if (!stage) return;
+    const tabs = $$('[data-stage-tab]', stage);
+    const modeBtns = $$('[data-stage-mode]', stage);
+    const previewPanel = $('[data-stage-panel="preview"]', stage);
+    const cliPanel = $('[data-stage-panel="cli"]', stage);
+    const swipeZone = $('[data-stage-swipe]', stage);
+    const imgEl = $('[data-stage-img]', stage);
+    const urlEl = $('[data-stage-url]', stage);
+    const statusEl = $('[data-stage-status]', stage);
+    const catEl = $('[data-stage-cat]', stage);
+    const verEl = $('[data-stage-ver]', stage);
+    const titleEl = $('[data-stage-title]', stage);
+    const descEl = $('[data-stage-desc]', stage);
+    const liveBtn = $('[data-stage-live]', stage);
+    const detailBtn = $('[data-stage-detail]', stage);
+    const progressEl = $('[data-stage-progress]', stage);
+    const playBtn = $('[data-stage-autoplay]', stage);
+
+    let currentIdx = 0;
+    let activeMode = 'preview';
+    let paused = prefersReducedMotion();
+    let hovering = false;
+    const CYCLE_MS = 6500;
+    let elapsed = 0;
+    let lastTick = performance.now();
+
+    const setMode = (mode) => {
+      activeMode = mode === 'cli' ? 'cli' : 'preview';
+      stage.dataset.activeMode = activeMode;
+      modeBtns.forEach((b) => {
+        const on = b.dataset.stageMode === activeMode;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      if (previewPanel) previewPanel.hidden = activeMode !== 'preview';
+      if (cliPanel) cliPanel.hidden = activeMode !== 'cli';
+      if (activeMode === 'cli') {
+        stage.style.transform = '';
+        setTimeout(() => $('#haking-cli-input')?.focus(), 40);
+      } else {
+        lastTick = performance.now();
+      }
+    };
+    switchHeroStageMode = setMode;
+    modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.stageMode)));
+
+    const selectTab = (btn, resetTimer = true) => {
+      if (!btn) return;
+      const idx = tabs.indexOf(btn);
+      if (idx >= 0) currentIdx = idx;
+      if (resetTimer) elapsed = 0;
+      tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
+      btn.scrollIntoView?.({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      if (imgEl && btn.dataset.img) {
+        imgEl.classList.add('is-swapping');
+        setTimeout(() => {
+          imgEl.src = btn.dataset.img;
+          imgEl.alt = btn.dataset.title || 'HaKING proje önizlemesi';
+          imgEl.classList.remove('is-swapping');
+        }, 115);
+      }
+      if (urlEl) urlEl.textContent = btn.dataset.url || '';
+      if (statusEl) statusEl.textContent = btn.dataset.status || '';
+      if (catEl) catEl.textContent = btn.dataset.cat || '';
+      if (verEl) verEl.textContent = btn.dataset.ver || '';
+      if (titleEl) titleEl.textContent = btn.dataset.title || '';
+      if (descEl) descEl.textContent = btn.dataset.desc || '';
+      if (liveBtn) {
+        liveBtn.href = btn.dataset.live || 'projects.html';
+        liveBtn.textContent = btn.dataset.liveLabel || 'Canlı Siteye Git ↗';
+        if (btn.dataset.ext === 'true') {
+          liveBtn.target = '_blank';
+          liveBtn.rel = 'noopener noreferrer';
+        } else {
+          liveBtn.removeAttribute('target');
+          liveBtn.removeAttribute('rel');
+        }
+      }
+      if (detailBtn) {
+        detailBtn.href = btn.dataset.detail || 'projects.html';
+        detailBtn.textContent = btn.dataset.detailLabel || 'İncele →';
+      }
+    };
+
+    tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn, true)));
+
+    // Real Mobile Touch Swipe Support on Hero Stage Viewport!
+    if (swipeZone && tabs.length > 1) {
+      let sx = 0;
+      let sy = 0;
+      swipeZone.addEventListener('touchstart', (e) => {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      swipeZone.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const next = dx < 0 ? (currentIdx + 1) % tabs.length : (currentIdx - 1 + tabs.length) % tabs.length;
+          selectTab(tabs[next], true);
+        }
+      }, { passive: true });
+    }
+
+    stage.addEventListener('mouseenter', () => { hovering = true; });
+    stage.addEventListener('mouseleave', () => { hovering = false; lastTick = performance.now(); });
+    stage.addEventListener('focusin', () => { hovering = true; });
+    stage.addEventListener('focusout', () => { hovering = false; lastTick = performance.now(); });
+
+    if (playBtn) {
+      const syncPlayBtn = () => {
+        playBtn.textContent = paused ? '▶' : '❚❚';
+        playBtn.setAttribute('aria-label', paused ? 'Otomatik vitrin geçişini başlat' : 'Otomatik vitrin geçişini duraklat');
+      };
+      playBtn.addEventListener('click', () => {
+        paused = !paused;
+        lastTick = performance.now();
+        syncPlayBtn();
+      });
+      syncPlayBtn();
+    }
+
+    const tick = (now) => {
+      const dt = Math.min(80, now - lastTick);
+      lastTick = now;
+      if (activeMode === 'preview' && !paused && !hovering && !document.hidden) {
+        elapsed += dt;
+        if (elapsed >= CYCLE_MS) {
+          elapsed = 0;
+          const next = (currentIdx + 1) % tabs.length;
+          selectTab(tabs[next], true);
+        }
+      }
+      if (progressEl) {
+        progressEl.style.transform = `scaleX(${activeMode === 'cli' ? 1 : Math.min(1, elapsed / CYCLE_MS).toFixed(4)})`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* -----------------------------------------------------------------------
+     7. Interactive HaKING Developer CLI Console (with Real Live RTT Ping!)
+     ----------------------------------------------------------------------- */
+  function initHakingCLI() {
+    const out = $('#haking-cli-output');
+    const form = $('#haking-cli-form');
+    const input = $('#haking-cli-input');
+    if (!out || !form || !input) return;
+
+    const history = [];
+    let histPos = 0;
+
+    const appendLine = (html, cls = '') => {
+      const div = document.createElement('div');
+      div.className = `cli-line ${cls}`.trim();
+      div.innerHTML = html;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+      return div;
+    };
+
+    const runLivePing = async () => {
+      const targets = [
+        ['ai.haking.tr', 'https://ai.haking.tr/'],
+        ['web.haking.tr', 'https://web.haking.tr/'],
+        ['spread.haking.tr', 'https://spread.haking.tr/'],
+        ['cs2studio.haking.tr', 'https://cs2studio.haking.tr/'],
+        ['forum.haking.tr', 'https://forum.haking.tr/'],
+        ['vectra.haking.tr', 'https://vectra.haking.tr/'],
+        ['vod.haking.tr', 'https://vod.haking.tr/'],
+      ];
+      appendLine('Tarayıcınızdan 7 amiral *.haking.tr servisine paralel RTT ölçümü başlatılıyor…', 'cli-line-dim');
+      await Promise.all(
+        targets.map(async ([host, url]) => {
+          const t0 = performance.now();
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 6000);
+          try {
+            await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+            const ms = Math.max(1, Math.round(performance.now() - t0));
+            appendLine(`  ● 200 OK  ${host.padEnd(22)} ${ms} ms`, 'cli-line-ok');
+          } catch {
+            appendLine(`  ✕ TIMEOUT ${host}`, 'cli-line-accent');
+          } finally {
+            clearTimeout(timer);
+          }
+        })
+      );
+      appendLine('Tam 19 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>', 'cli-line-dim');
+    };
+
+    const exec = (raw) => {
+      const cmd = trLower(raw);
+      if (!cmd) return;
+      history.push(raw);
+      histPos = history.length;
+      appendLine(`$ ${escHtml(raw)}`, 'cli-line-cmd');
+
+      if (cmd === 'clear' || cmd === 'cls') {
+        out.innerHTML = '';
+        return;
+      }
+      if (cmd === 'whoami' || cmd === 'halit' || cmd === 'haking') {
+        appendLine('Halit Güneş (HaKING / HaKING06 / halitguns06)', 'cli-line-accent');
+        appendLine('Rol       : Full-Stack Web, AI & 3D WebGL Ürün Mimarı');
+        appendLine('Üniversite: İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025–)');
+        appendLine('Lise      : Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)');
+        appendLine('Konum     : İstanbul, Türkiye · 19 Açık Kaynak Proje · 18 Canlı Servis');
+        appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
+        return;
+      }
+      if (cmd.startsWith('project') || cmd === 'ls' || cmd === 'projeler') {
+        appendLine('Öne çıkan Aralık 2026 canlı sürümleri (19 toplam):', 'cli-line-ok');
+        appendLine('  • TUVAL Web Studio  v16.2   → <a href="proje-tuval.html">web.haking.tr</a> (74 blok, AES-256-GCM, Edge QR)');
+        appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Prompt & Çılgın Mod + Qt Desktop)');
+        appendLine('  • CS2 Studio        v0.6.0  → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (Singapore Major + 462 SEO URL)');
+        appendLine('  • HaKING Forum      v0.16.1 → <a href="proje-haking-forum.html">forum.haking.tr</a> (NodeBB + Gemini AI + Yama Testi)');
+        appendLine('  • SPREAD            v12.0.1 → <a href="proje-spread.html">spread.haking.tr</a> (Kanıt tabanlı quant motor)');
+        appendLine('  • VECTRA Gen-2      v2.0    → <a href="proje-vectra.html">vectra.haking.tr</a> (Three.js 3D C-V2X şehri)');
+        appendLine('  • VOD Studio        v2.0.6  → <a href="proje-vod-studio.html">vod.haking.tr</a> (Kick 0,01x + Space 2x eklenti)');
+        appendLine('Tam katalog: <a href="projects.html">projects.html →</a>', 'cli-line-dim');
+        return;
+      }
+      if (cmd === 'stack' || cmd === 'tech') {
+        appendLine('Frontend : ES2024 JS, TypeScript, React/Vite, Astro, OKLCH CSS, PWA', 'cli-line-ok');
+        appendLine('Backend  : Python FastAPI, Node.js 22 (Express, Socket.IO, NodeBB), Laravel 12');
+        appendLine('Edge/DB  : Cloudflare Workers, SQLite Durable Objects, Neon PostgreSQL, Vercel');
+        appendLine('3D & Ext : Three.js PBR/GLTF, HTML5 Canvas, Manifest V3 (Chrome/Edge/Firefox/Safari)');
+        return;
+      }
+      if (cmd === 'ping' || cmd === 'status' || cmd === 'durum') {
+        runLivePing();
+        return;
+      }
+      if (cmd === 'hire' || cmd === 'bionluk' || cmd === 'contact' || cmd === 'iletisim') {
+        appendLine('Freelance & Özel Yazılım Kanalları:', 'cli-line-ok');
+        appendLine('  • Bionluk  : <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">bionluk.com/halitguns06 ↗</a>');
+        appendLine('  • LinkedIn : <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">linkedin.com/in/halitgüneş06 ↗</a>');
+        appendLine('  • Brief    : <a href="proje-yaptir.html">haking.tr/proje-yaptir.html →</a>');
+        appendLine('  • E-posta  : <a href="mailto:merhaba@haking.tr">merhaba@haking.tr</a>');
+        return;
+      }
+      if (cmd === 'theme' || cmd === 'tema') {
+        toggleTheme(true);
+        appendLine('Tema değiştirildi ✓', 'cli-line-ok');
+        return;
+      }
+      if (cmd === 'help' || cmd === '?') {
+        appendLine('Kullanılabilir komutlar:', 'cli-line-ok');
+        appendLine('  whoami   — Halit Güneş (HaKING) kimlik ve eğitim özeti');
+        appendLine('  projects — Son sürüm açık kaynak projeleri listele');
+        appendLine('  stack    — Kullanılan diller, altyapı ve 3D teknolojileri');
+        appendLine('  ping     — Canlı *.haking.tr servislerine anlık RTT testi yap');
+        appendLine('  hire     — Bionluk, LinkedIn ve proje brief bağlantıları');
+        appendLine('  theme    — Koyu / Açık tema geçişi · clear — Ekranı temizle');
+        return;
+      }
+      appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
+    };
+
+    appendLine('HaKING Interactive Console v6.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "ping", "hire" yazın.', 'cli-line-dim');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      exec(val);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && history.length) {
+        e.preventDefault();
+        histPos = Math.max(0, histPos - 1);
+        input.value = history[histPos] || '';
+      } else if (e.key === 'ArrowDown' && history.length) {
+        e.preventDefault();
+        histPos = Math.min(history.length, histPos + 1);
+        input.value = history[histPos] || '';
+      }
+    });
+    $$('[data-cli-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => exec(btn.dataset.cliCmd));
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     8. Global Command Search Palette (Ctrl+K / / + Scope Tabs + Quick Actions)
      ----------------------------------------------------------------------- */
   let searchData = null;
   async function loadSearchIndex() {
@@ -307,19 +665,59 @@
     const input = $('#global-search-input', modal);
     const list = $('#global-search-results', modal);
     const countEl = $('#global-search-count', modal);
+    const scopeBtns = $$('[data-cmd-scope]', modal);
     let activeIdx = 0;
+    let activeScope = 'all';
+
+    const QUICK_ACTIONS = [
+      { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
+      { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
+      { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
+      { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
+      { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 19 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
+    ];
+
+    const close = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
 
     const renderResults = (items) => {
       list.innerHTML = '';
       activeIdx = 0;
       if (countEl) countEl.textContent = `${items.length} sonuç`;
       if (!items.length) {
-        list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">Eşleşen sayfa, proje veya rehber bulunamadı.</div>';
+        list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">Eşleşen sayfa, proje veya komut bulunamadı.</div>';
         return;
       }
-      items.slice(0, 14).forEach((it, idx) => {
+      items.slice(0, 15).forEach((it, idx) => {
+        if (it.action) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-result-item' + (idx === 0 ? ' is-selected' : '');
+          btn.style.cssText = 'width:100%;border:0;background:transparent;text-align:left;';
+          btn.innerHTML = `<span><strong>${escHtml(it.title)}</strong><small>${escHtml(it.desc)}</small></span><span class="tag tag-accent">${escHtml(it.type)}</span>`;
+          btn.addEventListener('click', () => {
+            close();
+            if (it.action === 'theme') toggleTheme(true);
+            else if (it.action === 'cli') {
+              if (switchHeroStageMode) {
+                switchHeroStageMode('cli');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.location.href = 'index.html';
+              }
+            }
+          });
+          list.appendChild(btn);
+          return;
+        }
         const a = document.createElement('a');
         a.href = it.url;
+        if (it.ext) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
         a.className = 'search-result-item' + (idx === 0 ? ' is-selected' : '');
         a.innerHTML = `<span><strong>${escHtml(it.title)}</strong><small>${escHtml(it.desc)}</small></span><span class="tag">${escHtml(it.type)}</span>`;
         list.appendChild(a);
@@ -329,18 +727,31 @@
     const runQuery = async () => {
       const data = await loadSearchIndex();
       const q = trLower(input.value);
+      let pool = [];
+      if (activeScope === 'action') {
+        pool = QUICK_ACTIONS;
+      } else if (activeScope === 'Proje') {
+        pool = data.filter((x) => x.type === 'Proje');
+      } else if (activeScope === 'yazi') {
+        pool = data.filter((x) => x.type !== 'Proje' && x.type !== 'Katalog' && x.type !== 'Durum');
+      } else {
+        pool = [...data, ...QUICK_ACTIONS];
+      }
+
       if (!q) {
-        renderResults(data.slice(0, 12));
+        renderResults(pool.slice(0, 12));
         return;
       }
       const tokens = q.split(/\s+/).filter(Boolean);
-      const scored = data
+      const scored = pool
         .map((item) => {
           const hay = trLower(`${item.title} ${item.desc} ${(item.tags || []).join(' ')} ${item.type}`);
           let score = 0;
           for (const t of tokens) {
             if (!hay.includes(t)) return null;
-            if (trLower(item.title).includes(t)) score += 3;
+            const titleL = trLower(item.title);
+            if (titleL.startsWith(t)) score += 6;
+            else if (titleL.includes(t)) score += 3;
             else score += 1;
           }
           return { item, score };
@@ -357,10 +768,14 @@
       runQuery();
       setTimeout(() => input.focus(), 20);
     };
-    const close = () => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-    };
+
+    scopeBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeScope = b.dataset.cmdScope || 'all';
+        scopeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+        runQuery();
+      });
+    });
 
     $$('[data-open-search]').forEach((b) => b.addEventListener('click', open));
     $$('[data-close-search]', modal).forEach((b) => b.addEventListener('click', close));
@@ -386,9 +801,15 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      const inField = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         modal.hidden ? open() : close();
+      } else if (e.key === '/' && !inField && modal.hidden) {
+        e.preventDefault();
+        open();
+      } else if (e.key.toLowerCase() === 't' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && modal.hidden) {
+        toggleTheme(true);
       } else if (e.key === 'Escape' && !modal.hidden) {
         close();
       }
@@ -396,7 +817,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     7. Interactive Project Quick-Inspect Drawer / Modal
+     9. Interactive Project Quick-Inspect Drawer & Mobile Swipe-Down Sheets
      ----------------------------------------------------------------------- */
   let quickViewData = null;
   async function loadQuickViewData() {
@@ -449,7 +870,7 @@
         <div class="quickview-hero">
           <img src="${escHtml(p.image)}" alt="${escHtml(p.imageAlt)}" width="1200" height="675">
           <div>
-            <h3 id="qv-title" style="font-size:1.45rem;margin-bottom:4px;">${escHtml(p.name)}</h3>
+            <h3 id="qv-title" style="font-size:1.42rem;margin-bottom:4px;">${escHtml(p.name)}</h3>
             <div class="project-level-line mono" style="margin-bottom:8px;">${escHtml(p.level)}</div>
             <p style="font-size:0.92rem;margin-bottom:10px;">${escHtml(p.tagline)}</p>
             <div class="spec-pills-row">${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join('')}</div>
@@ -503,8 +924,25 @@
     });
   }
 
+  function initMobileBottomSheets() {
+    $$('.sheet-backdrop').forEach((backdrop) => {
+      const handle = $('.sheet-handle', backdrop);
+      if (!handle) return;
+      let startY = 0;
+      handle.addEventListener('touchstart', (e) => {
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      handle.addEventListener('touchend', (e) => {
+        if (e.changedTouches[0].clientY - startY > 45) {
+          backdrop.hidden = true;
+          document.body.style.overflow = '';
+        }
+      }, { passive: true });
+    });
+  }
+
   /* -----------------------------------------------------------------------
-     8. Local Reading List / Bookmarks Drawer
+     10. Local Reading List / Bookmarks Drawer
      ----------------------------------------------------------------------- */
   function getBookmarks() {
     try { return JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || '[]'); }
@@ -546,6 +984,7 @@
         $$('[data-remove-bookmark]', drawerList).forEach((b) => {
           b.addEventListener('click', () => {
             saveBookmarks(getBookmarks().filter((x) => x.url !== b.dataset.removeBookmark));
+            showToast('Okuma listesinden kaldırıldı');
           });
         });
       }
@@ -561,6 +1000,7 @@
         const list = getBookmarks();
         const exists = list.some((x) => x.url === url);
         saveBookmarks(exists ? list.filter((x) => x.url !== url) : [{ url, title, type }, ...list]);
+        showToast(exists ? 'Okuma listesinden çıkarıldı' : 'Okuma listesine kaydedildi ★');
       });
     });
     const modal = $('#bookmarks-modal');
@@ -580,7 +1020,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     9. Global Scroll Choreography, Reading Progress, TOC & Copy Controls
+     11. Global Scroll Choreography, Reading Progress, TOC & Copy Controls
      ----------------------------------------------------------------------- */
   function initReadingUX() {
     const bar = $('.reading-progress');
@@ -629,6 +1069,7 @@
           await navigator.clipboard.writeText(pre.innerText);
           const orig = btn.textContent;
           btn.textContent = 'Kopyalandı ✓';
+          showToast('Kod panoya kopyalandı ✓');
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {}
       });
@@ -640,6 +1081,7 @@
           await navigator.clipboard.writeText(btn.dataset.copyText);
           const orig = btn.textContent;
           btn.textContent = 'Kopyalandı ✓';
+          showToast('Panoya kopyalandı ✓');
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {}
       });
@@ -647,7 +1089,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     10. Filterable + Level-Filterable + Sortable Project & Article Grids
+     12. Filterable + Level-Filterable + Sortable Grid + Tech Chip Filtering
      ----------------------------------------------------------------------- */
   function initFilterableGrid(config) {
     const cards = $$(config.cardSelector);
@@ -656,13 +1098,13 @@
     const searchInput = $(config.searchSelector);
     const levelSelect = config.levelSelector ? $(config.levelSelector) : null;
     const sortSelect = config.sortSelector ? $(config.sortSelector) : null;
+    const resetBtn = config.resetSelector ? $(config.resetSelector) : null;
     const countEl = $(config.countSelector);
     const emptyEl = $(config.emptySelector);
     const parent = cards[0].parentElement;
     const originalOrder = [...cards];
     let activeCat = 'all';
 
-    // Read ?q= query parameter on news/blog/projects page
     const urlQ = new URLSearchParams(window.location.search).get('q');
     if (urlQ && searchInput) searchInput.value = urlQ;
 
@@ -694,6 +1136,7 @@
       });
       if (countEl) countEl.textContent = `${shown} ${config.unit}`;
       if (emptyEl) emptyEl.hidden = shown > 0;
+      if (resetBtn) resetBtn.hidden = !(activeCat !== 'all' || lvl !== 'all' || Boolean(q));
     };
 
     pills.forEach((p) => {
@@ -706,112 +1149,36 @@
     if (searchInput) searchInput.addEventListener('input', update);
     if (levelSelect) levelSelect.addEventListener('change', update);
     if (sortSelect) sortSelect.addEventListener('change', () => { applySort(); update(); });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        activeCat = 'all';
+        pills.forEach((x, idx) => x.classList.toggle('is-active', idx === 0));
+        if (levelSelect) levelSelect.value = 'all';
+        if (searchInput) searchInput.value = '';
+        update();
+        showToast('Filtreler sıfırlandı');
+      });
+    }
+
+    if (config.enableChipFilters && searchInput) {
+      document.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-chip-filter]');
+        if (!chip) return;
+        const tech = chip.dataset.chipFilter;
+        activeCat = 'all';
+        pills.forEach((x, idx) => x.classList.toggle('is-active', idx === 0));
+        if (levelSelect) levelSelect.value = 'all';
+        searchInput.value = tech;
+        update();
+        $('#projeler')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Teknoloji filtresi: ${tech}`);
+      });
+    }
     update();
   }
 
   /* -----------------------------------------------------------------------
-     11. Interactive Auto-Cycling Hero Ecosystem Showcase Stage
-     ----------------------------------------------------------------------- */
-  function initHeroStage() {
-    const stage = $('[data-hero-stage]');
-    if (!stage) return;
-    const tabs = $$('[data-stage-tab]', stage);
-    const imgEl = $('[data-stage-img]', stage);
-    const urlEl = $('[data-stage-url]', stage);
-    const statusEl = $('[data-stage-status]', stage);
-    const catEl = $('[data-stage-cat]', stage);
-    const verEl = $('[data-stage-ver]', stage);
-    const titleEl = $('[data-stage-title]', stage);
-    const descEl = $('[data-stage-desc]', stage);
-    const liveBtn = $('[data-stage-live]', stage);
-    const detailBtn = $('[data-stage-detail]', stage);
-    const progressEl = $('[data-stage-progress]', stage);
-    const playBtn = $('[data-stage-autoplay]', stage);
-
-    let currentIdx = 0;
-    let paused = prefersReducedMotion();
-    let hovering = false;
-    const CYCLE_MS = 6500;
-    let elapsed = 0;
-    let lastTick = performance.now();
-
-    const selectTab = (btn, resetTimer = true) => {
-      const idx = tabs.indexOf(btn);
-      if (idx >= 0) currentIdx = idx;
-      if (resetTimer) elapsed = 0;
-      tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
-      if (imgEl && btn.dataset.img) {
-        imgEl.classList.add('is-swapping');
-        setTimeout(() => {
-          imgEl.src = btn.dataset.img;
-          imgEl.alt = btn.dataset.title || 'HaKING proje önizlemesi';
-          imgEl.classList.remove('is-swapping');
-        }, 120);
-      }
-      if (urlEl) urlEl.textContent = btn.dataset.url || '';
-      if (statusEl) statusEl.textContent = btn.dataset.status || '';
-      if (catEl) catEl.textContent = btn.dataset.cat || '';
-      if (verEl) verEl.textContent = btn.dataset.ver || '';
-      if (titleEl) titleEl.textContent = btn.dataset.title || '';
-      if (descEl) descEl.textContent = btn.dataset.desc || '';
-      if (liveBtn) {
-        liveBtn.href = btn.dataset.live || 'projects.html';
-        liveBtn.textContent = btn.dataset.liveLabel || 'Canlı Siteye Git ↗';
-        if (btn.dataset.ext === 'true') {
-          liveBtn.target = '_blank';
-          liveBtn.rel = 'noopener noreferrer';
-        } else {
-          liveBtn.removeAttribute('target');
-          liveBtn.removeAttribute('rel');
-        }
-      }
-      if (detailBtn) {
-        detailBtn.href = btn.dataset.detail || 'projects.html';
-        detailBtn.textContent = btn.dataset.detailLabel || 'İncele';
-      }
-    };
-
-    tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn, true)));
-
-    stage.addEventListener('mouseenter', () => { hovering = true; });
-    stage.addEventListener('mouseleave', () => { hovering = false; lastTick = performance.now(); });
-    stage.addEventListener('focusin', () => { hovering = true; });
-    stage.addEventListener('focusout', () => { hovering = false; lastTick = performance.now(); });
-
-    if (playBtn) {
-      const syncPlayBtn = () => {
-        playBtn.textContent = paused ? '▶' : '❚❚';
-        playBtn.setAttribute('aria-label', paused ? 'Otomatik vitrin geçişini başlat' : 'Otomatik vitrin geçişini duraklat');
-      };
-      playBtn.addEventListener('click', () => {
-        paused = !paused;
-        lastTick = performance.now();
-        syncPlayBtn();
-      });
-      syncPlayBtn();
-    }
-
-    const tick = (now) => {
-      const dt = Math.min(80, now - lastTick);
-      lastTick = now;
-      if (!paused && !hovering && !document.hidden) {
-        elapsed += dt;
-        if (elapsed >= CYCLE_MS) {
-          elapsed = 0;
-          const next = (currentIdx + 1) % tabs.length;
-          selectTab(tabs[next], true);
-        }
-      }
-      if (progressEl) {
-        progressEl.style.transform = `scaleX(${Math.min(1, elapsed / CYCLE_MS).toFixed(4)})`;
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  /* -----------------------------------------------------------------------
-     12. HaKING AI Prompt Modu — Interactive Before / After Comparator
+     13. Interactive Tools (Prompt Comparator, Brief, Contact, Grade, Valve, Color, SERP)
      ----------------------------------------------------------------------- */
   function initPromptComparator() {
     const root = $('[data-prompt-comparator]');
@@ -851,9 +1218,6 @@
     show('kod');
   }
 
-  /* -----------------------------------------------------------------------
-     13. Project Scope & Brief Builder (proje-yaptir.html) & Contact Form
-     ----------------------------------------------------------------------- */
   function initProjectBriefBuilder() {
     const form = $('#brief-builder-form');
     if (!form) return;
@@ -922,9 +1286,6 @@
     });
   }
 
-  /* -----------------------------------------------------------------------
-     14. Interactive Calculators & Tools (Grade, Valve Cent, Prompt, Color, SERP)
-     ----------------------------------------------------------------------- */
   function initGradeSimulator() {
     const box = $('[data-grade-sim]');
     if (!box) return;
@@ -944,17 +1305,17 @@
       const finalW = 100 - vw - ow;
 
       if (finalW <= 0) {
-        outEl.innerHTML = '<strong style="color:var(--accent);">Hata:</strong> Vize ve ödev ağırlıkları toplamı 100\'den küçük olmalıdır (final ağırlığı pozitif kalmalı).';
+        outEl.innerHTML = '<strong style="color:var(--accent);">Hata:</strong> Vize ve ödev ağırlıkları toplamı 100\'den küçük olmalıdır.';
         return;
       }
       const current = (v * vw + o * ow) / 100;
       const needed = (target - current) / (finalW / 100);
       if (needed <= 0) {
-        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong>; hedef (${target}) puanı şimdiden karşılandı (final barajı varsa kurum şartını kontrol edin).`;
+        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong>; hedef (${target}) şimdiden karşılandı.`;
       } else if (needed > 100) {
-        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong> iken <strong>${target}</strong> ortalamasına ulaşmak için gereken final notu <strong>${needed.toFixed(1)}</strong> (100 üstü — bu ağırlıklarla matematiksel olarak mümkün değil).`;
+        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong> iken <strong>${target}</strong> için gereken final <strong>${needed.toFixed(1)}</strong> (100 üstü).`;
       } else {
-        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan · Final ağırlığı: <strong>%${finalW}</strong> · <strong>${target}</strong> ortalama için gereken minimum final notu: <strong style="color:var(--forest);font-size:1.15em;">${Math.ceil(needed)}</strong> (kesin değer: ${needed.toFixed(2)}).`;
+        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan · Final ağırlığı: <strong>%${finalW}</strong> · Gereken minimum final: <strong style="color:var(--forest);font-size:1.15em;">${Math.ceil(needed)}</strong> (${needed.toFixed(2)}).`;
       }
     };
 
@@ -978,25 +1339,17 @@
         const mid = (lo + hi) >> 1;
         const sf = Math.max(1, Math.floor(mid * 0.05));
         const gf = Math.max(1, Math.floor(mid * 0.10));
-        const total = mid + sf + gf;
-        if (total <= buyerCents) {
-          best = mid;
-          lo = mid + 1;
-        } else {
-          hi = mid - 1;
-        }
+        if (mid + sf + gf <= buyerCents) { best = mid; lo = mid + 1; }
+        else hi = mid - 1;
       }
-      const steamFee = Math.max(1, Math.floor(best * 0.05));
-      const gameFee = Math.max(1, Math.floor(best * 0.10));
-      return { net: best, steamFee, gameFee, feeTotal: buyerCents - best };
+      return { net: best, feeTotal: buyerCents - best };
     };
 
     const calc = () => {
       const buy = Math.max(0.01, Number(buyEl.value) || 0);
       const sell = Math.max(0.03, Number(sellEl.value) || 0);
       const qty = Math.max(1, Math.min(500, Math.round(Number(qtyEl.value) || 1)));
-      const buyerCents = Math.round(sell * 100);
-      const res = netFromBuyerCents(buyerCents);
+      const res = netFromBuyerCents(Math.round(sell * 100));
       const netPerUnit = res.net / 100;
       const feePerUnit = res.feeTotal / 100;
       const effFeePct = (feePerUnit / sell) * 100;
@@ -1010,11 +1363,9 @@
 
       const beEl = $('#vc-breakeven', box);
       if (beEl) {
-        const targetNetCents = Math.round(buy * 100);
-        const sf = Math.max(1, Math.floor(targetNetCents * 0.05));
-        const gf = Math.max(1, Math.floor(targetNetCents * 0.10));
-        const breakEvenBuyer = (targetNetCents + sf + gf) / 100;
-        beEl.innerHTML = `Başa baş (0% zarar) minimum Steam alıcı satış fiyatı: <strong>$${breakEvenBuyer.toFixed(2)}</strong> (bu fiyatın üstü net kâra geçer).`;
+        const t = Math.round(buy * 100);
+        const breakEvenBuyer = (t + Math.max(1, Math.floor(t * 0.05)) + Math.max(1, Math.floor(t * 0.10))) / 100;
+        beEl.innerHTML = `Başa baş (0% zarar) minimum Steam alıcı satış fiyatı: <strong>$${breakEvenBuyer.toFixed(2)}</strong>.`;
       }
     };
 
@@ -1075,15 +1426,8 @@
       const m = String(v || '').trim().match(/^#?([0-9a-f]{6})$/i);
       return m ? `#${m[1].toUpperCase()}` : null;
     };
-    const hexToRgb = (hex) => [
-      parseInt(hex.slice(1, 3), 16),
-      parseInt(hex.slice(3, 5), 16),
-      parseInt(hex.slice(5, 7), 16)
-    ];
-    const srgbToLin = (c) => {
-      const v = c / 255;
-      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    };
+    const hexToRgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+    const srgbToLin = (c) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
     const relLum = ([r, g, b]) => 0.2126 * srgbToLin(r) + 0.7152 * srgbToLin(g) + 0.0722 * srgbToLin(b);
     const rgbToHsl = ([r, g, b]) => {
       const rn = r / 255, gn = g / 255, bn = b / 255;
@@ -1117,11 +1461,7 @@
       const fRgb = hexToRgb(fg), bRgb = hexToRgb(bg);
       const l1 = relLum(fRgb), l2 = relLum(bRgb);
       const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-
-      if (preview) {
-        preview.style.color = fg;
-        preview.style.backgroundColor = bg;
-      }
+      if (preview) { preview.style.color = fg; preview.style.backgroundColor = bg; }
       if (ratioEl) ratioEl.textContent = `${ratio.toFixed(2)} : 1`;
       if (badgesEl) {
         const badge = (lbl, ok) => `<span class="tag ${ok ? 'tag-forest' : 'tag-accent'}">${lbl}: ${ok ? 'GEÇTİ ✓' : 'KALDI ✕'}</span>`;
@@ -1129,48 +1469,32 @@
       }
       const fOklch = rgbToOklch(fRgb), bOklch = rgbToOklch(bRgb);
       const set = (id, v) => { const el = $(id, root); if (el) el.textContent = v; };
-      set('#cs-fg-rgb', `rgb(${fRgb.join(', ')})`);
-      set('#cs-bg-rgb', `rgb(${bRgb.join(', ')})`);
-      set('#cs-fg-hsl', rgbToHsl(fRgb));
-      set('#cs-bg-hsl', rgbToHsl(bRgb));
-      set('#cs-fg-oklch', fOklch);
-      set('#cs-bg-oklch', bOklch);
-      if (copyBtn) {
-        copyBtn.dataset.copyText = `:root {\n  --ink: ${fg}; /* ${fOklch} */\n  --surface: ${bg}; /* ${bOklch} */\n  /* WCAG 2.1 Contrast: ${ratio.toFixed(2)}:1 */\n}`;
-      }
+      set('#cs-fg-rgb', `rgb(${fRgb.join(', ')})`); set('#cs-bg-rgb', `rgb(${bRgb.join(', ')})`);
+      set('#cs-fg-hsl', rgbToHsl(fRgb)); set('#cs-bg-hsl', rgbToHsl(bRgb));
+      set('#cs-fg-oklch', fOklch); set('#cs-bg-oklch', bOklch);
+      if (copyBtn) copyBtn.dataset.copyText = `:root {\n  --ink: ${fg}; /* ${fOklch} */\n  --surface: ${bg}; /* ${bOklch} */\n  /* WCAG 2.1 Contrast: ${ratio.toFixed(2)}:1 */\n}`;
     };
 
     const syncFromPickers = () => {
-      const fg = fgPick.value.toUpperCase();
-      const bg = bgPick.value.toUpperCase();
-      fgHex.value = fg;
-      bgHex.value = bg;
-      render(fg, bg);
+      const fg = fgPick.value.toUpperCase(), bg = bgPick.value.toUpperCase();
+      fgHex.value = fg; bgHex.value = bg; render(fg, bg);
     };
     const syncFromHex = () => {
-      const fg = normalizeHex(fgHex.value);
-      const bg = normalizeHex(bgHex.value);
+      const fg = normalizeHex(fgHex.value), bg = normalizeHex(bgHex.value);
       if (fg) fgPick.value = fg;
       if (bg) bgPick.value = bg;
       if (fg && bg) render(fg, bg);
     };
-
     fgPick?.addEventListener('input', syncFromPickers);
     bgPick?.addEventListener('input', syncFromPickers);
     fgHex?.addEventListener('input', syncFromHex);
     bgHex?.addEventListener('input', syncFromHex);
-    $$('[data-cs-preset]', root).forEach((b) => {
-      b.addEventListener('click', () => {
-        const [fg, bg] = b.dataset.csPreset.split('|');
-        fgPick.value = fg; bgPick.value = bg;
-        syncFromPickers();
-      });
-    });
+    $$('[data-cs-preset]', root).forEach((b) => b.addEventListener('click', () => {
+      const [fg, bg] = b.dataset.csPreset.split('|');
+      fgPick.value = fg; bgPick.value = bg; syncFromPickers();
+    }));
     $('#cs-swap', root)?.addEventListener('click', () => {
-      const tmp = fgPick.value;
-      fgPick.value = bgPick.value;
-      bgPick.value = tmp;
-      syncFromPickers();
+      const tmp = fgPick.value; fgPick.value = bgPick.value; bgPick.value = tmp; syncFromPickers();
     });
     syncFromPickers();
   }
@@ -1178,48 +1502,27 @@
   function initSerpTool() {
     const root = $('[data-serp-tool]');
     if (!root) return;
-    const tIn = $('#serp-title', root);
-    const uIn = $('#serp-url', root);
-    const dIn = $('#serp-desc', root);
-    const bIn = $('#serp-body', root);
-    const tStat = $('#serp-title-stat', root);
-    const dStat = $('#serp-desc-stat', root);
-    const tOut = $('#serp-out-title', root);
-    const uOut = $('#serp-out-url', root);
-    const dOut = $('#serp-out-desc', root);
-    const metOut = $('#serp-metrics', root);
+    const tIn = $('#serp-title', root), uIn = $('#serp-url', root), dIn = $('#serp-desc', root), bIn = $('#serp-body', root);
+    const tStat = $('#serp-title-stat', root), dStat = $('#serp-desc-stat', root);
+    const tOut = $('#serp-out-title', root), uOut = $('#serp-out-url', root), dOut = $('#serp-out-desc', root), metOut = $('#serp-metrics', root);
 
     const update = () => {
-      const title = tIn.value.trim();
-      const desc = dIn.value.trim();
-      const url = uIn.value.trim() || 'https://haking.tr/';
+      const title = tIn.value.trim(), desc = dIn.value.trim(), url = uIn.value.trim() || 'https://haking.tr/';
       const words = (bIn.value.trim().match(/\S+/g) || []).length;
       const readMin = Math.max(1, Math.ceil(words / 210));
       const tOk = title.length >= 30 && title.length <= 60;
       const dOk = desc.length >= 110 && desc.length <= 160;
-
-      if (tStat) {
-        tStat.textContent = `${title.length} / 60 ${tOk ? '✓' : title.length > 60 ? '(kesilebilir)' : '(kısa)'}`;
-        tStat.style.color = tOk ? 'var(--forest)' : 'var(--accent)';
-      }
-      if (dStat) {
-        dStat.textContent = `${desc.length} / 155 ${dOk ? '✓' : desc.length > 160 ? '(kesilebilir)' : '(kısa)'}`;
-        dStat.style.color = dOk ? 'var(--forest)' : 'var(--accent)';
-      }
+      if (tStat) { tStat.textContent = `${title.length} / 60 ${tOk ? '✓' : title.length > 60 ? '(kesilebilir)' : '(kısa)'}`; tStat.style.color = tOk ? 'var(--forest)' : 'var(--accent)'; }
+      if (dStat) { dStat.textContent = `${desc.length} / 155 ${dOk ? '✓' : desc.length > 160 ? '(kesilebilir)' : '(kısa)'}`; dStat.style.color = dOk ? 'var(--forest)' : 'var(--accent)'; }
       if (tOut) tOut.textContent = title.length > 62 ? `${title.slice(0, 60)}…` : title || 'Sayfa Başlığı';
       if (uOut) uOut.textContent = url;
       if (dOut) dOut.textContent = desc.length > 160 ? `${desc.slice(0, 158)}…` : desc || 'Meta açıklama önizlemesi...';
-      if (metOut) {
-        metOut.innerHTML = `<span class="callout-title">İçerik &amp; SEO Özeti</span><p style="margin:0;font-size:0.9rem;">Kelime sayısı: <strong>${words}</strong> · Karakter: <strong>${bIn.value.length}</strong> · Tahmini okuma süresi: <strong>${readMin} dk</strong> · Başlık durumu: <strong>${tOk ? 'İdeal' : 'İyileştirilebilir'}</strong> · Meta açıklama: <strong>${dOk ? 'İdeal' : 'İyileştirilebilir'}</strong>.</p>`;
-      }
+      if (metOut) metOut.innerHTML = `<span class="callout-title">İçerik &amp; SEO Özeti</span><p style="margin:0;font-size:0.9rem;">Kelime: <strong>${words}</strong> · Karakter: <strong>${bIn.value.length}</strong> · Okuma süresi: <strong>${readMin} dk</strong> · Başlık: <strong>${tOk ? 'İdeal' : 'İyileştirilebilir'}</strong> · Meta: <strong>${dOk ? 'İdeal' : 'İyileştirilebilir'}</strong>.</p>`;
     };
     [tIn, uIn, dIn, bIn].forEach((el) => el?.addEventListener('input', update));
     update();
   }
 
-  /* -----------------------------------------------------------------------
-     15. Optional Live GitHub Refresh, Status Ping & Project Finder
-     ----------------------------------------------------------------------- */
   function initGitHubRefresh() {
     const btn = $('#gh-live-refresh');
     if (!btn) return;
@@ -1243,8 +1546,9 @@
           if (stars) stars.textContent = String(r.stargazers_count);
         });
         if (status) status.textContent = `${updatedCount} açık kaynak depo GitHub API ile canlı doğrulandı.`;
+        showToast(`${updatedCount} depo GitHub API ile doğrulandı ✓`);
       } catch {
-        if (status) status.textContent = 'GitHub API oran sınırına ulaşıldı; sayfadaki gömülü güncel veriler gösterilmeye devam ediyor.';
+        if (status) status.textContent = 'GitHub API oran sınırına ulaşıldı; sayfadaki gömülü güncel veriler gösteriliyor.';
       } finally {
         btn.disabled = false;
       }
@@ -1266,10 +1570,7 @@
         rows.map(async (row) => {
           const url = row.dataset.pingUrl;
           const cell = $('[data-ping-cell]', row);
-          if (cell) {
-            cell.textContent = 'Ölçülüyor…';
-            cell.style.color = 'var(--ochre)';
-          }
+          if (cell) { cell.textContent = 'Ölçülüyor…'; cell.style.color = 'var(--ochre)'; }
           const t0 = performance.now();
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 7000);
@@ -1277,24 +1578,17 @@
             await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
             const ms = Math.max(1, Math.round(performance.now() - t0));
             okCount += 1;
-            if (cell) {
-              cell.textContent = `● Erişilebilir · ${ms} ms`;
-              cell.style.color = 'var(--forest)';
-            }
+            if (cell) { cell.textContent = `● Erişilebilir · ${ms} ms`; cell.style.color = 'var(--forest)'; }
           } catch {
-            if (cell) {
-              cell.textContent = '✕ Zaman aşımı / Engel';
-              cell.style.color = 'var(--accent)';
-            }
+            if (cell) { cell.textContent = '✕ Zaman aşımı / Engel'; cell.style.color = 'var(--accent)'; }
           } finally {
             clearTimeout(timer);
           }
         })
       );
 
-      if (summary) {
-        summary.textContent = `Test tamamlandı: ${okCount}/${rows.length} servis tarayıcınızdan erişilebilir yanıt verdi.`;
-      }
+      if (summary) summary.textContent = `Test tamamlandı: ${okCount}/${rows.length} servis tarayıcınızdan erişilebilir yanıt verdi.`;
+      showToast(`${okCount}/${rows.length} servis aktif yanıt verdi`);
       btn.disabled = false;
     });
   }
@@ -1354,7 +1648,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     16. Staggered Scroll Reveals, Reading Font Scale, Back-to-Top & Cookies
+     14. Staggered Scroll Reveals, Font Scale, Back-to-Top & Cookie Notice
      ----------------------------------------------------------------------- */
   function initReadingScaleAndScrollUI() {
     const KEY = 'haking_font_scale';
@@ -1370,9 +1664,7 @@
 
     const btt = $('#back-to-top');
     const mobileBar = $('#mobile-sticky-bar');
-    if (btt) {
-      btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
+    if (btt) btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     const onScroll = () => {
       const y = window.scrollY;
       const showMobileBar = Boolean(mobileBar) && y >= 340;
@@ -1384,7 +1676,6 @@
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
 
-    // Spring staggered scroll reveal
     if ('IntersectionObserver' in window && !prefersReducedMotion()) {
       const els = $$('[data-reveal]');
       const obs = new IntersectionObserver(
@@ -1414,9 +1705,7 @@
   function initCookieBanner() {
     const bar = $('#cookie-bar');
     if (!bar) return;
-    if (!localStorage.getItem(STORAGE_COOKIE)) {
-      bar.hidden = false;
-    }
+    if (!localStorage.getItem(STORAGE_COOKIE)) bar.hidden = false;
     $$('[data-cookie-choice]', bar).forEach((btn) => {
       btn.addEventListener('click', () => {
         localStorage.setItem(STORAGE_COOKIE, btn.dataset.cookieChoice);
@@ -1435,11 +1724,14 @@
     initHeroCanvas();
     initKineticPointers();
     initAnimatedCounters();
+    initSectionRail();
+    initHeroStage();
+    initHakingCLI();
     initSearchModal();
     initProjectQuickView();
+    initMobileBottomSheets();
     initBookmarks();
     initReadingUX();
-    initHeroStage();
     initValveCalc();
     initPromptBuilder();
     initColorStudio();
@@ -1453,8 +1745,10 @@
       levelSelector: '#project-level-filter',
       sortSelector: '#project-sort',
       searchSelector: '#project-search',
+      resetSelector: '#project-filter-reset',
       countSelector: '#project-count',
       emptySelector: '#project-empty',
+      enableChipFilters: true,
       unit: 'proje'
     });
     initFilterableGrid({

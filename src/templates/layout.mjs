@@ -12,11 +12,11 @@ export function esc(str = '') {
 export function renderLayout({
   title,
   description,
-  keywords = 'Halit Güneş, HaKING, HaKING06, halitguns06, haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+  keywords = 'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
   canonicalPath = '',
   activeNav = '',
   ogImage = 'assets/images/brand/og-haking.png',
-  ogImageAlt = 'Halit Güneş — HaKING Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)',
+  ogImageAlt = 'Halit Güneş (HaKING) — Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)',
   ogImageWidth = 1200,
   ogImageHeight = 630,
   ogType = 'website',
@@ -24,6 +24,7 @@ export function renderLayout({
   schemas = [],
   breadcrumbs = [],
   showReadingBar = true,
+  showSectionRail = false,
   noindex = false,
   disableAds = false,
   mobileStickyBar = '',
@@ -33,6 +34,7 @@ export function renderLayout({
     ? `${SITE.domain}/${canonicalPath.replace(/^\/+/, '')}`
     : `${SITE.domain}/`;
   const absOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.domain}/${ogImage.replace(/^\/+/, '')}`;
+  const ogImgType = absOgImage.endsWith('.png') ? 'image/png' : absOgImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
   const absPortrait = `${SITE.domain}/${SITE.author.photoJpg}`;
   const robotsContent = noindex
     ? 'noindex, follow'
@@ -43,12 +45,12 @@ export function renderLayout({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${SITE.domain}/#website`,
-      name: SITE.name,
-      alternateName: ['HaKING — Halit Güneş', 'haking.tr', 'Halit Güneş Portfolyo'],
+      name: 'HaKING (haking.tr)',
+      alternateName: [...SITE.brandAliases, 'Halit Güneş', 'Halit Gunes', 'Halit', 'Halit Güneş Portfolyo'],
       url: `${SITE.domain}/`,
       inLanguage: 'tr-TR',
       description: SITE.tagline,
-      publisher: { '@id': `${SITE.domain}/#person` },
+      publisher: { '@id': `${SITE.domain}/#organization` },
       author: { '@id': `${SITE.domain}/#person` },
       potentialAction: {
         '@type': 'SearchAction',
@@ -60,14 +62,23 @@ export function renderLayout({
       '@context': 'https://schema.org',
       '@type': 'Organization',
       '@id': `${SITE.domain}/#organization`,
-      name: 'HaKING Yazılım Stüdyosu',
-      alternateName: 'HaKING',
+      name: 'HaKING',
+      legalName: 'HaKING Yazılım Stüdyosu — Halit Güneş',
+      alternateName: SITE.brandAliases,
       url: `${SITE.domain}/`,
+      description: SITE.tagline,
       logo: {
         '@type': 'ImageObject',
         url: `${SITE.domain}/assets/images/brand/logo-512.png`,
         width: 512,
         height: 512,
+      },
+      brand: {
+        '@type': 'Brand',
+        name: 'HaKING',
+        alternateName: ['haking', 'HAKING', 'HaKING06', 'haking.tr'],
+        logo: `${SITE.domain}/assets/images/brand/logo-512.png`,
+        url: `${SITE.domain}/`,
       },
       founder: { '@id': `${SITE.domain}/#person` },
       sameAs: SITE.sameAs,
@@ -156,6 +167,8 @@ export function renderLayout({
     ? ''
     : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}" crossorigin="anonymous"></script>`;
 
+  const dockActive = (id) => (activeNav === id ? ' is-active' : '');
+
   return `<!doctype html>
 <html lang="tr" dir="ltr">
 <head>
@@ -165,28 +178,35 @@ export function renderLayout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="keywords" content="${esc(keywords)}">
-  <meta name="author" content="${esc(SITE.author.name)}">
-  <meta name="creator" content="${esc(SITE.author.name)} (${esc(SITE.author.handle)})">
-  <meta name="publisher" content="HaKING — ${esc(SITE.author.name)}">
-  <meta name="application-name" content="${esc(SITE.name)}">
+  <meta name="author" content="Halit Güneş (HaKING / HaKING06)">
+  <meta name="creator" content="Halit Güneş (HaKING06)">
+  <meta name="publisher" content="HaKING — Halit Güneş">
+  <meta name="application-name" content="HaKING">
+  <meta name="subject" content="Halit Güneş (HaKING) — Yazılım Geliştirme, Açık Kaynak Projeler ve Teknoloji Yayını">
+  <meta name="classification" content="Software Engineering, Portfolio, Open Source, AI, Web Development">
+  <meta name="rating" content="general">
+  <meta name="geo.region" content="TR-34">
+  <meta name="geo.placename" content="İstanbul">
   <meta name="robots" content="${robotsContent}">
   <meta name="googlebot" content="${robotsContent}">
   <meta name="bingbot" content="${robotsContent}">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121415" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#121415" id="meta-theme-color">
+  <meta name="yandex" content="${noindex ? 'noindex, follow' : 'index, follow'}">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0d0f11" id="meta-theme-color">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="HaKING">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="msapplication-TileColor" content="#121415">
+  <meta name="msapplication-TileColor" content="#0d0f11">
   <meta name="msapplication-config" content="browserconfig.xml">
   <meta name="format-detection" content="telephone=no">
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <link rel="alternate" hreflang="tr-TR" href="${esc(canonicalUrl)}">
+  <link rel="alternate" hreflang="tr" href="${esc(canonicalUrl)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}">
-  <link rel="alternate" type="application/rss+xml" title="HaKING — Haberler ve Mühendislik Yazıları" href="${SITE.domain}/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="HaKING — Halit Güneş Haberler ve Mühendislik Yazıları" href="${SITE.domain}/rss.xml">
   <link rel="search" type="application/opensearchdescription+xml" title="HaKING Arama" href="${SITE.domain}/opensearch.xml">
   <link rel="author" href="${SITE.domain}/humans.txt">
   <link rel="me" href="${SITE.author.github}">
@@ -197,7 +217,7 @@ export function renderLayout({
   <link rel="icon" type="image/png" href="assets/images/brand/logo-64.png?v=${SITE.assetVersion}" sizes="64x64">
   <link rel="icon" type="image/png" href="assets/images/brand/logo-192.png?v=${SITE.assetVersion}" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png?v=${SITE.assetVersion}">
-  <meta property="og:site_name" content="HaKING — Halit Güneş">
+  <meta property="og:site_name" content="HaKING — Halit Güneş (haking.tr)">
   <meta property="og:locale" content="${SITE.locale}">
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:url" content="${esc(canonicalUrl)}">
@@ -205,10 +225,13 @@ export function renderLayout({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${esc(absOgImage)}">
   <meta property="og:image:secure_url" content="${esc(absOgImage)}">
+  <meta property="og:image:type" content="${ogImgType}">
   <meta property="og:image:alt" content="${esc(ogImageAlt)}">
   <meta property="og:image:width" content="${ogImageWidth}">
   <meta property="og:image:height" content="${ogImageHeight}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:domain" content="haking.tr">
+  <meta name="twitter:url" content="${esc(canonicalUrl)}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(absOgImage)}">
@@ -216,8 +239,8 @@ export function renderLayout({
   ${extraHead}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
-  <script>(function(){try{var t=localStorage.getItem('haking_theme_v2');if(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var fs=localStorage.getItem('haking_font_scale');if(fs)document.documentElement.style.setProperty('--prose-scale',fs);}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('haking_theme_v2');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var fs=localStorage.getItem('haking_font_scale');if(fs)document.documentElement.style.setProperty('--prose-scale',fs);}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/style.css?v=${SITE.assetVersion}">
   <script defer src="assets/site.js?v=${SITE.assetVersion}"></script>
   ${adsScript}
@@ -229,9 +252,9 @@ export function renderLayout({
   <header class="site-header" data-site-header>
     <nav class="nav wrap" aria-label="Ana gezinme">
       <a class="brand" href="index.html" aria-label="HaKING — Halit Güneş ana sayfa">
-        <img class="brand-mark" src="assets/images/brand/logo-64.png?v=${SITE.assetVersion}" alt="HaKING HK taç amblemi" width="40" height="40">
+        <img class="brand-mark" src="assets/images/brand/logo-64.png?v=${SITE.assetVersion}" alt="HaKING HK taç amblemi" width="38" height="38">
         <span class="brand-text">
-          <span class="brand-name">HaKING</span>
+          <span class="brand-name">HaKING<span class="brand-dot">.tr</span></span>
           <span class="brand-sub">Halit Güneş · Stüdyo</span>
         </span>
       </a>
@@ -256,6 +279,20 @@ export function renderLayout({
     </nav>
   </header>
 
+  ${
+    showSectionRail
+      ? `<nav class="section-rail" aria-label="Bölüm gezintisi" data-section-rail>
+    <a href="#giris" data-rail-link="giris" aria-label="Giriş"><span>Giriş</span></a>
+    <a href="#halit-gunes" data-rail-link="halit-gunes" aria-label="Halit Güneş"><span>Halit Güneş</span></a>
+    <a href="#amiral" data-rail-link="amiral" aria-label="Amiral Ürünler"><span>Amiral</span></a>
+    <a href="#surumler" data-rail-link="surumler" aria-label="Son Sürümler"><span>Sürümler</span></a>
+    <a href="#projeler" data-rail-link="projeler" aria-label="19 Proje"><span>Projeler</span></a>
+    <a href="#haberler" data-rail-link="haberler" aria-label="Haberler"><span>Haberler</span></a>
+    <a href="#haking-nedir" data-rail-link="haking-nedir" aria-label="HaKING & SSS"><span>HaKING</span></a>
+  </nav>`
+      : ''
+  }
+
   <main id="icerik">
 ${bodyHtml}
   </main>
@@ -265,13 +302,13 @@ ${bodyHtml}
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <img class="brand-mark" src="assets/images/brand/logo-64.png?v=${SITE.assetVersion}" alt="HaKING HK taç amblemi" width="40" height="40" loading="lazy">
+            <img class="brand-mark" src="assets/images/brand/logo-64.png?v=${SITE.assetVersion}" alt="HaKING HK taç amblemi" width="38" height="38" loading="lazy">
             <span class="brand-text">
-              <span class="brand-name">HaKING</span>
-              <span class="brand-sub">Halit Güneş · haking.tr</span>
+              <span class="brand-name">HaKING<span class="brand-dot">.tr</span></span>
+              <span class="brand-sub">Halit Güneş · HaKING06</span>
             </span>
           </a>
-          <p><strong>Halit Güneş</strong> bağımsız yazılım stüdyosu ve Türkçe teknoloji yayını. ${PROJECTS.length} açık kaynak GitHub projesi, ${LIVE_SERVICES_COUNT} canlı <code>*.haking.tr</code> servisi ve derin mühendislik analizleri.</p>
+          <p><strong>Halit Güneş (HaKING)</strong> bağımsız yazılım stüdyosu ve Türkçe teknoloji yayını. ${PROJECTS.length} açık kaynak GitHub projesi, ${LIVE_SERVICES_COUNT} canlı <code>*.haking.tr</code> servisi ve derin mühendislik analizleri.</p>
           <div class="chips" style="margin-top:14px;">
             <a class="chip" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
             <a class="chip" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk ↗</a>
@@ -324,7 +361,7 @@ ${bodyHtml}
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> HaKING · ${esc(SITE.author.name)} (${esc(SITE.author.handle)}) · ${esc(SITE.author.city)}</span>
+        <span>© <span data-year>2026</span> HaKING (haking.tr) · ${esc(SITE.author.name)} (${esc(SITE.author.handle)}) · ${esc(SITE.author.city)}</span>
         <div class="footer-bottom-links">
           <a href="hakkimda.html">Halit Güneş</a>
           <a href="site-haritasi.html">Site Haritası</a>
@@ -338,28 +375,63 @@ ${bodyHtml}
 
   ${mobileStickyBar}
 
+  <!-- Dedicated Native-Style Mobile Bottom Navigation Dock (<= 880px) -->
+  <nav class="mobile-app-dock" aria-label="Mobil hızlı gezinme">
+    <a class="dock-item${dockActive('home')}" href="index.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Ana Sayfa</span>
+    </a>
+    <a class="dock-item${dockActive('projects')}" href="projects.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Projeler</span>
+    </a>
+    <button type="button" class="dock-item dock-search-pill" data-open-search aria-label="Ara">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+      <span>Ara</span>
+    </button>
+    <a class="dock-item${dockActive('about')}" href="hakkimda.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+      <span>Halit</span>
+    </a>
+    <a class="dock-item${dockActive('hire')}" href="proje-yaptir.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      <span>İş Ver</span>
+    </a>
+  </nav>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Yukarı çık" hidden>↑</button>
 
-  <!-- Global Search Command Modal -->
-  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
-    <div class="modal-box">
+  <!-- Live Toast Feedback Stack -->
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->
+  <div class="modal-backdrop sheet-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="modal-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="modal-search-bar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <label for="global-search-input" id="search-modal-title" class="sr-only">Site içinde ara</label>
-        <input id="global-search-input" type="search" placeholder="Halit Güneş, TUVAL, HaKING AI, Forum, SPREAD, CS2 Studio, VECTRA, VOD ara..." autocomplete="off">
+        <input id="global-search-input" type="search" placeholder="Halit Güneş, HaKING, TUVAL, AI, SPREAD, CS2 Studio, Forum..." autocomplete="off">
         <button type="button" class="btn btn-secondary btn-sm" data-close-search>Kapat</button>
+      </div>
+      <div class="cmd-scope-bar" role="tablist" aria-label="Arama kapsamı">
+        <button type="button" class="cmd-scope is-active" data-cmd-scope="all">Tümü</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="Proje">Projeler</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="yazi">Yazılar</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="action">Hızlı Komutlar</button>
       </div>
       <div class="modal-results" id="global-search-results"></div>
       <div class="modal-foot">
         <span id="global-search-count">Hazır</span>
-        <span>↑↓ Gezin · Enter Aç · Esc Kapat</span>
+        <span>↑↓ Gezin · Enter Aç · T Tema · Esc Kapat</span>
       </div>
     </div>
   </div>
 
   <!-- Reading List / Bookmarks Modal -->
-  <div class="modal-backdrop" id="bookmarks-modal" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
-    <div class="modal-box">
+  <div class="modal-backdrop sheet-backdrop" id="bookmarks-modal" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
+    <div class="modal-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="modal-search-bar">
         <strong id="bookmarks-modal-title" style="flex:1;">Okuma Listem (Yerel Kayıt)</strong>
         <button type="button" class="btn btn-secondary btn-sm" data-close-bookmarks>Kapat</button>
@@ -371,9 +443,10 @@ ${bodyHtml}
     </div>
   </div>
 
-  <!-- Interactive Project Quick-Inspect Drawer / Modal -->
-  <div class="modal-backdrop quickview-backdrop" id="project-quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
-    <div class="modal-box quickview-box">
+  <!-- Interactive Project Quick-Inspect Drawer / Mobile Bottom Sheet -->
+  <div class="modal-backdrop quickview-backdrop sheet-backdrop" id="project-quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-box quickview-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="quickview-head">
         <div class="quickview-badges" id="qv-badges"></div>
         <button type="button" class="btn btn-secondary btn-sm" data-close-quickview aria-label="Hızlı önizlemeyi kapat">Kapat ✕</button>
@@ -411,7 +484,7 @@ export function renderBreadcrumbs(items) {
 }
 
 export function renderAuthorBox() {
-  return `<section class="author-card" aria-label="Yazar Halit Güneş hakkında">
+  return `<section class="author-card" aria-label="Yazar Halit Güneş (HaKING) hakkında">
     <img src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.photoAlt)}" width="84" height="84" loading="lazy">
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">YAZAR &amp; GELİŞTİRİCİ · HAKING KURUCUSU</div>

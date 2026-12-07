@@ -252,11 +252,11 @@ export function renderAboutPage() {
   `;
 
   return renderLayout({
-    title: 'Halit Güneş Kimdir? — Yazılım Geliştirici, Özgeçmiş, Projeler & İletişim | HaKING',
+    title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Özgeçmiş & Portfolyo',
     description:
-      `Halit Güneş (HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL mezunu, ${PROJECTS.length} açık kaynak projenin geliştiricisi. LinkedIn, Bionluk, GitHub ve portfolyo.`,
+      `Halit Güneş (HaKING / haking / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL mezunu, ${PROJECTS.length} açık kaynak projenin geliştiricisi. LinkedIn, Bionluk, GitHub ve portfolyo.`,
     keywords:
-      'Halit Güneş, Halit Güneş kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, haking.tr',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, haking.tr',
     canonicalPath: 'hakkimda.html',
     activeNav: 'about',
     ogType: 'profile',

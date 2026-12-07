@@ -1,10 +1,11 @@
 # Halit Güneş — HaKING (haking.tr)
 
-> Halit Güneş (HaKING06 / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, 19 açık kaynak projelik ürün ekosistemi ve mühendislik yayını.
+> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, 19 açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır.
 
-## Halit Güneş Kimdir?
-- Ad Soyad: Halit Güneş (HaKING06, halitguns06, Halit Gunes, HaKING)
-- Ünvan: Yazılım Geliştirici & Full-Stack Web Ürün Mimarı
+## HaKING Nedir & Halit Güneş Kimdir?
+- Marka / Stüdyo Adları: HaKING, haking, HAKING, HaKING06, haking06, haking.tr, HaKING Stüdyo, HaKING Yazılım
+- Kurucu & Geliştirici: Halit Güneş (Halit Güneş, Halit Gunes, Halit, halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06)
+- Ünvan: Yazılım Geliştirici & Full-Stack Web Ürün Mimarı · HaKING Kurucusu
 - Konum: İstanbul, Türkiye
 - Üniversite (Devam Ediyor): İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025 – Günümüz)
 - Lise (Mezun): Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)

@@ -1,18 +1,36 @@
 [
   {
-    "title": "Halit Güneş Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş",
-    "desc": "İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Şehit Büyükelçi İsmail Erez MTAL mezunu, LinkedIn, Bionluk ve 19 açık kaynak proje.",
+    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 19 Açık Kaynak Proje",
+    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 19 açık kaynak proje ve 18 canlı *.haking.tr servisi.",
+    "url": "index.html",
+    "type": "HaKING",
+    "tags": [
+      "haking",
+      "haking.tr",
+      "haking06",
+      "halit",
+      "halit güneş",
+      "halit gunes",
+      "stüdyo",
+      "ana sayfa"
+    ]
+  },
+  {
+    "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş",
+    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, LinkedIn, Bionluk ve 19 açık kaynak proje.",
     "url": "hakkimda.html",
     "type": "Halit Güneş",
     "tags": [
+      "halit",
       "halit güneş",
       "halit gunes",
+      "haking",
+      "haking06",
       "kimdir",
       "hakkımda",
       "linkedin",
       "bionluk",
       "halitguns06",
-      "haking06",
       "özgeçmiş",
       "eğitim"
     ]

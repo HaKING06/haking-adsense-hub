@@ -6,40 +6,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği | HaKING</title>
   <meta name="description" content="HaKING 3D Vault, CSELL, CSNAME ve Haking Chat depolarında zamanlanmış JSON güncelleme akışları nasıl çalışır? Zaman aşımı (timeout) ve eşzamanlılık (concurrency) korumaları.">
-  <meta name="keywords" content="Halit Güneş, HaKING, HaKING06, halitguns06, haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı">
-  <meta name="author" content="Halit Güneş">
+  <meta name="keywords" content="Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı">
+  <meta name="author" content="Halit Güneş (HaKING / HaKING06)">
   <meta name="creator" content="Halit Güneş (HaKING06)">
   <meta name="publisher" content="HaKING — Halit Güneş">
   <meta name="application-name" content="HaKING">
+  <meta name="subject" content="Halit Güneş (HaKING) — Yazılım Geliştirme, Açık Kaynak Projeler ve Teknoloji Yayını">
+  <meta name="classification" content="Software Engineering, Portfolio, Open Source, AI, Web Development">
+  <meta name="rating" content="general">
+  <meta name="geo.region" content="TR-34">
+  <meta name="geo.placename" content="İstanbul">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121415" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#121415" id="meta-theme-color">
+  <meta name="yandex" content="index, follow">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0d0f11" id="meta-theme-color">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="HaKING">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="msapplication-TileColor" content="#121415">
+  <meta name="msapplication-TileColor" content="#0d0f11">
   <meta name="msapplication-config" content="browserconfig.xml">
   <meta name="format-detection" content="telephone=no">
   <link rel="canonical" href="https://haking.tr/haber-github-actions-otomasyon-rehberi.html">
   <link rel="alternate" hreflang="tr-TR" href="https://haking.tr/haber-github-actions-otomasyon-rehberi.html">
+  <link rel="alternate" hreflang="tr" href="https://haking.tr/haber-github-actions-otomasyon-rehberi.html">
   <link rel="alternate" hreflang="x-default" href="https://haking.tr/haber-github-actions-otomasyon-rehberi.html">
-  <link rel="alternate" type="application/rss+xml" title="HaKING — Haberler ve Mühendislik Yazıları" href="https://haking.tr/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="HaKING — Halit Güneş Haberler ve Mühendislik Yazıları" href="https://haking.tr/rss.xml">
   <link rel="search" type="application/opensearchdescription+xml" title="HaKING Arama" href="https://haking.tr/opensearch.xml">
   <link rel="author" href="https://haking.tr/humans.txt">
   <link rel="me" href="https://github.com/HaKING06">
   <link rel="me" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/">
   <link rel="me" href="https://bionluk.com/halitguns06">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="favicon.ico?v=20261207-5" sizes="any">
-  <link rel="icon" type="image/png" href="assets/images/brand/logo-64.png?v=20261207-5" sizes="64x64">
-  <link rel="icon" type="image/png" href="assets/images/brand/logo-192.png?v=20261207-5" sizes="192x192">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png?v=20261207-5">
-  <meta property="og:site_name" content="HaKING — Halit Güneş">
+  <link rel="icon" href="favicon.ico?v=20261207-6" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/brand/logo-64.png?v=20261207-6" sizes="64x64">
+  <link rel="icon" type="image/png" href="assets/images/brand/logo-192.png?v=20261207-6" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png?v=20261207-6">
+  <meta property="og:site_name" content="HaKING — Halit Güneş (haking.tr)">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://haking.tr/haber-github-actions-otomasyon-rehberi.html">
@@ -47,25 +54,28 @@
   <meta property="og:description" content="HaKING 3D Vault, CSELL, CSNAME ve Haking Chat depolarında zamanlanmış JSON güncelleme akışları nasıl çalışır? Zaman aşımı (timeout) ve eşzamanlılık (concurrency) korumaları.">
   <meta property="og:image" content="https://haking.tr/assets/images/projects/haking-vault.webp">
   <meta property="og:image:secure_url" content="https://haking.tr/assets/images/projects/haking-vault.webp">
-  <meta property="og:image:alt" content="Halit Güneş — HaKING Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="Halit Güneş (HaKING) — Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:domain" content="haking.tr">
+  <meta name="twitter:url" content="https://haking.tr/haber-github-actions-otomasyon-rehberi.html">
   <meta name="twitter:title" content="GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği | HaKING">
   <meta name="twitter:description" content="HaKING 3D Vault, CSELL, CSNAME ve Haking Chat depolarında zamanlanmış JSON güncelleme akışları nasıl çalışır? Zaman aşımı (timeout) ve eşzamanlılık (concurrency) korumaları.">
   <meta name="twitter:image" content="https://haking.tr/assets/images/projects/haking-vault.webp">
-  <meta name="twitter:image:alt" content="Halit Güneş — HaKING Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)">
+  <meta name="twitter:image:alt" content="Halit Güneş (HaKING) — Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
-  <script>(function(){try{var t=localStorage.getItem('haking_theme_v2');if(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var fs=localStorage.getItem('haking_font_scale');if(fs)document.documentElement.style.setProperty('--prose-scale',fs);}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/style.css?v=20261207-5">
-  <script defer src="assets/site.js?v=20261207-5"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('haking_theme_v2');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var fs=localStorage.getItem('haking_font_scale');if(fs)document.documentElement.style.setProperty('--prose-scale',fs);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css?v=20261207-6">
+  <script defer src="assets/site.js?v=20261207-6"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2827419116684137" crossorigin="anonymous"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://haking.tr/#website","name":"HaKING","alternateName":["HaKING — Halit Güneş","haking.tr","Halit Güneş Portfolyo"],"url":"https://haking.tr/","inLanguage":"tr-TR","description":"Halit Güneş (HaKING06) bağımsız yazılım stüdyosu: 19 açık kaynak proje, 18 canlı *.haking.tr web servisi, yapay zekâ, 3D WebGL, CS2 ekonomi araçları ve Türkçe mühendislik yayını.","publisher":{"@id":"https://haking.tr/#person"},"author":{"@id":"https://haking.tr/#person"},"potentialAction":{"@type":"SearchAction","target":"https://haking.tr/haberler.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://haking.tr/#organization","name":"HaKING Yazılım Stüdyosu","alternateName":"HaKING","url":"https://haking.tr/","logo":{"@type":"ImageObject","url":"https://haking.tr/assets/images/brand/logo-512.png","width":512,"height":512},"founder":{"@id":"https://haking.tr/#person"},"sameAs":["https://github.com/HaKING06","https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/","https://bionluk.com/halitguns06","https://www.youtube.com/@gunshalit","https://steamcommunity.com/profiles/76561199760755154/","https://buymeacoffee.com/haking"],"contactPoint":{"@type":"ContactPoint","email":"merhaba@haking.tr","contactType":"technical support","availableLanguage":["Turkish","English"]}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://haking.tr/#person","name":"Halit Güneş","givenName":"Halit","familyName":"Güneş","alternateName":["HaKING06","halitguns06","Halit Gunes","HaKING"],"url":"https://haking.tr/hakkimda.html","mainEntityOfPage":"https://haking.tr/hakkimda.html","image":{"@type":"ImageObject","@id":"https://haking.tr/#halit-gunes-photo","url":"https://haking.tr/assets/images/brand/halit-gunes.jpg","contentUrl":"https://haking.tr/assets/images/brand/halit-gunes.jpg","width":900,"height":900,"caption":"Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve HaKING (haking.tr) Kurucusu"},"jobTitle":"Yazılım Geliştirici & Full-Stack Web Ürün Mimarı","description":"İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu ve bağımsız full-stack yazılım geliştirici. Yapay zekâ asistanları, kodsuz web stüdyoları, CS2 nicel analiz terminalleri, topluluk platformları, 3D WebGL deneyimleri ve çoklu tarayıcı eklentileri geliştiriyor; tüm projelerini ve teknik analizlerini haking.tr'de yayımlıyor.","email":"mailto:merhaba@haking.tr","nationality":{"@type":"Country","name":"Türkiye"},"address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressRegion":"İstanbul","addressCountry":"TR"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"İstanbul Kültür Üniversitesi","sameAs":"https://www.iku.edu.tr/"},{"@type":"HighSchool","name":"Şehit Büyükelçi İsmail Erez Mesleki ve Teknik Anadolu Lisesi","sameAs":"https://ismailerez.meb.k12.tr/"}],"worksFor":{"@id":"https://haking.tr/#organization"},"knowsAbout":["JavaScript (ES2024+)","TypeScript","HTML5 & Modern CSS (OKLCH)","React & Vite","Astro","Python & FastAPI","Node.js & Express","Socket.IO & WebRTC","NodeBB Forum Mimarisi","PostgreSQL (Neon) & SQLite","Cloudflare Workers & Durable Objects","Three.js & WebGL 3D","Manifest V3 WebExtensions","Yapay Zekâ & Prompt Mühendisliği","C# & Laravel (PHP)","Teknik SEO & Core Web Vitals"],"knowsLanguage":["tr","en"],"sameAs":["https://github.com/HaKING06","https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/","https://bionluk.com/halitguns06","https://www.youtube.com/@gunshalit","https://steamcommunity.com/profiles/76561199760755154/","https://buymeacoffee.com/haking"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://haking.tr/#website","name":"HaKING (haking.tr)","alternateName":["HaKING","haking","HAKING","HaKING06","haking06","haking.tr","HaKING Stüdyo","HaKING Yazılım","Halit Güneş","Halit Gunes","Halit","Halit Güneş Portfolyo"],"url":"https://haking.tr/","inLanguage":"tr-TR","description":"Halit Güneş (HaKING / haking / HaKING06) bağımsız yazılım stüdyosu: 19 açık kaynak proje, 18 canlı *.haking.tr web servisi, yapay zekâ, 3D WebGL, CS2 ekonomi araçları ve Türkçe mühendislik yayını.","publisher":{"@id":"https://haking.tr/#organization"},"author":{"@id":"https://haking.tr/#person"},"potentialAction":{"@type":"SearchAction","target":"https://haking.tr/haberler.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://haking.tr/#organization","name":"HaKING","legalName":"HaKING Yazılım Stüdyosu — Halit Güneş","alternateName":["HaKING","haking","HAKING","HaKING06","haking06","haking.tr","HaKING Stüdyo","HaKING Yazılım"],"url":"https://haking.tr/","description":"Halit Güneş (HaKING / haking / HaKING06) bağımsız yazılım stüdyosu: 19 açık kaynak proje, 18 canlı *.haking.tr web servisi, yapay zekâ, 3D WebGL, CS2 ekonomi araçları ve Türkçe mühendislik yayını.","logo":{"@type":"ImageObject","url":"https://haking.tr/assets/images/brand/logo-512.png","width":512,"height":512},"brand":{"@type":"Brand","name":"HaKING","alternateName":["haking","HAKING","HaKING06","haking.tr"],"logo":"https://haking.tr/assets/images/brand/logo-512.png","url":"https://haking.tr/"},"founder":{"@id":"https://haking.tr/#person"},"sameAs":["https://github.com/HaKING06","https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/","https://bionluk.com/halitguns06","https://www.youtube.com/@gunshalit","https://steamcommunity.com/profiles/76561199760755154/","https://buymeacoffee.com/haking"],"contactPoint":{"@type":"ContactPoint","email":"merhaba@haking.tr","contactType":"technical support","availableLanguage":["Turkish","English"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://haking.tr/#person","name":"Halit Güneş","givenName":"Halit","familyName":"Güneş","alternateName":["Halit Güneş","Halit Gunes","Halit","halit","HaKING","haking","HAKING","HaKING06","haking06","halitguns06"],"url":"https://haking.tr/hakkimda.html","mainEntityOfPage":"https://haking.tr/hakkimda.html","image":{"@type":"ImageObject","@id":"https://haking.tr/#halit-gunes-photo","url":"https://haking.tr/assets/images/brand/halit-gunes.jpg","contentUrl":"https://haking.tr/assets/images/brand/halit-gunes.jpg","width":900,"height":900,"caption":"Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu"},"jobTitle":"Yazılım Geliştirici & Full-Stack Web Ürün Mimarı · HaKING Kurucusu","description":"Halit Güneş (HaKING / HaKING06 / halitguns06) — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu ve bağımsız full-stack yazılım geliştirici. Yapay zekâ asistanları, kodsuz web stüdyoları, CS2 nicel analiz terminalleri, topluluk platformları, 3D WebGL deneyimleri ve çoklu tarayıcı eklentileri geliştiriyor; tüm ürünlerini haking.tr çatısı altında açık kaynak yayımlıyor.","email":"mailto:merhaba@haking.tr","nationality":{"@type":"Country","name":"Türkiye"},"address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressRegion":"İstanbul","addressCountry":"TR"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"İstanbul Kültür Üniversitesi","sameAs":"https://www.iku.edu.tr/"},{"@type":"HighSchool","name":"Şehit Büyükelçi İsmail Erez Mesleki ve Teknik Anadolu Lisesi","sameAs":"https://ismailerez.meb.k12.tr/"}],"worksFor":{"@id":"https://haking.tr/#organization"},"knowsAbout":["JavaScript (ES2024+)","TypeScript","HTML5 & Modern CSS (OKLCH)","React & Vite","Astro","Python & FastAPI","Node.js & Express","Socket.IO & WebRTC","NodeBB Forum Mimarisi","PostgreSQL (Neon) & SQLite","Cloudflare Workers & Durable Objects","Three.js & WebGL 3D","Manifest V3 WebExtensions","Yapay Zekâ & Prompt Mühendisliği","C# & Laravel (PHP)","Teknik SEO & Core Web Vitals"],"knowsLanguage":["tr","en"],"sameAs":["https://github.com/HaKING06","https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/","https://bionluk.com/halitguns06","https://www.youtube.com/@gunshalit","https://steamcommunity.com/profiles/76561199760755154/","https://buymeacoffee.com/haking"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://haking.tr/index.html"},{"@type":"ListItem","position":2,"name":"Teknoloji Haberleri","item":"https://haking.tr/haberler.html"},{"@type":"ListItem","position":3,"name":"GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği","item":"https://haking.tr/haber-github-actions-otomasyon-rehberi.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği","description":"HaKING 3D Vault, CSELL, CSNAME ve Haking Chat depolarında zamanlanmış JSON güncelleme akışları nasıl çalışır? Zaman aşımı (timeout) ve eşzamanlılık (concurrency) korumaları.","image":"https://haking.tr/assets/images/projects/haking-vault.webp","datePublished":"2026-11-18","dateModified":"2026-11-18","inLanguage":"tr-TR","keywords":"GitHub Actions, CI/CD, Otomasyon, Steam API, Güvenlik","author":{"@id":"https://haking.tr/#person"},"publisher":{"@id":"https://haking.tr/#person"},"mainEntityOfPage":"https://haking.tr/haber-github-actions-otomasyon-rehberi.html"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Zamanlanmış GitHub Actions iş akışı değişiklik yoksa boş commit atar mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır; commit adımından önce git diff --quiet kontrolü yapılarak yalnızca veri gerçekten değiştiğinde yeni commit oluşturulur."}}]}</script>
@@ -76,9 +86,9 @@
   <header class="site-header" data-site-header>
     <nav class="nav wrap" aria-label="Ana gezinme">
       <a class="brand" href="index.html" aria-label="HaKING — Halit Güneş ana sayfa">
-        <img class="brand-mark" src="assets/images/brand/logo-64.png?v=20261207-5" alt="HaKING HK taç amblemi" width="40" height="40">
+        <img class="brand-mark" src="assets/images/brand/logo-64.png?v=20261207-6" alt="HaKING HK taç amblemi" width="38" height="38">
         <span class="brand-text">
-          <span class="brand-name">HaKING</span>
+          <span class="brand-name">HaKING<span class="brand-dot">.tr</span></span>
           <span class="brand-sub">Halit Güneş · Stüdyo</span>
         </span>
       </a>
@@ -103,6 +113,8 @@
     </nav>
   </header>
 
+  
+
   <main id="icerik">
 
     <header class="page-intro">
@@ -114,7 +126,7 @@
         <h1>GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği</h1>
         <p class="lead">HaKING 3D Vault, CSELL, CSNAME ve Haking Chat depolarında zamanlanmış JSON güncelleme akışları nasıl çalışır? Zaman aşımı (timeout) ve eşzamanlılık (concurrency) korumaları.</p>
         <div class="article-meta-bar">
-          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="assets/images/brand/halit-gunes.webp?v=20261207-5" alt="Halit Güneş" width="28" height="28">Halit Güneş</a>
+          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="assets/images/brand/halit-gunes.webp?v=20261207-6" alt="Halit Güneş" width="28" height="28">Halit Güneş</a>
           <span>Yayın / Güncelleme: <time datetime="2026-11-18">18 Kasım 2026</time></span>
           <span>8 dk okuma</span>
           <button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;" data-bookmark-toggle data-url="haber-github-actions-otomasyon-rehberi.html" data-title="GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği" data-type="Otomasyon Rehberi">☆ Okuma listesine ekle</button>
@@ -214,12 +226,12 @@ jobs:
                 </div>
               </div>
 
-        <section class="author-card" aria-label="Yazar Halit Güneş hakkında">
-    <img src="assets/images/brand/halit-gunes.webp?v=20261207-5" alt="Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve HaKING (haking.tr) Kurucusu" width="84" height="84" loading="lazy">
+        <section class="author-card" aria-label="Yazar Halit Güneş (HaKING) hakkında">
+    <img src="assets/images/brand/halit-gunes.webp?v=20261207-6" alt="Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu" width="84" height="84" loading="lazy">
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">YAZAR &amp; GELİŞTİRİCİ · HAKING KURUCUSU</div>
       <h3>Halit Güneş (HaKING06)</h3>
-      <p>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu ve bağımsız full-stack yazılım geliştirici. Yapay zekâ asistanları, kodsuz web stüdyoları, CS2 nicel analiz terminalleri, topluluk platformları, 3D WebGL deneyimleri ve çoklu tarayıcı eklentileri geliştiriyor; tüm projelerini ve teknik analizlerini haking.tr'de yayımlıyor.</p>
+      <p>Halit Güneş (HaKING / HaKING06 / halitguns06) — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu ve bağımsız full-stack yazılım geliştirici. Yapay zekâ asistanları, kodsuz web stüdyoları, CS2 nicel analiz terminalleri, topluluk platformları, 3D WebGL deneyimleri ve çoklu tarayıcı eklentileri geliştiriyor; tüm ürünlerini haking.tr çatısı altında açık kaynak yayımlıyor.</p>
       <div class="actions" style="gap:14px;">
         <a class="text-link" href="hakkimda.html">Halit Güneş Kimdir? →</a>
         <a class="text-link" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -257,13 +269,13 @@ jobs:
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <img class="brand-mark" src="assets/images/brand/logo-64.png?v=20261207-5" alt="HaKING HK taç amblemi" width="40" height="40" loading="lazy">
+            <img class="brand-mark" src="assets/images/brand/logo-64.png?v=20261207-6" alt="HaKING HK taç amblemi" width="38" height="38" loading="lazy">
             <span class="brand-text">
-              <span class="brand-name">HaKING</span>
-              <span class="brand-sub">Halit Güneş · haking.tr</span>
+              <span class="brand-name">HaKING<span class="brand-dot">.tr</span></span>
+              <span class="brand-sub">Halit Güneş · HaKING06</span>
             </span>
           </a>
-          <p><strong>Halit Güneş</strong> bağımsız yazılım stüdyosu ve Türkçe teknoloji yayını. 19 açık kaynak GitHub projesi, 18 canlı <code>*.haking.tr</code> servisi ve derin mühendislik analizleri.</p>
+          <p><strong>Halit Güneş (HaKING)</strong> bağımsız yazılım stüdyosu ve Türkçe teknoloji yayını. 19 açık kaynak GitHub projesi, 18 canlı <code>*.haking.tr</code> servisi ve derin mühendislik analizleri.</p>
           <div class="chips" style="margin-top:14px;">
             <a class="chip" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
             <a class="chip" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me">Bionluk ↗</a>
@@ -316,7 +328,7 @@ jobs:
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> HaKING · Halit Güneş (HaKING06) · İstanbul, Türkiye</span>
+        <span>© <span data-year>2026</span> HaKING (haking.tr) · Halit Güneş (HaKING06) · İstanbul, Türkiye</span>
         <div class="footer-bottom-links">
           <a href="hakkimda.html">Halit Güneş</a>
           <a href="site-haritasi.html">Site Haritası</a>
@@ -339,28 +351,63 @@ jobs:
         </div>
       </div>
 
+  <!-- Dedicated Native-Style Mobile Bottom Navigation Dock (<= 880px) -->
+  <nav class="mobile-app-dock" aria-label="Mobil hızlı gezinme">
+    <a class="dock-item" href="index.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Ana Sayfa</span>
+    </a>
+    <a class="dock-item" href="projects.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Projeler</span>
+    </a>
+    <button type="button" class="dock-item dock-search-pill" data-open-search aria-label="Ara">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+      <span>Ara</span>
+    </button>
+    <a class="dock-item" href="hakkimda.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+      <span>Halit</span>
+    </a>
+    <a class="dock-item" href="proje-yaptir.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      <span>İş Ver</span>
+    </a>
+  </nav>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Yukarı çık" hidden>↑</button>
 
-  <!-- Global Search Command Modal -->
-  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
-    <div class="modal-box">
+  <!-- Live Toast Feedback Stack -->
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->
+  <div class="modal-backdrop sheet-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="modal-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="modal-search-bar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <label for="global-search-input" id="search-modal-title" class="sr-only">Site içinde ara</label>
-        <input id="global-search-input" type="search" placeholder="Halit Güneş, TUVAL, HaKING AI, Forum, SPREAD, CS2 Studio, VECTRA, VOD ara..." autocomplete="off">
+        <input id="global-search-input" type="search" placeholder="Halit Güneş, HaKING, TUVAL, AI, SPREAD, CS2 Studio, Forum..." autocomplete="off">
         <button type="button" class="btn btn-secondary btn-sm" data-close-search>Kapat</button>
+      </div>
+      <div class="cmd-scope-bar" role="tablist" aria-label="Arama kapsamı">
+        <button type="button" class="cmd-scope is-active" data-cmd-scope="all">Tümü</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="Proje">Projeler</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="yazi">Yazılar</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="action">Hızlı Komutlar</button>
       </div>
       <div class="modal-results" id="global-search-results"></div>
       <div class="modal-foot">
         <span id="global-search-count">Hazır</span>
-        <span>↑↓ Gezin · Enter Aç · Esc Kapat</span>
+        <span>↑↓ Gezin · Enter Aç · T Tema · Esc Kapat</span>
       </div>
     </div>
   </div>
 
   <!-- Reading List / Bookmarks Modal -->
-  <div class="modal-backdrop" id="bookmarks-modal" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
-    <div class="modal-box">
+  <div class="modal-backdrop sheet-backdrop" id="bookmarks-modal" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
+    <div class="modal-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="modal-search-bar">
         <strong id="bookmarks-modal-title" style="flex:1;">Okuma Listem (Yerel Kayıt)</strong>
         <button type="button" class="btn btn-secondary btn-sm" data-close-bookmarks>Kapat</button>
@@ -372,9 +419,10 @@ jobs:
     </div>
   </div>
 
-  <!-- Interactive Project Quick-Inspect Drawer / Modal -->
-  <div class="modal-backdrop quickview-backdrop" id="project-quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
-    <div class="modal-box quickview-box">
+  <!-- Interactive Project Quick-Inspect Drawer / Mobile Bottom Sheet -->
+  <div class="modal-backdrop quickview-backdrop sheet-backdrop" id="project-quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-box quickview-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="quickview-head">
         <div class="quickview-badges" id="qv-badges"></div>
         <button type="button" class="btn btn-secondary btn-sm" data-close-quickview aria-label="Hızlı önizlemeyi kapat">Kapat ✕</button>

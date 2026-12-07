@@ -188,7 +188,8 @@ ${rssItems
 
 // 4. Generate search-index.json (powers instant Ctrl+K command palette)
 const searchIndex = [
-  { title: 'Halit Güneş Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş', desc: 'İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Şehit Büyükelçi İsmail Erez MTAL mezunu, LinkedIn, Bionluk ve 19 açık kaynak proje.', url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit güneş', 'halit gunes', 'kimdir', 'hakkımda', 'linkedin', 'bionluk', 'halitguns06', 'haking06', 'özgeçmiş', 'eğitim'] },
+  { title: 'HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 19 Açık Kaynak Proje', desc: 'HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 19 açık kaynak proje ve 18 canlı *.haking.tr servisi.', url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa'] },
+  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş', desc: 'Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, LinkedIn, Bionluk ve 19 açık kaynak proje.', url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
   { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github'] },
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
   { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
@@ -296,13 +297,14 @@ Host: haking.tr
 `
 );
 
-// 7. Generate llms.txt & llms-full.txt (GEO / AI Search discoverability for "Halit Güneş")
+// 7. Generate llms.txt & llms-full.txt (GEO / AI Search discoverability for "Halit Güneş" & "HaKING")
 const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 
-> Halit Güneş (HaKING06 / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve mühendislik yayını.
+> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır.
 
-## Halit Güneş Kimdir?
-- Ad Soyad: ${SITE.author.name} (${SITE.author.altHandles.join(', ')})
+## HaKING Nedir & Halit Güneş Kimdir?
+- Marka / Stüdyo Adları: ${SITE.brandAliases.join(', ')}
+- Kurucu & Geliştirici: ${SITE.author.name} (${SITE.author.altHandles.join(', ')})
 - Ünvan: ${SITE.author.role}
 - Konum: ${SITE.author.city}
 - Üniversite (Devam Ediyor): ${SITE.author.education}

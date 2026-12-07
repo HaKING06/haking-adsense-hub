@@ -22,7 +22,10 @@ export function renderProjectCard(p) {
       <div class="project-level-line mono">${esc(p.level)}</div>
       <p>${esc(p.tagline)}</p>
       <p class="project-usecase"><strong>Kullanım:</strong> ${esc(p.useCase)}</p>
-      <div class="chips">${p.stack.slice(0, 4).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      <div class="chips">${p.stack
+        .slice(0, 3)
+        .map((s) => `<button type="button" class="chip chip-interactive" data-chip-filter="${esc(s)}" title="${esc(s)} kullanan projeleri filtrele">${esc(s)}</button>`)
+        .join('')}</div>
       <div class="project-card-actions">
         ${liveBtn}
         <button type="button" class="btn btn-secondary btn-sm" data-quickview="${esc(p.slug)}">Hızlı Bakış</button>
@@ -52,16 +55,20 @@ export function renderHomePage(allArticles, newsArticles) {
 
   const homeFaqs = [
     {
+      q: 'HaKING (haking.tr) nedir?',
+      a: 'HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. HaKING AI, TUVAL Web Studio, SPREAD, CS2 Studio, HaKING Forum, VECTRA Gen-2 ve VOD Studio dahil 19 aktif ürün ile 18 canlı *.haking.tr servisini tek ekosistemde birleştirir.',
+    },
+    {
       q: 'Halit Güneş kimdir?',
-      a: 'Halit Güneş (GitHub: HaKING06, Bionluk: halitguns06), İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi ve Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu bağımsız full-stack yazılım geliştiricidir. haking.tr çatısı altında 19 açık kaynak proje ve 18 canlı web servisi geliştirip yayımlamaktadır.',
+      a: 'Halit Güneş (GitHub: HaKING06, Bionluk: halitguns06), İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi ve Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu bağımsız full-stack yazılım geliştiricidir. Web uygulamaları, yapay zekâ arayüzleri, 3D WebGL projeleri, tarayıcı eklentileri ve teknik SEO çözümleri üretmektedir.',
     },
     {
-      q: 'Halit Güneş hangi projeleri geliştirdi ve hangi teknolojileri kullanıyor?',
-      a: 'HaKING AI (v1.23.2), TUVAL Web Studio (v16.2), SPREAD CS2 Arbitraj Terminali (v12.0.1), CS2 Studio (v0.6.0), HaKING Forum (v0.16.1), VECTRA Gen-2, VOD Studio (v2.0.6), HaKING 3D Vault (v2.6.0), CSELL (v1.2.1), Haking Chat, UTRZONE, COSMIC, CopyHex, NotMatik, QR Scanner ve ÇevirmenX başta olmak üzere JavaScript, TypeScript, Python/FastAPI, Node.js, React, Astro, Three.js, Cloudflare Workers ve Neon PostgreSQL tabanlı ürünler geliştirmektedir.',
+      q: 'Halit Güneş (HaKING) hangi teknolojilerle hangi projeleri geliştirdi?',
+      a: 'JavaScript (ES2024+), TypeScript, React/Vite, Astro, Python/FastAPI, Node.js/Socket.IO, NodeBB, Three.js WebGL, Manifest V3, Cloudflare Workers & SQLite Durable Objects ve Neon PostgreSQL kullanarak 19 açık kaynak ürün geliştirdi. Tüm projeler canlı adresleri ve kaynak kodlarıyla haking.tr/projects.html sayfasında incelenebilir.',
     },
     {
-      q: 'Halit Güneş ile özel yazılım veya web projesi için nasıl iletişime geçebilirim?',
-      a: 'haking.tr üzerindeki Proje Yaptır brief oluşturucusu, doğrudan bionluk.com/halitguns06 freelance profili, linkedin.com/in/halitgüneş06 veya merhaba@haking.tr e-posta adresi üzerinden ulaşabilirsiniz.',
+      q: 'Halit Güneş ile özel yazılım veya freelance proje için nasıl çalışabilirim?',
+      a: 'Güvenli freelance sipariş için bionluk.com/halitguns06 profilini kullanabilir, linkedin.com/in/halitgüneş06 üzerinden bağlantı kurabilir veya haking.tr/proje-yaptir.html brief aracı ile doğrudan merhaba@haking.tr adresine ulaşabilirsiniz.',
     },
   ];
 
@@ -73,74 +80,104 @@ export function renderHomePage(allArticles, newsArticles) {
   }));
 
   const bodyHtml = `
-    <!-- Kinetic Editorial Hero with Ambient Canvas & Live Interactive Product Showcase -->
-    <section class="hero hero-arch hero-kinetic">
+    <!-- Kinetic Flagship Hero with Ambient Interactive Mesh & Dual-Mode Stage (Live Preview + HaKING CLI) -->
+    <section class="hero hero-arch hero-kinetic" id="giris">
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-ambient-glow" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> ${esc(SITE.author.name)} · FULL-STACK YAZILIM STÜDYOSU &amp; AÇIK KAYNAK EKOSİSTEMİ</div>
-          <h1 class="kinetic-title">Gerçek problemler için<br><span class="hero-title-accent">yüksek hızlı</span> web ürünleri<br>ve açık kaynak mimari.</h1>
-          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> (<code>HaKING06</code>). Yapay zekâ asistanları, sıfır bulut web stüdyoları, CS2 nicel terminalleri, 3D WebGL deneyimleri, topluluk platformları ve tarayıcı eklentileri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak projeyi</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı <code>*.haking.tr</code> servisini</strong> son sürümleriyle keşfedin.</p>
-          <div class="actions">
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ · HAKING YAZILIM STÜDYOSU (${SITE.studioVersion})</div>
+          <h1 class="kinetic-title">Gerçek problemler için<br><span class="hero-title-accent">yüksek hızlı</span> ürünler<br>ve açık kaynak mimari.</h1>
+          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yapay zekâ asistanları, sıfır bulut web stüdyoları, CS2 nicel terminalleri, 3D WebGL deneyimleri ve çoklu tarayıcı eklentileri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> son sürümleriyle keşfedin.</p>
+          <div class="actions hero-actions">
             <a class="btn btn-accent btn-magnetic" href="projects.html">Tüm ${PROJECTS.length} Projeyi Keşfet →</a>
             <a class="btn btn-secondary btn-magnetic" href="hakkimda.html">Halit Güneş Kimdir?</a>
-            <a class="btn btn-secondary btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk’ta İş Ver ↗</a>
+            <a class="btn btn-forest btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk’ta İş Ver ↗</a>
           </div>
           <div class="hero-meta-strip" aria-label="Stüdyo özeti">
-            <div class="metric-box"><span class="metric-val" data-count-to="${PROJECTS.length}">${PROJECTS.length}</span><span class="metric-lbl">Açık kaynak GitHub ürünü</span></div>
-            <div class="metric-box"><span class="metric-val" data-count-to="${LIVE_SERVICES_COUNT}">${LIVE_SERVICES_COUNT}</span><span class="metric-lbl">Canlı *.haking.tr servisi</span></div>
-            <div class="metric-box"><span class="metric-val" data-count-to="${allArticles.length + 1}">${allArticles.length + 1}</span><span class="metric-lbl">Mühendislik yazısı &amp; dosya</span></div>
-            <div class="metric-box"><span class="metric-val" data-count-to="5">5</span><span class="metric-lbl">Ücretsiz online mühendislik aracı</span></div>
+            <div class="metric-box"><span class="metric-val" data-count-to="${PROJECTS.length}">${PROJECTS.length}</span><span class="metric-lbl">Açık kaynak ürün</span></div>
+            <div class="metric-box"><span class="metric-val" data-count-to="${LIVE_SERVICES_COUNT}">${LIVE_SERVICES_COUNT}</span><span class="metric-lbl">Canlı *.haking.tr</span></div>
+            <div class="metric-box"><span class="metric-val" data-count-to="${allArticles.length + 1}">${allArticles.length + 1}</span><span class="metric-lbl">Teknik yayın &amp; dosya</span></div>
+            <div class="metric-box"><span class="metric-val" data-count-to="5">5</span><span class="metric-lbl">Online araç stüdyosu</span></div>
           </div>
         </div>
 
-        <!-- Interactive Live Ecosystem Showcase Stage (Zero PC model labels, live auto-cycling product browser) -->
+        <!-- Dual-Mode Interactive Hero Deck: [Canlı Vitrin] <-> [>_ HaKING CLI] with Mobile Touch Swipe -->
         <div class="hero-stage" data-hero-stage data-tilt>
           <div class="stage-chrome">
             <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="stage-url mono" data-stage-url>${esc(showcaseProjects[0].liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
-            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-              <a class="live-pill" href="durum.html" style="font-size:0.72rem;text-decoration:none;" data-stage-status>Canlı · ${esc(showcaseProjects[0].version)}</a>
+            <div class="stage-mode-switch" role="tablist" aria-label="Vitrin görünüm modu">
+              <button type="button" class="stage-mode-btn is-active" data-stage-mode="preview" aria-selected="true">Canlı Vitrin</button>
+              <button type="button" class="stage-mode-btn" data-stage-mode="cli" aria-selected="false">&gt;_ HaKING CLI</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+              <a class="live-pill" href="durum.html" style="font-size:0.71rem;text-decoration:none;" data-stage-status>Canlı · ${esc(showcaseProjects[0].version)}</a>
               <button type="button" class="stage-play-btn" data-stage-autoplay aria-label="Otomatik vitrin geçişini duraklat" title="Otomatik geçişi duraklat / başlat">❚❚</button>
             </div>
           </div>
           <div class="stage-progress-track" aria-hidden="true"><div class="stage-progress-fill" data-stage-progress></div></div>
-          <div class="stage-viewport">
-            <img src="${showcaseProjects[0].image}?v=${SITE.assetVersion}" alt="${esc(showcaseProjects[0].imageAlt)}" width="1200" height="675" fetchpriority="high" data-stage-img>
-            <div class="stage-overlay-card">
-              <div>
-                <div class="stage-badge-row">
-                  <span class="tag tag-accent" data-stage-cat>${esc(showcaseProjects[0].level)}</span>
-                  <span class="mono" style="font-size:0.74rem;color:var(--forest);" data-stage-ver>${esc(showcaseProjects[0].updated)}</span>
+
+          <!-- Mode 1: Interactive Live Product Viewport (Swipeable on Mobile!) -->
+          <div class="stage-panel-preview" data-stage-panel="preview">
+            <div class="stage-url-bar">
+              <span class="stage-url mono" data-stage-url>${esc(showcaseProjects[0].liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
+              <span class="stage-swipe-hint mono">← Kaydır →</span>
+            </div>
+            <div class="stage-viewport" data-stage-swipe>
+              <img src="${showcaseProjects[0].image}?v=${SITE.assetVersion}" alt="${esc(showcaseProjects[0].imageAlt)}" width="1200" height="675" fetchpriority="high" data-stage-img>
+              <div class="stage-overlay-card">
+                <div>
+                  <div class="stage-badge-row">
+                    <span class="tag tag-accent" data-stage-cat>${esc(showcaseProjects[0].level)}</span>
+                    <span class="mono" style="font-size:0.73rem;color:var(--forest);" data-stage-ver>${esc(showcaseProjects[0].updated)}</span>
+                  </div>
+                  <strong class="stage-title" data-stage-title>${esc(showcaseProjects[0].name)} (${esc(showcaseProjects[0].version)})</strong>
+                  <p class="stage-desc" data-stage-desc>${esc(showcaseProjects[0].tagline)}</p>
                 </div>
-                <strong class="stage-title" data-stage-title>${esc(showcaseProjects[0].name)} (${esc(showcaseProjects[0].version)})</strong>
-                <p class="stage-desc" data-stage-desc>${esc(showcaseProjects[0].tagline)}</p>
-              </div>
-              <div class="stage-actions">
-                <a class="btn btn-accent btn-sm" href="${esc(showcaseProjects[0].liveUrl)}" target="_blank" rel="noopener noreferrer" data-stage-live>Canlı Siteye Git ↗</a>
-                <a class="btn btn-secondary btn-sm" href="${showcaseProjects[0].page}" data-stage-detail>Teknik İnceleme →</a>
+                <div class="stage-actions">
+                  <a class="btn btn-accent btn-sm" href="${esc(showcaseProjects[0].liveUrl)}" target="_blank" rel="noopener noreferrer" data-stage-live>Canlı Siteye Git ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="${showcaseProjects[0].page}" data-stage-detail>İncele →</a>
+                </div>
               </div>
             </div>
+            <div class="stage-switcher" role="tablist" aria-label="Canlı proje önizleme sekmeleri">
+              ${showcaseProjects
+                .map(
+                  (p, idx) => `<button type="button" class="stage-tab${idx === 0 ? ' is-active' : ''}" data-stage-tab="${p.slug}"
+                    data-img="${p.image}?v=${SITE.assetVersion}"
+                    data-url="${esc(p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}"
+                    data-status="Canlı · ${esc(p.version)}"
+                    data-cat="${esc(p.level)}"
+                    data-ver="${esc(p.updated)}"
+                    data-title="${esc(p.name)} (${esc(p.version)})"
+                    data-desc="${esc(p.tagline)}"
+                    data-live="${esc(p.liveUrl)}"
+                    data-live-label="Canlı Siteye Git ↗"
+                    data-detail="${p.page}"
+                    data-detail-label="İncele →"
+                    data-ext="true">${esc(p.name.replace(' Universe', '').replace(' (Web Studio)', '').replace(' for Kick', ''))}</button>`
+                )
+                .join('')}
+            </div>
           </div>
-          <div class="stage-switcher" role="tablist" aria-label="Canlı proje önizleme sekmeleri">
-            ${showcaseProjects
-              .map(
-                (p, idx) => `<button type="button" class="stage-tab${idx === 0 ? ' is-active' : ''}" data-stage-tab="${p.slug}"
-                  data-img="${p.image}?v=${SITE.assetVersion}"
-                  data-url="${esc(p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}"
-                  data-status="Canlı · ${esc(p.version)}"
-                  data-cat="${esc(p.level)}"
-                  data-ver="${esc(p.updated)}"
-                  data-title="${esc(p.name)} (${esc(p.version)})"
-                  data-desc="${esc(p.tagline)}"
-                  data-live="${esc(p.liveUrl)}"
-                  data-live-label="Canlı Siteye Git ↗"
-                  data-detail="${p.page}"
-                  data-detail-label="Teknik İnceleme →"
-                  data-ext="true">${esc(p.name.replace(' Universe', '').replace(' (Web Studio)', '').replace(' for Kick', ''))}</button>`
-              )
-              .join('')}
+
+          <!-- Mode 2: Interactive Live Developer Terminal (HaKING CLI) -->
+          <div class="stage-panel-cli" data-stage-panel="cli" hidden>
+            <div class="cli-output mono" id="haking-cli-output" aria-live="polite"></div>
+            <div class="cli-quick-chips" aria-label="Hızlı terminal komutları">
+              <button type="button" class="cli-chip" data-cli-cmd="whoami">whoami</button>
+              <button type="button" class="cli-chip" data-cli-cmd="projects">projects</button>
+              <button type="button" class="cli-chip" data-cli-cmd="stack">stack</button>
+              <button type="button" class="cli-chip" data-cli-cmd="ping">ping</button>
+              <button type="button" class="cli-chip" data-cli-cmd="hire">hire</button>
+              <button type="button" class="cli-chip" data-cli-cmd="help">help</button>
+            </div>
+            <form class="cli-input-row" id="haking-cli-form" autocomplete="off">
+              <span class="cli-prompt mono">halit@haking.tr:~$</span>
+              <label for="haking-cli-input" class="sr-only">HaKING CLI komutu</label>
+              <input id="haking-cli-input" class="mono" type="text" placeholder="Komut yaz (whoami, projects, ping, hire)..." maxlength="60">
+              <button type="submit" class="btn btn-accent btn-sm">Çalıştır</button>
+            </form>
           </div>
         </div>
       </div>
@@ -162,7 +199,7 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </div>
 
-    <!-- Personal Brand Spotlight: "Halit Güneş Kimdir?" right on Homepage for #1 SEO & instant trust -->
+    <!-- Personal Brand Spotlight: "Halit Güneş (HaKING) Kimdir?" -->
     <section class="section wrap" id="halit-gunes" aria-labelledby="halit-gunes-baslik">
       <div class="identity-showcase" data-spotlight data-reveal>
         <div class="identity-photo-col">
@@ -175,9 +212,9 @@ export function renderHomePage(allArticles, newsArticles) {
           </figure>
         </div>
         <div class="identity-copy-col">
-          <div class="eyebrow">HALİT GÜNEŞ KİMDİR? · KURUCU &amp; YAZILIM GELİŞTİRİCİ</div>
+          <div class="eyebrow">HALİT GÜNEŞ (HAKING) KİMDİR? · KURUCU &amp; GELİŞTİRİCİ</div>
           <h2 id="halit-gunes-baslik">Merhaba, ben <span class="hero-title-accent">Halit Güneş</span>.<br>Fikri hızlı ve ölçülebilir yazılıma dönüştürürüm.</h2>
-          <p class="lead" style="margin-top:12px;">İstanbul’da yaşayan bağımsız <strong>Full-Stack Web &amp; Ürün Geliştirici</strong>, <strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> öğrencisi ve <strong>Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri</strong> mezunuyum. <strong>HaKING (haking.tr)</strong> çatısı altında yapay zekâ, sıfır bulut web stüdyoları, CS2 nicel analiz, 3D WebGL, gerçek zamanlı topluluk platformları ve tarayıcı eklentileri geliştiriyorum.</p>
+          <p class="lead" style="margin-top:12px;">İstanbul’da yaşayan bağımsız <strong>Full-Stack Yazılım Geliştirici</strong>, <strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> öğrencisi ve <strong>Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri</strong> mezunuyum. <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) çatısı altında yapay zekâ, sıfır bulut web stüdyoları, CS2 nicel analiz, 3D WebGL, gerçek zamanlı topluluk platformları ve çoklu tarayıcı eklentileri geliştiriyorum.</p>
 
           <div class="identity-facts-grid">
             <div class="identity-fact">
@@ -202,7 +239,7 @@ export function renderHomePage(allArticles, newsArticles) {
             </div>
           </div>
 
-          <div class="actions" style="margin-top:20px;">
+          <div class="actions identity-actions" style="margin-top:20px;">
             <a class="btn btn-accent btn-sm btn-magnetic" href="hakkimda.html">Özgeçmiş &amp; Hikâyem →</a>
             <a class="btn btn-forest btn-sm btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk (İş Ver) ↗</a>
             <a class="btn btn-secondary btn-sm" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
@@ -212,14 +249,14 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
-    <!-- Flagship Bento Showcase (Top 5 Signature Products in Modern Asymmetric Apple-Style Bento) -->
-    <section class="section section-band" aria-label="Öne çıkan amiral gemisi ürünler">
+    <!-- Flagship Bento Showcase (Top 5 Signature Products) -->
+    <section class="section section-band" id="amiral" aria-label="Öne çıkan amiral gemisi ürünler">
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
             <div class="eyebrow">01 / AMİRAL GEMİSİ ÜRÜNLER · ARALIK 2026 SON SÜRÜMLER</div>
             <h2>Üretim kalitesinde canlı sistemler ve yeni nesil sürümler.</h2>
-            <p>Her kartta ürünün güncel sürümünü, mühendislik seviyesini, ne amaçla kullanıldığını ve son sürüm yeniliklerini inceleyin; <strong>Hızlı Bakış</strong> ile sayfadan ayrılmadan tüm teknik detayları açın.</p>
+            <p>Her kartta güncel sürümü, mühendislik seviyesini, kullanım amacını ve yenilikleri inceleyin; <strong>Hızlı Bakış</strong> ile tüm detayları anında açın.</p>
           </div>
           <a class="btn btn-secondary" href="projects.html">Tüm ${PROJECTS.length} Ürünlük Katalog →</a>
         </div>
@@ -239,14 +276,14 @@ export function renderHomePage(allArticles, newsArticles) {
                     <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'AMİRAL · YAPAY ZEKÂ' : 'YENİ · SIFIR BULUT WEB IDE'}</span>
                     <span class="live-pill" style="font-size:0.74rem;">Yayında</span>
                   </div>
-                  <h3><a href="${p.page}" style="text-decoration:none;font-size:1.55rem;">${esc(p.name)}</a></h3>
+                  <h3><a href="${p.page}" style="text-decoration:none;font-size:1.48rem;">${esc(p.name)}</a></h3>
                   <div class="project-level-line mono">${esc(p.level)}</div>
                   <p>${esc(p.tagline)}</p>
                   <div class="bento-new-note">
                     <span class="mono" style="font-size:0.7rem;color:var(--accent);font-weight:700;">YENİ (${esc(p.version)}):</span>
                     <span>${esc((p.whatsNew && p.whatsNew[0]) || p.useCase)}</span>
                   </div>
-                  <div class="chips">${p.stack.slice(0, 5).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+                  <div class="chips">${p.stack.slice(0, 4).map((s) => `<button type="button" class="chip chip-interactive" data-chip-filter="${esc(s)}">${esc(s)}</button>`).join('')}</div>
                   <div class="actions" style="margin-top:auto;padding-top:12px;">
                     <a class="btn btn-accent btn-sm" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı Siteye Git ↗</a>
                     <button type="button" class="btn btn-secondary btn-sm" data-quickview="${esc(p.slug)}">Hızlı Bakış</button>
@@ -272,10 +309,10 @@ export function renderHomePage(allArticles, newsArticles) {
                     <span class="tag tag-ochre">${esc(p.category)}</span>
                     <span class="mono" style="font-size:0.72rem;color:var(--forest);">${esc(p.updated)}</span>
                   </div>
-                  <h3><a href="${p.page}" style="text-decoration:none;font-size:1.3rem;">${esc(p.name)}</a></h3>
+                  <h3><a href="${p.page}" style="text-decoration:none;font-size:1.26rem;">${esc(p.name)}</a></h3>
                   <div class="project-level-line mono">${esc(p.level)}</div>
                   <p>${esc(p.tagline)}</p>
-                  <div class="chips">${p.stack.slice(0, 3).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+                  <div class="chips">${p.stack.slice(0, 3).map((s) => `<button type="button" class="chip chip-interactive" data-chip-filter="${esc(s)}">${esc(s)}</button>`).join('')}</div>
                   <div class="actions" style="margin-top:auto;padding-top:10px;">
                     <a class="btn btn-sm" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı ↗</a>
                     <button type="button" class="btn btn-secondary btn-sm" data-quickview="${esc(p.slug)}">Hızlı Bakış</button>
@@ -289,17 +326,17 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
-    <!-- December 2026 Release Pulse Timeline -->
-    <section class="section wrap" aria-label="Son sürüm güncellemeleri">
+    <!-- December 2026 Release Pulse Timeline (Horizontal Snap Carousel on Mobile!) -->
+    <section class="section wrap" id="surumler" aria-label="Son sürüm güncellemeleri">
       <div class="section-head">
         <div class="section-head-copy">
           <div class="eyebrow">02 / CANLI SÜRÜM NABZI · ARALIK 2026 YENİLİKLERİ</div>
           <h2>Tüm GitHub depolarından en son sürüm notları.</h2>
-          <p><code>C:\GitHub</code> ekosistemindeki her aktif projenin son güncelleme tarihi, yeni sürümü ve öne çıkan geliştirme notu.</p>
+          <p>HaKING ekosistemindeki her aktif projenin son güncelleme tarihi, yeni sürümü ve öne çıkan geliştirme notu. <span class="mobile-swipe-label mono">Mobilde yana kaydır →</span></p>
         </div>
         <a class="btn btn-secondary btn-sm" href="durum.html">Canlı Servis Ping Testi →</a>
       </div>
-      <div class="release-pulse-grid">
+      <div class="release-pulse-grid mobile-snap-row">
         ${recentUpdates
           .map(
             (p) => `<article class="release-pulse-card" data-spotlight data-reveal>
@@ -325,8 +362,8 @@ export function renderHomePage(allArticles, newsArticles) {
         <div class="section-head">
           <div class="section-head-copy">
             <div class="eyebrow">03 / TÜM AÇIK KAYNAK EKOSİSTEMİ (${PROJECTS.length} AKTİF ÜRÜN)</div>
-            <h2>Kategoriye, seviyeye veya teknolojiye göre keşfedin.</h2>
-            <p>Her kartta kullanılan teknolojiler, mühendislik seviyesi, kullanım amacı ve canlı erişim doğrudan listelenir.</p>
+            <h2>Kategoriye, seviyeye veya teknoloji etiketine göre süzün.</h2>
+            <p>Kartlardaki herhangi bir teknoloji etiketine tıklayarak aynı yığını kullanan tüm HaKING projelerini anında filtreleyebilirsiniz.</p>
           </div>
           <a class="btn btn-secondary" href="projects.html">Karşılaştırma Tablosu →</a>
         </div>
@@ -335,7 +372,7 @@ export function renderHomePage(allArticles, newsArticles) {
         <div class="finder-strip" data-project-finder>
           <div class="finder-head">
             <span class="eyebrow" style="margin:0;">AKILLI ÖNERİCİ · HANGİ İŞ İÇİN HANGİ ÜRÜN?</span>
-            <div class="finder-pills" role="group" aria-label="Kullanım amacına göre proje önerisi">
+            <div class="finder-pills mobile-pill-scroll" role="group" aria-label="Kullanım amacına göre proje önerisi">
               <button type="button" class="finder-pill is-active" data-finder="ai">Yapay Zekâ &amp; Prompt</button>
               <button type="button" class="finder-pill" data-finder="web">Web Tasarım &amp; 3D</button>
               <button type="button" class="finder-pill" data-finder="cs2">CS2 Ekonomi &amp; Major</button>
@@ -347,7 +384,7 @@ export function renderHomePage(allArticles, newsArticles) {
         </div>
 
         <div class="filter-bar">
-          <div class="filter-pills" role="group" aria-label="Proje kategorisi">
+          <div class="filter-pills mobile-pill-scroll" role="group" aria-label="Proje kategorisi">
             ${PROJECT_CATEGORIES.map((c, i) => `<button type="button" class="filter-pill${i === 0 ? ' is-active' : ''}" data-project-filter data-filter="${esc(c.id)}">${esc(c.label)}</button>`).join('')}
           </div>
           <div class="filter-controls-right">
@@ -361,7 +398,10 @@ export function renderHomePage(allArticles, newsArticles) {
             </div>
           </div>
         </div>
-        <p class="mono" id="project-count" style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:16px;">${PROJECTS.length} proje</p>
+        <div class="filter-status-row">
+          <p class="mono" id="project-count" style="font-size:0.82rem;color:var(--ink-muted);margin:0;">${PROJECTS.length} proje</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="project-filter-reset" hidden>Filtreyi Sıfırla ✕</button>
+        </div>
 
         <div class="project-grid">
           ${PROJECTS.map(renderProjectCard).join('')}
@@ -370,20 +410,20 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
-    <!-- Built-In Interactive Engineering Tools Strip -->
+    <!-- Built-In Interactive Engineering Tools Strip (Horizontal Snap Carousel on Mobile!) -->
     <section class="section-tight wrap" aria-label="Yerleşik etkileşimli araçlar">
       <div class="tools-strip" data-spotlight>
         <div class="tools-strip-head">
           <div>
             <div class="eyebrow" style="margin-bottom:4px;">TARAYICI İÇİ 5 ÜCRETSİZ ARAÇ STÜDYOSU</div>
-            <h2 style="font-size:1.45rem;">Sadece okumayın — doğrudan tarayıcıda hesaplayın ve test edin.</h2>
+            <h2 style="font-size:1.42rem;">Sadece okumayın — doğrudan tarayıcıda hesaplayın ve test edin.</h2>
           </div>
           <div class="actions">
             <a class="btn btn-accent btn-sm" href="araclar.html">Tüm 5 Aracı Aç →</a>
             <a class="btn btn-secondary btn-sm" href="durum.html">Canlı Servis Durumu</a>
           </div>
         </div>
-        <div class="grid-5-tools" style="margin-top:18px;">
+        <div class="grid-5-tools mobile-snap-row" style="margin-top:18px;">
           <a class="mini-tool-card" href="araclar.html#arac-prompt" data-spotlight>
             <span class="tag tag-accent">AI · PROMPT</span>
             <strong>Prompt Kurucu</strong>
@@ -494,14 +534,15 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
-    <!-- Quick FAQ for Search Engine Rich Results ("Halit Güneş kimdir?") -->
-    <section class="section section-band" aria-labelledby="home-faq-title">
+    <!-- Brand & Person Authority Block: "HaKING Nedir? & Halit Güneş SSS" -->
+    <section class="section section-band" id="haking-nedir" aria-labelledby="home-faq-title">
       <div class="wrap prose prose-wide">
-        <div class="eyebrow">SIKÇA SORULANLAR · HALİT GÜNEŞ &amp; HAKING</div>
-        <h2 id="home-faq-title" style="margin-top:0;border:0;padding:0;">Halit Güneş ve haking.tr hakkında hızlı yanıtlar</h2>
+        <div class="eyebrow">HAKING (HAKING.TR) &amp; HALİT GÜNEŞ · SIKÇA SORULANLAR</div>
+        <h2 id="home-faq-title" style="margin-top:0;border:0;padding:0;">HaKING nedir ve Halit Güneş kimdir?</h2>
+        <p><strong>HaKING</strong> (internette <code>haking</code>, <code>HaKING06</code> ve <code>haking.tr</code> olarak aranan marka), <strong>Halit Güneş</strong> tarafından İstanbul’da kurulan bağımsız açık kaynak yazılım stüdyosudur. Tüm ürünler ücretsiz, şeffaf ve doğrudan tarayıcıdan erişilebilir biçimde yayımlanır.</p>
         <div class="faq-list">
           ${homeFaqs
-            .map((f, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
+            .map((f, idx) => `<details class="faq-item"${idx < 2 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
             .join('')}
         </div>
       </div>
@@ -527,13 +568,14 @@ export function renderHomePage(allArticles, newsArticles) {
   return renderLayout({
     title: SITE.fullTitle,
     description:
-      `Halit Güneş (HaKING06) resmi portfolyosu ve bağımsız yazılım stüdyosu: ${PROJECTS.length} açık kaynak proje (HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6), ${LIVE_SERVICES_COUNT} canlı web servisi ve teknik yayın.`,
+      `Halit Güneş (HaKING / haking.tr / HaKING06) resmi portfolyosu ve bağımsız yazılım stüdyosu: ${PROJECTS.length} açık kaynak proje (HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6), ${LIVE_SERVICES_COUNT} canlı web servisi ve teknik yayın.`,
     keywords:
-      'Halit Güneş, Halit Güneş kimdir, Halit Güneş yazılım, HaKING, HaKING06, halitguns06, haking.tr, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
     canonicalPath: '',
     activeNav: 'home',
+    showSectionRail: true,
     ogImage: SITE.author.photoOg,
-    ogImageAlt: 'Halit Güneş — Yazılım Geliştirici, 19 Açık Kaynak Proje ve haking.tr Kurucusu',
+    ogImageAlt: 'Halit Güneş (HaKING) — Yazılım Geliştirici, 19 Açık Kaynak Proje ve haking.tr Kurucusu',
     bodyHtml,
     schemas: [
       {
