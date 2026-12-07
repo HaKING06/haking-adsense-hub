@@ -103,7 +103,7 @@ export function renderToolsStudioPage() {
               </div>
               <pre id="pb-output" style="white-space:pre-wrap;min-height:245px;"></pre>
             </div>
-            <p style="font-size:0.82rem;color:var(--ink-muted);margin:10px 0 0;">Çok turlu karar belleği, web araştırması ve çelişki denetimi için <a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu v1.19.2 rehberini</a> inceleyin.</p>
+            <p style="font-size:0.82rem;color:var(--ink-muted);margin:10px 0 0;">Çok turlu karar belleği, AI uygulama tanıma, web araştırması ve çelişki denetimi için <a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu v1.23.2 rehberini</a> inceleyin.</p>
           </div>
         </div>
       </article>
@@ -117,8 +117,8 @@ export function renderToolsStudioPage() {
             <p style="font-size:0.93rem;margin:6px 0 0;">Steam Topluluk Pazarının gerçek <code>floor</code> tam-cent kesinti tablosuyla (%5 Steam + %10 CS2, min $0.01) net cüzdan gelirini, ROI oranını ve zarar etmemek için gereken <strong>minimum satış fiyatını</strong> hesaplar.</p>
           </div>
           <div class="actions">
-            <a class="btn btn-secondary btn-sm" href="https://spread.haking.tr/" target="_blank" rel="noopener noreferrer">SPREAD V11.1 ↗</a>
-            <a class="btn btn-secondary btn-sm" href="https://csell.haking.tr/" target="_blank" rel="noopener noreferrer">CSELL ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://spread.haking.tr/" target="_blank" rel="noopener noreferrer">SPREAD v12.0.1 ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://csell.haking.tr/" target="_blank" rel="noopener noreferrer">CSELL v1.2.1 ↗</a>
           </div>
         </div>
 
@@ -281,7 +281,7 @@ export function renderToolsStudioPage() {
       <div class="wrap prose prose-wide">
         <h2>Neden yerel öncelikli (client-side) ücretsiz araçlar geliştiriyoruz?</h2>
         <p>Birçok çevrimiçi hesaplayıcı ve yardımcı araç, basit bir matematiksel işlem için bile kullanıcıyı üyelik duvarlarına, yavaş sunucu gidiş-gelişlerine veya aşırı izleyici betiklerine maruz bırakır. <strong>HaKING Online Araçlar Stüdyosu</strong> ise tam tersi bir mühendislik ilkesiyle çalışır: tüm hesaplama mantığı tarayıcınızda milisaniyeler içinde yürütülür, internet bağlantısı dalgalansa dahi formunuz sıfırlanmaz ve girdiğiniz veriler cihazınızdan dışarı çıkmaz.</p>
-        <p>Buradaki araçların her biri doğrudan <a href="projects.html">15 açık kaynak GitHub projemizden</a> birinin çekirdek algoritmasını taşır: Prompt Kurucu <a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu</a>’nun görev kartı disiplininden, Valve Cent hesaplayıcısı <a href="proje-spread.html">SPREAD V11.1</a> ve <a href="proje-csell.html">CSELL</a> motorundan, WCAG/OKLCH stüdyosu <a href="proje-copyhex.html">CopyHex</a>’ten ve ağırlıklı ortalama hesaplayıcısı <a href="proje-notmatik.html">NotMatik v3.0</a>’dan beslenir.</p>
+        <p>Buradaki araçların her biri doğrudan <a href="projects.html">19 açık kaynak GitHub projemizden</a> birinin çekirdek algoritmasını taşır: Prompt Kurucu <a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu</a>’nun görev kartı disiplininden, Valve Cent hesaplayıcısı <a href="proje-spread.html">SPREAD v12.0.1</a> ve <a href="proje-csell.html">CSELL v1.2.1</a> motorundan, WCAG/OKLCH stüdyosu <a href="proje-copyhex.html">CopyHex</a>’ten ve ağırlıklı ortalama hesaplayıcısı <a href="proje-notmatik.html">NotMatik v3.0</a>’dan beslenir.</p>
 
         <h2>Sıkça Sorulan Sorular</h2>
         <div class="faq-list">

@@ -1,8 +1,26 @@
-# HaKING (haking.tr) — Multi-Search Engine & AI Crawler Policy
+# HaKING (haking.tr) — Halit Güneş | Multi-Search Engine, Image & AI Crawler Policy
 User-agent: *
 Allow: /
 Disallow: /src/
 Disallow: /scripts/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
 
 User-agent: Mediapartners-Google
 Allow: /
@@ -22,4 +40,8 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://haking.tr/sitemap.xml
+Host: haking.tr

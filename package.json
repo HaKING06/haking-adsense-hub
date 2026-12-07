@@ -1,9 +1,9 @@
 {
   "name": "haking-adsense-hub",
-  "version": "2.0.0",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
-  "description": "HaKING (haking.tr) — Halit Güneş bağımsız yazılım stüdyosu, 15 açık kaynak GitHub projesi ve teknoloji yayını.",
+  "description": "HaKING (haking.tr) — Halit Güneş bağımsız yazılım stüdyosu, 19 açık kaynak proje, 18 canlı *.haking.tr servisi ve teknoloji yayını.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",

@@ -3,438 +3,475 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://haking.tr/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/projects.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/araclar.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/durum.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/haking-ai-prompt-modu.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/blog.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/haberler.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu</image:title><image:caption>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve HaKING (haking.tr) Kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/hakkimda.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi</image:title><image:caption>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve HaKING (haking.tr) Kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş Profil Kartı — haking.tr</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/projects.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>Halit Güneş — 19 Açık Kaynak Proje</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/araclar.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Online Mühendislik Araçları Stüdyosu</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/durum.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Canlı Ekosistem Durumu</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/haking-ai-prompt-modu.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc><image:title>HaKING AI Prompt Modu v1.23.2</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/blog.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Mühendislik Yazıları</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/haberler.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tuval-web.webp</image:loc><image:title>HaKING Teknoloji Haberleri ve Sürüm Günlüğü</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/github.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
+    <priority>0.88</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş (HaKING06) GitHub Açık Kaynak Profili</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-yaptir.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş ile Proje Yaptır — Bionluk &amp; Özel Yazılım</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/iletisim.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc></image:image>
+    <priority>0.80</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş İletişim — LinkedIn, Bionluk, E-posta</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yayin-ilkeleri.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://haking.tr/gizlilik-politikasi.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/cerez-politikasi.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/terms.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/site-haritasi.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://haking.tr/proje-haking-ai.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc></image:image>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>HaKING AI (v1.23.2) — Halit Güneş</image:title><image:caption>HaKING AI v1.23.2 Türkçe yazılım asistanı, Prompt Modu ve Çılgın Mod arayüzü</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-tuval.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tuval-web.webp</image:loc><image:title>TUVAL (Web Studio) (v16.2) — Halit Güneş</image:title><image:caption>TUVAL v16.2 sıfır bulut kodsuz web tasarım stüdyosu, AES-256-GCM şifreli paylaşım ve Monaco Web IDE</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-spread.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/proje-cosmic.html</loc>
-    <lastmod>2026-11-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cosmic.webp</image:loc></image:image>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>SPREAD (v12.0.1) — Halit Güneş</image:title><image:caption>SPREAD v12.0.1 kanıt tabanlı fiyatlandırma motorlu CS2 Arbitraj Terminali ve Quant Desk</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-cs2studio.html</loc>
-    <lastmod>2026-11-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc></image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.6.0) — Halit Güneş</image:title><image:caption>CS2 Studio v0.6.0 PGL Major Singapore 2026 PickEm simülatörü, 3D Dust2 Spray Arenası ve 20 dilli CS2 araç paketi</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-haking-forum.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-forum.webp</image:loc><image:title>HaKING Forum (v0.16.1) — Halit Güneş</image:title><image:caption>HaKING Forum v0.16.1 Türkçe teknoloji, yazılım, oyun ve Türkçe yama uyumluluk topluluğu</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-vectra.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/vectra.webp</image:loc><image:title>VECTRA Gen-2 (v2.0) — Halit Güneş</image:title><image:caption>VECTRA Gen-2 Seviye 5 otonom ulaşım mimarisi, Three.js 3D C-V2X şehir simülasyonu ve Core OS 2.0 lansmanı</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-vod-studio.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/vod-studio.webp</image:loc><image:title>VOD Studio for Kick (v2.0.6) — Halit Güneş</image:title><image:caption>VOD Studio for Kick v2.0.6 0,01x hassas oynatma hızı, Boşluk basılı tut 2x ve otomatik kaldığın yerden devam eklentisi</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-haking-vault.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc><image:title>HaKING 3D Vault (v2.6.0) — Halit Güneş</image:title><image:caption>HaKING 3D Vault v2.6.0 Three.js WebGL sanal Steam müzesi, 20 dil desteği ve canlı kütüphane telemetrisi</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-csell.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/csell.webp</image:loc><image:title>CSELL (v1.2.1) — Halit Güneş</image:title><image:caption>CSELL v1.2.1 kümülatif kâr grafikli yerel öncelikli CS2 envanter ve komisyon işlem günlüğü</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-haking-chat.html</loc>
     <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc></image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc><image:title>Haking Chat (v2.0.2) — Halit Güneş</image:title><image:caption>Haking Chat v2.0.2 gerçek zamanlı geliştirici sohbeti, sesli oda ve sunucu doğrulamalı 3D masa oyunları</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-utrzone.html</loc>
     <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc></image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc><image:title>UTRZONE (v0.11.5) — Halit Güneş</image:title><image:caption>UTRZONE v0.11.5 Türkçe oyun yamaları, kalıcı slug URL ve dinamik sitemap altyapılı React/Neon platformu</image:caption></image:image>
   </url>
   <url>
-    <loc>https://haking.tr/proje-haking-vault.html</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc></image:image>
+    <loc>https://haking.tr/proje-cosmic.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cosmic.webp</image:loc><image:title>COSMIC Universe (v12.0) — Halit Güneş</image:title><image:caption>COSMIC Universe v12.0 60 oynanabilir uzay tarayıcı oyunu ve 24 bölümlük hikâye modu portalı</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-copyhex.html</loc>
     <lastmod>2026-11-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/proje-qr-scanner.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://haking.tr/proje-cevirmenx.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc></image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc><image:title>CopyHex (v1.0.6) — Halit Güneş</image:title><image:caption>CopyHex v1.0.6 6.000+ HEX renk kataloğu, OKLCH 50-950 tema üretici ve WCAG kontrast stüdyosu</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-notmatik.html</loc>
     <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc></image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc><image:title>NotMatik (v3.0) — Halit Güneş</image:title><image:caption>NotMatik v3.0 üniversite vize final ağırlıklı ortalama hesaplama ve çevrimdışı Hedef Defterim PWA</image:caption></image:image>
   </url>
   <url>
-    <loc>https://haking.tr/proje-csell.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/csell.webp</image:loc></image:image>
+    <loc>https://haking.tr/proje-qr-scanner.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc><image:title>QR Scanner (v1.1.4) — Halit Güneş</image:title><image:caption>QR Scanner v1.1.4 cihaz içi 7 QR türü, 2048px PNG/SVG ve Chrome/Edge Manifest V3 uzantısı</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-cevirmenx.html</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc><image:title>ÇevirmenX (v1.4.0) — Halit Güneş</image:title><image:caption>ÇevirmenX v1.4.0 Alt+T sayfa içi çeviri, kişisel sözlük ve seslendirme eklentisi</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-tradecalc.html</loc>
     <lastmod>2026-10-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/tradecalc.webp</image:loc></image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tradecalc.webp</image:loc><image:title>HaKING TradeCalc (v1.0) — Halit Güneş</image:title><image:caption>HaKING TradeCalc CS2 takas maliyeti, kalan bakiye nakit eşdeğeri ve net marj senaryo planlayıcısı</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-csname.html</loc>
     <lastmod>2026-10-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/csname.webp</image:loc></image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/csname.webp</image:loc><image:title>CSNAME (v1.0) — Halit Güneş</image:title><image:caption>CSNAME Türkçe İngilizce CS2 eşya ve skin adlandırma eşleştirme sözlüğü</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-ai-desktop.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc><image:title>HaKING AI Desktop (v0.4.0) — Halit Güneş</image:title><image:caption>HaKING AI Desktop v0.4.0 Qt tabanlı çevrimdışı yazılım hata analizi, traceback inceleyici ve hibrit arama</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc></image:image>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tuval-web.webp</image:loc><image:title>Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-yapay-zeka-agent-kodlama-2026.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc><image:title>Yapay Zekâ Agentlarıyla Kodlama 2026: Neden İyi Görev Şartnamesi ve Kabul Testi Model Seçiminden Daha Önemlidir?</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-statik-site-uretimi-ve-teknik-seo.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/hero-studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/hero-studio.webp</image:loc><image:title>Çoklu Arama Motoru ve AI Arama (GEO) İçin Teknik SEO: JSON-LD, Sitemap, RSS ve llms.txt Rehberi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/makale-1.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>HaKING AI v1.19.2 Mimarisi: FastAPI, SSE Akışı, Prompt Karar Belleği ve Neon Kredi Katmanı</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-cloudflare-workers-edge-mimarisi.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>Sunucusuz Kenar (Edge) Dağıtımı: Cloudflare Workers ve Statik Varlıklarla Sıfır Maliyetli Yüksek Hız</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-cs2-ekonomi-doppler-likidite-analizi.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>CS2 Pazar Ekonomisi 2026: Doppler Fazları, Emir Defteri Derinliği ve Canlı Valve Cent Hesaplayıcı</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/makale-spread-arbitraj-mimarisi.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>SPREAD V11.1 Mimarisi: Valve Cent Komisyonu, Gerçek Steam Hacmi ve 500 Senaryolu Monte Carlo CVaR</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-core-web-vitals-inp-lcp-rehberi.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc><image:title>Core Web Vitals 2026 (LCP, INP, CLS): Modern Web Sitelerinde Gerçek Hız Optimizasyonu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-neon-postgresql-serverless-mimari.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>Neon PostgreSQL ve Havuzlu Bağlantılar: Sunucusuz Backend’lerde Veritabanı Kilitlenmesini Önleme</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-manifest-v3-tarayici-eklentisi-rehberi.html</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc><image:title>Chrome, Edge ve Firefox İçin Tek Kod Tabanından Manifest V3 Eklentisi Geliştirme ve Mağaza Yayını</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/makale-gercek-zamanli-oyun-sunucusu.html</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc><image:title>Socket.IO ve Three.js ile Sunucu Doğrulamalı Çok Oyunculu Masa Oyunları: Haking Chat Mimarisi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-yerel-oncelikli-web-uygulamalari-pwa.html</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc><image:title>Local-First Web Uygulamaları ve PWA: Hesapsız, Çevrimdışı ve Hızlı Ürün Tasarlama İlkeleri</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-haking-ai-kesilen-yanit.html</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>Uzun AI Kod Yanıtları Kesildiğinde Güvenli Devam ve Parça Birleştirme Rehberi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/makale-3.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc><image:title>Tarayıcı Eklentilerinde Güvenlik ve Yerel Hesaplama: QR Scanner, ÇevirmenX ve NotMatik İlkeleri</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/rehber-not-hesaplama.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc><image:title>Üniversite Ağırlıklı Not Hesaplama: Doğru Formül, Tam Sayı Katkısı ve Hedef Final Stratejisi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-turkce-oyun-yerellestirme-ve-utrzone.html</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc><image:title>Türkçe Oyun Yerelleştirme Ekosistemi ve UTRZONE Mimarisi: Sürüm Takibi, Güvenlik ve Topluluk</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/rehber-ai-gecikmesi.html</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>Yapay Zekâ Sohbetinde İlk Yanıt (TTFT) Neden Gecikir? Darboğaz Ölçme ve İyileştirme Rehberi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-oklch-ve-koyu-tema-tasarimi.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc><image:title>Koyu Tema Neden Sadece Renkleri Tersine Çevirmek Değildir? Kontrast, Yüzey Katmanları ve Göz Konforu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/makale-2.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc><image:title>Tarayıcıda Etkileşimli 3D Deneyimler: Three.js, WebGL Performansı ve DOM Uyumu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-gercek-zamanli-web-websocket-sse.html</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc><image:title>SSE, WebSocket ve Uzun Yoklama: Web Projeniz İçin Doğru Gerçek Zamanlı Protokolü Seçme</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-notmatik-cok-bilesenli.html</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc><image:title>Çok Bileşenli Derslerde Vize, Ödev, Lab ve Proje Ağırlıklarını Hatasız Hesaplama</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-github-actions-otomasyon-rehberi.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc><image:title>GitHub Actions ile Sıfır Sunuculu Veri Otomasyonu: Katalog Güncelleme, Steam Senkronizasyonu ve CI Güvenliği</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/rehber-cs2-autoexec-crosshair.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Autoexec, Viewmodel, Spray Kontrolü ve Pro Crosshair Yapılandırma Rehberi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-csell-net-satis.html</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/csell.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/csell.webp</image:loc><image:title>CS2 Pazar Yeri Komisyonları ve Net Kâr Takibi: Brüt Satış ile Gerçekleşen Gelir Farkı</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-copyhex-tema-tokenlari.html</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc><image:title>OKLCH Renk Uzayı ile Tasarım Sistemleri: Paletten Anlamsal CSS Tokenlarına</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-tradecalc-senaryolar.html</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/tradecalc.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tradecalc.webp</image:loc><image:title>CS2 Takas Planlamada Maliyet, Bakiye İskontosu ve Marj Senaryoları</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/makale-cosmic-tarayici-oyun-motoru.html</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cosmic.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cosmic.webp</image:loc><image:title>60 Tarayıcı Oyununu Tek Portalda Yönetmek: COSMIC v12.0 Modüler Motor ve Performans Mimarisi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-ai-desktop-arama.html</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc><image:title>Yazım Hatalarına Dayanıklı Arama Motoru Tasarımı: BM25, Karakter N-Gram TF-IDF ve Hibrit Sıralama</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-qr-paylasim-baski.html</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc><image:title>Baskı ve Dijital Ortam İçin Yüksek Çözünürlüklü QR Kod Hazırlama: SVG, Hata Düzeltme ve Sessiz Bölge</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-cevirmenx-sozluk.html</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc><image:title>Teknik Dokümanlarda ve Oyun Terimlerinde Kişisel Sözlükle Çeviri Tutarlılığı</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/rehber-qr-guvenligi.html</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc><image:title>QR Kod Güvenliği, Tarayıcı İzinleri ve Cihaz İçi İşleme Rehberi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/rehber-cevirmenx.html</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc><image:title>ÇevirmenX 1.4.0 Kurulum ve Verimli Sayfa İçi Çeviri Rehberi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yazi-plant-showroom-sahne.html</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc><image:title>WebGL Ürün Sahnelerinde Işık, Kamera ve Mobil Okunabilirlik Dengesi</image:title></image:image>
   </url>
 </urlset>

@@ -5,7 +5,7 @@ export function renderPromptModePage() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
     { name: 'HaKING AI', href: 'proje-haking-ai.html' },
-    { name: 'Prompt Modu (v1.19.2)' },
+    { name: 'Prompt Modu (v1.23.2)' },
   ];
 
   const faqs = [
@@ -46,7 +46,7 @@ export function renderPromptModePage() {
     <header class="page-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow"><span class="tag tag-accent">YENİ ÖZELLİK · v1.19.2</span> <span class="tag tag-forest">KEŞİF ÜCRETSİZ · NİHAİ ÜRETİM 5 KREDİ</span></div>
+        <div class="eyebrow"><span class="tag tag-accent">GÜNCEL SÜRÜM · v1.23.2</span> <span class="tag tag-forest">KEŞİF ÜCRETSİZ · NİHAİ ÜRETİM 5 KREDİ</span></div>
         <h1>HaKING AI Prompt Modu:<br>Fikrinden denetlenmiş agent promptuna.</h1>
         <p class="lead">Kısa bir fikri veya dağınık bir taslağı Codex ve diğer yapay zekâ agentlarının ilk seferde doğru uygulayabileceği, kısıtları korunan ve kabul testleriyle güçlendirilmiş Türkçe teknik prompta dönüştüren yeni çalışma atölyesi.</p>
         <div class="actions" style="margin-top:22px;">
@@ -56,9 +56,9 @@ export function renderPromptModePage() {
           <button type="button" class="btn btn-secondary btn-sm" data-bookmark-toggle data-url="haking-ai-prompt-modu.html" data-title="HaKING AI Prompt Modu Rehberi" data-type="Özellik Vitrini">☆ Okuma listesine ekle</button>
         </div>
         <div class="article-meta-bar">
-          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="assets/images/brand/logo-64.png" alt="" width="28" height="28">${esc(SITE.author.name)}</a>
-          <span>Güncelleme: <time datetime="2026-11-27">27 Kasım 2026</time></span>
-          <span>Sürüm: <strong>HaKING AI v1.19.2</strong></span>
+          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.name)}" width="28" height="28">${esc(SITE.author.name)}</a>
+          <span>Güncelleme: <time datetime="2026-12-02">2 Aralık 2026</time></span>
+          <span>Sürüm: <strong>HaKING AI v1.23.2</strong></span>
           <span>11 dk okuma</span>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function renderPromptModePage() {
         <div class="toc-card sticky-launch-card">
           <div class="sticky-launch-head">
             <div>
-              <span class="live-pill" style="font-size:0.7rem;">HaKING AI · v1.19.2</span>
+              <span class="live-pill" style="font-size:0.7rem;">HaKING AI · v1.23.2</span>
               <strong class="sticky-launch-title">Prompt Modu</strong>
             </div>
           </div>
@@ -210,7 +210,7 @@ export function renderPromptModePage() {
   `;
 
   return renderLayout({
-    title: 'HaKING AI Prompt Modu (v1.19.2) — AI Agentlar İçin Türkçe Prompt Atölyesi | HaKING',
+    title: 'HaKING AI Prompt Modu (v1.23.2) — AI Agentlar İçin Türkçe Prompt Atölyesi | HaKING',
     description:
       'HaKING AI Prompt Modu nasıl çalışır? Görev kartı (prompt_state), ücretsiz keşif soruları, 7 görev türü, gerçek sohbet değerlendirmesi ve canlı öncesi/sonrası prompt karşılaştırıcısı.',
     canonicalPath: 'haking-ai-prompt-modu.html',
@@ -220,7 +220,7 @@ export function renderPromptModePage() {
     breadcrumbs,
     showReadingBar: true,
     mobileStickyBar: `<div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Prompt Modu hızlı erişim" hidden>
-      <div class="mobile-sticky-info"><strong>HaKING Prompt Modu</strong><span class="mono">v1.19.2 · Keşif Ücretsiz</span></div>
+      <div class="mobile-sticky-info"><strong>HaKING Prompt Modu</strong><span class="mono">v1.23.2 · Keşif Ücretsiz</span></div>
       <div class="mobile-sticky-actions">
         <a class="btn btn-accent btn-sm" href="https://ai.haking.tr/?mode=prompt" target="_blank" rel="noopener noreferrer">Canlı Aç ↗</a>
         <a class="btn btn-secondary btn-sm" href="#icerik" aria-label="Yukarı çık">↑</a>
@@ -231,11 +231,11 @@ export function renderPromptModePage() {
       {
         '@context': 'https://schema.org',
         '@type': 'TechArticle',
-        headline: 'HaKING AI Prompt Modu (v1.19.2): Fikrinden Denetlenmiş AI Agent Promptuna',
-        description: 'Codex ve diğer AI agentları için Türkçe görev kartı, bağımsız çelişki denetimi ve yapılandırılmış prompt üretimi rehberi.',
+        headline: 'HaKING AI Prompt Modu (v1.23.2): Fikrinden Denetlenmiş AI Agent Promptuna',
+        description: 'Codex ve diğer AI agentları için Türkçe görev kartı, AI uygulama tanıma, bağımsız çelişki denetimi ve yapılandırılmış prompt üretimi rehberi.',
         image: `${SITE.domain}/assets/images/projects/prompt-mode.webp`,
         datePublished: '2026-11-27',
-        dateModified: '2026-11-27',
+        dateModified: '2026-12-02',
         inLanguage: 'tr-TR',
         author: { '@id': `${SITE.domain}/#person` },
         publisher: { '@id': `${SITE.domain}/#person` },

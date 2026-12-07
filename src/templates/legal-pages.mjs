@@ -1,5 +1,5 @@
 import { SITE } from '../data/site.mjs';
-import { PROJECTS } from '../data/projects.mjs';
+import { PROJECTS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderBreadcrumbs, esc } from './layout.mjs';
 
 function legalShell({ title, description, canonicalPath, eyebrow, heading, lead, breadcrumbs, contentHtml, noindex = false, disableAds = false }) {
@@ -36,7 +36,7 @@ export function renderEditorialPolicy() {
     canonicalPath: 'yayin-ilkeleri.html',
     eyebrow: 'EDİTORYAL ŞEFFAFLIK · E-E-A-T',
     heading: 'Yayın ve Düzeltme İlkeleri',
-    lead: 'haking.tr üzerinde bir makale veya proje analizinin nasıl hazırlandığını, teknik iddiaların nasıl doğrulandığını ve düzeltmelerin nasıl yönetildiğini şeffaf biçimde açıklıyoruz. Son güncelleme: 27 Kasım 2026.',
+    lead: `haking.tr üzerinde bir makale veya proje analizinin nasıl hazırlandığını, teknik iddiaların nasıl doğrulandığını ve düzeltmelerin nasıl yönetildiğini şeffaf biçimde açıklıyoruz. Son güncelleme: ${SITE.buildDateDisplay}.`,
     breadcrumbs: [{ name: 'Ana Sayfa', href: 'index.html' }, { name: 'Yayın İlkeleri' }],
     contentHtml: `
       <h2>1. Yayın Sorumlusu ve Birinci El Deneyim</h2>
@@ -71,7 +71,7 @@ export function renderPrivacyPolicy() {
     canonicalPath: 'gizlilik-politikasi.html',
     eyebrow: 'YASAL BİLGİLENDİRME · KVKK & ADSENSE',
     heading: 'Gizlilik Politikası',
-    lead: 'haking.tr alan adını ziyaret ettiğinizde hangi verilerin işlenebileceğini, yerel tarayıcı depolamasının kapsamını ve Google AdSense reklam teknolojilerini açıklar. Son güncelleme: 27 Kasım 2026.',
+    lead: `haking.tr alan adını ziyaret ettiğinizde hangi verilerin işlenebileceğini, yerel tarayıcı depolamasının kapsamını ve Google AdSense reklam teknolojilerini açıklar. Son güncelleme: ${SITE.buildDateDisplay}.`,
     breadcrumbs: [{ name: 'Ana Sayfa', href: 'index.html' }, { name: 'Gizlilik Politikası' }],
     contentHtml: `
       <h2>1. Veri Sorumlusu ve Kapsam</h2>
@@ -110,7 +110,7 @@ export function renderCookiePolicy() {
     canonicalPath: 'cerez-politikasi.html',
     eyebrow: 'YASAL BİLGİLENDİRME · ÇEREZLER',
     heading: 'Çerez ve Yerel Depolama Politikası',
-    lead: 'haking.tr’nin doğrudan kullandığı yerel depolama anahtarları ile reklam sunumu sırasında etkinleşebilen üçüncü taraf çerezlerin tam dökümü. Son güncelleme: 27 Kasım 2026.',
+    lead: `haking.tr’nin doğrudan kullandığı yerel depolama anahtarları ile reklam sunumu sırasında etkinleşebilen üçüncü taraf çerezlerin tam dökümü. Son güncelleme: ${SITE.buildDateDisplay}.`,
     breadcrumbs: [{ name: 'Ana Sayfa', href: 'index.html' }, { name: 'Çerez Politikası' }],
     contentHtml: `
       <h2>1. Çerez ve Yerel Depolama Nedir?</h2>
@@ -162,7 +162,7 @@ export function renderTermsPage() {
     canonicalPath: 'terms.html',
     eyebrow: 'YASAL BİLGİLENDİRME',
     heading: 'Kullanım Koşulları',
-    lead: 'haking.tr web sitesini ziyaret etmeniz ve içeriklerinden yararlanmanız aşağıdaki koşullara tabidir. Son güncelleme: 27 Kasım 2026.',
+    lead: `haking.tr web sitesini ziyaret etmeniz ve içeriklerinden yararlanmanız aşağıdaki koşullara tabidir. Son güncelleme: ${SITE.buildDateDisplay}.`,
     breadcrumbs: [{ name: 'Ana Sayfa', href: 'index.html' }, { name: 'Kullanım Koşulları' }],
     contentHtml: `
       <h2>1. Kapsam ve Kabul</h2>
@@ -190,29 +190,29 @@ export function renderHtmlSitemap(allArticles) {
   const breadcrumbs = [{ name: 'Ana Sayfa', href: 'index.html' }, { name: 'HTML Site Haritası' }];
   return legalShell({
     title: 'HTML Site Haritası',
-    description: 'haking.tr üzerindeki tüm sayfaların, 15 açık kaynak projenin ve 33 teknoloji haberi ile mühendislik yazısının kategorize edilmiş tam listesi.',
+    description: `haking.tr üzerindeki tüm sayfaların, ${PROJECTS.length} açık kaynak projenin ve ${allArticles.length + 1} teknoloji haberi ile mühendislik yazısının kategorize edilmiş tam listesi.`,
     canonicalPath: 'site-haritasi.html',
     eyebrow: 'GEZİNME DİZİNİ',
     heading: 'HTML Site Haritası',
-    lead: 'haking.tr üzerindeki tüm çekirdek sayfalar, 15 açık kaynak proje incelemesi, teknoloji haberleri, teknik makaleler ve yasal belgeler.',
+    lead: `haking.tr üzerindeki tüm çekirdek sayfalar, ${PROJECTS.length} açık kaynak proje incelemesi, teknoloji haberleri, teknik makaleler ve yasal belgeler.`,
     breadcrumbs,
     contentHtml: `
       <h2>Ana ve Stüdyo Sayfaları</h2>
       <ul>
-        <li><a href="index.html">Ana Sayfa — HaKING Yazılım Stüdyosu &amp; Teknoloji Yayını</a></li>
-        <li><a href="projects.html">Açık Kaynak Projeler Kataloğu (15 Public Ürün)</a></li>
+        <li><a href="index.html">Ana Sayfa — Halit Güneş | HaKING Yazılım Stüdyosu &amp; Teknoloji Yayını</a></li>
+        <li><a href="hakkimda.html">Halit Güneş Kimdir? (Hakkımda, Eğitim, LinkedIn &amp; Bionluk)</a></li>
+        <li><a href="projects.html">Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Aktif Ürün)</a></li>
         <li><a href="araclar.html">Ücretsiz Online Mühendislik Araçları Stüdyosu (5 Araç)</a></li>
-        <li><a href="durum.html">Canlı Ekosistem Durumu &amp; Mimari Harita (15 Servis)</a></li>
-        <li><a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu (v1.19.2) Özel Tanıtım &amp; Karşılaştırıcı</a></li>
+        <li><a href="durum.html">Canlı Ekosistem Durumu &amp; Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)</a></li>
+        <li><a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu (v1.23.2) Özel Tanıtım &amp; Karşılaştırıcı</a></li>
         <li><a href="blog.html">Mühendislik Yazıları ve Teknik Rehberler</a></li>
-        <li><a href="haberler.html">Okuma Merkezi &amp; Sürüm Günlüğü</a></li>
-        <li><a href="hakkimda.html">Hakkımda (Ben Kimim? — Halit Güneş)</a></li>
+        <li><a href="haberler.html">Teknoloji Haberleri &amp; Sürüm Günlüğü</a></li>
         <li><a href="github.html">GitHub Sayfam (github.com/HaKING06)</a></li>
-        <li><a href="proje-yaptir.html">Proje Yaptır &amp; İnteraktif Brief Oluşturucu</a></li>
+        <li><a href="proje-yaptir.html">Proje Yaptır, Bionluk &amp; İnteraktif Brief Oluşturucu</a></li>
         <li><a href="iletisim.html">İletişim</a></li>
       </ul>
 
-      <h2>15 Açık Kaynak Proje İncelemesi</h2>
+      <h2>${PROJECTS.length} Açık Kaynak Proje İncelemesi</h2>
       <ul>
         ${PROJECTS.map((p) => `<li><a href="${p.page}">${esc(p.name)} (${esc(p.version)})</a> — ${esc(p.tagline)}</li>`).join('')}
       </ul>
@@ -247,7 +247,7 @@ export function render404Page() {
     contentHtml: `
       <div class="actions" style="margin-bottom:28px;">
         <a class="btn btn-accent" href="index.html">Ana Sayfaya Dön →</a>
-        <a class="btn btn-secondary" href="projects.html">15 Projeyi Gör</a>
+        <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Projeyi Gör</a>
         <a class="btn btn-secondary" href="blog.html">Mühendislik Yazıları</a>
         <button type="button" class="btn btn-secondary" data-open-search>Site İçinde Ara (Ctrl+K)</button>
       </div>

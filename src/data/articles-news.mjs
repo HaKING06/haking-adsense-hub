@@ -1,5 +1,69 @@
 export const NEWS_ARTICLES = [
   {
+    slug: 'haber-tuval-sifir-bulut-web-studyosu',
+    file: 'haber-tuval-sifir-bulut-web-studyosu.html',
+    kind: 'Sürüm & Mimari Dosyası',
+    category: 'Tasarım & Web',
+    projectSlug: 'tuval-web',
+    date: '2026-12-06',
+    dateDisplay: '6 Aralık 2026',
+    readTime: '10 dk okuma',
+    featured: true,
+    title: 'Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2',
+    shortDesc:
+      'Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den NodeBB tabanlı HaKING Forum’a, Singapore Major Pick’Em motorundan VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.',
+    image: 'assets/images/projects/tuval-web.webp',
+    tags: ['TUVAL v16.2', 'HaKING Forum', 'CS2 Studio v0.6', 'SPREAD v12', 'HaKING AI v1.23'],
+    sections: [
+      {
+        id: 'aralik-dalgasi',
+        heading: 'Tek çatı altında 19 açık kaynak ürün ve 18 canlı *.haking.tr servisi',
+        html: `
+          <p>Kasım sonunda 15 açık kaynak ürünle yenilenen <strong>haking.tr</strong> ekosistemi, Aralık 2026’nın ilk haftasında dört yeni canlı servisin eklenmesi ve çekirdek ürünlerin büyük sürüm atlamalarıyla <strong>19 büyük açık kaynak projeye</strong> ulaştı. Yeni dalganın ortak mühendislik omurgasını üç yaklaşım belirliyor: <strong>yerel öncelikli gizlilik (Local-First)</strong>, <strong>Cloudflare Workers + Durable Objects kenar hızı</strong> ve <strong>kaynak doğrulamalı yapay zekâ entegrasyonu</strong>.</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Ürün</th><th>Yeni Sürüm</th><th>Öne Çıkan Yenilik</th><th>Canlı Adres</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><a href="proje-tuval.html">TUVAL (Web Studio)</a></strong></td><td class="mono">v16.2</td><td>74 blok, 36 şablon, AES-256-GCM şifreli paylaşım, kendi SQLite Durable Object Mini QR kısaltıcısı ve 1:1 hizalama</td><td><code>web.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-haking-forum.html">HaKING Forum</a></strong></td><td class="mono">v0.16.1</td><td>NodeBB 4.16.9, kaynaklı HaKING AI ilk yanıtı, Gündem Masası ve Steam/Deck/Game Pass Türkçe yama testi</td><td><code>forum.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-cs2studio.html">CS2 Studio</a></strong></td><td class="mono">v0.6.0</td><td>PGL Major Singapore 2026 Pick’Em, 11 görevli Viewer Pass coin sistemi, 20 dilde 252 makale &amp; 462 URL sitemap</td><td><code>cs2studio.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-spread.html">SPREAD</a></strong></td><td class="mono">v12.0.1</td><td>Kanıt tabanlı yürütme fiyatlandırması, tam USD/wear Steam geçmişi eşleşmesi ve iki bacaklı stres testi</td><td><code>spread.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-haking-ai.html">HaKING AI</a></strong></td><td class="mono">v1.23.2</td><td>AI uygulama tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve Qt Desktop v0.4.0 dağıtımı</td><td><code>ai.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-vectra.html">VECTRA Gen-2</a></strong></td><td class="mono">v2.0</td><td>Three.js 3D kemerli C-V2X şehir simülasyonu, sensör görüş testi ve Gen-1/Gen-2 karşılaştırıcısı</td><td><code>vectra.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-vod-studio.html">VOD Studio</a></strong></td><td class="mono">v2.0.6</td><td>Kick VOD için 0,01x hız ayarı, Boşluk basılı tut 2x ve otomatik kaldığın saniyeden devam eklentisi</td><td><code>vod.haking.tr</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+      },
+      {
+        id: 'tuval-mimarisi',
+        heading: 'TUVAL v16.2: AES-256-GCM şifreli paylaşım ve kendi SQLite Edge kısaltıcımız',
+        html: `
+          <p>Kodsuz web oluşturucuların çoğunda tasarımınız üçüncü taraf bulut sunucularına kilitlenir ve kısa bağlantı paylaşmak istediğinizde reklamlı URL kısaltıcılara yönlendirilirsiniz. <a href="proje-tuval.html">TUVAL v16.2</a> bu iki sorunu kökten çözüyor: parolalı paylaşım etkinleştirildiğinde projeniz tarayıcı içinde <strong>PBKDF2 (150.000 tur) + AES-256-GCM</strong> ile şifreleniyor; parola hiçbir zaman ağa çıkmıyor.</p>
+          <p>Üstelik v15.1 ile TinyURL tamamen kaldırılarak yerine <strong>Cloudflare Workers SQLite Durable Objects</strong> (<code>TuvalShortener</code>) üzerine kurulu kendi <code>web.haking.tr/s/xxxxxx</code> mini QR altyapımız eklendi. v16.2 güncellemesiyle stüdyo ve canlı görünüm arasında 1:1 hizalama eşitliği, yüzen hızlı araç çubuğu, manyetik merkez yakalama ve 1280px masaüstü tuvali tamamlandı.</p>
+        `,
+      },
+      {
+        id: 'forum-ve-cs2-dalga',
+        heading: 'Topluluk, 3D ve nicel yazılımda üretim disiplini',
+        html: `
+          <p><a href="proje-haking-forum.html">HaKING Forum v0.16.1</a> ile sadece statik araçlar değil, canlı Socket.IO bağlantılı ve CSRF doğrulamalı bir Türkçe geliştirici/oyuncu topluluğu da yayına alındı. Konu açarken kullanıcı isterse HaKING AI resmî sürüm notlarına dayanan kaynaklı bir ilk yanıt sunabiliyor; Türkçe Yama Uyumluluk Panosu ise Steam, Steam Deck ve PC Game Pass sürümlerinin test sonuçlarını CSV olarak dışa aktarabiliyor.</p>
+          <p>Aynı hafta içinde <a href="proje-cs2studio.html">CS2 Studio v0.6.0</a> 462 URL’lik 20 dilli dev bir statik SEO ağına ve canlı Singapore Major 2026 Pick’Em motoruna kavuştu; <a href="proje-csell.html">CSELL v1.2.1</a> kümülatif kâr ve ROI analizi kazandı; <a href="proje-haking-vault.html">HaKING 3D Vault v2.6.0</a> ise zamanlanmış Steam seviye ve değerleme senkronizasyonunu tamamladı.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Yeni eklenen tüm *.haking.tr servisleri ücretsiz mi?',
+        a: 'Evet. TUVAL, HaKING Forum, VECTRA Gen-2, VOD Studio, CS2 Studio ve SPREAD dahil tüm yeni servisler ücretsiz ve açık kaynak olarak yayımlanmaktadır.',
+      },
+    ],
+  },
+
+  {
     slug: 'haber-yapay-zeka-agent-kodlama-2026',
     file: 'haber-yapay-zeka-agent-kodlama-2026.html',
     kind: 'Teknoloji Analizi',

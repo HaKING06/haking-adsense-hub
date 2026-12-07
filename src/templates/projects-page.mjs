@@ -1,53 +1,63 @@
 import { SITE } from '../data/site.mjs';
-import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects.mjs';
+import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderBreadcrumbs, renderAuthorBox, renderReadingControls, esc } from './layout.mjs';
 import { renderProjectCard } from './home.mjs';
 
 export function renderProjectsCatalog() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
-    { name: 'Açık Kaynak Projeler' },
+    { name: `Açık Kaynak Projeler (${PROJECTS.length})` },
   ];
 
   const bodyHtml = `
     <header class="page-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow">PUBLIC GITHUB PORTFOLYOSU · 15 ÜRÜN</div>
-        <h1>Açık kaynak projeler ve canlı web servisleri.</h1>
-        <p class="lead">Burada yalnızca <strong>github.com/HaKING06</strong> üzerinde herkese açık yayımlanan, gerçek bir kullanıcı akışını çözen ve aktif sürdürülen büyük projeler listelenir. Her karttan çalışan canlı siteye, kaynak koduna veya ayrıntılı teknik inceleme sayfasına doğrudan geçebilirsiniz.</p>
+        <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> PUBLIC GITHUB PORTFOLYOSU · ${PROJECTS.length} AKTİF ÜRÜN · ${LIVE_SERVICES_COUNT} CANLI SERVİS</div>
+        <h1>Halit Güneş Açık Kaynak Projeleri ve Canlı Web Servisleri.</h1>
+        <p class="lead"><strong>github.com/HaKING06</strong> altında aktif geliştirilen, son sürümleri doğrulanan ve canlı <code>*.haking.tr</code> adresleriyle yayında olan <strong>${PROJECTS.length} büyük yazılım ürünü</strong>. Her projenin hangi teknolojiyle yazıldığını, mühendislik seviyesini ve ne amaçla kullanıldığını inceleyebilirsiniz.</p>
       </div>
     </header>
 
     <section class="section wrap">
       <div class="filter-bar">
         <div class="filter-pills" role="group" aria-label="Kategori filtresi">
-          ${PROJECT_CATEGORIES.map((c, i) => `<button type="button" class="filter-pill${i === 0 ? ' is-active' : ''}" data-project-filter data-filter="${esc(c.id)}">${esc(c.label)}</button>`).join('')}
+          ${PROJECT_CATEGORIES.map((c, i) => `<button type="button" class="filter-pill${i === 0 ? ' is-active' : ''}" data-project-filter data-filter="${esc(c.id)}">${esc(c.label)}${i === 0 ? ` (${PROJECTS.length})` : ''}</button>`).join('')}
         </div>
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <label for="project-search" class="sr-only">Projelerde ara</label>
-          <input id="project-search" type="search" placeholder="Proje veya teknoloji ara (ör. Three.js, CS2, PWA)...">
+        <div class="filter-controls-right">
+          <select id="project-level-filter" class="filter-select" aria-label="Mühendislik seviyesi filtresi">
+            ${PROJECT_LEVELS.map((lv) => `<option value="${esc(lv.id)}">${esc(lv.label)}</option>`).join('')}
+          </select>
+          <select id="project-sort" class="filter-select" aria-label="Proje sıralaması">
+            <option value="featured">Sırala: Öne Çıkanlar</option>
+            <option value="newest">Sırala: En Yeni Güncelleme</option>
+            <option value="name">Sırala: Ada Göre (A–Z)</option>
+          </select>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="project-search" class="sr-only">Projelerde ara</label>
+            <input id="project-search" type="search" placeholder="Proje, teknoloji veya amaç ara (ör. Three.js, Workers, AES, CS2)...">
+          </div>
         </div>
       </div>
 
       <p class="mono" id="project-count" style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:18px;">${PROJECTS.length} proje</p>
 
-      <div class="project-grid">
+      <div class="project-grid" id="project-grid-root">
         ${PROJECTS.map(renderProjectCard).join('')}
       </div>
-      <p id="project-empty" hidden style="text-align:center;padding:36px;color:var(--ink-muted);">Aramanızla eşleşen proje bulunamadı. Farklı bir anahtar kelime veya kategori deneyin.</p>
+      <p id="project-empty" hidden style="text-align:center;padding:36px;color:var(--ink-muted);">Aramanızla eşleşen proje bulunamadı. Farklı bir anahtar kelime, seviye veya kategori deneyin.</p>
     </section>
 
     <section class="section section-band">
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">KARŞILAŞTIRMALI REHBER</div>
-            <h2>Hangi HaKING aracı hangi problem için tasarlandı?</h2>
-            <p>Doğru projeyi saniyeler içinde seçebilmeniz için tüm 15 açık kaynak ürünün odak alanı, veri saklama modeli ve canlı erişim tablosu.</p>
+            <div class="eyebrow">KARŞILAŞTIRMALI MÜHENDİSLİK MATRİSİ</div>
+            <h2>Hangi HaKING ürünü hangi iş için geliştirildi?</h2>
+            <p>Tüm ${PROJECTS.length} açık kaynak ürünün güncel sürümü, mühendislik seviyesi, birincil teknolojisi, kullanım amacı ve canlı erişim tablosu.</p>
           </div>
-          <a class="btn btn-secondary" href="github.html">GitHub Depo İstatistikleri →</a>
+          <a class="btn btn-secondary" href="github.html">GitHub Depo Tablosu →</a>
         </div>
 
         <div class="table-scroll">
@@ -56,23 +66,28 @@ export function renderProjectsCatalog() {
               <tr>
                 <th>Proje</th>
                 <th>Sürüm</th>
-                <th>Odak Alanı</th>
-                <th>Veri &amp; Gizlilik Modeli</th>
+                <th>Seviye &amp; Teknoloji</th>
+                <th>Hangi İşler İçin Kullanılır?</th>
                 <th>Erişim</th>
               </tr>
             </thead>
             <tbody>
               ${PROJECTS.map(
                 (p) => `<tr>
-                  <td><strong><a href="${p.page}">${esc(p.name)}</a></strong></td>
+                  <td>
+                    <strong><a href="${p.page}">${esc(p.name)}</a></strong><br>
+                    <small class="mono" style="color:var(--ink-muted);">${esc(p.updated)}</small>
+                  </td>
                   <td class="mono">${esc(p.version)}</td>
-                  <td>${esc(p.tagline)}</td>
-                  <td>${p.slug === 'haking-ai' || p.slug === 'haking-chat' || p.slug === 'utrzone' ? 'Sunucu API + güvenli hesap/oturum' : 'Yerel öncelikli / sıfır hesap'}</td>
-                  <td style="white-space:nowrap;">${
-                    p.liveUrl
-                      ? `<a class="text-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı ↗</a>`
-                      : `<a class="text-link" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
-                  }</td>
+                  <td>
+                    <span class="tag" style="margin-bottom:4px;">${esc(p.level)}</span><br>
+                    <small style="color:var(--ink-muted);">${esc(p.stack.slice(0, 3).join(' · '))}</small>
+                  </td>
+                  <td style="font-size:0.88rem;">${esc(p.useCase)}</td>
+                  <td style="white-space:nowrap;">
+                    ${p.liveUrl ? `<a class="text-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı ↗</a><br>` : ''}
+                    <a class="text-link" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--ink-muted);">GitHub ↗</a>
+                  </td>
                 </tr>`
               ).join('')}
             </tbody>
@@ -81,17 +96,19 @@ export function renderProjectsCatalog() {
 
         <div class="prose prose-wide" style="margin-top:34px;">
           <h2>Mühendislik ve şeffaflık standartlarımız</h2>
-          <p>HaKING ekosistemindeki her ürün, yayınlanmadan önce üç temel sorudan geçer: <strong>Kullanıcıdan gereksiz veri isteniyor mu?</strong>, <strong>hata ve sınır durumları açıkça yönetiliyor mu?</strong> ve <strong>kaynak kodu şeffaf biçimde incelenebilir mi?</strong></p>
-          <p>QR Scanner, CopyHex, NotMatik, CSELL, TradeCalc, CS2 Studio ve SPREAD gibi araçlar mümkün olan en yüksek oranda tarayıcı içinde (client-side / local-first) çalışır; bu sayede kullanıcılar hesap açmadan, beklemeden ve verilerini buluta yüklemeden sonuç alır. Sunucu gerektiren HaKING AI, Haking Chat ve UTRZONE projelerinde ise ön yüz ile API katmanı kesin biçimde ayrılır.</p>
+          <p>HaKING ekosistemindeki her ürün, yayına alınmadan önce üç temel sorudan geçer: <strong>Kullanıcıdan gereksiz veri isteniyor mu?</strong>, <strong>hata ve sınır durumları açıkça yönetiliyor mu?</strong> ve <strong>kaynak kodu şeffaf biçimde incelenebilir mi?</strong></p>
+          <p>TUVAL, SPREAD, CS2 Studio, VECTRA Gen-2, VOD Studio, CSELL, CopyHex, NotMatik, QR Scanner, ÇevirmenX ve TradeCalc gibi araçlar mümkün olan en yüksek oranda tarayıcı içinde (Local-First / client-side) veya Cloudflare Edge üzerinde çalışır; böylece kullanıcılar hesap açmadan, beklemeden ve verilerini üçüncü taraf bulutlara hapsetmeden sonuç alır. Sunucu gerektiren HaKING AI, HaKING Forum, Haking Chat ve UTRZONE projelerinde ise ön yüz, API ve güvenlik sınırları kesin biçimde ayrıştırılır.</p>
         </div>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'Açık Kaynak Projeler (15 Public Ürün) | HaKING — Halit Güneş',
+    title: `Açık Kaynak Projeler (${PROJECTS.length} Aktif Ürün) | Halit Güneş — HaKING`,
     description:
-      'Halit Güneş tarafından geliştirilen 15 public GitHub projesi: HaKING AI, SPREAD V11.1, COSMIC v12.0, CS2 Studio, Haking Chat, UTRZONE, CopyHex, QR Scanner, ÇevirmenX ve NotMatik.',
+      `Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje: HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6, HaKING 3D Vault v2.6.0 ve daha fazlası.`,
+    keywords:
+      'Halit Güneş projeler, HaKING açık kaynak, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA Gen-2, VOD Studio Kick, CSELL, Haking Chat, UTRZONE, COSMIC, CopyHex, NotMatik',
     canonicalPath: 'projects.html',
     activeNav: 'projects',
     breadcrumbs,
@@ -100,16 +117,17 @@ export function renderProjectsCatalog() {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'HaKING Açık Kaynak Projeler Kataloğu',
+        name: `Halit Güneş — HaKING Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`,
         url: `${SITE.domain}/projects.html`,
         inLanguage: 'tr-TR',
+        author: { '@id': `${SITE.domain}/#person` },
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: PROJECTS.length,
           itemListElement: PROJECTS.map((p, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
-            name: p.name,
+            name: `${p.name} (${p.version})`,
             url: `${SITE.domain}/${p.page}`,
           })),
         },
@@ -130,7 +148,7 @@ export function renderProjectDetail(project, allArticles) {
       if (f === 'haking-ai-prompt-modu.html') {
         return {
           file: 'haking-ai-prompt-modu.html',
-          title: 'HaKING AI Prompt Modu (v1.19.2) — Kapsamlı Tanıtım ve Canlı Örnekler',
+          title: 'HaKING AI Prompt Modu (v1.23.2) — Kapsamlı Tanıtım ve Canlı Örnekler',
           shortDesc: 'Sohbetten yapılandırılmış görev kartı ve denetlenmiş AI agent promptu üretme rehberi.',
           kind: 'Özel İnceleme',
         };
@@ -142,21 +160,27 @@ export function renderProjectDetail(project, allArticles) {
   const otherProjects = PROJECTS.filter((p) => p.slug !== project.slug && p.category === project.category).slice(0, 3);
 
   const tocItems = [
-    { id: 'genel-bakis', label: 'Genel Bakış' },
+    { id: 'genel-bakis', label: 'Genel Bakış & Kullanım Amacı' },
+    ...(project.whatsNew?.length ? [{ id: 'son-surum', label: `Son Sürüm Yenilikleri (${project.version})` }] : []),
     { id: 'ozellikler', label: 'Öne Çıkan Yetenekler' },
     { id: 'mimari', label: 'Mimari & Teknik Kararlar' },
+    { id: 'teknik-kimlik', label: 'Teknik Künye & Seviye' },
     { id: 'sinirlar', label: 'Bilinen Sınırlar & Şeffaflık' },
     ...(project.faqs?.length ? [{ id: 'sss', label: 'Sıkça Sorulan Sorular' }] : []),
     ...(related.length ? [{ id: 'ilgili-yazilar', label: 'İlgili Teknik Yazılar' }] : []),
   ];
 
   const primaryActionUrl = project.liveUrl || project.repoUrl;
-  const primaryActionLabel = project.liveUrl ? 'Canlı Siteye Git ↗' : `${project.downloadLabel || "GitHub'dan İndir"} ↗`;
+  const primaryActionLabel = project.downloadLabel
+    ? `${project.downloadLabel} ↗`
+    : project.liveUrl
+      ? 'Canlı Siteye Git ↗'
+      : "GitHub'da İncele ↗";
 
   const mobileStickyBar = `<div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Hızlı proje erişimi" hidden>
     <div class="mobile-sticky-info">
       <strong>${esc(project.name)}</strong>
-      <span class="mono">${esc(project.version)}${project.liveUrl ? ' · Yayında' : ''}</span>
+      <span class="mono">${esc(project.version)} · ${esc(project.status || 'Yayında')}</span>
     </div>
     <div class="mobile-sticky-actions">
       <a class="btn btn-accent btn-sm" href="${esc(primaryActionUrl)}" target="_blank" rel="noopener noreferrer">${esc(primaryActionLabel)}</a>
@@ -168,38 +192,49 @@ export function renderProjectDetail(project, allArticles) {
     <header class="page-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow"><span class="tag tag-accent">${esc(project.category)}</span> <span class="tag tag-forest">${esc(project.version)}</span> <span>${esc(project.license)} LİSANSLI AÇIK KAYNAK</span></div>
+        <div class="eyebrow">
+          <span class="tag tag-accent">${esc(project.category)}</span>
+          <span class="tag tag-forest">${esc(project.version)}</span>
+          <span class="tag tag-ochre">${esc(project.level)}</span>
+          <span>${esc(project.license)} AÇIK KAYNAK</span>
+        </div>
         <h1>${esc(project.name)}</h1>
         <p class="lead">${esc(project.tagline)}</p>
+        ${
+          project.metrics?.length
+            ? `<div class="spec-pills-row" style="margin-top:16px;">${project.metrics.map((m) => `<span class="spec-pill mono">${esc(m)}</span>`).join('')}</div>`
+            : ''
+        }
         <div class="actions" style="margin-top:22px;">
-          ${project.liveUrl ? `<a class="btn btn-accent" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı Siteye Git ↗</a>` : ''}
+          ${project.liveUrl ? `<a class="btn btn-accent btn-magnetic" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(primaryActionLabel)}</a>` : ''}
           ${project.secondaryLiveUrl ? `<a class="btn btn-forest" href="${esc(project.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.secondaryLiveLabel)} ↗</a>` : ''}
           <a class="btn btn-secondary" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Kaynak Kodu ↗</a>
+          ${project.backendRepoUrl ? `<a class="btn btn-secondary" href="${esc(project.backendRepoUrl)}" target="_blank" rel="noopener noreferrer">Backend Deposu ↗</a>` : ''}
           <button type="button" class="btn btn-secondary btn-sm" data-bookmark-toggle data-url="${project.page}" data-title="${esc(project.name)}" data-type="Proje">☆ Okuma listesine ekle</button>
         </div>
         <div class="article-meta-bar">
-          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="assets/images/brand/logo-64.png" alt="" width="28" height="28">${esc(SITE.author.name)}</a>
+          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.name)}" width="28" height="28">${esc(SITE.author.name)}</a>
           <span>Son güncelleme: <time datetime="${project.updated}">${esc(project.updated)}</time></span>
           <span>Dil: <strong>${esc(project.language)}</strong></span>
           <span>Depo: <code>HaKING06/${esc(project.repoName)}</code></span>
+          <span>Durum: <strong style="color:var(--forest);">${esc(project.status || 'Aktif')}</strong></span>
         </div>
       </div>
     </header>
 
     <div class="wrap article-shell">
       <aside class="article-aside">
-        <!-- Sticky Quick Launch Card: always visible while scrolling! -->
         <div class="toc-card sticky-launch-card">
           <div class="sticky-launch-head">
             <div>
-              <span class="live-pill" style="font-size:0.7rem;">${project.liveUrl ? 'Canlı Servis Aktif' : 'Açık Kaynak Masaüstü'}</span>
+              <span class="live-pill" style="font-size:0.7rem;">${esc(project.status || 'Canlı Servis Aktif')}</span>
               <strong class="sticky-launch-title">${esc(project.name)} <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">${esc(project.version)}</span></strong>
             </div>
           </div>
           <div class="sticky-launch-btns">
             <a class="btn btn-accent btn-sm" style="width:100%;" href="${esc(primaryActionUrl)}" target="_blank" rel="noopener noreferrer">${esc(primaryActionLabel)}</a>
             ${project.secondaryLiveUrl ? `<a class="btn btn-forest btn-sm" style="width:100%;" href="${esc(project.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.secondaryLiveLabel)} ↗</a>` : ''}
-            ${project.liveUrl ? `<a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Kaynak Kodu ↗</a>` : ''}
+            <a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Kaynak Kodu ↗</a>
           </div>
           <div class="sticky-launch-mini">
             <button type="button" class="mini-util-btn" data-bookmark-toggle data-url="${project.page}" data-title="${esc(project.name)}" data-type="Proje">☆ Kaydet</button>
@@ -229,15 +264,40 @@ export function renderProjectDetail(project, allArticles) {
         </details>
 
         <figure style="margin:0 0 28px;">
-          <img src="${project.image}" alt="${esc(project.imageAlt)}" width="1200" height="675" style="border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
-          <figcaption style="margin-top:8px;font-size:0.84rem;color:var(--ink-muted);">${esc(project.name)} (${esc(project.version)}) — resmi proje tanıtım görseli.</figcaption>
+          <img src="${project.image}?v=${SITE.assetVersion}" alt="${esc(project.imageAlt)}" width="1200" height="675" style="border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+          <figcaption style="margin-top:8px;font-size:0.84rem;color:var(--ink-muted);">${esc(project.name)} (${esc(project.version)}) — ${esc(SITE.author.name)} tarafından geliştirilen açık kaynak ürün vitrini.</figcaption>
         </figure>
 
-        <h2 id="genel-bakis">Genel Bakış</h2>
+        <h2 id="genel-bakis">Genel Bakış ve Kullanım Amacı</h2>
         <p>${esc(project.summary)}</p>
+
+        <div class="grid-2" style="margin:22px 0;">
+          <div class="panel" style="padding:20px;">
+            <span class="tag tag-accent">HANGİ İŞLER İÇİN KULLANILIR?</span>
+            <p style="margin:10px 0 0;font-size:0.93rem;">${esc(project.useCase)}</p>
+          </div>
+          <div class="panel" style="padding:20px;">
+            <span class="tag tag-forest">KİMLER İÇİN &amp; SEVİYE</span>
+            <p style="margin:10px 0 6px;font-size:0.93rem;"><strong>Seviye:</strong> ${esc(project.level)}</p>
+            <p style="margin:0;font-size:0.9rem;"><strong>Hedef Kitle:</strong> ${esc(project.audience)}</p>
+          </div>
+        </div>
+
         ${
           project.slug === 'haking-ai'
-            ? `<div class="callout callout-forest"><span class="callout-title">Yeni v1.19.2 Güncellemesi — Prompt Modu</span><p>HaKING AI artık kod, sunum, görsel, video ve araştırma işleri için sohbet içinde görev kartı çıkaran ve bağımsız denetimle agent promptu üreten <strong>Prompt Modu</strong> özelliğine sahip. <a class="text-link" href="haking-ai-prompt-modu.html">Prompt Modu incelemesini ve canlı karşılaştırıcıyı aç →</a></p></div>`
+            ? `<div class="callout callout-forest"><span class="callout-title">v1.23.2 Güncellemesi — Prompt Modu &amp; Resmî Kaynaklı Çılgın Mod</span><p>HaKING AI artık AI uygulamalarını otomatik tanıyan <strong>Prompt Modu</strong>, resmî doküman taramalı <strong>Çılgın Mod</strong> ve Qt tabanlı <strong>Desktop v0.4.0</strong> indirmesiyle birlikte çalışıyor. <a class="text-link" href="haking-ai-prompt-modu.html">Prompt Modu incelemesini ve canlı karşılaştırıcıyı aç →</a></p></div>`
+            : ''
+        }
+
+        ${
+          project.whatsNew?.length
+            ? `<h2 id="son-surum">Son Sürüm Yenilikleri (${esc(project.version)} · ${esc(project.updated)})</h2>
+              <div class="callout callout-forest" style="margin-top:12px;">
+                <span class="callout-title">GÜNCEL SÜRÜM DEĞİŞİKLİK ÖZETİ</span>
+                <ul style="margin:8px 0 0;">
+                  ${project.whatsNew.map((w) => `<li>${esc(w)}</li>`).join('')}
+                </ul>
+              </div>`
             : ''
         }
 
@@ -254,17 +314,21 @@ export function renderProjectDetail(project, allArticles) {
           )
           .join('')}
 
+        <h2 id="teknik-kimlik">Teknik Künye ve Mühendislik Seviyesi</h2>
         <div class="table-scroll">
           <table>
             <thead>
               <tr><th>Teknik Özellik</th><th>Değer</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Güncel Sürüm</strong></td><td class="mono">${esc(project.version)}</td></tr>
+              <tr><td><strong>Güncel Sürüm &amp; Tarih</strong></td><td class="mono">${esc(project.version)} (${esc(project.updated)})</td></tr>
+              <tr><td><strong>Yayın Durumu</strong></td><td><strong style="color:var(--forest);">${esc(project.status || 'Aktif · Yayında')}</strong></td></tr>
+              <tr><td><strong>Mühendislik Seviyesi</strong></td><td>${esc(project.level)}</td></tr>
               <tr><td><strong>Birincil Teknoloji</strong></td><td>${esc(project.language)}</td></tr>
-              <tr><td><strong>Kullanılan Bileşenler</strong></td><td>${esc(project.stack.join(' · '))}</td></tr>
+              <tr><td><strong>Teknoloji Yığını</strong></td><td>${esc(project.stack.join(' · '))}</td></tr>
               <tr><td><strong>Açık Kaynak Lisansı</strong></td><td>${esc(project.license)}</td></tr>
               <tr><td><strong>GitHub Deposu</strong></td><td><a href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.repoUrl)}</a></td></tr>
+              ${project.backendRepoUrl ? `<tr><td><strong>Backend Deposu</strong></td><td><a href="${esc(project.backendRepoUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.backendRepoUrl)}</a></td></tr>` : ''}
               ${project.liveUrl ? `<tr><td><strong>Canlı Yayın Adresi</strong></td><td><a href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.liveUrl)}</a></td></tr>` : ''}
             </tbody>
           </table>
@@ -338,14 +402,27 @@ export function renderProjectDetail(project, allArticles) {
       '@type': 'SoftwareApplication',
       name: project.name,
       softwareVersion: project.version,
+      dateModified: project.updated,
       applicationCategory: project.category,
-      operatingSystem: project.liveUrl ? 'Web' : 'Windows, macOS, Linux',
+      operatingSystem: project.slug === 'ai-desktop' ? 'Windows, macOS, Linux' : 'Web',
       url: project.liveUrl || `${SITE.domain}/${project.page}`,
-      codeRepository: project.repoUrl,
+      downloadUrl: project.liveUrl || project.repoUrl,
       image: `${SITE.domain}/${project.image}`,
       description: project.summary,
+      featureList: project.highlights,
       author: { '@id': `${SITE.domain}/#person` },
+      publisher: { '@id': `${SITE.domain}/#organization` },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareSourceCode',
+      name: `${project.name} Kaynak Kodu`,
+      codeRepository: project.repoUrl,
+      programmingLanguage: project.language,
+      version: project.version,
+      license: project.license === 'GPL-3.0' ? 'https://www.gnu.org/licenses/gpl-3.0.html' : 'https://opensource.org/licenses/MIT',
+      author: { '@id': `${SITE.domain}/#person` },
     },
   ];
   if (project.faqs?.length) {
@@ -361,11 +438,13 @@ export function renderProjectDetail(project, allArticles) {
   }
 
   return renderLayout({
-    title: `${project.name} (${project.version}) — Teknik İnceleme & Canlı Erişim | HaKING`,
-    description: `${project.name}: ${project.tagline} Mimari kararlar, teknoloji yığını, bilinen sınırlar ve GitHub kaynak bağlantısı.`,
+    title: `${project.name} (${project.version}) — Özellikler, Mimari & Canlı Erişim | Halit Güneş`,
+    description: `${project.name} ${project.version}: ${project.tagline} Kullanım amacı, teknoloji yığını, son sürüm yenilikleri ve GitHub kaynak kodu.`,
+    keywords: `${project.name}, ${project.version}, Halit Güneş, HaKING, ${project.stack.join(', ')}, ${project.category}`,
     canonicalPath: project.page,
     activeNav: 'projects',
     ogImage: project.image,
+    ogImageAlt: project.imageAlt,
     breadcrumbs,
     showReadingBar: true,
     mobileStickyBar,

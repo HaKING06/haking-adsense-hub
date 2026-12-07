@@ -1,31 +1,99 @@
 import { SITE } from '../data/site.mjs';
-import { PROJECTS } from '../data/projects.mjs';
+import { PROJECTS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderBreadcrumbs, esc } from './layout.mjs';
 
 export function renderAboutPage() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
-    { name: 'Hakkımda (Ben Kimim?)' },
+    { name: 'Halit Güneş Kimdir? (Hakkımda)' },
+  ];
+
+  const skillMatrix = [
+    { area: 'Frontend & Tasarım Sistemleri', tech: 'HTML5, Modern CSS (OKLCH, Grid), ES2024 JavaScript, TypeScript, React + Vite, Astro, PWA', level: 'İleri Seviye', projects: 'TUVAL v16.2, CS2 Studio v0.6.0, CopyHex, UTRZONE, haking.tr' },
+    { area: 'Backend, API & Gerçek Zamanlı', tech: 'Python (FastAPI, Uvicorn), Node.js 22 (Express, Socket.IO, NodeBB), WebRTC, SSE, Laravel 12 (PHP)', level: 'İleri Seviye', projects: 'HaKING AI v1.23, HaKING Forum v0.16, Haking Chat v2.0, UTRZONE API' },
+    { area: 'Edge, Bulut & Veritabanı', tech: 'Cloudflare Workers & Static Assets, SQLite Durable Objects, Neon PostgreSQL, Vercel, Northflank, GitHub Actions', level: 'İleri Seviye', projects: 'TUVAL Mini QR, SPREAD v12.0.1, HaKING AI, CSNAME, HaKING 3D Vault' },
+    { area: '3D WebGL & Etkileşimli Grafik', tech: 'Three.js (GLTF, PBR, RoomEnvironment, Reflector), HTML5 Canvas, Oyun Fizik Döngüsü', level: 'İleri Seviye', projects: 'VECTRA Gen-2, HaKING 3D Vault v2.6, CS2 Studio Spray Arena, COSMIC v12' },
+    { area: 'Tarayıcı Eklentileri (WebExtensions)', tech: 'Manifest V3, Chrome / Edge / Brave / Firefox / Safari paketleme, DOM Observer, İzole UI', level: 'İleri Seviye', projects: 'VOD Studio v2.0.6, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
+    { area: 'Masaüstü, Algoritma & Temeller', tech: 'Python 3.13 + Qt, BM25 + TF-IDF Hibrit Arama, C# (Visual Studio), Android Temel, Adobe Photoshop, Teknik SEO', level: 'Orta-İleri Seviye', projects: 'HaKING AI Desktop v0.4.0, MTAL C# & Android Projeleri, Teknik SEO & GEO' },
   ];
 
   const timeline = [
-    { date: '2025 · Başlangıç', title: 'NotMatik ve temel web araçları', desc: 'Üniversite derslerindeki ağırlıklı ortalama ve hedef final ihtiyacından doğan ilk sürümler, sade JavaScript ve erişilebilir form tasarımının temelini attı.' },
-    { date: '2026 İlkbahar – Yaz', title: 'Çoklu tarayıcı uzantıları ve 3D denemeler', desc: 'QR Scanner, ÇevirmenX ve ilk Three.js sahneleriyle Manifest V3 izin disiplini, çoklu tarayıcı derleme ve tarayıcı içi 3D performans üzerine yoğunlaştım.' },
-    { date: '2026 Ekim – Kasım', title: 'CopyHex, CS2 Ekosistemi ve COSMIC', desc: 'OKLCH renk tokenları (CopyHex), 60 oyunlu COSMIC v12.0 portalı, Astro tabanlı CS2 Studio, CSELL, TradeCalc, CSNAME ve 20 dilli HaKING 3D Vault yayımlandı.' },
-    { date: '2026 Kasım Sonu', title: 'HaKING AI Prompt Modu v1.19.2, SPREAD V11.1 ve Haking Chat', desc: 'Görev kartlı Prompt Modu, 500 senaryolu Monte Carlo CVaR hesaplayan SPREAD V11.1, Socket.IO sunucu doğrulamalı 3D masa oyunları (Haking Chat) ve yenilenen haking.tr editoryal yayını.' },
+    {
+      date: 'Lise Dönemi (Mezun)',
+      title: 'Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri',
+      desc: 'C# programlama, temel Android uygulama geliştirme, algoritma mantığı ve Adobe Photoshop üzerine sağlam bir teknik temel oluşturarak yazılım üretimine başladım.',
+    },
+    {
+      date: '2025 · Üniversite Başlangıcı',
+      title: 'İstanbul Kültür Üniversitesi Bilgisayar Programcılığı & NotMatik',
+      desc: 'İstanbul Kültür Üniversitesi Bilgisayar Programcılığı bölümüne başladım. Üniversite derslerindeki not hesaplama ihtiyacından doğan NotMatik ve ilk kişisel portfolyo sürümleriyle modern web geliştirme ve SQL temellerini üretim projelerine taşıdım.',
+    },
+    {
+      date: '2026 İlkbahar – Yaz',
+      title: 'Çoklu Tarayıcı Eklentileri, 3D WebGL ve İlk Ürün Ağı',
+      desc: 'QR Scanner, ÇevirmenX ve Three.js denemeleriyle Manifest V3 izin disiplini, çoklu tarayıcı derleme boru hatları ve tarayıcı içi 3D sahne optimizasyonu üzerine yoğunlaştım.',
+    },
+    {
+      date: '2026 Ekim – Kasım',
+      title: 'SPREAD, COSMIC v12, CopyHex, Haking Chat, UTRZONE ve 3D Vault',
+      desc: '6.000+ renkli CopyHex, 60 oyunlu COSMIC v12.0, Socket.IO + WebRTC tabanlı Haking Chat v2.0.2, React/Neon UTRZONE v0.11.5, CSELL, TradeCalc, CSNAME ve 20 dilli 3D Müze vitrini HaKING Vault yayımlandı.',
+    },
+    {
+      date: '2026 Aralık (Güncel)',
+      title: 'TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1, HaKING AI v1.23.2, VECTRA Gen-2 & VOD Studio v2.0.6',
+      desc: 'Sıfır bulut web stüdyosu + AES-256-GCM + SQLite Durable Object Mini QR (TUVAL), NodeBB + Gemini AI topluluğu (HaKING Forum), 462 URL’li 20 dilli CS2 Studio + Singapore Major Pick’Em, kanıt tabanlı SPREAD v12, Three.js 3D C-V2X lansmanı VECTRA Gen-2, Kick eklentisi VOD Studio ve Qt Desktop v0.4.0 ile 19 ürünlü ekosisteme ulaşıldı.',
+    },
+  ];
+
+  const aboutFaqs = [
+    {
+      q: 'Halit Güneş kimdir ve ne iş yapar?',
+      a: 'Halit Güneş (HaKING06 / halitguns06), İstanbul’da yaşayan bağımsız full-stack yazılım geliştirici, açık kaynak üreticisi ve haking.tr teknoloji yayınının kurucusudur. Web uygulamaları, yapay zekâ arayüzleri, 3D WebGL vitrinleri, tarayıcı eklentileri ve teknik SEO projeleri geliştirir.',
+    },
+    {
+      q: 'Halit Güneş hangi liseden mezun ve hangi üniversitede okuyor?',
+      a: 'Lise eğitimini Şehit Büyükelçi İsmail Erez Mesleki ve Teknik Anadolu Lisesi Bilişim Teknolojileri alanında tamamlamıştır. Şu anda İstanbul Kültür Üniversitesi Bilgisayar Programcılığı bölümünde eğitimine devam etmektedir.',
+    },
+    {
+      q: 'Halit Güneş’e freelance proje veya iş teklifi nasıl iletilir?',
+      a: 'Güvenli freelance sipariş için bionluk.com/halitguns06 profilini kullanabilir, profesyonel ağ için linkedin.com/in/halitgüneş06 üzerinden bağlantı kurabilir veya haking.tr/proje-yaptir.html ile doğrudan merhaba@haking.tr adresine proje brief’i gönderebilirsiniz.',
+    },
+    {
+      q: 'Halit Güneş’in açık kaynak projelerine nereden ulaşabilirim?',
+      a: 'Tüm 19 büyük açık kaynak ürünün kaynak kodlarına github.com/HaKING06 üzerinden, çalışan canlı sürümlerine ise haking.tr/projects.html sayfasından tek tıkla ulaşabilirsiniz.',
+    },
   ];
 
   const bodyHtml = `
-    <header class="page-intro">
+    <header class="page-intro about-hero-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow">BEN KİMİM? · YAZAR &amp; BAĞIMSIZ GELİŞTİRİCİ</div>
-        <h1>Merhaba, ben Halit Güneş.</h1>
-        <p class="lead">${esc(SITE.author.education)} öğrencisi, açık kaynak geliştirici ve <strong>haking.tr</strong> teknoloji yayınının kurucusu.</p>
-        <div class="actions" style="margin-top:20px;">
-          <a class="btn btn-accent" href="projects.html">15 Açık Kaynak Projem →</a>
-          <a class="btn btn-secondary" href="github.html">GitHub Sayfam</a>
-          <a class="btn btn-secondary" href="proje-yaptir.html">Proje Yaptır / İş Birliği</a>
+        <div class="about-hero-grid">
+          <div class="about-hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ KİMDİR? · FULL-STACK YAZILIM GELİŞTİRİCİ</div>
+            <h1>Merhaba, ben <span class="hero-title-accent">Halit Güneş</span>.</h1>
+            <p class="lead"><strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> öğrencisi, <strong>Şehit Büyükelçi İsmail Erez MTAL</strong> mezunu, <strong>${PROJECTS.length} açık kaynak ürünün</strong> geliştiricisi ve <strong>haking.tr</strong> kurucusu.</p>
+            <div class="spec-pills-row" style="margin-top:16px;">
+              <span class="spec-pill mono">@HaKING06 · @halitguns06</span>
+              <span class="spec-pill mono">${PROJECTS.length} Açık Kaynak Proje</span>
+              <span class="spec-pill mono">${LIVE_SERVICES_COUNT} Canlı *.haking.tr Servisi</span>
+              <span class="spec-pill mono">İstanbul, Türkiye</span>
+            </div>
+            <div class="actions" style="margin-top:22px;">
+              <a class="btn btn-accent btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk’ta İş Ver ↗</a>
+              <a class="btn btn-forest btn-magnetic" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn Profilim ↗</a>
+              <a class="btn btn-secondary" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">GitHub (HaKING06) ↗</a>
+              <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Projeyi İncele →</a>
+            </div>
+          </div>
+
+          <figure class="about-portrait-card" data-tilt data-spotlight>
+            <img src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" fetchpriority="high">
+            <figcaption>
+              <strong>Halit Güneş</strong>
+              <span>Yazılım Geliştirici &amp; HaKING Kurucusu</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </header>
@@ -33,39 +101,64 @@ export function renderAboutPage() {
     <section class="section wrap">
       <div class="grid-2" style="align-items:start;">
         <div class="prose">
-          <h2>Öğrenmeyi çalışan ürüne dönüştürmek</h2>
-          <p>Ben <strong>Halit Güneş</strong> (GitHub ve topluluklarda <code>HaKING06</code>). İstanbul’da yaşıyorum ve İstanbul Kültür Üniversitesi Bilgisayar Programcılığı bölümünde eğitimime devam ediyorum. Yazılıma yalnızca ders projesi olarak değil, insanların günlük hayatında gerçekten açıp kullandığı, hızlı ve güvenilir araçlar üretme disiplini olarak yaklaşıyorum.</p>
-          <p><strong>HaKING</strong> çatısı altında geliştirdiğim her projede üç temel ilkeye sadık kalıyorum: <strong>gereksiz karmaşıklıktan kaçınmak</strong>, <strong>kullanıcı verisini mümkün olduğunca cihazda tutmak</strong> ve <strong>bir ürünü nasıl tasarladığımı açık kaynak kod + teknik vaka analizleriyle belgelemek</strong>.</p>
+          <h2>Ben kimim? Öğrenmeyi çalışan ürüne dönüştürmek</h2>
+          <p>Ben <strong>Halit Güneş</strong> (GitHub’da <code>HaKING06</code>, Bionluk’ta <code>halitguns06</code>). İstanbul’da yaşıyorum. Yazılım dünyasına lise yıllarımda <strong>Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri</strong> bölümünde C#, Android uygulama geliştirme ve tasarım temelleriyle adım attım. Bugün <strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> bölümünde akademik eğitimimi sürdürürken, öğrendiğim her mühendislik kavramını insanların gerçek hayatta açıp kullanabileceği canlı web ürünlerine dönüştürüyorum.</p>
+          <p><strong>HaKING (haking.tr)</strong> çatısı altında geliştirdiğim her projede üç temel disipline bağlı kalıyorum: <strong>gereksiz karmaşıklıktan kaçınan yüksek performans</strong>, <strong>kullanıcı verisini mümkün olduğunca cihazda tutan yerel öncelikli gizlilik (Local-First)</strong> ve <strong>mimari kararları açık kaynak kod + dürüst teknik dokümantasyonla paylaşmak</strong>.</p>
 
-          <h2>Neden bu kadar farklı alanda ürün geliştiriyorum?</h2>
-          <p>Portfolyomda yapay zekâ asistanından (<a href="proje-haking-ai.html">HaKING AI</a>) nicel CS2 arbitraj terminaline (<a href="proje-spread.html">SPREAD</a>), 60 oyunlu arcade portalından (<a href="proje-cosmic.html">COSMIC</a>) OKLCH renk token stüdyosuna (<a href="proje-copyhex.html">CopyHex</a>) ve tarayıcı eklentilerine (<a href="proje-qr-scanner.html">QR Scanner</a>, <a href="proje-cevirmenx.html">ÇevirmenX</a>) kadar farklı alanlar var. Bunun nedeni tek bir kalıba sıkışmadan gerçek mühendislik katmanlarının tamamını — istemci performansı, servis güvenliği, veri yapıları, gerçek zamanlı soketler ve 3D grafikler — bizzat üretim ortamında deneyimlemek.</p>
+          <h2>Ne iş yaparım? Hangi alanlarda ürün üretiyorum?</h2>
+          <p>Portfolyomda yapay zekâ asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), sıfır bulut görsel web stüdyosu + Monaco IDE (<a href="proje-tuval.html">TUVAL v16.2</a>), nicel CS2 arbitraj terminali (<a href="proje-spread.html">SPREAD v12.0.1</a>), 20 dilli 462 sayfalık rekabetçi oyun paketi (<a href="proje-cs2studio.html">CS2 Studio v0.6.0</a>), NodeBB + AI topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.16.1</a>), 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2</a>), Kick VOD tarayıcı eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.6</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
+          <p>Bireysel açık kaynak çalışmalarımın yanı sıra <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk</a> ve <a href="proje-yaptir.html">haking.tr/proje-yaptir.html</a> üzerinden modern kurumsal/portfolyo web siteleri, özel SaaS/hesaplayıcı web uygulamaları, AI entegrasyonları, Chrome/Edge/Firefox uzantıları ve teknik SEO/hız dönüşümü hizmetleri sunuyorum.</p>
 
           <h2>Yayın sorumluluğu ve şeffaflık</h2>
-          <p><strong>haking.tr</strong> üzerindeki tüm proje incelemeleri, mimari notlar ve rehberler birinci el geliştirme deneyimine dayanır. Ölçülmemiş performans rakamları, abartılı vaatler veya doğrulanmamış iddialar kullanmamaya özen gösteririm. İçerik üretim ve düzeltme süreçlerimizi <a href="yayin-ilkeleri.html">Yayın İlkeleri</a> sayfasında okuyabilirsiniz.</p>
+          <p><strong>haking.tr</strong> üzerindeki tüm proje incelemeleri, mimari notlar ve rehberler birinci el üretim deneyimine dayanır. Ölçülmemiş performans rakamları, abartılı vaatler veya doğrulanmamış iddialar kullanmamaya özen gösteririm. Ayrıntıları <a href="yayin-ilkeleri.html">Yayın İlkeleri</a> sayfasında okuyabilirsiniz.</p>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:20px;">
-          <div class="panel">
-            <div class="eyebrow">KİMLİK KARTI</div>
+          <div class="panel" data-spotlight>
+            <div class="eyebrow">HALİT GÜNEŞ · RESMÎ KİMLİK KARTI</div>
             <div class="table-scroll" style="margin:0;">
               <table>
                 <tbody>
                   <tr><th>Ad Soyad</th><td><strong>${esc(SITE.author.name)}</strong></td></tr>
-                  <tr><th>Geliştirici Adı</th><td class="mono">${esc(SITE.author.handle)}</td></tr>
-                  <tr><th>Eğitim</th><td>${esc(SITE.author.education)}</td></tr>
+                  <tr><th>Kullanıcı Adları</th><td class="mono">HaKING06 · halitguns06</td></tr>
+                  <tr><th>Ünvan</th><td>${esc(SITE.author.role)}</td></tr>
+                  <tr><th>Üniversite</th><td>${esc(SITE.author.education)}</td></tr>
+                  <tr><th>Lise (Mezun)</th><td>${esc(SITE.author.highSchool)}</td></tr>
                   <tr><th>Konum</th><td>${esc(SITE.author.city)}</td></tr>
                   <tr><th>E-posta</th><td><a href="mailto:${SITE.author.email}">${SITE.author.email}</a></td></tr>
-                  <tr><th>Açık Kaynak</th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">github.com/HaKING06 ↗</a></td></tr>
-                  <tr><th>Canlı Ekosistem</th><td>14 aktif <code>*.haking.tr</code> web servisi</td></tr>
+                  <tr><th>LinkedIn</th><td><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${SITE.author.linkedinDisplay} ↗</a></td></tr>
+                  <tr><th>Bionluk</th><td><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${SITE.author.bionlukDisplay} ↗</a></td></tr>
+                  <tr><th>GitHub</th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">github.com/HaKING06 ↗</a></td></tr>
+                  <tr><th>Canlı Ekosistem</th><td>${PROJECTS.length} ürün · ${LIVE_SERVICES_COUNT} aktif <code>*.haking.tr</code> servisi</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
+          <div class="panel" data-spotlight>
+            <div class="eyebrow">EĞİTİM GEÇMİŞİ</div>
+            <div class="edu-stack">
+              <div class="edu-row">
+                <span class="tag tag-forest">2025 – GÜNÜMÜZ · ÖĞRENCİ</span>
+                <h3 style="margin:8px 0 4px;">İstanbul Kültür Üniversitesi</h3>
+                <p style="font-size:0.9rem;margin:0 0 6px;"><strong>Bilgisayar Programcılığı</strong> — Web teknolojileri, veritabanı yönetimi (SQL/PostgreSQL), nesne tabanlı programlama ve yazılım mimarisi.</p>
+                <a class="text-link" href="https://www.iku.edu.tr/" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem;">iku.edu.tr ↗</a>
+              </div>
+              <div class="edu-row" style="padding-top:14px;border-top:1px solid var(--border);">
+                <span class="tag">LİSE · MEZUN</span>
+                <h3 style="margin:8px 0 4px;">Şehit Büyükelçi İsmail Erez MTAL</h3>
+                <p style="font-size:0.9rem;margin:0 0 6px;"><strong>Bilişim Teknolojileri Alanı</strong> — C# programlama, temel Android uygulama geliştirme, web temelleri ve Adobe Photoshop.</p>
+                <a class="text-link" href="https://ismailerez.meb.k12.tr/" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem;">ismailerez.meb.k12.tr ↗</a>
+              </div>
+            </div>
+          </div>
+
           <div class="panel">
-            <div class="eyebrow">RESMÎ KANALLAR</div>
+            <div class="eyebrow">DOĞRULANMIŞ PROFİLLER &amp; İŞ KANALLARI</div>
             <div class="actions">
-              <a class="btn btn-sm" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-accent btn-sm" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk (Freelance) ↗</a>
+              <a class="btn btn-forest btn-sm" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
+              <a class="btn btn-sm" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">GitHub ↗</a>
               <a class="btn btn-secondary btn-sm" href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
               <a class="btn btn-secondary btn-sm" href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">Steam ↗</a>
               <a class="btn btn-secondary btn-sm" href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">Discord ↗</a>
@@ -80,26 +173,33 @@ export function renderAboutPage() {
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">TEKNİK YETKİNLİK HARİTASI</div>
-            <h2>Kullandığım diller, araçlar ve mimari katmanlar</h2>
+            <div class="eyebrow">TEKNİK YETKİNLİK VE SEVİYE MATRİSİ</div>
+            <h2>Kullandığım teknolojiler, yetkinlik seviyeleri ve kanıt projeler</h2>
           </div>
         </div>
-        <div class="grid-3">
-          <div class="panel">
-            <span class="tag tag-accent">FRONTEND &amp; UI</span>
-            <h3 style="margin:10px 0 8px;">Arayüz &amp; Tasarım Sistemleri</h3>
-            <p style="font-size:0.9rem;">Semantik HTML5, modern CSS (OKLCH, Grid, Custom Properties), sıfır bağımlılıklı JavaScript, Astro, React + Vite, PWA (Service Worker) ve Figma ile arayüz prototipleme.</p>
-          </div>
-          <div class="panel">
-            <span class="tag tag-forest">BACKEND &amp; VERİ</span>
-            <h3 style="margin:10px 0 8px;">Servis, API &amp; Veritabanı</h3>
-            <p style="font-size:0.9rem;">Python (FastAPI, Uvicorn, BM25/TF-IDF), Node.js 22 (Express, Socket.IO), C#, SQL, Neon PostgreSQL, Server-Sent Events (SSE) ve çoklu LLM yönlendirme.</p>
-          </div>
-          <div class="panel">
-            <span class="tag tag-ochre">DAĞITIM &amp; GRAFİK</span>
-            <h3 style="margin:10px 0 8px;">3D WebGL, Eklenti &amp; Edge</h3>
-            <p style="font-size:0.9rem;">Three.js, HTML5 Canvas, Manifest V3 (Chrome/Edge/Firefox uzantıları), Cloudflare Workers &amp; Pages, Vercel, GitHub Actions otomasyonları ve teknik SEO.</p>
-          </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Uzmanlık Katmanı</th>
+                <th>Teknolojiler &amp; Araçlar</th>
+                <th>Seviye</th>
+                <th>Canlı Referans Projeler</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${skillMatrix
+                .map(
+                  (s) => `<tr>
+                    <td><strong>${esc(s.area)}</strong></td>
+                    <td style="font-size:0.89rem;">${esc(s.tech)}</td>
+                    <td><span class="tag tag-forest">${esc(s.level)}</span></td>
+                    <td style="font-size:0.87rem;color:var(--ink-muted);">${esc(s.projects)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -107,20 +207,31 @@ export function renderAboutPage() {
     <section class="section wrap">
       <div class="section-head">
         <div class="section-head-copy">
-          <div class="eyebrow">ÜRETİM KRONOLOJİSİ</div>
-          <h2>2025 – 2026 kilometre taşları</h2>
+          <div class="eyebrow">EĞİTİM &amp; ÜRETİM KRONOLOJİSİ</div>
+          <h2>Liseden 19 projelik açık kaynak ekosistemine yolculuk</h2>
         </div>
       </div>
       <div class="timeline">
         ${timeline
           .map(
-            (t) => `<div class="timeline-item">
+            (t) => `<div class="timeline-item" data-reveal>
               <div class="timeline-date">${esc(t.date)}</div>
               <h3 style="margin:4px 0 6px;">${esc(t.title)}</h3>
-              <p style="font-size:0.94rem;max-width:68ch;">${esc(t.desc)}</p>
+              <p style="font-size:0.94rem;max-width:70ch;">${esc(t.desc)}</p>
             </div>`
           )
           .join('')}
+      </div>
+    </section>
+
+    <section class="section section-band">
+      <div class="wrap prose prose-wide">
+        <h2>Halit Güneş Hakkında Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          ${aboutFaqs
+            .map((f, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
+            .join('')}
+        </div>
       </div>
     </section>
 
@@ -128,33 +239,53 @@ export function renderAboutPage() {
       <div class="cta-band">
         <div>
           <div class="eyebrow">BİRLİKTE ÇALIŞALIM</div>
-          <h2>Özel bir web aracı veya iş birliği mi planlıyorsun?</h2>
-          <p>Proje fikrini, kapsamını veya içerik geri bildirimini doğrudan iletebilirsin.</p>
+          <h2>Özel bir web uygulaması, AI aracı veya freelance iş birliği mi planlıyorsun?</h2>
+          <p>Proje brief’ini doğrudan oluşturabilir veya Bionluk üzerinden güvenli sipariş başlatabilirsin.</p>
         </div>
         <div class="actions">
-          <a class="btn" href="proje-yaptir.html">Proje Yaptır →</a>
-          <a class="btn btn-secondary" href="iletisim.html">İletişim Sayfası</a>
+          <a class="btn" href="proje-yaptir.html">Proje Brief'i Oluştur →</a>
+          <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk Profili ↗</a>
+          <a class="btn btn-secondary" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'Hakkımda (Ben Kimim?) — Halit Güneş | HaKING',
+    title: 'Halit Güneş Kimdir? — Yazılım Geliştirici, Özgeçmiş, Projeler & İletişim | HaKING',
     description:
-      'Halit Güneş (HaKING06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisinin yazılım geliştirme yaklaşımı, teknik yetkinlikleri, üretim kronolojisi ve resmî kanalları.',
+      `Halit Güneş (HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL mezunu, ${PROJECTS.length} açık kaynak projenin geliştiricisi. LinkedIn, Bionluk, GitHub ve portfolyo.`,
+    keywords:
+      'Halit Güneş, Halit Güneş kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, haking.tr',
     canonicalPath: 'hakkimda.html',
     activeNav: 'about',
+    ogType: 'profile',
+    ogImage: SITE.author.photoOg,
+    ogImageAlt: SITE.author.photoAlt,
+    extraHead: `<meta property="profile:first_name" content="Halit">
+  <meta property="profile:last_name" content="Güneş">
+  <meta property="profile:username" content="HaKING06">`,
     breadcrumbs,
     bodyHtml,
     schemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
-        name: 'Halit Güneş Hakkında',
+        name: 'Halit Güneş Kimdir? — Yazılım Geliştirici & HaKING Kurucusu',
         url: `${SITE.domain}/hakkimda.html`,
+        dateModified: SITE.buildDate,
         inLanguage: 'tr-TR',
+        primaryImageOfPage: { '@id': `${SITE.domain}/#halit-gunes-photo` },
         mainEntity: { '@id': `${SITE.domain}/#person` },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: aboutFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
       },
     ],
   });
@@ -163,7 +294,7 @@ export function renderAboutPage() {
 export function renderGitHubPage() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
-    { name: 'GitHub Sayfam (HaKING06)' },
+    { name: `GitHub Sayfam (HaKING06 · ${PROJECTS.length} Ürün)` },
   ];
 
   const langCounts = {};
@@ -176,38 +307,38 @@ export function renderGitHubPage() {
     <header class="page-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow"><span class="eyebrow-dot"></span> AÇIK KAYNAK EKOSİSTEMİ · GITHUB.COM/HAKING06</div>
-        <h1>GitHub Sayfam ve Public Depo Vitrini.</h1>
-        <p class="lead">HaKING projelerinin kaynak kodları <strong>github.com/HaKING06</strong> altında açık kaynak (çoğunlukla MIT lisansı) olarak yayımlanır. Aşağıda yalnızca öne çıkan <strong>15 büyük public ürün deposunu</strong>, teknolojilerini, son güncellemelerini ve canlı dağıtım adreslerini görebilirsiniz.</p>
+        <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> AÇIK KAYNAK EKOSİSTEMİ · GITHUB.COM/HAKING06</div>
+        <h1>Halit Güneş GitHub Profili ve ${PROJECTS.length} Açık Kaynak Ürün.</h1>
+        <p class="lead">HaKING projelerinin kaynak kodları <strong>github.com/HaKING06</strong> altında açık kaynak olarak yayımlanır. Aşağıda tüm <strong>${PROJECTS.length} büyük ürün deposunu</strong>, eşlik eden backend repolarını, güncel sürümlerini ve canlı dağıtım adreslerini inceleyebilirsiniz.</p>
         <div class="actions" style="margin-top:20px;">
-          <a class="btn btn-accent" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">github.com/HaKING06 Profilini Aç ↗</a>
+          <a class="btn btn-accent btn-magnetic" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">github.com/HaKING06 Profilini Aç ↗</a>
           <button type="button" class="btn btn-secondary" id="gh-live-refresh">GitHub API ile Canlı Doğrula</button>
           <a class="btn btn-secondary" href="projects.html">Görsel Proje Kataloğu →</a>
         </div>
-        <p id="gh-live-status" class="mono" style="margin-top:12px;font-size:0.8rem;color:var(--forest);" role="status" aria-live="polite">Gömülü statik depo verileri gösteriliyor (27 Kasım 2026). İsterseniz üstteki düğmeyle canlı GitHub API verisini çekebilirsiniz.</p>
+        <p id="gh-live-status" class="mono" style="margin-top:12px;font-size:0.8rem;color:var(--forest);" role="status" aria-live="polite">Gömülü doğrulanmış depo verileri gösteriliyor (${SITE.buildDateDisplay}). Üstteki düğmeyle canlı GitHub API verisini çekebilirsiniz.</p>
       </div>
     </header>
 
     <section class="section wrap">
       <div class="grid-4" style="margin-bottom:32px;">
-        <div class="panel">
+        <div class="panel" data-spotlight>
           <span class="tag tag-accent">PUBLIC ÜRÜN</span>
-          <div class="metric-val" style="margin-top:8px;">15</div>
+          <div class="metric-val" style="margin-top:8px;">${PROJECTS.length}</div>
           <p style="font-size:0.84rem;margin:4px 0 0;">Büyük açık kaynak uygulama &amp; platform</p>
         </div>
-        <div class="panel">
+        <div class="panel" data-spotlight>
           <span class="tag tag-forest">CANLI SERVİS</span>
-          <div class="metric-val" style="margin-top:8px;">14</div>
-          <p style="font-size:0.84rem;margin:4px 0 0;">Aktif *.haking.tr yayın ortamı</p>
+          <div class="metric-val" style="margin-top:8px;">${LIVE_SERVICES_COUNT}</div>
+          <p style="font-size:0.84rem;margin:4px 0 0;">Aktif *.haking.tr alt alan adı</p>
         </div>
-        <div class="panel">
-          <span class="tag tag-ochre">OTOMASYON</span>
-          <div class="metric-val" style="margin-top:8px;">CI/CD</div>
-          <p style="font-size:0.84rem;margin:4px 0 0;">GitHub Actions katalog, Steam ve test akışları</p>
+        <div class="panel" data-spotlight>
+          <span class="tag tag-ochre">BACKEND + CI/CD</span>
+          <div class="metric-val" style="margin-top:8px;">4 API</div>
+          <p style="font-size:0.84rem;margin:4px 0 0;">FastAPI, NodeBB, Socket.IO, Express + Actions</p>
         </div>
-        <div class="panel">
+        <div class="panel" data-spotlight>
           <span class="tag">LİSANS</span>
-          <div class="metric-val" style="margin-top:8px;">MIT</div>
+          <div class="metric-val" style="margin-top:8px;">MIT / GPL</div>
           <p style="font-size:0.84rem;margin:4px 0 0;">İncelenebilir, şeffaf ve topluluğa açık</p>
         </div>
       </div>
@@ -215,8 +346,8 @@ export function renderGitHubPage() {
       <div class="section-head">
         <div class="section-head-copy">
           <div class="eyebrow">PUBLIC DEPO TABLOSU</div>
-          <h2>15 Büyük Public GitHub Deposu</h2>
-          <p>Küçük ders veya deneme depoları filtrelenmiş; yalnızca belgelenmiş, sürümlenmiş ve gerçek kullanım senaryosu sunan depolar listelenmiştir.</p>
+          <h2>${PROJECTS.length} Büyük Public GitHub Ürünü (+ Backend Depoları)</h2>
+          <p>Belgelenmiş, sürümlenmiş ve gerçek kullanım senaryosu sunan tüm aktif depolar son güncelleme tarihleriyle listelenmiştir.</p>
         </div>
       </div>
 
@@ -226,7 +357,7 @@ export function renderGitHubPage() {
             <tr>
               <th>Depo / Ürün</th>
               <th>Sürüm</th>
-              <th>Dil / Teknoloji</th>
+              <th>Seviye &amp; Dil</th>
               <th>Son Güncelleme</th>
               <th>Yıldız</th>
               <th>Bağlantılar</th>
@@ -237,14 +368,18 @@ export function renderGitHubPage() {
               (p) => `<tr data-gh-repo="${esc(p.repoName)}">
                 <td>
                   <strong><a href="${p.page}">${esc(p.name)}</a></strong><br>
-                  <small class="mono" style="color:var(--ink-muted);">HaKING06/${esc(p.repoName)}</small>
+                  <small class="mono" style="color:var(--ink-muted);">HaKING06/${esc(p.repoName)}${p.backendRepoName ? ` + ${esc(p.backendRepoName)}` : ''}</small>
                 </td>
                 <td class="mono">${esc(p.version)}</td>
-                <td>${esc(p.language)}</td>
+                <td>
+                  <span>${esc(p.language)}</span><br>
+                  <small style="color:var(--ink-muted);">${esc(p.level)}</small>
+                </td>
                 <td class="mono" data-gh-updated>${esc(p.updated)}</td>
                 <td class="mono" data-gh-stars>${p.repoName === 'HaKING' ? '1' : '0'}</td>
                 <td style="white-space:nowrap;">
                   <a class="text-link" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                  ${p.backendRepoUrl ? ` · <a class="text-link" href="${esc(p.backendRepoUrl)}" target="_blank" rel="noopener noreferrer">API ↗</a>` : ''}
                   ${p.liveUrl ? ` · <a class="text-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı ↗</a>` : ''}
                 </td>
               </tr>`
@@ -258,21 +393,22 @@ export function renderGitHubPage() {
       <div class="wrap grid-2">
         <div class="panel">
           <div class="eyebrow">DİL VE TEKNOLOJİ DAĞILIMI</div>
-          <h3>Öne çıkan teknolojiler</h3>
+          <h3>Öne çıkan teknolojiler ve yardımcı depolar</h3>
           <div class="chips" style="margin-top:12px;">
             ${Object.entries(langCounts)
               .map(([k, v]) => `<span class="tag">${esc(k)} (${v})</span>`)
               .join('')}
           </div>
-          <p style="margin-top:14px;font-size:0.92rem;">Projelerin büyük bölümü ek çalışma zamanı yükü oluşturmayan saf JavaScript/HTML/CSS ve Cloudflare Workers kenar dağıtımı üzerine kuruludur; sunucu gerektiren projelerde Python FastAPI, Node.js 22 ve Neon PostgreSQL kullanılır.</p>
+          <p style="margin-top:14px;font-size:0.92rem;">Ana ürünlerin yanında <code>haking-asistan-backend</code> (FastAPI), <code>forum-backend</code> (NodeBB), <code>chat-backend</code> (Socket.IO), <code>UnlockTR-Backend</code> (Express/Neon), akademik <code>Laravel 12</code> tasarım desenleri ve <code>ZenMode</code> gibi yardımcı depolar da GitHub profilinde açık olarak yer alır.</p>
         </div>
         <div class="panel">
           <div class="eyebrow">KATKI &amp; GÜVENLİK BİLDİRİMİ</div>
           <h3>Hata bildirimi ve Pull Request ilkeleri</h3>
-          <p style="font-size:0.92rem;">Her büyük depoda <code>README.md</code>, <code>CONTRIBUTING.md</code> ve <code>SECURITY.md</code> belgeleri bulunur. Bir hata bulduğunuzda ilgili depoda Issue açabilir, güvenlik zafiyeti tespit ettiğinizde ise herkese açık issue yerine doğrudan <a href="mailto:${SITE.author.email}">${SITE.author.email}</a> adresine bildirebilirsiniz.</p>
+          <p style="font-size:0.92rem;">Büyük depolarda <code>README.md</code>, <code>CHANGELOG.md</code> ve <code>SECURITY.md</code> belgeleri bulunur. Hata bildirimi için ilgili depoda Issue açabilir, güvenlik bildirimi için doğrudan <a href="mailto:${SITE.author.email}">${SITE.author.email}</a> adresine yazabilirsiniz.</p>
           <div class="actions" style="margin-top:14px;">
             <a class="btn btn-sm" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">GitHub'da Takip Et ↗</a>
-            <a class="btn btn-secondary btn-sm" href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">Açık Kaynağı Destekle ↗</a>
+            <a class="btn btn-forest btn-sm" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk ↗</a>
+            <a class="btn btn-secondary btn-sm" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
         </div>
       </div>
@@ -280,9 +416,9 @@ export function renderGitHubPage() {
   `;
 
   return renderLayout({
-    title: 'GitHub Sayfam (HaKING06) — 15 Public Açık Kaynak Proje | HaKING',
+    title: `GitHub Sayfam (HaKING06) — ${PROJECTS.length} Public Açık Kaynak Proje | Halit Güneş`,
     description:
-      'Halit Güneş (github.com/HaKING06) açık kaynak yazılım profili: 15 büyük public GitHub deposu, sürümleri, canlı haking.tr adresleri, teknoloji dağılımı ve katkı rehberi.',
+      `Halit Güneş (github.com/HaKING06) açık kaynak yazılım profili: ${PROJECTS.length} büyük public GitHub deposu, son sürümleri, canlı haking.tr adresleri ve canlı GitHub API doğrulaması.`,
     canonicalPath: 'github.html',
     activeNav: 'github',
     breadcrumbs,
@@ -293,30 +429,30 @@ export function renderGitHubPage() {
 export function renderHirePage() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
-    { name: 'Proje Yaptır & Teknik İş Birliği' },
+    { name: 'Proje Yaptır & Freelance (Bionluk)' },
   ];
 
   const services = [
-    { tag: 'WEB UYGULAMALARI', title: 'Özel Web Araçları, Dashboard & Hesaplayıcılar', desc: 'Hızlı açılan, sıfır gereksiz şişkinlikli, mobil öncelikli kurumsal siteler, veri araçları, PWA uygulamaları ve etkileşimli hesaplayıcılar.' },
-    { tag: 'YAPAY ZEKÂ', title: 'AI Sohbet Arayüzleri & API Entegrasyonu', desc: 'FastAPI/Node.js backend, SSE akışlı yanıt, prompt mühendisliği, kredi/kota yönetimi ve güvenli model sağlayıcı entegrasyonu.' },
-    { tag: 'TARAYICI UZANTILARI', title: 'Chrome, Edge & Firefox Eklentileri (Manifest V3)', desc: 'Minimum izinli, mağaza kurallarına uyumlu, cihaz içi çalışan verimlilik, çeviri veya otomasyon tarayıcı uzantıları.' },
-    { tag: '3D & ETKİLEŞİM', title: 'Three.js 3D Ürün Vitrini & WebGL Sahneleri', desc: 'Ürün veya marka hikâyesini tarayıcıda akıcı biçimde sunan, mobil uyumlu ve SEO destekli 3D etkileşimli deneyimler.' },
-    { tag: 'SEO & PERFORMANS', title: 'Teknik SEO, Core Web Vitals & AdSense Uyumluluğu', desc: 'Statik HTML hız optimizasyonu, JSON-LD yapılandırılmış veri, WebP görsel hattı, çoklu arama motoru (Google/Bing/Yandex) ve GEO (llms.txt) kurulumu.' },
-    { tag: 'AÇIK KAYNAK & DANIŞMANLIK', title: 'Kod İnceleme, Refactoring & Dağıtım', desc: 'Mevcut projenin Cloudflare Pages/Workers, Vercel veya Neon PostgreSQL üzerine temiz taşınması ve CI/CD otomasyonu.' },
+    { tag: 'WEB UYGULAMALARI', title: 'Modern Web Siteleri, SaaS & Hesaplayıcılar', desc: 'Apple/editöryal kalitede hızlı açılan portfolyo, kurumsal site, etkileşimli veri aracı, görsel editör ve çevrimdışı PWA uygulamaları.' },
+    { tag: 'YAPAY ZEKÂ', title: 'AI Sohbet Arayüzleri & API Entegrasyonu', desc: 'FastAPI/Node.js backend, SSE akışlı yanıt, prompt mühendisliği, kredi/kota yönetimi ve güvenli Groq/Gemini model entegrasyonu.' },
+    { tag: 'TARAYICI UZANTILARI', title: 'Chrome, Edge, Firefox & Safari Eklentileri (MV3)', desc: 'VOD Studio, ÇevirmenX ve QR Scanner tecrübesiyle minimum izinli, cihaz içi çalışan verimlilik, çeviri veya otomasyon tarayıcı uzantıları.' },
+    { tag: '3D & ETKİLEŞİM', title: 'Three.js 3D Ürün Vitrini & WebGL Lansmanları', desc: 'VECTRA Gen-2 ve 3D Vault kalitesinde tarayıcı içi 3D simülasyon, ürün vitrini ve akıcı kaydırma koreografisi.' },
+    { tag: 'SEO & PERFORMANS', title: 'Teknik SEO, Core Web Vitals & AdSense Uyumluluğu', desc: 'Statik HTML hız optimizasyonu, JSON-LD yapılandırılmış veri, görsel sitemap, çoklu arama motoru (Google/Bing/Yandex) ve GEO (llms.txt) kurulumu.' },
+    { tag: 'BULUT & OTOMASYON', title: 'Cloudflare Workers, Durable Objects & CI/CD', desc: 'Sıfır maliyetli yüksek hızlı edge dağıtımları, Neon PostgreSQL, Vercel/Northflank kurulumu ve GitHub Actions veri otomasyonları.' },
   ];
 
   const faqs = [
     {
-      q: 'Proje talebi gönderdikten sonra süreç nasıl işler?',
-      a: 'Önce paylaştığınız brief üzerinden hedefleri, teknik kısıtları ve teslim kapsamını netleştiririz. Kapsam kesinleştikten sonra aşamalı teslimat planı ve zaman tahmini paylaşılır; her adım çalışan önizleme bağlantısıyla doğrulanır.',
+      q: 'Bionluk üzerinden mi yoksa doğrudan mı çalışabiliriz?',
+      a: 'Her iki yöntem de uygundur. Güvenli platform ödemesi ve sipariş takibi için doğrudan bionluk.com/halitguns06 profilimden sipariş oluşturabilir; kurumsal/özel kapsamlı projelerde ise aşağıdaki brief aracıyla merhaba@haking.tr üzerinden teklif alabilirsiniz.',
     },
     {
-      q: 'Mevcut bir web sitesinin tasarımını yenileme veya hızlandırma yapıyor musunuz?',
-      a: 'Evet. Mevcut sitenizin tasarım sistemini yenileme, mobil uyumluluk düzeltmeleri, Core Web Vitals / görsel optimizasyonu ve teknik SEO + yapılandırılmış veri kurulumu yapılabilir.',
+      q: 'Mevcut bir web sitesinin tasarımını modernleştirme ve SEO yenileme yapıyor musunuz?',
+      a: 'Evet. Mevcut sitenizin tasarım sistemini yenileme, mobil uyumluluk düzeltmeleri, etkileşimli JavaScript akışı, Core Web Vitals optimizasyonu ve teknik SEO + JSON-LD kurulumu yapılabilir.',
     },
     {
-      q: 'Teslim edilen projenin kaynak kodları ve alan adı bana mı ait olur?',
-      a: 'Evet. Anlaşma kapsamında üretilen tüm kaynak kodlar, dağıtım yapılandırmaları ve dokümantasyon temiz bir Git deposu olarak tarafınıza teslim edilir.',
+      q: 'Teslim edilen projenin kaynak kodları bana mı ait olur?',
+      a: 'Evet. Anlaşma kapsamında üretilen tüm kaynak kodlar, dağıtım yapılandırmaları ve kullanım belgeleri temiz bir Git deposu olarak tarafınıza teslim edilir.',
     },
   ];
 
@@ -324,25 +460,44 @@ export function renderHirePage() {
     <header class="page-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow"><span class="eyebrow-dot"></span> ÖZEL YAZILIM &amp; TEKNİK İŞ BİRLİĞİ</div>
+        <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> ÖZEL YAZILIM · FREELANCE (BIONLUK) · TEKNİK İŞ BİRLİĞİ</div>
         <h1>Fikrini temiz kodlu, hızlı ve yayına hazır bir ürüne dönüştürelim.</h1>
-        <p class="lead">Web uygulamaları, yapay zekâ arayüzleri, tarayıcı eklentileri, 3D ürün vitrinleri ve teknik SEO / performans dönüşümleri için uçtan uca geliştirme ve iş birliği.</p>
+        <p class="lead"><strong>Halit Güneş</strong> ile modern web uygulamaları, yapay zekâ arayüzleri, tarayıcı eklentileri, 3D WebGL lansmanları ve teknik SEO projeleri geliştirin. İster doğrudan <strong>Bionluk</strong> üzerinden sipariş verin, ister 2 dakikada teknik brief hazırlayın.</p>
+        <div class="actions" style="margin-top:22px;">
+          <a class="btn btn-forest btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk Profilimde Sipariş Ver ↗</a>
+          <a class="btn btn-accent btn-magnetic" href="#brief-olustur">Brief Oluşturucuya İn ↓</a>
+          <a class="btn btn-secondary" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ile Bağlan ↗</a>
+        </div>
       </div>
     </header>
+
+    <section class="section-tight wrap">
+      <div class="bionluk-banner" data-spotlight data-reveal>
+        <div>
+          <span class="tag tag-forest">GÜVENLİ FREELANCE PLATFORMU</span>
+          <h2 style="margin:10px 0 8px;">Bionluk Üzerinden Hızlı ve Güvenli İş Alımı</h2>
+          <p style="margin:0;max-width:62ch;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya ilanlarımı inceleyebilirsiniz.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">bionluk.com/halitguns06 ↗</a>
+          <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Canlı Referans →</a>
+        </div>
+      </div>
+    </section>
 
     <section class="section wrap">
       <div class="section-head">
         <div class="section-head-copy">
           <div class="eyebrow">01 / ÇALIŞMA ALANLARI</div>
           <h2>Hangi tür projeleri geliştiriyorum?</h2>
-          <p>Portfolyomdaki 15 canlı açık kaynak üründe kanıtlanmış mimari deneyimle odaklandığım 6 temel alan.</p>
+          <p>Portfolyomdaki ${PROJECTS.length} canlı açık kaynak üründe kanıtlanmış mimari deneyimle odaklandığım 6 temel alan.</p>
         </div>
         <a class="btn btn-secondary btn-sm" href="projects.html">Canlı Referansları Gör →</a>
       </div>
       <div class="grid-3">
         ${services
           .map(
-            (s) => `<div class="panel">
+            (s) => `<div class="panel" data-spotlight data-reveal>
               <span class="tag">${esc(s.tag)}</span>
               <h3 style="margin:12px 0 8px;">${esc(s.title)}</h3>
               <p style="font-size:0.91rem;">${esc(s.desc)}</p>
@@ -375,7 +530,7 @@ export function renderHirePage() {
         <div class="section-head-copy">
           <div class="eyebrow">03 / ETKİLEŞİMLİ PROJE KAPSAM OLUŞTURUCU</div>
           <h2>2 dakikada yapılandırılmış proje brief’i hazırla</h2>
-          <p>Seçimlerinize göre sağdaki teknik özet anlık güncellenir. Hazırlanan brief’i tek tıkla kopyalayabilir veya doğrudan <strong>${SITE.author.email}</strong> adresine e-posta taslağı olarak açabilirsiniz.</p>
+          <p>Seçimlerinize göre sağdaki teknik özet anlık güncellenir. Hazırlanan brief’i tek tıkla kopyalayıp Bionluk’tan veya doğrudan <strong>${SITE.author.email}</strong> adresine iletebilirsiniz.</p>
         </div>
       </div>
 
@@ -397,7 +552,7 @@ export function renderHirePage() {
               <label for="brief-type">Proje Türü</label>
               <select id="brief-type">
                 <option>Özel Web Uygulaması / SaaS Aracı</option>
-                <option>Kurumsal / Editoryal Web Sitesi &amp; SEO</option>
+                <option>Kurumsal / Portfolyo Web Sitesi &amp; SEO</option>
                 <option>Yapay Zekâ Sohbet / API Entegrasyonu</option>
                 <option>Tarayıcı Eklentisi (Chrome / Edge / Firefox)</option>
                 <option>3D WebGL / Three.js Ürün Vitrini</option>
@@ -418,7 +573,7 @@ export function renderHirePage() {
           <div class="form-row">
             <label>İhtiyaç Duyulan Özellikler</label>
             <div class="checkbox-grid">
-              <label class="check-card"><input type="checkbox" name="feature" value="Özgün UI/UX tasarım &amp; koyu/açık tema" checked><span>Özgün tasarım &amp; tema</span></label>
+              <label class="check-card"><input type="checkbox" name="feature" value="Özgün UI/UX tasarım, etkileşimli JS &amp; koyu/açık tema" checked><span>Özgün tasarım &amp; tema</span></label>
               <label class="check-card"><input type="checkbox" name="feature" value="Tam mobil uyumluluk (Responsive / PWA)" checked><span>Mobil &amp; PWA uyumu</span></label>
               <label class="check-card"><input type="checkbox" name="feature" value="Teknik SEO, JSON-LD, sitemap &amp; hız optimizasyonu" checked><span>Teknik SEO &amp; Hız</span></label>
               <label class="check-card"><input type="checkbox" name="feature" value="Backend API &amp; Veritabanı (FastAPI / Node / PostgreSQL)"><span>Backend API &amp; DB</span></label>
@@ -435,13 +590,14 @@ export function renderHirePage() {
           <div class="actions">
             <button type="submit" class="btn btn-accent">E-posta ile Gönder ↗</button>
             <button type="button" class="btn btn-secondary" id="brief-copy" data-copy-text="">Özeti Kopyala</button>
+            <a class="btn btn-forest btn-sm" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk’ta Paylaş ↗</a>
           </div>
           <p id="brief-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
 
         <div class="panel" style="position:sticky;top:calc(var(--header-h) + 24px);">
           <div class="eyebrow">CANLI BRIEF ÖNİZLEMESİ</div>
-          <p style="font-size:0.88rem;margin-bottom:14px;">Bu statik sitede form bilgileri hiçbir üçüncü taraf sunucuya kaydedilmez; doğrudan sizin e-posta taslağınıza aktarılır.</p>
+          <p style="font-size:0.88rem;margin-bottom:14px;">Bu statik sitede form bilgileri hiçbir üçüncü taraf sunucuya kaydedilmez; doğrudan sizin e-posta taslağınıza aktarılır veya Bionluk mesajına yapıştırmak için kopyalanır.</p>
           <div class="code-block" style="margin:0 0 16px;">
             <div class="code-head"><span>proje-brief.txt</span><span>Otomatik Güncellenir</span></div>
             <pre id="brief-preview" style="white-space:pre-wrap;"></pre>
@@ -462,21 +618,23 @@ export function renderHirePage() {
   `;
 
   return renderLayout({
-    title: 'Proje Yaptır & Teknik İş Birliği — Web, AI ve Eklenti Geliştirme | HaKING',
+    title: 'Proje Yaptır & Freelance (Bionluk) — Halit Güneş | HaKING',
     description:
-      'Halit Güneş ile özel web uygulaması, yapay zekâ arayüzü, tarayıcı eklentisi, Three.js 3D vitrin veya teknik SEO projesi geliştirin. İnteraktif brief oluşturucu ile hemen teklif hazırlayın.',
+      'Halit Güneş ile özel web uygulaması, yapay zekâ arayüzü, tarayıcı eklentisi, Three.js 3D vitrin veya teknik SEO projesi geliştirin. Bionluk (bionluk.com/halitguns06) veya interaktif brief aracıyla hemen başlayın.',
     canonicalPath: 'proje-yaptir.html',
     activeNav: 'hire',
+    ogImage: SITE.author.photoOg,
     breadcrumbs,
     bodyHtml,
     schemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'HaKING Özel Yazılım ve Web Geliştirme Hizmetleri',
+        name: 'Halit Güneş — Özel Yazılım, Web, AI ve Eklenti Geliştirme Hizmetleri',
         provider: { '@id': `${SITE.domain}/#person` },
         areaServed: 'TR',
         url: `${SITE.domain}/proje-yaptir.html`,
+        sameAs: SITE.author.bionluk,
       },
       {
         '@context': 'https://schema.org',
@@ -501,16 +659,16 @@ export function renderContactPage() {
     <header class="page-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow">İLETİŞİM · ${esc(SITE.author.name)}</div>
+        <div class="eyebrow">İLETİŞİM · ${esc(SITE.author.name)} (${esc(SITE.author.handle)})</div>
         <h1>Doğrudan ulaşın, geri bildirim veya proje fikri paylaşın.</h1>
-        <p class="lead">Açık kaynak projelerim, teknik yazılardaki düzeltme önerileri, basın/sponsorluk soruları veya özel yazılım iş birlikleri için aşağıdaki kanalları kullanabilirsiniz.</p>
+        <p class="lead">Açık kaynak projelerim, teknik yazılardaki düzeltme önerileri, LinkedIn bağlantısı veya Bionluk / özel yazılım iş birlikleri için aşağıdaki resmî kanalları kullanabilirsiniz.</p>
       </div>
     </header>
 
     <section class="section wrap">
       <div class="grid-2" style="align-items:start;">
         <div style="display:flex;flex-direction:column;gap:20px;">
-          <div class="panel">
+          <div class="panel" data-spotlight>
             <div class="eyebrow">DOĞRUDAN E-POSTA</div>
             <h2 style="margin-bottom:10px;">${SITE.author.email}</h2>
             <p>İçerik düzeltmelerinde ilgili sayfanın adresini, proje hata bildirimlerinde kullandığınız tarayıcı ve adımları paylaşmanız çözüm sürecini hızlandırır.</p>
@@ -520,12 +678,14 @@ export function renderContactPage() {
             </div>
           </div>
 
-          <div class="panel">
-            <div class="eyebrow">GELİŞTİRİCİ &amp; SOSYAL KANALLAR</div>
+          <div class="panel" data-spotlight>
+            <div class="eyebrow">PROFESYONEL &amp; SOSYAL KANALLAR</div>
             <div class="table-scroll" style="margin:0;">
               <table>
                 <tbody>
-                  <tr><th>GitHub</th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">github.com/HaKING06 ↗</a></td></tr>
+                  <tr><th>LinkedIn</th><td><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${SITE.author.linkedinDisplay} ↗</a></td></tr>
+                  <tr><th>Bionluk</th><td><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${SITE.author.bionlukDisplay} ↗</a></td></tr>
+                  <tr><th>GitHub</th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">github.com/HaKING06 ↗</a></td></tr>
                   <tr><th>YouTube</th><td><a href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">youtube.com/@gunshalit ↗</a></td></tr>
                   <tr><th>Discord</th><td><a href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">Discord Profili ↗</a></td></tr>
                   <tr><th>Steam</th><td><a href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">Steam Topluluk Profili ↗</a></td></tr>
@@ -536,9 +696,9 @@ export function renderContactPage() {
             </div>
           </div>
 
-          <div class="callout">
-            <span class="callout-title">Proje Yaptırmak İstiyorsanız</span>
-            <p>Özel yazılım veya web sitesi talebiniz için kapsamı adım adım hazırlayan <a href="proje-yaptir.html#brief-olustur">Proje Yaptır &amp; Brief Oluşturucu</a> sayfasını kullanabilirsiniz.</p>
+          <div class="callout callout-forest">
+            <span class="callout-title">Freelance Proje Yaptırmak İstiyorsanız</span>
+            <p>Doğrudan <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk profilimden</a> güvenli sipariş başlatabilir veya kapsamı adım adım hazırlayan <a href="proje-yaptir.html#brief-olustur">Proje Yaptır &amp; Brief Oluşturucu</a> sayfasını kullanabilirsiniz.</p>
           </div>
         </div>
 
@@ -594,22 +754,22 @@ export function renderContactPage() {
         <div class="panel">
           <span class="tag tag-ochre">YANIT &amp; GİZLİLİK</span>
           <h3 style="margin:10px 0 8px;">Dönüş Süresi ve Veri Akışı</h3>
-          <p style="font-size:0.9rem;">HaKING bireysel olarak sürdürülen bağımsız bir yayın ve stüdyodur. Mesajlara yoğunluğa bağlı olarak en kısa sürede yanıt verilir; iletişim içerikleri yalnızca ilgili talebi yanıtlamak amacıyla e-posta ortamında işlenir ve üçüncü taraflarla paylaşılmaz.</p>
+          <p style="font-size:0.9rem;">HaKING bireysel olarak sürdürülen bağımsız bir yayın ve stüdyodur. Mesajlara yoğunluğa bağlı olarak en kısa sürede yanıt verilir; iletişim içerikleri yalnızca ilgili talebi yanıtlamak amacıyla işlenir ve üçüncü taraflarla paylaşılmaz.</p>
         </div>
       </div>
 
       <div class="wrap prose prose-wide" style="margin-top:34px;">
         <h2>Doğru İletişim Kanalını Seçme Rehberi</h2>
-        <p><strong>Açık kaynak proje hataları ve özellik önerileri:</strong> HaKING AI, SPREAD, COSMIC, CS2 Studio, Haking Chat, UTRZONE veya tarayıcı uzantılarıyla ilgili teknik sorunlarda doğrudan ilgili <a href="github.html">GitHub deposunda</a> konu açmanız, çözüm adımlarının diğer kullanıcılar için de belgelenmesini sağlar. Yeniden üretilebilir kısa adımlar, tarayıcı sürümü ve varsa konsol çıktısını eklemeniz incelemeyi hızlandırır.</p>
-        <p><strong>Özel yazılım, web uygulaması ve teknik danışmanlık:</strong> Yeni bir ürün fikri, mevcut sitenizin performans/SEO yenilemesi veya özel etkileşimli web aracı için kapsamı önceden yapılandıran <a href="proje-yaptir.html#brief-olustur">Proje Yaptır &amp; Brief Oluşturucu</a> sayfasından hazırlanmış özeti e-posta olarak gönderebilirsiniz.</p>
-        <p><strong>Editoryal düzeltme ve telif bildirimleri:</strong> Haberlerde, vaka analizlerinde veya teknik rehberlerde güncelliğini yitirmiş sürüm bilgisi, kırık bağlantı ya da ifade hatası fark ederseniz sayfa bağlantısıyla birlikte <strong>${SITE.author.email}</strong> adresine iletebilirsiniz. Tüm düzeltmeler <a href="yayin-ilkeleri.html">Yayın İlkeleri</a> çerçevesinde şeffaf biçimde işlenir.</p>
+        <p><strong>Açık kaynak proje hataları ve özellik önerileri:</strong> HaKING AI, TUVAL, SPREAD, CS2 Studio, HaKING Forum, VECTRA Gen-2, VOD Studio, Haking Chat, UTRZONE veya diğer ürünlerdeki teknik sorunlarda ilgili <a href="github.html">GitHub deposunda</a> Issue açmanız çözümün topluluğa da yansımasını sağlar.</p>
+        <p><strong>Özel yazılım, web uygulaması ve freelance işler:</strong> <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk</a> üzerinden doğrudan sipariş verebilir, <a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>’den iş ağı kurabilir veya <a href="proje-yaptir.html#brief-olustur">Proje Yaptır &amp; Brief Oluşturucu</a> üzerinden kapsam özetini iletebilirsiniz.</p>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'İletişim | HaKING — Halit Güneş',
-    description: 'Halit Güneş (merhaba@haking.tr) ile proje iş birliği, açık kaynak geri bildirimi ve teknik yayın düzeltmeleri hakkında iletişime geçin.',
+    title: 'İletişim — Halit Güneş | LinkedIn, Bionluk & E-posta | HaKING',
+    description:
+      'Halit Güneş (merhaba@haking.tr, linkedin.com/in/halitgüneş06, bionluk.com/halitguns06) ile özel yazılım iş birliği, freelance projeler ve açık kaynak geri bildirimleri için iletişime geçin.',
     canonicalPath: 'iletisim.html',
     activeNav: 'contact',
     breadcrumbs,
@@ -618,7 +778,7 @@ export function renderContactPage() {
       {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
-        name: 'HaKING İletişim',
+        name: 'Halit Güneş — HaKING İletişim',
         url: `${SITE.domain}/iletisim.html`,
         inLanguage: 'tr-TR',
       },

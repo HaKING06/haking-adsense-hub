@@ -83,7 +83,7 @@ for (const file of htmlFiles) {
 }
 
 // Validate required root files
-for (const reqFile of ['ads.txt', 'robots.txt', 'sitemap.xml', 'rss.xml', 'llms.txt', 'llms-full.txt', 'search-index.json', 'manifest.webmanifest', 'opensearch.xml', '_headers', 'favicon.ico']) {
+for (const reqFile of ['ads.txt', 'robots.txt', 'sitemap.xml', 'rss.xml', 'llms.txt', 'llms-full.txt', 'search-index.json', 'projects-quickview.json', 'manifest.webmanifest', 'browserconfig.xml', 'humans.txt', 'opensearch.xml', '_headers', 'favicon.ico']) {
   if (!fs.existsSync(path.join(ROOT, reqFile))) errors.push(`Missing required root file: ${reqFile}`);
 }
 const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8').trim();
@@ -91,6 +91,7 @@ if (adsTxt !== 'google.com, pub-2827419116684137, DIRECT, f08c47fec0942fa0') {
   errors.push(`ads.txt altered unexpectedly: ${adsTxt}`);
 }
 JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.json'), 'utf8'));
+JSON.parse(fs.readFileSync(path.join(ROOT, 'projects-quickview.json'), 'utf8'));
 JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
 
 // Verify sitemap URLs match HTML files

@@ -1,22 +1,61 @@
 {
-  "name": "HaKING — Halit Güneş | Yazılım Stüdyosu & Yayın",
+  "name": "Halit Güneş — HaKING Yazılım Stüdyosu & Yayın",
   "short_name": "HaKING",
-  "description": "Açık kaynak web ürünleri, yazılım mühendisliği vaka analizleri ve teknoloji haberleri.",
+  "description": "Halit Güneş (HaKING06) bağımsız yazılım stüdyosu: 19 açık kaynak proje, 18 canlı *.haking.tr web servisi, yapay zekâ, 3D WebGL, CS2 ekonomi araçları ve Türkçe mühendislik yayını.",
   "lang": "tr-TR",
+  "dir": "ltr",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f6f3ec",
+  "orientation": "any",
+  "background_color": "#121415",
   "theme_color": "#b83b1a",
+  "categories": [
+    "developer",
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
+    {
+      "src": "assets/images/brand/logo-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
     {
       "src": "assets/images/brand/logo-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "assets/images/brand/logo-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Halit Güneş Kimdir?",
+      "short_name": "Hakkımda",
+      "url": "/hakkimda.html"
+    },
+    {
+      "name": "Projeler (19)",
+      "short_name": "Projeler",
+      "url": "/projects.html"
+    },
+    {
+      "name": "Online Araçlar",
+      "short_name": "Araçlar",
+      "url": "/araclar.html"
+    },
+    {
+      "name": "Canlı Durum",
+      "short_name": "Durum",
+      "url": "/durum.html"
     }
   ]
 }

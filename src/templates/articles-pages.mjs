@@ -40,10 +40,10 @@ export function renderBlogArchive(allArticles) {
             <span class="tag tag-accent">ÖZEL DOSYA · YAPAY ZEKÂ</span>
             <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">11 dk okuma</span>
           </div>
-          <h3><a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu (v1.19.2): Fikrinden Denetlenmiş AI Agent Promptuna</a></h3>
-          <p>Görev kartı (prompt_state), ücretsiz keşif soruları, 7 farklı görev türüne özel teslimat ve canlı öncesi/sonrası prompt karşılaştırıcısı.</p>
+          <h3><a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu (v1.23.2): Fikrinden Denetlenmiş AI Agent Promptuna</a></h3>
+          <p>Görev kartı (prompt_state), AI uygulama tanıma, ücretsiz keşif soruları, 7+ farklı görev türü ve canlı öncesi/sonrası prompt karşılaştırıcısı.</p>
           <div class="article-card-foot">
-            <span>${esc(SITE.author.name)} · 27 Kasım 2026</span>
+            <span>${esc(SITE.author.name)} · 2 Aralık 2026</span>
             <a class="text-link" href="haking-ai-prompt-modu.html">Özel dosyayı aç →</a>
           </div>
         </article>
@@ -104,14 +104,14 @@ export function renderNewsHub(allArticles, newsArticles) {
   ];
 
   const releases = [
-    { date: '27 Kasım 2026', product: 'HaKING AI v1.19.2', note: 'Prompt Modu karar belleği, 7 görev türü uyarlaması ve tek sohbet vaka değerlendirmesi yayımlandı.', href: 'haking-ai-prompt-modu.html' },
-    { date: '26 Kasım 2026', product: 'SPREAD V11.1', note: 'Gerçek Steam 7g/30g satış geçmişi, 354+ Doppler fazı ve SPREAD Agent V11 Meta-Hakem eklendi.', href: 'proje-spread.html' },
-    { date: '24 Kasım 2026', product: 'Haking Chat v2.0.2', note: 'Sesli oda desteği, 101 Okey 3D ve sunucu doğrulamalı turnuva/blöf modları güncellendi.', href: 'proje-haking-chat.html' },
-    { date: '22 Kasım 2026', product: 'NotMatik v3.0', note: 'Çevrimdışı PWA kurulumu, Hedef Defterim ve tam sayı katkısı kırılımı yenilendi.', href: 'proje-notmatik.html' },
-    { date: '20 Kasım 2026', product: 'UTRZONE v0.11.5', note: 'React/Vite ön yüz ve Express/Neon backend üzerinde kurumsal e-posta ve topluluk akışı iyileştirildi.', href: 'proje-utrzone.html' },
-    { date: '15 Kasım 2026', product: 'HaKING 3D Vault v2.5.3', note: '20 dilli 3D Steam Müzesi ve etkileşimli HP Victus 16 sahnesi için WebP afiş otomasyonu eklendi.', href: 'proje-haking-vault.html' },
-    { date: '14 Kasım 2026', product: 'COSMIC v12.0 & CS2 Studio v0.1.0', note: '60 uzay oyunu portalı v12.0 ve 670+ pro crosshair destekli CS2 Studio beta yayımlandı.', href: 'proje-cosmic.html' },
-    { date: '11 Kasım 2026', product: 'QR Scanner v1.1.4 & ÇevirmenX v1.4.0', note: 'Chrome/Edge/Firefox uzantı mağaza paketleri ve kişisel sözlük iyileştirmeleri tamamlandı.', href: 'proje-qr-scanner.html' },
+    { date: '6 Aralık 2026', product: 'CS2 Studio v0.6.0 & HaKING Forum v0.16.1', note: 'Singapore Major 2026 11 görevli Viewer Pass Pick’Em + 20 dilde 252 makale / 462 URL sitemap; HaKING Forum Socket.IO CSRF sertleştirmesi ve Türkçe yama test panosu.', href: 'proje-cs2studio.html' },
+    { date: '5 Aralık 2026', product: 'TUVAL Web Studio v16.2 & HaKING 3D Vault v2.6.0', note: 'TUVAL 1:1 hizalama, 74 blok, AES-256-GCM şifreli paylaşım ve SQLite Durable Object Mini QR; 3D Vault zamanlanmış Steam seviye ve değerleme senkronizasyonu.', href: 'proje-tuval.html' },
+    { date: '4 Aralık 2026', product: 'VECTRA Gen-2 (v2.0)', note: 'Three.js 3D kemerli C-V2X akıllı şehir simülasyonu, Gen-1 vs Gen-2 karşılaştırıcısı ve 20 slaytlık İsviçre ızgaralı lansman sunumu yayına alındı.', href: 'proje-vectra.html' },
+    { date: '3 Aralık 2026', product: 'SPREAD v12.0.1, VOD Studio v2.0.6 & CSELL v1.2.1', note: 'SPREAD kanıt tabanlı yürütme fiyatlandırması ve tam USD/wear eşleşmesi; Kick için 0,01x VOD Studio eklentisi; CSELL kümülatif kâr ve ROI analizi.', href: 'proje-spread.html' },
+    { date: '2 Aralık 2026', product: 'HaKING AI v1.23.2 (Backend v1.23.0) & Desktop v0.4.0', note: 'AI uygulama tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve Qt tabanlı çevrimdışı HaKING AI Desktop v0.4.0 yayımlandı.', href: 'proje-haking-ai.html' },
+    { date: '24 Kasım 2026', product: 'Haking Chat v2.0.2', note: 'WebRTC sesli oda desteği, 101 Okey 3D ve sunucu doğrulamalı turnuva/blöf modları güncellendi.', href: 'proje-haking-chat.html' },
+    { date: '22 Kasım 2026', product: 'NotMatik v3.0 & UTRZONE v0.11.5', note: 'Çevrimdışı PWA kurulumlu NotMatik v3.0 ve kalıcı oyun slugları + dinamik sitemap API’li UTRZONE v0.11.5.', href: 'proje-notmatik.html' },
+    { date: '14 Kasım 2026', product: 'COSMIC v12.0, QR Scanner v1.1.4 & ÇevirmenX v1.4.0', note: '60 uzay oyunlu COSMIC v12.0 portalı ile Chrome/Edge/Firefox uzantı paketleri yayımlandı.', href: 'proje-cosmic.html' },
   ];
 
   const bodyHtml = `
@@ -142,9 +142,9 @@ export function renderNewsHub(allArticles, newsArticles) {
         <article class="article-card article-card-featured" data-reading-card data-category="Yapay Zekâ">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <span class="tag tag-accent">ÖNE ÇIKAN DOSYA · YENİ ÖZELLİK</span>
-            <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">27 Kasım 2026 · 11 dk</span>
+            <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">2 Aralık 2026 · 11 dk</span>
           </div>
-          <h3><a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu (v1.19.2): Fikrinden Denetlenmiş AI Agent Promptuna</a></h3>
+          <h3><a href="haking-ai-prompt-modu.html">HaKING AI Prompt Modu (v1.23.2): Fikrinden Denetlenmiş AI Agent Promptuna</a></h3>
           <p>Kod, sunum, video, görsel ve araştırma işleri için görev kartlı Türkçe prompt atölyesi, bağımsız çelişki denetimi ve etkileşimli öncesi/sonrası karşılaştırıcı.</p>
           <div class="article-card-foot">
             <span>${esc(SITE.author.name)}</span>
@@ -178,7 +178,7 @@ export function renderNewsHub(allArticles, newsArticles) {
         <div class="section-head">
           <div class="section-head-copy">
             <div class="eyebrow">ÜRÜN SÜRÜM GÜNLÜĞÜ</div>
-            <h2>Kasım 2026 canlı sürüm notları</h2>
+            <h2>Kasım – Aralık 2026 canlı sürüm notları</h2>
           </div>
           <a class="btn btn-secondary btn-sm" href="blog.html">Tüm ${allArticles.length} Yazıya Geç →</a>
         </div>
@@ -246,7 +246,7 @@ export function renderArticlePage(article, allArticles) {
         <h1>${esc(article.title)}</h1>
         <p class="lead">${esc(article.shortDesc)}</p>
         <div class="article-meta-bar">
-          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="assets/images/brand/logo-64.png" alt="" width="28" height="28">${esc(SITE.author.name)}</a>
+          <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.name)}" width="28" height="28">${esc(SITE.author.name)}</a>
           <span>Yayın / Güncelleme: <time datetime="${article.date}">${esc(article.dateDisplay)}</time></span>
           <span>${esc(article.readTime)}</span>
           <button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;" data-bookmark-toggle data-url="${article.file}" data-title="${esc(article.title)}" data-type="${esc(article.kind)}">☆ Okuma listesine ekle</button>

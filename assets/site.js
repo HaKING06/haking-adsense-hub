@@ -1,4 +1,4 @@
-/* HaKING (haking.tr) — Progressive Editorial Interaction Suite (Zero external runtime deps) */
+/* HaKING (haking.tr) — v5.0 Kinetic Editorial Interaction Engine (Zero external runtime deps) */
 (() => {
   'use strict';
 
@@ -9,6 +9,16 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const trLower = (s) => String(s || '').toLocaleLowerCase('tr-TR').trim();
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function escHtml(str = '') {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
   /* -----------------------------------------------------------------------
      1. Theme Switcher (Warm Archival Daylight <-> Warm Obsidian Graphite)
@@ -16,7 +26,7 @@
   function applyTheme(theme) {
     const html = document.documentElement;
     html.setAttribute('data-theme', theme);
-    const metaTheme = $('meta[name="theme-color"]');
+    const metaTheme = $('#meta-theme-color') || $('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#121415' : '#f6f3ec');
     $$('[data-theme-toggle]').forEach((btn) => {
       const isDark = theme === 'dark';
@@ -60,7 +70,223 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. Global Command Search Palette (Ctrl+K / / / Search Button)
+     3. Ambient Interactive Hero Constellation Canvas (Zero-Jank, Auto-Pauses)
+     ----------------------------------------------------------------------- */
+  function initHeroCanvas() {
+    const canvas = $('#hero-canvas');
+    if (!canvas || prefersReducedMotion()) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const section = canvas.closest('.hero-kinetic');
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let nodes = [];
+    let rafId = 0;
+    let isVisible = true;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(300, rect.width);
+      height = Math.max(260, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 720 ? 22 : 42;
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: 1.4 + (i % 3) * 0.65,
+        tone: i % 5 === 0 ? 'accent' : i % 4 === 0 ? 'forest' : 'ink',
+      }));
+    };
+
+    const draw = () => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const colAccent = isDark ? 'rgba(228,106,70,' : 'rgba(184,59,26,';
+      const colForest = isDark ? 'rgba(67,184,140,' : 'rgba(22,92,69,';
+      const colInk = isDark ? 'rgba(238,234,225,' : 'rgba(22,24,25,';
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        if (pointer.active) {
+          const dx = pointer.x - n.x;
+          const dy = pointer.y - n.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 170 && dist > 1) {
+            n.x += (dx / dist) * 0.32;
+            n.y += (dy / dist) * 0.32;
+          }
+        }
+      }
+
+      const maxDist = width < 720 ? 115 : 145;
+      for (let i = 0; i < nodes.length; i += 1) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * (isDark ? 0.16 : 0.11);
+            ctx.strokeStyle = `${colInk}${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        if (pointer.active) {
+          const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          if (dp < 160) {
+            const alpha = (1 - dp / 160) * 0.28;
+            ctx.strokeStyle = `${colAccent}${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const n of nodes) {
+        const col = n.tone === 'accent' ? colAccent : n.tone === 'forest' ? colForest : colInk;
+        ctx.fillStyle = `${col}${n.tone === 'ink' ? (isDark ? 0.28 : 0.2) : 0.55})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (!rafId && isVisible && !document.hidden) rafId = requestAnimationFrame(draw);
+    };
+
+    if (section && hasFinePointer()) {
+      section.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        pointer.active = true;
+      }, { passive: true });
+      section.addEventListener('pointerleave', () => { pointer.active = false; });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) start();
+      }, { threshold: 0.02 });
+      io.observe(canvas);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) start();
+    });
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    start();
+  }
+
+  /* -----------------------------------------------------------------------
+     4. Kinetic Pointer Effects (Spotlight, Subtle 3D Tilt & Magnetic Buttons)
+     ----------------------------------------------------------------------- */
+  function initKineticPointers() {
+    if (prefersReducedMotion() || !hasFinePointer()) return;
+
+    $$('[data-spotlight]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+        el.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+      }, { passive: true });
+    });
+
+    $$('[data-tilt]').forEach((el) => {
+      let frame = 0;
+      const maxTilt = el.classList.contains('hero-stage') ? 3.2 : 4.2;
+      el.addEventListener('pointermove', (e) => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+          const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+          el.style.transform = `perspective(1100px) rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-2px)`;
+        });
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => {
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        el.style.transform = '';
+      });
+    });
+
+    $$('.btn-magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px, 0)`;
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     5. Animated Metric Counters (easeOutExpo on Viewport Entry)
+     ----------------------------------------------------------------------- */
+  function initAnimatedCounters() {
+    const counters = $$('[data-count-to]');
+    if (!counters.length || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+    const run = (el) => {
+      const target = Number(el.dataset.countTo) || 0;
+      if (!target) return;
+      const duration = 900;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = String(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          run(en.target);
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach((c) => obs.observe(c));
+  }
+
+  /* -----------------------------------------------------------------------
+     6. Global Command Search Palette (Ctrl+K / Search Button)
      ----------------------------------------------------------------------- */
   let searchData = null;
   async function loadSearchIndex() {
@@ -95,7 +321,7 @@
         const a = document.createElement('a');
         a.href = it.url;
         a.className = 'search-result-item' + (idx === 0 ? ' is-selected' : '');
-        a.innerHTML = `<span><strong>${it.title}</strong><small>${it.desc}</small></span><span class="tag">${it.type}</span>`;
+        a.innerHTML = `<span><strong>${escHtml(it.title)}</strong><small>${escHtml(it.desc)}</small></span><span class="tag">${escHtml(it.type)}</span>`;
         list.appendChild(a);
       });
     };
@@ -104,7 +330,7 @@
       const data = await loadSearchIndex();
       const q = trLower(input.value);
       if (!q) {
-        renderResults(data.slice(0, 10));
+        renderResults(data.slice(0, 12));
         return;
       }
       const tokens = q.split(/\s+/).filter(Boolean);
@@ -170,7 +396,115 @@
   }
 
   /* -----------------------------------------------------------------------
-     4. Local Reading List / Bookmarks Drawer
+     7. Interactive Project Quick-Inspect Drawer / Modal
+     ----------------------------------------------------------------------- */
+  let quickViewData = null;
+  async function loadQuickViewData() {
+    if (quickViewData) return quickViewData;
+    try {
+      const res = await fetch('projects-quickview.json', { cache: 'default' });
+      if (!res.ok) throw new Error('qv');
+      const arr = await res.json();
+      quickViewData = new Map(arr.map((p) => [p.slug, p]));
+    } catch {
+      quickViewData = new Map();
+    }
+    return quickViewData;
+  }
+
+  function initProjectQuickView() {
+    const modal = $('#project-quickview-modal');
+    if (!modal) return;
+    const badgesEl = $('#qv-badges', modal);
+    const bodyEl = $('#qv-body', modal);
+    const footEl = $('#qv-foot', modal);
+    let lastFocus = null;
+
+    const close = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+
+    const openSlug = async (slug) => {
+      const map = await loadQuickViewData();
+      const p = map.get(slug);
+      if (!p) return;
+      lastFocus = document.activeElement;
+
+      badgesEl.innerHTML = `
+        <span class="tag tag-accent">${escHtml(p.category)}</span>
+        <span class="tag tag-forest">${escHtml(p.version)}</span>
+        <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">${escHtml(p.updated)} · ${escHtml(p.license)}</span>
+      `;
+
+      const whatsNewHtml = (p.whatsNew || []).length
+        ? `<div class="quickview-box-block">
+            <h4>Son Sürüm Yenilikleri (${escHtml(p.version)})</h4>
+            <ul>${p.whatsNew.map((w) => `<li>${escHtml(w)}</li>`).join('')}</ul>
+          </div>`
+        : '';
+
+      bodyEl.innerHTML = `
+        <div class="quickview-hero">
+          <img src="${escHtml(p.image)}" alt="${escHtml(p.imageAlt)}" width="1200" height="675">
+          <div>
+            <h3 id="qv-title" style="font-size:1.45rem;margin-bottom:4px;">${escHtml(p.name)}</h3>
+            <div class="project-level-line mono" style="margin-bottom:8px;">${escHtml(p.level)}</div>
+            <p style="font-size:0.92rem;margin-bottom:10px;">${escHtml(p.tagline)}</p>
+            <div class="spec-pills-row">${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div class="quickview-box-block">
+            <h4>Hangi İşler İçin Kullanılır?</h4>
+            <p style="font-size:0.88rem;margin:0;">${escHtml(p.useCase)}</p>
+          </div>
+          <div class="quickview-box-block">
+            <h4>Hedef Kitle &amp; Teknoloji Yığını</h4>
+            <p style="font-size:0.86rem;margin:0 0 8px;">${escHtml(p.audience)}</p>
+            <div class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</div>
+          </div>
+        </div>
+        ${whatsNewHtml}
+      `;
+
+      const liveBtn = p.liveUrl
+        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || 'Canlı Siteye Git')} ↗</a>`
+        : '';
+      const secBtn = p.secondaryLiveUrl
+        ? `<a class="btn btn-forest btn-sm" href="${escHtml(p.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.secondaryLiveLabel || 'Özel Sayfa')} ↗</a>`
+        : '';
+
+      footEl.innerHTML = `
+        ${liveBtn}
+        ${secBtn}
+        <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">Tam Teknik İnceleme →</a>
+        <a class="text-link" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-size:0.85rem;">GitHub Deposu ↗</a>
+      `;
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('[data-close-quickview]', modal)?.focus();
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-quickview]');
+      if (trigger) {
+        e.preventDefault();
+        openSlug(trigger.dataset.quickview);
+      }
+    });
+
+    $$('[data-close-quickview]', modal).forEach((b) => b.addEventListener('click', close));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     8. Local Reading List / Bookmarks Drawer
      ----------------------------------------------------------------------- */
   function getBookmarks() {
     try { return JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || '[]'); }
@@ -202,11 +536,11 @@
       } else {
         drawerList.innerHTML = list.map((it) => `
           <div class="search-result-item" style="cursor:default;">
-            <a href="${it.url}" style="flex:1;text-decoration:none;">
-              <strong>${it.title}</strong>
-              <small>${it.type || 'İçerik'}</small>
+            <a href="${escHtml(it.url)}" style="flex:1;text-decoration:none;">
+              <strong>${escHtml(it.title)}</strong>
+              <small>${escHtml(it.type || 'İçerik')}</small>
             </a>
-            <button type="button" class="btn btn-secondary btn-sm" data-remove-bookmark="${it.url}">Kaldır</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-remove-bookmark="${escHtml(it.url)}">Kaldır</button>
           </div>
         `).join('');
         $$('[data-remove-bookmark]', drawerList).forEach((b) => {
@@ -246,21 +580,33 @@
   }
 
   /* -----------------------------------------------------------------------
-     5. Article Reading Progress, Active TOC & Copy Code Buttons
+     9. Global Scroll Choreography, Reading Progress, TOC & Copy Controls
      ----------------------------------------------------------------------- */
   function initReadingUX() {
     const bar = $('.reading-progress');
-    const article = $('.prose');
-    if (bar && article) {
-      const updateBar = () => {
-        const rect = article.getBoundingClientRect();
-        const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.6);
-        const passed = Math.min(total, Math.max(0, -rect.top + 80));
-        bar.style.width = `${(passed / total) * 100}%`;
-      };
-      window.addEventListener('scroll', updateBar, { passive: true });
-      updateBar();
-    }
+    const header = $('[data-site-header]');
+    const article = $('.article-shell .prose');
+
+    const updateScroll = () => {
+      const y = window.scrollY;
+      if (header) header.classList.toggle('is-scrolled', y > 18);
+      if (bar) {
+        let ratio = 0;
+        if (article) {
+          const rect = article.getBoundingClientRect();
+          const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.6);
+          const passed = Math.min(total, Math.max(0, -rect.top + 80));
+          ratio = passed / total;
+        } else {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          ratio = Math.min(1, Math.max(0, y / maxScroll));
+        }
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    };
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll, { passive: true });
+    updateScroll();
 
     const tocLinks = $$('.toc-list a[href^="#"]');
     if (tocLinks.length && 'IntersectionObserver' in window) {
@@ -301,25 +647,48 @@
   }
 
   /* -----------------------------------------------------------------------
-     6. Filterable Project & Article Grids
+     10. Filterable + Level-Filterable + Sortable Project & Article Grids
      ----------------------------------------------------------------------- */
   function initFilterableGrid(config) {
     const cards = $$(config.cardSelector);
     if (!cards.length) return;
     const pills = $$(config.pillSelector);
     const searchInput = $(config.searchSelector);
+    const levelSelect = config.levelSelector ? $(config.levelSelector) : null;
+    const sortSelect = config.sortSelector ? $(config.sortSelector) : null;
     const countEl = $(config.countSelector);
     const emptyEl = $(config.emptySelector);
+    const parent = cards[0].parentElement;
+    const originalOrder = [...cards];
     let activeCat = 'all';
+
+    // Read ?q= query parameter on news/blog/projects page
+    const urlQ = new URLSearchParams(window.location.search).get('q');
+    if (urlQ && searchInput) searchInput.value = urlQ;
+
+    const applySort = () => {
+      if (!sortSelect || !parent) return;
+      const mode = sortSelect.value;
+      const sorted = [...originalOrder];
+      if (mode === 'newest') {
+        sorted.sort((a, b) => (b.dataset.updated || '').localeCompare(a.dataset.updated || ''));
+      } else if (mode === 'name') {
+        sorted.sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || '', 'tr-TR'));
+      }
+      sorted.forEach((c) => parent.appendChild(c));
+    };
 
     const update = () => {
       const q = trLower(searchInput?.value || '');
+      const lvl = levelSelect?.value || 'all';
       let shown = 0;
       cards.forEach((card) => {
         const cat = card.dataset.category || '';
+        const cardLvl = card.dataset.level || '';
         const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchLvl = lvl === 'all' || cardLvl === lvl;
         const matchQ = !q || trLower(card.textContent).includes(q);
-        const ok = matchCat && matchQ;
+        const ok = matchCat && matchLvl && matchQ;
         card.hidden = !ok;
         if (ok) shown += 1;
       });
@@ -335,11 +704,114 @@
       });
     });
     if (searchInput) searchInput.addEventListener('input', update);
+    if (levelSelect) levelSelect.addEventListener('change', update);
+    if (sortSelect) sortSelect.addEventListener('change', () => { applySort(); update(); });
     update();
   }
 
   /* -----------------------------------------------------------------------
-     7. HaKING AI Prompt Modu — Interactive Before / After Comparator
+     11. Interactive Auto-Cycling Hero Ecosystem Showcase Stage
+     ----------------------------------------------------------------------- */
+  function initHeroStage() {
+    const stage = $('[data-hero-stage]');
+    if (!stage) return;
+    const tabs = $$('[data-stage-tab]', stage);
+    const imgEl = $('[data-stage-img]', stage);
+    const urlEl = $('[data-stage-url]', stage);
+    const statusEl = $('[data-stage-status]', stage);
+    const catEl = $('[data-stage-cat]', stage);
+    const verEl = $('[data-stage-ver]', stage);
+    const titleEl = $('[data-stage-title]', stage);
+    const descEl = $('[data-stage-desc]', stage);
+    const liveBtn = $('[data-stage-live]', stage);
+    const detailBtn = $('[data-stage-detail]', stage);
+    const progressEl = $('[data-stage-progress]', stage);
+    const playBtn = $('[data-stage-autoplay]', stage);
+
+    let currentIdx = 0;
+    let paused = prefersReducedMotion();
+    let hovering = false;
+    const CYCLE_MS = 6500;
+    let elapsed = 0;
+    let lastTick = performance.now();
+
+    const selectTab = (btn, resetTimer = true) => {
+      const idx = tabs.indexOf(btn);
+      if (idx >= 0) currentIdx = idx;
+      if (resetTimer) elapsed = 0;
+      tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
+      if (imgEl && btn.dataset.img) {
+        imgEl.classList.add('is-swapping');
+        setTimeout(() => {
+          imgEl.src = btn.dataset.img;
+          imgEl.alt = btn.dataset.title || 'HaKING proje önizlemesi';
+          imgEl.classList.remove('is-swapping');
+        }, 120);
+      }
+      if (urlEl) urlEl.textContent = btn.dataset.url || '';
+      if (statusEl) statusEl.textContent = btn.dataset.status || '';
+      if (catEl) catEl.textContent = btn.dataset.cat || '';
+      if (verEl) verEl.textContent = btn.dataset.ver || '';
+      if (titleEl) titleEl.textContent = btn.dataset.title || '';
+      if (descEl) descEl.textContent = btn.dataset.desc || '';
+      if (liveBtn) {
+        liveBtn.href = btn.dataset.live || 'projects.html';
+        liveBtn.textContent = btn.dataset.liveLabel || 'Canlı Siteye Git ↗';
+        if (btn.dataset.ext === 'true') {
+          liveBtn.target = '_blank';
+          liveBtn.rel = 'noopener noreferrer';
+        } else {
+          liveBtn.removeAttribute('target');
+          liveBtn.removeAttribute('rel');
+        }
+      }
+      if (detailBtn) {
+        detailBtn.href = btn.dataset.detail || 'projects.html';
+        detailBtn.textContent = btn.dataset.detailLabel || 'İncele';
+      }
+    };
+
+    tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn, true)));
+
+    stage.addEventListener('mouseenter', () => { hovering = true; });
+    stage.addEventListener('mouseleave', () => { hovering = false; lastTick = performance.now(); });
+    stage.addEventListener('focusin', () => { hovering = true; });
+    stage.addEventListener('focusout', () => { hovering = false; lastTick = performance.now(); });
+
+    if (playBtn) {
+      const syncPlayBtn = () => {
+        playBtn.textContent = paused ? '▶' : '❚❚';
+        playBtn.setAttribute('aria-label', paused ? 'Otomatik vitrin geçişini başlat' : 'Otomatik vitrin geçişini duraklat');
+      };
+      playBtn.addEventListener('click', () => {
+        paused = !paused;
+        lastTick = performance.now();
+        syncPlayBtn();
+      });
+      syncPlayBtn();
+    }
+
+    const tick = (now) => {
+      const dt = Math.min(80, now - lastTick);
+      lastTick = now;
+      if (!paused && !hovering && !document.hidden) {
+        elapsed += dt;
+        if (elapsed >= CYCLE_MS) {
+          elapsed = 0;
+          const next = (currentIdx + 1) % tabs.length;
+          selectTab(tabs[next], true);
+        }
+      }
+      if (progressEl) {
+        progressEl.style.transform = `scaleX(${Math.min(1, elapsed / CYCLE_MS).toFixed(4)})`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* -----------------------------------------------------------------------
+     12. HaKING AI Prompt Modu — Interactive Before / After Comparator
      ----------------------------------------------------------------------- */
   function initPromptComparator() {
     const root = $('[data-prompt-comparator]');
@@ -380,7 +852,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     8. Project Scope & Brief Builder (proje-yaptir.html) & Contact Form
+     13. Project Scope & Brief Builder (proje-yaptir.html) & Contact Form
      ----------------------------------------------------------------------- */
   function initProjectBriefBuilder() {
     const form = $('#brief-builder-form');
@@ -399,7 +871,7 @@
       const features = $$('input[name="feature"]:checked', form).map((c) => `- ${c.value}`);
 
       const text = [
-        `PROJE TALEBİ — haking.tr`,
+        `PROJE TALEBİ — Halit Güneş (haking.tr)`,
         `────────────────────────`,
         `Gönderen: ${name} (${email})`,
         `Proje Türü: ${type}`,
@@ -426,7 +898,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       buildBrief();
-      if (status) status.textContent = 'Proje özeti hazırlandı. E-posta uygulamanızla gönderebilir veya metni kopyalayabilirsiniz.';
+      if (status) status.textContent = 'Proje özeti hazırlandı. E-posta uygulamanızla gönderebilir veya Bionluk için metni kopyalayabilirsiniz.';
       if (mailBtn) window.location.href = mailBtn.href;
     });
     buildBrief();
@@ -451,7 +923,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     9. Interactive Weighted Grade Mini-Simulator (rehber-not-hesaplama.html)
+     14. Interactive Calculators & Tools (Grade, Valve Cent, Prompt, Color, SERP)
      ----------------------------------------------------------------------- */
   function initGradeSimulator() {
     const box = $('[data-grade-sim]');
@@ -490,116 +962,6 @@
     calc();
   }
 
-  /* -----------------------------------------------------------------------
-     10. Optional Live GitHub Refresh (github.html)
-     ----------------------------------------------------------------------- */
-  function initGitHubRefresh() {
-    const btn = $('#gh-live-refresh');
-    if (!btn) return;
-    const status = $('#gh-live-status');
-    btn.addEventListener('click', async () => {
-      btn.disabled = true;
-      if (status) status.textContent = 'GitHub API üzerinden güncel depo verileri çekiliyor…';
-      try {
-        const res = await fetch('https://api.github.com/users/HaKING06/repos?per_page=100&sort=updated');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const repos = await res.json();
-        const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
-        let updatedCount = 0;
-        $$('[data-gh-repo]').forEach((row) => {
-          const r = byName.get(row.dataset.ghRepo.toLowerCase());
-          if (!r) return;
-          updatedCount += 1;
-          const upd = $('[data-gh-updated]', row);
-          const stars = $('[data-gh-stars]', row);
-          if (upd) upd.textContent = r.updated_at.slice(0, 10);
-          if (stars) stars.textContent = String(r.stargazers_count);
-        });
-        if (status) status.textContent = `${updatedCount} açık kaynak depo GitHub API ile canlı doğrulandı.`;
-      } catch {
-        if (status) status.textContent = 'GitHub API oran sınırına ulaşıldı; sayfadaki gömülü güncel veriler gösterilmeye devam ediyor.';
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  }
-
-  /* -----------------------------------------------------------------------
-     11. Non-Intrusive Cookie / Storage Notice
-     ----------------------------------------------------------------------- */
-  function initCookieBanner() {
-    const bar = $('#cookie-bar');
-    if (!bar) return;
-    if (!localStorage.getItem(STORAGE_COOKIE)) {
-      bar.hidden = false;
-    }
-    $$('[data-cookie-choice]', bar).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        localStorage.setItem(STORAGE_COOKIE, btn.dataset.cookieChoice);
-        bar.hidden = true;
-      });
-    });
-    $$('[data-open-cookie-settings]').forEach((btn) => {
-      btn.addEventListener('click', () => { bar.hidden = false; });
-    });
-  }
-
-  /* -----------------------------------------------------------------------
-     12. Hero Interactive Live Ecosystem Showcase Stage
-     ----------------------------------------------------------------------- */
-  function initHeroStage() {
-    const stage = $('[data-hero-stage]');
-    if (!stage) return;
-    const tabs = $$('[data-stage-tab]', stage);
-    const imgEl = $('[data-stage-img]', stage);
-    const urlEl = $('[data-stage-url]', stage);
-    const statusEl = $('[data-stage-status]', stage);
-    const catEl = $('[data-stage-cat]', stage);
-    const verEl = $('[data-stage-ver]', stage);
-    const titleEl = $('[data-stage-title]', stage);
-    const descEl = $('[data-stage-desc]', stage);
-    const liveBtn = $('[data-stage-live]', stage);
-    const detailBtn = $('[data-stage-detail]', stage);
-
-    const selectTab = (btn) => {
-      tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
-      if (imgEl && btn.dataset.img) {
-        imgEl.classList.add('is-swapping');
-        setTimeout(() => {
-          imgEl.src = btn.dataset.img;
-          imgEl.alt = btn.dataset.title || 'HaKING proje önizlemesi';
-          imgEl.classList.remove('is-swapping');
-        }, 90);
-      }
-      if (urlEl) urlEl.textContent = btn.dataset.url || '';
-      if (statusEl) statusEl.textContent = btn.dataset.status || '';
-      if (catEl) catEl.textContent = btn.dataset.cat || '';
-      if (verEl) verEl.textContent = btn.dataset.ver || '';
-      if (titleEl) titleEl.textContent = btn.dataset.title || '';
-      if (descEl) descEl.textContent = btn.dataset.desc || '';
-      if (liveBtn) {
-        liveBtn.href = btn.dataset.live || 'projects.html';
-        liveBtn.textContent = btn.dataset.liveLabel || 'Canlı Siteye Git ↗';
-        if (btn.dataset.ext === 'true') {
-          liveBtn.target = '_blank';
-          liveBtn.rel = 'noopener noreferrer';
-        } else {
-          liveBtn.removeAttribute('target');
-          liveBtn.removeAttribute('rel');
-        }
-      }
-      if (detailBtn) {
-        detailBtn.href = btn.dataset.detail || 'projects.html';
-        detailBtn.textContent = btn.dataset.detailLabel || 'İncele';
-      }
-    };
-
-    tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn)));
-  }
-
-  /* -----------------------------------------------------------------------
-     13. Live Valve Cent Steam Commission & Net Profit Calculator
-     ----------------------------------------------------------------------- */
   function initValveCalc() {
     const box = $('[data-valve-sim]');
     if (!box) return;
@@ -608,7 +970,6 @@
     const qtyEl = $('#vc-qty', box);
     const outEl = $('#vc-result', box);
 
-    // Exact inverse of Valve's integer-cent fee schedule (5% Steam + 10% CS2, min $0.01 each)
     const netFromBuyerCents = (buyerCents) => {
       let lo = 1;
       let hi = Math.max(1, buyerCents - 2);
@@ -661,64 +1022,6 @@
     calc();
   }
 
-  /* -----------------------------------------------------------------------
-     14. Reading Comfort Font Scale (A- / 100% / A+), Back-to-Top & Mobile Sticky Bar
-     ----------------------------------------------------------------------- */
-  function initReadingScaleAndScrollUI() {
-    const KEY = 'haking_font_scale';
-    const setScale = (val) => {
-      const clamped = Math.min(1.24, Math.max(0.88, Math.round(val * 100) / 100));
-      document.documentElement.style.setProperty('--prose-scale', String(clamped));
-      localStorage.setItem(KEY, String(clamped));
-    };
-    const getScale = () => Number(localStorage.getItem(KEY)) || 1;
-    $$('[data-font-inc]').forEach((b) => b.addEventListener('click', () => setScale(getScale() + 0.08)));
-    $$('[data-font-dec]').forEach((b) => b.addEventListener('click', () => setScale(getScale() - 0.08)));
-    $$('[data-font-reset]').forEach((b) => b.addEventListener('click', () => setScale(1)));
-
-    const btt = $('#back-to-top');
-    const mobileBar = $('#mobile-sticky-bar');
-    if (btt) {
-      btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
-    const onScroll = () => {
-      const y = window.scrollY;
-      const showMobileBar = Boolean(mobileBar) && y >= 340;
-      if (mobileBar) mobileBar.hidden = !showMobileBar;
-      const hideBttForMobileBar = showMobileBar && window.innerWidth <= 880;
-      if (btt) btt.hidden = y < 520 || hideBttForMobileBar;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    onScroll();
-
-    // Subtle scroll reveal
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const els = $$('[data-reveal]');
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add('is-revealed');
-              en.target.classList.remove('will-reveal');
-              obs.unobserve(en.target);
-            }
-          });
-        },
-        { rootMargin: '0px 0px -40px 0px', threshold: 0.05 }
-      );
-      els.forEach((el) => {
-        if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
-          el.classList.add('will-reveal');
-          obs.observe(el);
-        }
-      });
-    }
-  }
-
-  /* -----------------------------------------------------------------------
-     15. Online Tools Studio Engines (araclar.html) + Status Ping (durum.html) + Project Finder
-     ----------------------------------------------------------------------- */
   function initPromptBuilder() {
     const root = $('[data-prompt-builder]');
     if (!root) return;
@@ -796,7 +1099,6 @@
       }
       return `hsl(${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%)`;
     };
-    // Exact Björn Ottosson sRGB -> OKLab -> OKLCH conversion
     const rgbToOklch = ([r, g, b]) => {
       const lr = srgbToLin(r), lg = srgbToLin(g), lb = srgbToLin(b);
       const l_ = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
@@ -915,6 +1217,40 @@
     update();
   }
 
+  /* -----------------------------------------------------------------------
+     15. Optional Live GitHub Refresh, Status Ping & Project Finder
+     ----------------------------------------------------------------------- */
+  function initGitHubRefresh() {
+    const btn = $('#gh-live-refresh');
+    if (!btn) return;
+    const status = $('#gh-live-status');
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      if (status) status.textContent = 'GitHub API üzerinden güncel depo verileri çekiliyor…';
+      try {
+        const res = await fetch('https://api.github.com/users/HaKING06/repos?per_page=100&sort=updated');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const repos = await res.json();
+        const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
+        let updatedCount = 0;
+        $$('[data-gh-repo]').forEach((row) => {
+          const r = byName.get(row.dataset.ghRepo.toLowerCase());
+          if (!r) return;
+          updatedCount += 1;
+          const upd = $('[data-gh-updated]', row);
+          const stars = $('[data-gh-stars]', row);
+          if (upd) upd.textContent = r.updated_at.slice(0, 10);
+          if (stars) stars.textContent = String(r.stargazers_count);
+        });
+        if (status) status.textContent = `${updatedCount} açık kaynak depo GitHub API ile canlı doğrulandı.`;
+      } catch {
+        if (status) status.textContent = 'GitHub API oran sınırına ulaşıldı; sayfadaki gömülü güncel veriler gösterilmeye devam ediyor.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   function initStatusPing() {
     const btn = $('#status-ping-all');
     if (!btn) return;
@@ -971,24 +1307,29 @@
 
     const RECS = {
       ai: [
-        { name: 'HaKING AI (v1.19.2)', desc: 'Türkçe çoklu model AI asistanı, SSE akışı ve 7 görev türlü yeni Prompt Modu.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
-        { name: 'HaKING AI Prompt Modu', desc: 'Ham fikri görev kartı ve bağımsız çelişki denetimiyle agent promptuna çevirir.', live: 'https://ai.haking.tr/?mode=prompt', page: 'haking-ai-prompt-modu.html' },
-        { name: 'HaKING AI Desktop', desc: 'Python/FastAPI tabanlı yerelde çalışan BM25 + TF-IDF hibrit akıllı arama uygulaması.', live: 'https://github.com/HaKING06/haking-ai-desktop', page: 'proje-ai-desktop.html', liveLabel: 'GitHub ↗' }
+        { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'AI uygulama tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve SSE sohbet.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
+        { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt tabanlı çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' },
+        { slug: 'haking-forum', name: 'HaKING Forum AI (v0.16.1)', desc: 'Teknik sorularda resmî sürüm notlarına dayalı kaynaklı HaKING AI ilk yanıtı.', live: 'https://forum.haking.tr/', page: 'proje-haking-forum.html' }
+      ],
+      web: [
+        { slug: 'tuval-web', name: 'TUVAL Web Studio (v16.2)', desc: '74 blok, 36 şablon, AES-256-GCM şifreli paylaşım, Edge Mini QR ve Monaco Web IDE.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
+        { slug: 'vectra', name: 'VECTRA Gen-2 (v2.0)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Apple/NVIDIA tarzı otonom ulaşım lansmanı.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
+        { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: '6.000+ HEX renk, OKLCH 50–950 tema üretici, WCAG kontrast ve DTCG/CSS tokenları.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
       ],
       cs2: [
-        { name: 'SPREAD V11.1', desc: '6.000+ skin, 354+ Doppler fazı ve Monte Carlo CVaR ile çift yönlü CS2 arbitraj terminali.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
-        { name: 'CS2 Studio', desc: '670+ pro crosshair önizleyici, 3D sticker simülatörü ve bind/config stüdyosu.', live: 'https://cs2studio.haking.tr/', page: 'proje-cs2studio.html' },
-        { name: 'CSELL & TradeCalc', desc: 'Steam kuruş hassasiyetli net satış geliri ve çoklu eşya takas karşılaştırma araçları.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
+        { slug: 'spread', name: 'SPREAD (v12.0.1)', desc: 'Kanıt tabanlı yürütme fiyatlandırması, 354+ Doppler fazı ve 500 senaryo Monte Carlo CVaR.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
+        { slug: 'cs2studio', name: 'CS2 Studio (v0.6.0)', desc: 'Singapore Major 2026 Pick’Em, 11 görevli Viewer Pass, 3D Spray Arena ve 20 dilde 462 sayfa.', live: 'https://cs2studio.haking.tr/', page: 'proje-cs2studio.html' },
+        { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12 aylık kümülatif kâr grafiği, ROI, satış süresi ve 8 günlük takas kilidi günlüğü.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
       ],
-      oyun: [
-        { name: 'COSMIC v12.0', desc: 'Sıfır kurulumla tarayıcıda anında oynanan 60 özgün uzay temalı arcade oyun portalı.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' },
-        { name: 'Haking Chat v2.0.2', desc: 'Socket.IO gerçek zamanlı sohbet, sesli oda ve sunucu doğrulamalı 3D Okey/Tavla/Satranç.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
-        { name: 'UTRZONE & 3D Vault', desc: 'Türkçe oyun yamaları topluluk platformu ve 20 dilli 3D Steam Müzesi + HP Victus 16 sahnesi.', live: 'https://utrzone.haking.tr/', page: 'proje-utrzone.html' }
+      topluluk: [
+        { slug: 'haking-forum', name: 'HaKING Forum (v0.16.1)', desc: 'NodeBB topluluğu, Gündem Masası ve Steam/Deck/Game Pass Türkçe yama uyumluluk testi.', live: 'https://forum.haking.tr/', page: 'proje-haking-forum.html' },
+        { slug: 'haking-chat', name: 'Haking Chat (v2.0.2)', desc: 'Socket.IO gerçek zamanlı sohbet, WebRTC sesli oda ve sunucu doğrulamalı 3D Okey/Tavla.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
+        { slug: 'cosmic', name: 'COSMIC Universe (v12.0)', desc: 'Kurulumsuz 60 oynanabilir uzay tarayıcı oyunu ve 24 bölümlük hikâye modu.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' }
       ],
       arac: [
-        { name: 'CopyHex v2.0', desc: 'OKLCH renk tokenları, 60+ hazır palet, kontrast denetimi ve Tailwind/CSS dışa aktarımı.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' },
-        { name: 'NotMatik v3.0', desc: 'Üniversite öğrencileri için çevrimdışı PWA ağırlıklı ortalama ve hedef final hesaplayıcı.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
-        { name: 'QR Scanner & ÇevirmenX', desc: 'Chrome, Edge ve Firefox için minimum izinli cihaz içi QR okuyucu ve çeviri eklentileri.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
+        { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.6)', desc: 'Kick yayın tekrarları için 0,01x hız ayarı, basılı Boşluk 2x ve kaldığın yerden devam.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
+        { slug: 'notmatik', name: 'NotMatik (v3.0)', desc: 'Üniversite vize/final ağırlıklı ortalama, hedef final hesabı ve çevrimdışı PWA.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
+        { slug: 'qr-scanner', name: 'QR Scanner & ÇevirmenX', desc: 'Cihaz içi 2048px QR tarayıcı/üretici ve Alt+T sayfa içi 18 dilli çeviri uzantıları.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
       ]
     };
 
@@ -997,11 +1338,12 @@
       const items = RECS[key] || RECS.ai;
       out.innerHTML = items.map((it) => `
         <div class="finder-card">
-          <strong>${it.name}</strong>
-          <p>${it.desc}</p>
+          <strong>${escHtml(it.name)}</strong>
+          <p>${escHtml(it.desc)}</p>
           <div class="finder-card-foot">
-            <a class="btn btn-accent btn-sm" href="${it.live}" target="_blank" rel="noopener noreferrer">${it.liveLabel || 'Canlı Siteye Git ↗'}</a>
-            <a class="text-link" href="${it.page}" style="font-size:0.82rem;">İncele →</a>
+            <a class="btn btn-accent btn-sm" href="${escHtml(it.live)}" target="_blank" rel="noopener noreferrer">${escHtml(it.liveLabel || 'Canlı Site ↗')}</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-quickview="${escHtml(it.slug)}">Önizle</button>
+            <a class="text-link" href="${escHtml(it.page)}" style="font-size:0.8rem;margin-left:auto;">Detay →</a>
           </div>
         </div>
       `).join('');
@@ -1011,11 +1353,90 @@
     show('ai');
   }
 
+  /* -----------------------------------------------------------------------
+     16. Staggered Scroll Reveals, Reading Font Scale, Back-to-Top & Cookies
+     ----------------------------------------------------------------------- */
+  function initReadingScaleAndScrollUI() {
+    const KEY = 'haking_font_scale';
+    const setScale = (val) => {
+      const clamped = Math.min(1.24, Math.max(0.88, Math.round(val * 100) / 100));
+      document.documentElement.style.setProperty('--prose-scale', String(clamped));
+      localStorage.setItem(KEY, String(clamped));
+    };
+    const getScale = () => Number(localStorage.getItem(KEY)) || 1;
+    $$('[data-font-inc]').forEach((b) => b.addEventListener('click', () => setScale(getScale() + 0.08)));
+    $$('[data-font-dec]').forEach((b) => b.addEventListener('click', () => setScale(getScale() - 0.08)));
+    $$('[data-font-reset]').forEach((b) => b.addEventListener('click', () => setScale(1)));
+
+    const btt = $('#back-to-top');
+    const mobileBar = $('#mobile-sticky-bar');
+    if (btt) {
+      btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+    const onScroll = () => {
+      const y = window.scrollY;
+      const showMobileBar = Boolean(mobileBar) && y >= 340;
+      if (mobileBar) mobileBar.hidden = !showMobileBar;
+      const hideBttForMobileBar = showMobileBar && window.innerWidth <= 880;
+      if (btt) btt.hidden = y < 520 || hideBttForMobileBar;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+
+    // Spring staggered scroll reveal
+    if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+      const els = $$('[data-reveal]');
+      const obs = new IntersectionObserver(
+        (entries) => {
+          let batchIndex = 0;
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.style.setProperty('--reveal-delay', `${Math.min(batchIndex * 55, 240)}ms`);
+              batchIndex += 1;
+              en.target.classList.add('is-revealed');
+              en.target.classList.remove('will-reveal');
+              obs.unobserve(en.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -36px 0px', threshold: 0.04 }
+      );
+      els.forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight * 0.94) {
+          el.classList.add('will-reveal');
+          obs.observe(el);
+        }
+      });
+    }
+  }
+
+  function initCookieBanner() {
+    const bar = $('#cookie-bar');
+    if (!bar) return;
+    if (!localStorage.getItem(STORAGE_COOKIE)) {
+      bar.hidden = false;
+    }
+    $$('[data-cookie-choice]', bar).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_COOKIE, btn.dataset.cookieChoice);
+        bar.hidden = true;
+      });
+    });
+    $$('[data-open-cookie-settings]').forEach((btn) => {
+      btn.addEventListener('click', () => { bar.hidden = false; });
+    });
+  }
+
   /* Boot */
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNav();
+    initHeroCanvas();
+    initKineticPointers();
+    initAnimatedCounters();
     initSearchModal();
+    initProjectQuickView();
     initBookmarks();
     initReadingUX();
     initHeroStage();
@@ -1029,6 +1450,8 @@
     initFilterableGrid({
       cardSelector: '[data-project-card]',
       pillSelector: '[data-project-filter]',
+      levelSelector: '#project-level-filter',
+      sortSelector: '#project-sort',
       searchSelector: '#project-search',
       countSelector: '#project-count',
       emptySelector: '#project-empty',

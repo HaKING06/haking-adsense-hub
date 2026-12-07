@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../src/data/site.mjs';
-import { PROJECTS } from '../src/data/projects.mjs';
+import { PROJECTS, LIVE_SERVICES_COUNT } from '../src/data/projects.mjs';
 import { CORE_ARTICLES } from '../src/data/articles-core.mjs';
 import { NEWS_ARTICLES } from '../src/data/articles-news.mjs';
 import { GUIDES_A } from '../src/data/articles-guides-a.mjs';
@@ -40,23 +40,45 @@ function xmlEsc(s = '') {
 
 // 1. Render all HTML pages
 const pages = [
-  { file: 'index.html', urlPath: '', html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '1.0', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'araclar.html', urlPath: 'araclar.html', html: renderToolsStudioPage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'durum.html', urlPath: 'durum.html', html: renderStatusPage(), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'haking-ai-prompt-modu.html', urlPath: 'haking-ai-prompt-modu.html', html: renderPromptModePage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', image: 'assets/images/projects/prompt-mode.webp' },
-  { file: 'blog.html', urlPath: 'blog.html', html: renderBlogArchive(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'hakkimda.html', urlPath: 'hakkimda.html', html: renderAboutPage(), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'monthly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'github.html', urlPath: 'github.html', html: renderGitHubPage(), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'weekly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage(), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'monthly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage(), lastmod: SITE.buildDate, priority: '0.75', changefreq: 'monthly', image: 'assets/images/brand/og-haking.png' },
-  { file: 'yayin-ilkeleri.html', urlPath: 'yayin-ilkeleri.html', html: renderEditorialPolicy(), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'yearly', image: null },
-  { file: 'gizlilik-politikasi.html', urlPath: 'gizlilik-politikasi.html', html: renderPrivacyPolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', image: null },
-  { file: 'cerez-politikasi.html', urlPath: 'cerez-politikasi.html', html: renderCookiePolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', image: null },
-  { file: 'terms.html', urlPath: 'terms.html', html: renderTermsPage(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', image: null },
-  { file: 'site-haritasi.html', urlPath: 'site-haritasi.html', html: renderHtmlSitemap(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'weekly', image: null },
-  { file: '404.html', urlPath: '404.html', html: render404Page(), lastmod: SITE.buildDate, priority: null, changefreq: null, image: null, excludeSitemap: true },
+  {
+    file: 'index.html',
+    urlPath: '',
+    html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES),
+    lastmod: SITE.buildDate,
+    priority: '1.0',
+    changefreq: 'weekly',
+    images: [
+      { loc: SITE.author.photoJpg, title: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu', caption: SITE.author.photoAlt },
+      { loc: 'assets/images/brand/og-haking.png', title: 'HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu' },
+    ],
+  },
+  {
+    file: 'hakkimda.html',
+    urlPath: 'hakkimda.html',
+    html: renderAboutPage(),
+    lastmod: SITE.buildDate,
+    priority: '0.98',
+    changefreq: 'weekly',
+    images: [
+      { loc: SITE.author.photoJpg, title: 'Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi', caption: SITE.author.photoAlt },
+      { loc: SITE.author.photoOg, title: 'Halit Güneş Profil Kartı — haking.tr' },
+    ],
+  },
+  { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: 'assets/images/brand/og-haking.png', title: `Halit Güneş — ${PROJECTS.length} Açık Kaynak Proje` }] },
+  { file: 'araclar.html', urlPath: 'araclar.html', html: renderToolsStudioPage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: 'assets/images/brand/og-haking.png', title: 'HaKING Online Mühendislik Araçları Stüdyosu' }] },
+  { file: 'durum.html', urlPath: 'durum.html', html: renderStatusPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: 'assets/images/brand/og-haking.png', title: 'HaKING Canlı Ekosistem Durumu' }] },
+  { file: 'haking-ai-prompt-modu.html', urlPath: 'haking-ai-prompt-modu.html', html: renderPromptModePage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/prompt-mode.webp', title: 'HaKING AI Prompt Modu v1.23.2' }] },
+  { file: 'blog.html', urlPath: 'blog.html', html: renderBlogArchive(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/brand/og-haking.png', title: 'HaKING Mühendislik Yazıları' }] },
+  { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/tuval-web.webp', title: 'HaKING Teknoloji Haberleri ve Sürüm Günlüğü' }] },
+  { file: 'github.html', urlPath: 'github.html', html: renderGitHubPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş (HaKING06) GitHub Açık Kaynak Profili' }] },
+  { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage(), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'monthly', images: [{ loc: SITE.author.photoOg, title: 'Halit Güneş ile Proje Yaptır — Bionluk & Özel Yazılım' }] },
+  { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage(), lastmod: SITE.buildDate, priority: '0.80', changefreq: 'monthly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş İletişim — LinkedIn, Bionluk, E-posta' }] },
+  { file: 'yayin-ilkeleri.html', urlPath: 'yayin-ilkeleri.html', html: renderEditorialPolicy(), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'yearly', images: [] },
+  { file: 'gizlilik-politikasi.html', urlPath: 'gizlilik-politikasi.html', html: renderPrivacyPolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
+  { file: 'cerez-politikasi.html', urlPath: 'cerez-politikasi.html', html: renderCookiePolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
+  { file: 'terms.html', urlPath: 'terms.html', html: renderTermsPage(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
+  { file: 'site-haritasi.html', urlPath: 'site-haritasi.html', html: renderHtmlSitemap(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'weekly', images: [] },
+  { file: '404.html', urlPath: '404.html', html: render404Page(), lastmod: SITE.buildDate, priority: null, changefreq: null, images: [], excludeSitemap: true },
 ];
 
 for (const p of PROJECTS) {
@@ -65,9 +87,9 @@ for (const p of PROJECTS) {
     urlPath: p.page,
     html: renderProjectDetail(p, ALL_ARTICLES),
     lastmod: p.updated,
-    priority: '0.85',
-    changefreq: 'monthly',
-    image: p.image,
+    priority: p.featured ? '0.92' : '0.86',
+    changefreq: 'weekly',
+    images: [{ loc: p.image, title: `${p.name} (${p.version}) — Halit Güneş`, caption: p.imageAlt }],
   });
 }
 
@@ -79,7 +101,7 @@ for (const a of ALL_ARTICLES) {
     lastmod: a.date,
     priority: a.featured ? '0.90' : '0.80',
     changefreq: 'monthly',
-    image: a.image,
+    images: a.image ? [{ loc: a.image, title: a.title }] : [],
   });
 }
 
@@ -87,14 +109,18 @@ for (const pg of pages) {
   writeOut(pg.file, pg.html);
 }
 
-// 2. Generate sitemap.xml (with image tags for Google, Bing, Yandex image indexing)
+// 2. Generate rich sitemap.xml (with Google/Bing/Yandex Image Sitemap title & caption tags)
 const sitemapEntries = pages
   .filter((p) => !p.excludeSitemap)
   .map((p) => {
     const loc = p.urlPath ? `${SITE.domain}/${p.urlPath}` : `${SITE.domain}/`;
-    const imgBlock = p.image
-      ? `\n    <image:image><image:loc>${xmlEsc(`${SITE.domain}/${p.image}`)}</image:loc></image:image>`
-      : '';
+    const imgBlock = (p.images || [])
+      .map((img) => {
+        const titleTag = img.title ? `<image:title>${xmlEsc(img.title)}</image:title>` : '';
+        const capTag = img.caption ? `<image:caption>${xmlEsc(img.caption)}</image:caption>` : '';
+        return `\n    <image:image><image:loc>${xmlEsc(`${SITE.domain}/${img.loc}`)}</image:loc>${titleTag}${capTag}</image:image>`;
+      })
+      .join('');
     return `  <url>
     <loc>${xmlEsc(loc)}</loc>
     <lastmod>${p.lastmod}</lastmod>
@@ -117,10 +143,10 @@ ${sitemapEntries}
 // 3. Generate rss.xml (RSS 2.0 + Atom self link)
 const rssItems = [
   {
-    title: 'HaKING AI Prompt Modu (v1.19.2): Fikrinden Denetlenmiş AI Agent Promptuna',
+    title: 'HaKING AI v1.23.2 & Prompt Modu: AI Uygulamalarını Tanıyan Görev Kartı ve Resmî Kaynaklı Çılgın Mod',
     link: `${SITE.domain}/haking-ai-prompt-modu.html`,
-    desc: 'Görev kartı (prompt_state), ücretsiz keşif soruları, 7 görev türü ve canlı öncesi/sonrası prompt karşılaştırıcısı.',
-    date: 'Fri, 27 Nov 2026 10:00:00 +0300',
+    desc: 'Görev kartı (prompt_state), ücretsiz keşif soruları, 7+ görev türü, resmî doküman taraması ve canlı öncesi/sonrası prompt karşılaştırıcısı.',
+    date: 'Mon, 07 Dec 2026 10:00:00 +0300',
     category: 'Yapay Zekâ',
   },
   ...ALL_ARTICLES.map((a) => ({
@@ -162,19 +188,20 @@ ${rssItems
 
 // 4. Generate search-index.json (powers instant Ctrl+K command palette)
 const searchIndex = [
+  { title: 'Halit Güneş Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş', desc: 'İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Şehit Büyükelçi İsmail Erez MTAL mezunu, LinkedIn, Bionluk ve 19 açık kaynak proje.', url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit güneş', 'halit gunes', 'kimdir', 'hakkımda', 'linkedin', 'bionluk', 'halitguns06', 'haking06', 'özgeçmiş', 'eğitim'] },
+  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github'] },
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
-  { title: 'Canlı Ekosistem Durumu & Mimari Harita (15 Servis)', desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
-  { title: 'HaKING AI Prompt Modu (v1.19.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, 7 görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai'] },
-  { title: 'Proje Yaptır & Brief Oluşturucu', desc: 'Web uygulaması, AI arayüzü, tarayıcı eklentisi ve teknik SEO için interaktif teklif hazırlayıcı.', url: 'proje-yaptir.html', type: 'Stüdyo', tags: ['proje yaptır', 'teklif', 'iş birliği', 'freelance'] },
-  { title: 'Hakkımda — Halit Güneş (Ben Kimim?)', desc: 'İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, yetkinlik haritası ve üretim kronolojisi.', url: 'hakkimda.html', type: 'Profil', tags: ['halit güneş', 'hakkımda', 'yazar', 'kimim'] },
-  { title: 'GitHub Sayfam (github.com/HaKING06)', desc: '15 büyük public açık kaynak GitHub deposu, sürümleri ve canlı doğrulama.', url: 'github.html', type: 'Açık Kaynak', tags: ['github', 'açık kaynak', 'mit', 'repolar'] },
-  { title: 'İletişim — merhaba@haking.tr', desc: 'Doğrudan e-posta, sosyal bağlantılar ve hızlı mesaj taslağı hazırlayıcı.', url: 'iletisim.html', type: 'İletişim', tags: ['iletişim', 'eposta', 'destek'] },
+  { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
+  { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai', 'çılgın mod'] },
+  { title: 'Proje Yaptır, Bionluk & Brief Oluşturucu', desc: 'Halit Güneş ile özel web uygulaması, AI arayüzü, 3D vitrin, eklenti ve SEO iş birliği (bionluk.com/halitguns06).', url: 'proje-yaptir.html', type: 'Freelance', tags: ['proje yaptır', 'teklif', 'iş birliği', 'freelance', 'bionluk', 'halitguns06'] },
+  { title: `GitHub Sayfam (github.com/HaKING06 · ${PROJECTS.length} Ürün)`, desc: `${PROJECTS.length} büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.`, url: 'github.html', type: 'Açık Kaynak', tags: ['github', 'açık kaynak', 'mit', 'repolar', 'haking06'] },
+  { title: 'İletişim — LinkedIn, Bionluk & merhaba@haking.tr', desc: 'Halit Güneş resmi iletişim kanalları: e-posta, LinkedIn, Bionluk, GitHub ve hızlı mesaj taslağı.', url: 'iletisim.html', type: 'İletişim', tags: ['iletişim', 'eposta', 'linkedin', 'bionluk', 'destek'] },
   ...PROJECTS.map((p) => ({
     title: `${p.name} (${p.version})`,
     desc: p.tagline,
     url: p.page,
     type: 'Proje',
-    tags: [p.category, p.language, ...p.stack],
+    tags: [p.category, p.language, p.level, ...p.stack, p.repoName],
   })),
   ...ALL_ARTICLES.map((a) => ({
     title: a.title,
@@ -186,14 +213,62 @@ const searchIndex = [
 ];
 writeOut('search-index.json', JSON.stringify(searchIndex, null, 2));
 
-// 5. Generate robots.txt (Multi-Engine + AI Search friendly)
+// 5. Generate lightweight project quick-inspect JSON payload (for instant JS QuickView Drawer!)
+const quickViewPayload = PROJECTS.map((p) => ({
+  slug: p.slug,
+  page: p.page,
+  name: p.name,
+  version: p.version,
+  updated: p.updated,
+  status: p.status,
+  category: p.category,
+  level: p.level,
+  levelCode: p.levelCode,
+  language: p.language,
+  license: p.license,
+  image: p.image,
+  imageAlt: p.imageAlt,
+  liveUrl: p.liveUrl,
+  secondaryLiveUrl: p.secondaryLiveUrl || '',
+  secondaryLiveLabel: p.secondaryLiveLabel || '',
+  repoUrl: p.repoUrl,
+  backendRepoUrl: p.backendRepoUrl || '',
+  downloadLabel: p.downloadLabel || '',
+  tagline: p.tagline,
+  useCase: p.useCase,
+  audience: p.audience,
+  metrics: p.metrics || [],
+  stack: p.stack || [],
+  whatsNew: p.whatsNew || [],
+}));
+writeOut('projects-quickview.json', JSON.stringify(quickViewPayload));
+
+// 6. Generate robots.txt (All major search engines + Image bots + AI Search bots)
 writeOut(
   'robots.txt',
-  `# HaKING (haking.tr) — Multi-Search Engine & AI Crawler Policy
+  `# HaKING (haking.tr) — Halit Güneş | Multi-Search Engine, Image & AI Crawler Policy
 User-agent: *
 Allow: /
 Disallow: /src/
 Disallow: /scripts/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
 
 User-agent: Mediapartners-Google
 Allow: /
@@ -213,34 +288,43 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: ${SITE.domain}/sitemap.xml
+Host: haking.tr
 `
 );
 
-// 6. Generate llms.txt & llms-full.txt (GEO / AI Search discoverability)
-const llmsTxt = `# HaKING (haking.tr)
+// 7. Generate llms.txt & llms-full.txt (GEO / AI Search discoverability for "Halit Güneş")
+const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 
-> Halit Güneş (HaKING06) tarafından yürütülen bağımsız Türkçe yazılım stüdyosu, açık kaynak ürün ekosistemi ve mühendislik yayını.
+> Halit Güneş (HaKING06 / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve mühendislik yayını.
 
-- Yazar: ${SITE.author.name} (${SITE.author.handle})
+## Halit Güneş Kimdir?
+- Ad Soyad: ${SITE.author.name} (${SITE.author.altHandles.join(', ')})
+- Ünvan: ${SITE.author.role}
 - Konum: ${SITE.author.city}
-- Eğitim: ${SITE.author.education}
-- İletişim: ${SITE.author.email}
+- Üniversite (Devam Ediyor): ${SITE.author.education}
+- Lise (Mezun): ${SITE.author.highSchool}
+- Portre Görseli: ${SITE.domain}/${SITE.author.photoJpg}
+- E-posta: ${SITE.author.email}
+- LinkedIn: ${SITE.author.linkedin} (${SITE.author.linkedinDisplay})
+- Bionluk (Freelance / İş Alımı): ${SITE.author.bionluk} (${SITE.author.bionlukDisplay})
 - GitHub: ${SITE.author.github}
+- YouTube: ${SITE.author.youtube}
 
 ## Öne Çıkan Sayfalar
-- [Ana Sayfa](${SITE.domain}/): Stüdyo özeti, seçili ürünler ve mühendislik yazıları.
+- [Ana Sayfa — Halit Güneş & HaKING](${SITE.domain}/): Stüdyo özeti, canlı etkileşimli ürün vitrini ve mühendislik yazıları.
+- [Halit Güneş Kimdir? (Hakkımda & Özgeçmiş)](${SITE.domain}/hakkimda.html): Tam biyografi, eğitim geçmişi, teknik yetkinlik matrisi, LinkedIn/Bionluk bağlantıları ve kronoloji.
+- [Açık Kaynak Projeler (${PROJECTS.length} Ürün)](${SITE.domain}/projects.html): Tüm aktif projelerin son sürümleri, kullanım alanları, seviyeleri ve canlı adresleri.
 - [Online Mühendislik Araçları (5 Araç)](${SITE.domain}/araclar.html): Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Önizleyici.
-- [Canlı Ekosistem Durumu](${SITE.domain}/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
-- [HaKING AI Prompt Modu (v1.19.2)](${SITE.domain}/haking-ai-prompt-modu.html): Codex ve AI agentları için görev kartlı Türkçe prompt atölyesi.
-- [Açık Kaynak Projeler (15 Ürün)](${SITE.domain}/projects.html): Tüm büyük public GitHub projeleri ve canlı adresleri.
-- [Mühendislik Yazıları](${SITE.domain}/blog.html): Vaka analizleri ve teknik rehberler.
-- [Hakkımda — Halit Güneş](${SITE.domain}/hakkimda.html): Yazar biyografisi, yetkinlik haritası ve kronoloji.
-- [GitHub Sayfam](${SITE.domain}/github.html): 15 public deponun özet tablosu ve katkı ilkeleri.
-- [Proje Yaptır](${SITE.domain}/proje-yaptir.html): Özel yazılım, AI ve tarayıcı eklentisi geliştirme brief aracı.
+- [Canlı Ekosistem Durumu (${LIVE_SERVICES_COUNT + 1} Servis)](${SITE.domain}/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
+- [HaKING AI Prompt Modu (v1.23.2)](${SITE.domain}/haking-ai-prompt-modu.html): Codex ve AI agentları için görev kartlı Türkçe prompt atölyesi.
+- [Proje Yaptır & Bionluk Freelance](${SITE.domain}/proje-yaptir.html): Özel web, AI, 3D WebGL ve tarayıcı eklentisi geliştirme brief aracı.
 
-## 15 Büyük Public GitHub Projesi
-${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}): ${p.tagline}${p.liveUrl ? ` | Canlı: ${p.liveUrl}` : ''} | Repo: ${p.repoUrl}`).join('\n')}
+## ${PROJECTS.length} Aktif Açık Kaynak Ürün (${LIVE_SERVICES_COUNT} Canlı *.haking.tr Alt Alan Adı)
+${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}) [${p.level}]: ${p.tagline} | Kullanım: ${p.useCase}${p.liveUrl ? ` | Canlı: ${p.liveUrl}` : ''} | Repo: ${p.repoUrl}`).join('\n')}
 
 ## Mühendislik Yazıları ve Teknik Rehberler
 ${ALL_ARTICLES.map((a) => `- [${a.title}](${SITE.domain}/${a.file}): ${a.shortDesc}`).join('\n')}
@@ -248,11 +332,15 @@ ${ALL_ARTICLES.map((a) => `- [${a.title}](${SITE.domain}/${a.file}): ${a.shortDe
 writeOut('llms.txt', llmsTxt);
 
 const llmsFull = `${llmsTxt}\n\n---\n## Ayrıntılı Proje Teknik Özetleri\n\n${PROJECTS.map(
-  (p) => `### ${p.name} (${p.version})
-- Kategori: ${p.category} | Dil: ${p.language} | Lisans: ${p.license}
+  (p) => `### ${p.name} (${p.version}) — Güncelleme: ${p.updated}
+- Kategori: ${p.category} | Seviye: ${p.level} | Dil: ${p.language} | Lisans: ${p.license}
 - Canlı URL: ${p.liveUrl || 'Masaüstü uygulama (GitHub)'}
-- GitHub: ${p.repoUrl}
+- GitHub: ${p.repoUrl}${p.backendRepoUrl ? ` · Backend: ${p.backendRepoUrl}` : ''}
+- Hangi İşler İçin Kullanılır: ${p.useCase}
+- Kimler İçin: ${p.audience}
 - Özet: ${p.summary}
+- Son Sürüm Yenilikleri:
+${(p.whatsNew || []).map((w) => `  - ${w}`).join('\n')}
 - Öne Çıkanlar:
 ${p.highlights.map((h) => `  - ${h}`).join('\n')}
 - Bilinen Sınırlar: ${p.limitations}
@@ -260,22 +348,34 @@ ${p.highlights.map((h) => `  - ${h}`).join('\n')}
 ).join('\n')}`;
 writeOut('llms-full.txt', llmsFull);
 
-// 7. Generate manifest.webmanifest, opensearch.xml, _headers, and verify ads.txt
+// 8. Generate manifest.webmanifest, browserconfig.xml, humans.txt, opensearch.xml, _headers, ads.txt
 writeOut(
   'manifest.webmanifest',
   JSON.stringify(
     {
-      name: 'HaKING — Halit Güneş | Yazılım Stüdyosu & Yayın',
+      name: 'Halit Güneş — HaKING Yazılım Stüdyosu & Yayın',
       short_name: 'HaKING',
       description: SITE.tagline,
       lang: 'tr-TR',
+      dir: 'ltr',
+      id: '/',
       start_url: '/',
+      scope: '/',
       display: 'standalone',
-      background_color: '#f6f3ec',
+      orientation: 'any',
+      background_color: '#121415',
       theme_color: '#b83b1a',
+      categories: ['developer', 'education', 'productivity', 'utilities'],
       icons: [
-        { src: 'assets/images/brand/logo-192.png', sizes: '192x192', type: 'image/png' },
-        { src: 'assets/images/brand/logo-512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'assets/images/brand/logo-64.png', sizes: '64x64', type: 'image/png' },
+        { src: 'assets/images/brand/logo-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+        { src: 'assets/images/brand/logo-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      ],
+      shortcuts: [
+        { name: 'Halit Güneş Kimdir?', short_name: 'Hakkımda', url: '/hakkimda.html' },
+        { name: `Projeler (${PROJECTS.length})`, short_name: 'Projeler', url: '/projects.html' },
+        { name: 'Online Araçlar', short_name: 'Araçlar', url: '/araclar.html' },
+        { name: 'Canlı Durum', short_name: 'Durum', url: '/durum.html' },
       ],
     },
     null,
@@ -284,11 +384,47 @@ writeOut(
 );
 
 writeOut(
+  'browserconfig.xml',
+  `<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square150x150logo src="assets/images/brand/logo-192.png"/>
+      <square310x310logo src="assets/images/brand/logo-512.png"/>
+      <TileColor>#121415</TileColor>
+    </tile>
+  </msapplication>
+</browserconfig>
+`
+);
+
+writeOut(
+  'humans.txt',
+  `/* TEAM */
+Founder & Lead Developer: Halit Güneş (HaKING06 / halitguns06)
+Site: https://haking.tr
+About: https://haking.tr/hakkimda.html
+GitHub: https://github.com/HaKING06
+LinkedIn: https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
+Bionluk: https://bionluk.com/halitguns06
+Contact: merhaba@haking.tr
+Location: Istanbul, Turkey
+Education: Istanbul Kultur University — Computer Programming
+
+/* SITE */
+Last update: ${SITE.buildDate}
+Language: Turkish (tr-TR)
+Standards: HTML5, CSS3, ES2024, Schema.org JSON-LD, WCAG 2.1 AA, OpenGraph, PWA
+Architecture: Zero-Dependency Modular Node.js Static Site Generator (${pages.length} HTML pages)
+`
+);
+
+writeOut(
   'opensearch.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>HaKING</ShortName>
-  <Description>haking.tr açık kaynak projeler ve mühendislik yazıları araması</Description>
+  <Description>Halit Güneş (haking.tr) açık kaynak projeler ve mühendislik yazıları araması</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Image width="64" height="64" type="image/png">${SITE.domain}/assets/images/brand/logo-64.png</Image>
   <Url type="text/html" method="get" template="${SITE.domain}/haberler.html?q={searchTerms}"/>
@@ -300,6 +436,7 @@ writeOut(
   '_headers',
   `/*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
@@ -308,9 +445,20 @@ writeOut(
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
 `
 );
 
 writeOut('ads.txt', `${SITE.adsTxtLine}\n`);
 
-console.log(`BUILD COMPLETE: ${pages.length} HTML pages + sitemap.xml + rss.xml + llms.txt + llms-full.txt + search-index.json + robots.txt + manifest + opensearch + _headers + ads.txt`);
+console.log(`BUILD COMPLETE: ${pages.length} HTML pages + sitemap.xml + rss.xml + llms.txt + llms-full.txt + search-index.json + projects-quickview.json + robots.txt + manifest + browserconfig.xml + humans.txt + opensearch + _headers + ads.txt`);

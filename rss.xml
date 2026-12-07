@@ -1,19 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>HaKING — Halit Güneş | Bağımsız Yazılım Stüdyosu &amp; Teknoloji Yayını</title>
+    <title>Halit Güneş — HaKING | Yazılım Geliştirici, Açık Kaynak Projeler &amp; Teknoloji Yayını</title>
     <link>https://haking.tr/</link>
-    <description>Açık kaynak web ürünleri, yazılım mühendisliği vaka analizleri ve teknoloji haberleri.</description>
+    <description>Halit Güneş (HaKING06) bağımsız yazılım stüdyosu: 19 açık kaynak proje, 18 canlı *.haking.tr web servisi, yapay zekâ, 3D WebGL, CS2 ekonomi araçları ve Türkçe mühendislik yayını.</description>
     <language>tr-tr</language>
-    <lastBuildDate>Fri, 27 Nov 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 11:00:00 GMT</lastBuildDate>
     <atom:link href="https://haking.tr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>HaKING AI Prompt Modu (v1.19.2): Fikrinden Denetlenmiş AI Agent Promptuna</title>
+      <title>HaKING AI v1.23.2 &amp; Prompt Modu: AI Uygulamalarını Tanıyan Görev Kartı ve Resmî Kaynaklı Çılgın Mod</title>
       <link>https://haking.tr/haking-ai-prompt-modu.html</link>
       <guid isPermaLink="true">https://haking.tr/haking-ai-prompt-modu.html</guid>
-      <pubDate>Fri, 27 Nov 2026 10:00:00 +0300</pubDate>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0300</pubDate>
       <category>Yapay Zekâ</category>
-      <description>Görev kartı (prompt_state), ücretsiz keşif soruları, 7 görev türü ve canlı öncesi/sonrası prompt karşılaştırıcısı.</description>
+      <description>Görev kartı (prompt_state), ücretsiz keşif soruları, 7+ görev türü, resmî doküman taraması ve canlı öncesi/sonrası prompt karşılaştırıcısı.</description>
+    </item>
+    <item>
+      <title>Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2</title>
+      <link>https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</link>
+      <guid isPermaLink="true">https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Tasarım &amp; Web</category>
+      <description>Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den NodeBB tabanlı HaKING Forum’a, Singapore Major Pick’Em motorundan VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.</description>
     </item>
     <item>
       <title>Yapay Zekâ Agentlarıyla Kodlama 2026: Neden İyi Görev Şartnamesi ve Kabul Testi Model Seçiminden Daha Önemlidir?</title>
