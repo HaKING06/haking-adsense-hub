@@ -11,8 +11,8 @@ export const SITE = {
   adsTxtLine: 'google.com, pub-2827419116684137, DIRECT, f08c47fec0942fa0',
   buildDate: '2026-12-07',
   buildDateDisplay: '7 Aralık 2026',
-  assetVersion: '20261207-6',
-  studioVersion: 'v6.0',
+  assetVersion: '20261207-7',
+  studioVersion: 'v7.0',
   author: {
     name: 'Halit Güneş',
     givenName: 'Halit',

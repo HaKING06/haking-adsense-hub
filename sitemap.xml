@@ -7,7 +7,9 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/atelier-architecture.webp</image:loc><image:title>HaKING (haking.tr) — Yerel Öncelikli ve Edge Yazılım Mimarisi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/ai-routing-prism.webp</image:loc><image:title>HaKING AI Prompt Modu ve Yapılandırılmış Yapay Zekâ Akışı</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/spatial-geodesic.webp</image:loc><image:title>HaKING 3D WebGL ve Uzamsal Mühendislik Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/hakkimda.html</loc>

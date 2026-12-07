@@ -472,15 +472,18 @@ export function renderHirePage() {
     </header>
 
     <section class="section-tight wrap">
-      <div class="bionluk-banner" data-spotlight data-reveal>
-        <div>
-          <span class="tag tag-forest">GÜVENLİ FREELANCE PLATFORMU</span>
-          <h2 style="margin:10px 0 8px;">Bionluk Üzerinden Hızlı ve Güvenli İş Alımı</h2>
-          <p style="margin:0;max-width:62ch;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya ilanlarımı inceleyebilirsiniz.</p>
+      <div class="studio-art-banner" data-spotlight data-reveal>
+        <div class="studio-banner-media">
+          <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="HaKING özel yazılım, 3D WebGL ve modern web geliştirme stüdyosu" width="1200" height="675" loading="lazy" data-parallax>
         </div>
-        <div class="actions">
-          <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">bionluk.com/halitguns06 ↗</a>
-          <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Canlı Referans →</a>
+        <div class="studio-banner-copy">
+          <span class="tag tag-forest">GÜVENLİ FREELANCE &amp; ÖZEL YAZILIM</span>
+          <h2 style="margin:10px 0 8px;">Bionluk Üzerinden Hızlı ve Güvenli İş Alımı</h2>
+          <p style="margin:0 0 16px;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya 19 canlı referansımı inceleyebilirsiniz.</p>
+          <div class="actions">
+            <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">bionluk.com/halitguns06 ↗</a>
+            <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Canlı Referans →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -595,7 +598,7 @@ export function renderHirePage() {
           <p id="brief-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
 
-        <div class="panel" style="position:sticky;top:calc(var(--header-h) + 24px);">
+        <div class="panel sticky-desktop-panel">
           <div class="eyebrow">CANLI BRIEF ÖNİZLEMESİ</div>
           <p style="font-size:0.88rem;margin-bottom:14px;">Bu statik sitede form bilgileri hiçbir üçüncü taraf sunucuya kaydedilmez; doğrudan sizin e-posta taslağınıza aktarılır veya Bionluk mesajına yapıştırmak için kopyalanır.</p>
           <div class="code-block" style="margin:0 0 16px;">

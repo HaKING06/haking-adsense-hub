@@ -1,4 +1,4 @@
-/* HaKING (haking.tr) — v6.0 Kinetic Interactive Studio & Mobile-Native Engine (Zero external runtime deps) */
+/* HaKING (haking.tr) — v7.0 GSAP + Lenis + Three.js Kinetic Studio & Mobile-Native Engine */
 (() => {
   'use strict';
 
@@ -11,6 +11,52 @@
   const trLower = (s) => String(s || '').toLocaleLowerCase('tr-TR').trim();
   const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  let lenisInstance = null;
+  let openQuickViewSlugFn = null;
+
+  function isAnyModalOpen() {
+    return Boolean(
+      ($('#search-modal') && !$('#search-modal').hidden) ||
+      ($('#bookmarks-modal') && !$('#bookmarks-modal').hidden) ||
+      ($('#project-quickview-modal') && !$('#project-quickview-modal').hidden)
+    );
+  }
+
+  function closeMobileDrawerIfOpen() {
+    const menu = $('#nav-links');
+    const toggle = $('.nav-toggle');
+    if (menu && menu.classList.contains('is-open')) {
+      menu.classList.remove('is-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function syncBodyScrollLock() {
+    const drawerOpen = Boolean($('#nav-links')?.classList.contains('is-open'));
+    const modalOpen = isAnyModalOpen();
+    const locked = drawerOpen || modalOpen;
+    document.body.style.overflow = locked ? 'hidden' : '';
+    if (lenisInstance) {
+      if (locked) lenisInstance.stop();
+      else lenisInstance.start();
+    }
+    const mobileBar = $('#mobile-sticky-bar');
+    if (mobileBar && locked) mobileBar.hidden = true;
+  }
+
+  function smoothScrollToTarget(elOrY) {
+    if (lenisInstance) {
+      lenisInstance.scrollTo(elOrY, { offset: typeof elOrY === 'number' ? 0 : -88, duration: 0.95 });
+      return;
+    }
+    if (typeof elOrY === 'number') {
+      window.scrollTo({ top: elOrY, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } else if (elOrY) {
+      const top = Math.max(0, elOrY.getBoundingClientRect().top + window.scrollY - 88);
+      window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+  }
 
   function escHtml(str = '') {
     return String(str)
@@ -81,7 +127,7 @@
     const setOpen = (open) => {
       menu.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
+      syncBodyScrollLock();
     };
     toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
     $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
@@ -374,10 +420,14 @@
     const progressEl = $('[data-stage-progress]', stage);
     const playBtn = $('[data-stage-autoplay]', stage);
 
+    const switcherEl = $('.stage-switcher', stage);
     let currentIdx = 0;
     let activeMode = 'preview';
     let paused = prefersReducedMotion();
     let hovering = false;
+    let stageInView = true;
+    let swapToken = 0;
+    let tickRaf = 0;
     const CYCLE_MS = 6500;
     let elapsed = 0;
     let lastTick = performance.now();
@@ -394,28 +444,47 @@
       if (cliPanel) cliPanel.hidden = activeMode !== 'cli';
       if (activeMode === 'cli') {
         stage.style.transform = '';
-        setTimeout(() => $('#haking-cli-input')?.focus(), 40);
+        setTimeout(() => $('#haking-cli-input')?.focus({ preventScroll: true }), 40);
       } else {
         lastTick = performance.now();
+        ensureTicking();
       }
     };
     switchHeroStageMode = setMode;
     modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.stageMode)));
 
-    const selectTab = (btn, resetTimer = true) => {
+    // Keep horizontal pill strip centered ONLY inside .stage-switcher — NEVER scroll window!
+    const scrollTabInsideSwitcher = (btn) => {
+      if (!switcherEl || !btn || !stageInView) return;
+      if (switcherEl.scrollWidth <= switcherEl.clientWidth + 4) return;
+      const targetLeft = Math.max(
+        0,
+        Math.min(
+          switcherEl.scrollWidth - switcherEl.clientWidth,
+          btn.offsetLeft - (switcherEl.clientWidth - btn.offsetWidth) / 2
+        )
+      );
+      switcherEl.scrollTo({ left: targetLeft, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    };
+
+    const selectTab = (btn, resetTimer = true, fromUser = false) => {
       if (!btn) return;
       const idx = tabs.indexOf(btn);
       if (idx >= 0) currentIdx = idx;
       if (resetTimer) elapsed = 0;
       tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
-      btn.scrollIntoView?.({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      if (fromUser || stageInView) scrollTabInsideSwitcher(btn);
       if (imgEl && btn.dataset.img) {
+        const token = ++swapToken;
+        const nextSrc = btn.dataset.img;
+        const nextAlt = btn.dataset.title || 'HaKING proje önizlemesi';
         imgEl.classList.add('is-swapping');
         setTimeout(() => {
-          imgEl.src = btn.dataset.img;
-          imgEl.alt = btn.dataset.title || 'HaKING proje önizlemesi';
+          if (token !== swapToken) return;
+          imgEl.src = nextSrc;
+          imgEl.alt = nextAlt;
           imgEl.classList.remove('is-swapping');
-        }, 115);
+        }, 110);
       }
       if (urlEl) urlEl.textContent = btn.dataset.url || '';
       if (statusEl) statusEl.textContent = btn.dataset.status || '';
@@ -440,7 +509,7 @@
       }
     };
 
-    tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn, true)));
+    tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn, true, true)));
 
     // Real Mobile Touch Swipe Support on Hero Stage Viewport!
     if (swipeZone && tabs.length > 1) {
@@ -455,7 +524,7 @@
         const dy = e.changedTouches[0].clientY - sy;
         if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           const next = dx < 0 ? (currentIdx + 1) % tabs.length : (currentIdx - 1 + tabs.length) % tabs.length;
-          selectTab(tabs[next], true);
+          selectTab(tabs[next], true, true);
         }
       }, { passive: true });
     }
@@ -474,27 +543,51 @@
         paused = !paused;
         lastTick = performance.now();
         syncPlayBtn();
+        ensureTicking();
       });
       syncPlayBtn();
     }
 
     const tick = (now) => {
+      if (!stageInView || document.hidden) {
+        tickRaf = 0;
+        return;
+      }
       const dt = Math.min(80, now - lastTick);
       lastTick = now;
-      if (activeMode === 'preview' && !paused && !hovering && !document.hidden) {
+      if (activeMode === 'preview' && !paused && !hovering && !isAnyModalOpen()) {
         elapsed += dt;
         if (elapsed >= CYCLE_MS) {
           elapsed = 0;
           const next = (currentIdx + 1) % tabs.length;
-          selectTab(tabs[next], true);
+          selectTab(tabs[next], true, false);
         }
       }
       if (progressEl) {
         progressEl.style.transform = `scaleX(${activeMode === 'cli' ? 1 : Math.min(1, elapsed / CYCLE_MS).toFixed(4)})`;
       }
-      requestAnimationFrame(tick);
+      tickRaf = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+
+    function ensureTicking() {
+      if (!tickRaf && stageInView && !document.hidden) {
+        lastTick = performance.now();
+        tickRaf = requestAnimationFrame(tick);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          stageInView = Boolean(entries[0]?.isIntersecting);
+          if (stageInView) ensureTicking();
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(stage);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) ensureTicking(); });
+    ensureTicking();
   }
 
   /* -----------------------------------------------------------------------
@@ -617,7 +710,7 @@
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v6.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('HaKING Interactive Console v7.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
     appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "ping", "hire" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
@@ -679,7 +772,7 @@
 
     const close = () => {
       modal.hidden = true;
-      document.body.style.overflow = '';
+      syncBodyScrollLock();
     };
 
     const renderResults = (items) => {
@@ -703,7 +796,7 @@
             else if (it.action === 'cli') {
               if (switchHeroStageMode) {
                 switchHeroStageMode('cli');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                smoothScrollToTarget(0);
               } else {
                 window.location.href = 'index.html';
               }
@@ -754,6 +847,7 @@
             else if (titleL.includes(t)) score += 3;
             else score += 1;
           }
+          if (item.type === 'HaKING' || item.type === 'Halit Güneş') score += 3;
           return { item, score };
         })
         .filter(Boolean)
@@ -763,10 +857,11 @@
     };
 
     const open = () => {
+      closeMobileDrawerIfOpen();
       modal.hidden = false;
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
       runQuery();
-      setTimeout(() => input.focus(), 20);
+      setTimeout(() => input.focus({ preventScroll: true }), 20);
     };
 
     scopeBtns.forEach((b) => {
@@ -797,18 +892,25 @@
         return;
       } else return;
       items.forEach((el, i) => el.classList.toggle('is-selected', i === activeIdx));
-      items[activeIdx]?.scrollIntoView({ block: 'nearest' });
+      const selEl = items[activeIdx];
+      if (selEl && list) {
+        const elTop = selEl.offsetTop;
+        const elBottom = elTop + selEl.offsetHeight;
+        if (elTop < list.scrollTop) list.scrollTop = elTop - 8;
+        else if (elBottom > list.scrollTop + list.clientHeight) list.scrollTop = elBottom - list.clientHeight + 8;
+      }
     });
 
     document.addEventListener('keydown', (e) => {
-      const inField = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
+      const ae = document.activeElement;
+      const inField = /INPUT|TEXTAREA|SELECT/.test(ae?.tagName || '') || Boolean(ae?.isContentEditable);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         modal.hidden ? open() : close();
-      } else if (e.key === '/' && !inField && modal.hidden) {
+      } else if (e.key === '/' && !inField && !isAnyModalOpen()) {
         e.preventDefault();
         open();
-      } else if (e.key.toLowerCase() === 't' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && modal.hidden) {
+      } else if (e.key.toLowerCase() === 't' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
         toggleTheme(true);
       } else if (e.key === 'Escape' && !modal.hidden) {
         close();
@@ -843,14 +945,15 @@
 
     const close = () => {
       modal.hidden = true;
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
+      syncBodyScrollLock();
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
     };
 
     const openSlug = async (slug) => {
       const map = await loadQuickViewData();
       const p = map.get(slug);
       if (!p) return;
+      closeMobileDrawerIfOpen();
       lastFocus = document.activeElement;
 
       badgesEl.innerHTML = `
@@ -905,9 +1008,10 @@
       `;
 
       modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      $('[data-close-quickview]', modal)?.focus();
+      syncBodyScrollLock();
+      $('[data-close-quickview]', modal)?.focus({ preventScroll: true });
     };
+    openQuickViewSlugFn = openSlug;
 
     document.addEventListener('click', (e) => {
       const trigger = e.target.closest('[data-quickview]');
@@ -926,18 +1030,37 @@
 
   function initMobileBottomSheets() {
     $$('.sheet-backdrop').forEach((backdrop) => {
-      const handle = $('.sheet-handle', backdrop);
-      if (!handle) return;
+      const box = $('.sheet-box', backdrop);
+      const dragZones = [$('.sheet-handle', backdrop), $('.quickview-head', backdrop), $('.modal-search-bar', backdrop)].filter(Boolean);
+      if (!box || !dragZones.length) return;
       let startY = 0;
-      handle.addEventListener('touchstart', (e) => {
-        startY = e.touches[0].clientY;
-      }, { passive: true });
-      handle.addEventListener('touchend', (e) => {
-        if (e.changedTouches[0].clientY - startY > 45) {
-          backdrop.hidden = true;
-          document.body.style.overflow = '';
-        }
-      }, { passive: true });
+      let curDy = 0;
+      let dragging = false;
+
+      dragZones.forEach((zone) => {
+        zone.addEventListener('touchstart', (e) => {
+          if (e.target.closest('input, button, a')) return;
+          startY = e.touches[0].clientY;
+          curDy = 0;
+          dragging = true;
+          box.style.transition = 'none';
+        }, { passive: true });
+        zone.addEventListener('touchmove', (e) => {
+          if (!dragging) return;
+          curDy = Math.max(0, e.touches[0].clientY - startY);
+          if (curDy > 4) box.style.transform = `translateY(${Math.min(260, curDy).toFixed(0)}px)`;
+        }, { passive: true });
+        zone.addEventListener('touchend', () => {
+          if (!dragging) return;
+          dragging = false;
+          box.style.transition = '';
+          box.style.transform = '';
+          if (curDy > 56) {
+            backdrop.hidden = true;
+            syncBodyScrollLock();
+          }
+        }, { passive: true });
+      });
     });
   }
 
@@ -1005,17 +1128,22 @@
     });
     const modal = $('#bookmarks-modal');
     if (!modal) return;
+    const closeBookmarks = () => {
+      modal.hidden = true;
+      syncBodyScrollLock();
+    };
     $$('[data-open-bookmarks]').forEach((b) => b.addEventListener('click', () => {
+      closeMobileDrawerIfOpen();
       updateBookmarkUI();
       modal.hidden = false;
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
     }));
-    $$('[data-close-bookmarks]', modal).forEach((b) => b.addEventListener('click', () => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-    }));
+    $$('[data-close-bookmarks]', modal).forEach((b) => b.addEventListener('click', closeBookmarks));
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) { modal.hidden = true; document.body.style.overflow = ''; }
+      if (e.target === modal) closeBookmarks();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeBookmarks();
     });
   }
 
@@ -1132,11 +1260,18 @@
         const matchQ = !q || trLower(card.textContent).includes(q);
         const ok = matchCat && matchLvl && matchQ;
         card.hidden = !ok;
-        if (ok) shown += 1;
+        if (ok) {
+          shown += 1;
+          if (activeCat !== 'all' || lvl !== 'all' || q) {
+            card.style.opacity = '1';
+            card.style.transform = '';
+          }
+        }
       });
       if (countEl) countEl.textContent = `${shown} ${config.unit}`;
       if (emptyEl) emptyEl.hidden = shown > 0;
       if (resetBtn) resetBtn.hidden = !(activeCat !== 'all' || lvl !== 'all' || Boolean(q));
+      if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
     };
 
     pills.forEach((p) => {
@@ -1170,7 +1305,8 @@
         if (levelSelect) levelSelect.value = 'all';
         searchInput.value = tech;
         update();
-        $('#projeler')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const projSec = $('#projeler') || $('#project-grid-root');
+        if (projSec) smoothScrollToTarget(projSec);
         showToast(`Teknoloji filtresi: ${tech}`);
       });
     }
@@ -1664,10 +1800,10 @@
 
     const btt = $('#back-to-top');
     const mobileBar = $('#mobile-sticky-bar');
-    if (btt) btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    if (btt) btt.addEventListener('click', () => smoothScrollToTarget(0));
     const onScroll = () => {
       const y = window.scrollY;
-      const showMobileBar = Boolean(mobileBar) && y >= 340;
+      const showMobileBar = Boolean(mobileBar) && y >= 340 && !isAnyModalOpen();
       if (mobileBar) mobileBar.hidden = !showMobileBar;
       const hideBttForMobileBar = showMobileBar && window.innerWidth <= 880;
       if (btt) btt.hidden = y < 520 || hideBttForMobileBar;
@@ -1676,7 +1812,9 @@
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
 
-    if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+    // Only use native IntersectionObserver reveals if GSAP ScrollTrigger isn't orchestrating them
+    const hasGsapST = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+    if (!hasGsapST && 'IntersectionObserver' in window && !prefersReducedMotion()) {
       const els = $$('[data-reveal]');
       const obs = new IntersectionObserver(
         (entries) => {
@@ -1699,6 +1837,158 @@
           obs.observe(el);
         }
       });
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     15. GSAP 3 + ScrollTrigger + Lenis Inertial Motion Engine
+     ----------------------------------------------------------------------- */
+  function initMotionEngine() {
+    if (prefersReducedMotion()) return;
+    const hasGsap = typeof window.gsap !== 'undefined';
+    const hasST = hasGsap && typeof window.ScrollTrigger !== 'undefined';
+    if (hasST) window.gsap.registerPlugin(window.ScrollTrigger);
+
+    // Lenis inertial smooth scroll on desktop fine-pointer devices (native touch inertia on mobile!)
+    if (hasFinePointer() && typeof window.Lenis === 'function') {
+      try {
+        lenisInstance = new window.Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.5,
+        });
+        document.documentElement.classList.add('lenis-active');
+
+        if (hasST) {
+          lenisInstance.on('scroll', window.ScrollTrigger.update);
+          window.gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          window.gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (time) => {
+            lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+          };
+          requestAnimationFrame(raf);
+        }
+
+        // Smooth Lenis anchor navigation without fighting native CSS scroll-behavior
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest('a[href^="#"]');
+          if (!a) return;
+          const href = a.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.getElementById(href.slice(1));
+          if (!target) return;
+          e.preventDefault();
+          smoothScrollToTarget(target);
+        });
+      } catch {}
+    }
+
+    if (!hasST) return;
+    const gsap = window.gsap;
+    const ST = window.ScrollTrigger;
+
+    // Gentle above-the-fold hero micro-choreography (never hides LCP heading!)
+    const heroBoxes = $$('.hero-meta-strip .metric-box');
+    if (heroBoxes.length) {
+      gsap.from(heroBoxes, {
+        y: 14,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.065,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+    }
+
+    // Batched cinematic scroll reveals for below-the-fold cards & panels
+    const revealEls = $$('[data-reveal]').filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.94);
+    if (revealEls.length) {
+      gsap.set(revealEls, { opacity: 0, y: 24 });
+      ST.batch(revealEls, {
+        start: 'top 90%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.07,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
+        },
+      });
+    }
+
+    // Scrubbed subtle Apple/Rockstar parallax depth on editorial studio artwork frames
+    if (hasFinePointer()) {
+      $$('[data-parallax]').forEach((img) => {
+        const container = img.closest('.craft-media, .studio-banner-media') || img.parentElement;
+        if (!container) return;
+        gsap.fromTo(
+          img,
+          { yPercent: -5, scale: 1.08 },
+          {
+            yPercent: 5,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: container,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     16. Lazy-Loaded Interactive 3D Ecosystem Topology (Three.js r170)
+     ----------------------------------------------------------------------- */
+  function initEcosystem3D() {
+    const root = $('[data-eco3d-root]');
+    if (!root) return;
+    let mounted = false;
+
+    const boot3D = async () => {
+      if (mounted) return;
+      mounted = true;
+      try {
+        const [mod, map] = await Promise.all([
+          import('./ecosystem-3d.js?v=20261207-7'),
+          loadQuickViewData(),
+        ]);
+        const list = [...map.values()];
+        await mod.mountEcosystem3D(root, list, (slug) => {
+          if (openQuickViewSlugFn) openQuickViewSlugFn(slug);
+        });
+      } catch {
+        const statusEl = $('[data-eco3d-status]', root);
+        if (statusEl) statusEl.textContent = '3D harita yüklenemedi — tüm 19 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            io.disconnect();
+            boot3D();
+          }
+        },
+        { rootMargin: '280px 0px' }
+      );
+      io.observe(root);
+    } else {
+      boot3D();
     }
   }
 
@@ -1765,6 +2055,8 @@
     initGradeSimulator();
     initGitHubRefresh();
     initCookieBanner();
+    initMotionEngine();
+    initEcosystem3D();
     $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
   });
 })();

@@ -326,6 +326,78 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
+    <!-- Interactive Three.js 3D Orbital Ecosystem Topology + Editorial Visual Craft Triptych -->
+    <section class="section wrap" id="ekosistem-3d" aria-labelledby="eco3d-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> THREE.JS WEBGL · ETKİLEŞİMLİ 3D EKOSİSTEM TOPOLOJİSİ</div>
+          <h2 id="eco3d-title">19 ürünü 3 boyutlu yörüngede döndürün, hover yapın ve tek tıkla inceleyin.</h2>
+          <p>HaKING çekirdeğinin etrafında 3 katmanda dönen tüm canlı servisler. Farenizle veya parmağınızla 360° döndürün, kategoriye göre süzün veya herhangi bir düğüme tıklayarak <strong>Hızlı Bakış</strong> çekmecesini açın.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="durum.html">Canlı Durum &amp; Ping →</a>
+      </div>
+
+      <div class="eco3d-shell" data-eco3d-root data-reveal>
+        <div class="eco3d-toolbar">
+          <div class="eco3d-filters mobile-pill-scroll" role="group" aria-label="3D harita kategori filtresi">
+            ${PROJECT_CATEGORIES.map((c, i) => `<button type="button" class="eco3d-pill${i === 0 ? ' is-active' : ''}" data-eco3d-filter="${esc(c.id)}">${esc(c.label)}${i === 0 ? ` (${PROJECTS.length})` : ''}</button>`).join('')}
+          </div>
+          <div class="eco3d-controls">
+            <button type="button" class="btn btn-secondary btn-sm" data-eco3d-pause>❚❚ Duraklat</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-eco3d-reset>↻ Sıfırla</button>
+          </div>
+        </div>
+        <div class="eco3d-canvas-wrap" data-eco3d-canvas-wrap>
+          <div class="eco3d-loader mono">Three.js WebGL sahnesi hazırlanıyor…</div>
+        </div>
+        <div class="eco3d-tooltip" data-eco3d-tooltip hidden></div>
+        <div class="eco3d-hud-foot">
+          <span class="mono" data-eco3d-status>${PROJECTS.length} ürün yörüngede · Sürükle &amp; döndür, bir düğüme tıkla</span>
+          <div class="eco3d-legend mono">
+            <span><i style="background:#ef6f48"></i>AI</span>
+            <span><i style="background:#3dd19b"></i>Web</span>
+            <span><i style="background:#f2b94b"></i>CS2</span>
+            <span><i style="background:#5eb8e5"></i>Eklenti</span>
+            <span><i style="background:#e2a878"></i>Topluluk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bespoke Architectural Visual Craft Showcase (Parallax Editorial Triptych) -->
+      <div class="craft-triptych" id="mimari-vizyon" style="margin-top:26px;">
+        <a class="craft-card" href="projects.html" data-spotlight data-reveal>
+          <div class="craft-media">
+            <img src="assets/images/brand/atelier-architecture.webp?v=${SITE.assetVersion}" alt="HaKING modüler donanım ve yazılım mimari stüdyo görseli" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">01 · LOCAL-FIRST &amp; EDGE</span>
+          </div>
+          <div class="craft-body">
+            <h3>Sıfır Bulut ve Edge Mimarisi</h3>
+            <p>AES-256-GCM istemci şifrelemesi, Cloudflare Workers, SQLite Durable Objects ve gereksiz sunucu maliyeti olmadan milisaniyelik tepki.</p>
+          </div>
+        </a>
+        <a class="craft-card" href="haking-ai-prompt-modu.html" data-spotlight data-reveal>
+          <div class="craft-media">
+            <img src="assets/images/brand/ai-routing-prism.webp?v=${SITE.assetVersion}" alt="HaKING AI Prompt Modu ve çoklu model yönlendirme prizması görseli" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">02 · AI &amp; PROMPT ENGINE</span>
+          </div>
+          <div class="craft-body">
+            <h3>Yapılandırılmış Yapay Zekâ Akışı</h3>
+            <p>SSE akışlı çoklu LLM yönlendirmesi, resmî kaynak doğrulamalı Çılgın Mod ve AI kodlama agentlarını tanıyan Prompt Modu.</p>
+          </div>
+        </a>
+        <a class="craft-card" href="proje-yaptir.html" data-spotlight data-reveal>
+          <div class="craft-media">
+            <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="HaKING 3D WebGL uzamsal mühendislik ve özel yazılım zanaati görseli" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">03 · 3D WEBGL &amp; CRAFT</span>
+          </div>
+          <div class="craft-body">
+            <h3>3D WebGL &amp; Yüksek Tasarım Zanaati</h3>
+            <p>Three.js PBR sahneleri, GSAP + Lenis koreografisi, teknik SEO ve Bionluk üzerinden anahtar teslim özel ürün geliştirme.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <!-- December 2026 Release Pulse Timeline (Horizontal Snap Carousel on Mobile!) -->
     <section class="section wrap" id="surumler" aria-label="Son sürüm güncellemeleri">
       <div class="section-head">

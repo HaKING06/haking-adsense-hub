@@ -242,6 +242,9 @@ export function renderLayout({
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('haking_theme_v2');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var fs=localStorage.getItem('haking_font_scale');if(fs)document.documentElement.style.setProperty('--prose-scale',fs);}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/style.css?v=${SITE.assetVersion}">
+  <script defer src="assets/vendor/gsap.min.js?v=${SITE.assetVersion}"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js?v=${SITE.assetVersion}"></script>
+  <script defer src="assets/vendor/lenis.min.js?v=${SITE.assetVersion}"></script>
   <script defer src="assets/site.js?v=${SITE.assetVersion}"></script>
   ${adsScript}
   ${schemaScripts}
@@ -285,6 +288,7 @@ export function renderLayout({
     <a href="#giris" data-rail-link="giris" aria-label="Giriş"><span>Giriş</span></a>
     <a href="#halit-gunes" data-rail-link="halit-gunes" aria-label="Halit Güneş"><span>Halit Güneş</span></a>
     <a href="#amiral" data-rail-link="amiral" aria-label="Amiral Ürünler"><span>Amiral</span></a>
+    <a href="#ekosistem-3d" data-rail-link="ekosistem-3d" aria-label="3D Ekosistem Haritası"><span>3D Harita</span></a>
     <a href="#surumler" data-rail-link="surumler" aria-label="Son Sürümler"><span>Sürümler</span></a>
     <a href="#projeler" data-rail-link="projeler" aria-label="19 Proje"><span>Projeler</span></a>
     <a href="#haberler" data-rail-link="haberler" aria-label="Haberler"><span>Haberler</span></a>

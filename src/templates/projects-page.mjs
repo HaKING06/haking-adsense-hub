@@ -21,7 +21,7 @@ export function renderProjectsCatalog() {
 
     <section class="section wrap">
       <div class="filter-bar">
-        <div class="filter-pills" role="group" aria-label="Kategori filtresi">
+        <div class="filter-pills mobile-pill-scroll" role="group" aria-label="Kategori filtresi">
           ${PROJECT_CATEGORIES.map((c, i) => `<button type="button" class="filter-pill${i === 0 ? ' is-active' : ''}" data-project-filter data-filter="${esc(c.id)}">${esc(c.label)}${i === 0 ? ` (${PROJECTS.length})` : ''}</button>`).join('')}
         </div>
         <div class="filter-controls-right">
@@ -41,7 +41,10 @@ export function renderProjectsCatalog() {
         </div>
       </div>
 
-      <p class="mono" id="project-count" style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:18px;">${PROJECTS.length} proje</p>
+      <div class="filter-status-row">
+        <p class="mono" id="project-count" style="font-size:0.82rem;color:var(--ink-muted);margin:0;">${PROJECTS.length} proje</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="project-filter-reset" hidden>Filtreyi Sıfırla ✕</button>
+      </div>
 
       <div class="project-grid" id="project-grid-root">
         ${PROJECTS.map(renderProjectCard).join('')}

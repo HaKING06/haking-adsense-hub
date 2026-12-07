@@ -49,7 +49,9 @@ const pages = [
     changefreq: 'weekly',
     images: [
       { loc: SITE.author.photoJpg, title: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu', caption: SITE.author.photoAlt },
-      { loc: 'assets/images/brand/og-haking.png', title: 'HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu' },
+      { loc: 'assets/images/brand/atelier-architecture.webp', title: 'HaKING (haking.tr) — Yerel Öncelikli ve Edge Yazılım Mimarisi' },
+      { loc: 'assets/images/brand/ai-routing-prism.webp', title: 'HaKING AI Prompt Modu ve Yapılandırılmış Yapay Zekâ Akışı' },
+      { loc: 'assets/images/brand/spatial-geodesic.webp', title: 'HaKING 3D WebGL ve Uzamsal Mühendislik Stüdyosu' },
     ],
   },
   {
