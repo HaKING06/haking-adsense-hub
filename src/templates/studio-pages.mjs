@@ -88,7 +88,7 @@ export function renderAboutPage() {
           </div>
 
           <figure class="about-portrait-card" data-tilt data-spotlight>
-            <img src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" fetchpriority="high">
+            <img src="${SITE.author.photo}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" fetchpriority="high">
             <figcaption>
               <strong>Halit Güneş</strong>
               <span>Yazılım Geliştirici &amp; HaKING Kurucusu</span>
@@ -252,9 +252,9 @@ export function renderAboutPage() {
   `;
 
   return renderLayout({
-    title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Özgeçmiş & Portfolyo',
+    title: 'Halit Güneş Kimdir? | HaKING06 Özgeçmişi',
     description:
-      `Halit Güneş (HaKING / haking / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Şehit Büyükelçi İsmail Erez MTAL mezunu, ${PROJECTS.length} açık kaynak projenin geliştiricisi. LinkedIn, Bionluk, GitHub ve portfolyo.`,
+      'HaKING kurucusu ve yazılım geliştirici Halit Güneş’in özgeçmişi, eğitimi, proje geçmişi ve GitHub ile LinkedIn profilleri.',
     keywords:
       'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, haking.tr',
     canonicalPath: 'hakkimda.html',
@@ -271,6 +271,8 @@ export function renderAboutPage() {
       {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
+        '@id': `${SITE.domain}/hakkimda.html#profile`,
+        isPartOf: { '@id': `${SITE.domain}/#website` },
         name: 'Halit Güneş Kimdir? — Yazılım Geliştirici & HaKING Kurucusu',
         url: `${SITE.domain}/hakkimda.html`,
         dateModified: SITE.buildDate,

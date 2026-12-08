@@ -204,7 +204,7 @@ export function renderHomePage(allArticles, newsArticles) {
       <div class="identity-showcase" data-spotlight data-reveal>
         <div class="identity-photo-col">
           <figure class="identity-portrait-frame" data-tilt>
-            <img src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" loading="eager">
+            <img src="${SITE.author.photo}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" loading="eager">
             <figcaption class="identity-portrait-badge">
               <span class="live-pill" style="font-size:0.74rem;">İş Birliği &amp; Freelance Açık</span>
               <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">İstanbul, TR</span>
@@ -640,7 +640,7 @@ export function renderHomePage(allArticles, newsArticles) {
   return renderLayout({
     title: SITE.fullTitle,
     description:
-      `Halit Güneş (HaKING / haking.tr / HaKING06) resmi portfolyosu ve bağımsız yazılım stüdyosu: ${PROJECTS.length} açık kaynak proje (HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6), ${LIVE_SERVICES_COUNT} canlı web servisi ve teknik yayın.`,
+      `Halit Güneş'in (HaKING06) yazılım geliştirici portföyü. HaKING AI, TUVAL ve diğer ${PROJECTS.length - 2} açık kaynak proje, web araçları ve teknik yazılar.`,
     keywords:
       'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
     canonicalPath: '',
@@ -657,6 +657,7 @@ export function renderHomePage(allArticles, newsArticles) {
         url: `${SITE.domain}/`,
         inLanguage: 'tr-TR',
         description: SITE.tagline,
+        isPartOf: { '@id': `${SITE.domain}/#website` },
         about: { '@id': `${SITE.domain}/#person` },
         primaryImageOfPage: { '@id': `${SITE.domain}/#halit-gunes-photo` },
       },

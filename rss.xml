@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Halit Güneş (HaKING) — Yazılım Geliştirici, Açık Kaynak Projeler &amp; haking.tr</title>
+    <title>Halit Güneş | Yazılım Geliştirici ve HaKING Kurucusu</title>
     <link>https://haking.tr/</link>
     <description>Halit Güneş (HaKING / haking / HaKING06) bağımsız yazılım stüdyosu: 19 açık kaynak proje, 18 canlı *.haking.tr web servisi, yapay zekâ, 3D WebGL, CS2 ekonomi araçları ve Türkçe mühendislik yayını.</description>
     <language>tr-tr</language>
-    <lastBuildDate>Mon, 07 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 11:00:00 GMT</lastBuildDate>
     <atom:link href="https://haking.tr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>HaKING AI v1.23.2 &amp; Prompt Modu: AI Uygulamalarını Tanıyan Görev Kartı ve Resmî Kaynaklı Çılgın Mod</title>

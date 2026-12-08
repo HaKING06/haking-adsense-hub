@@ -3,112 +3,112 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://haking.tr/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/atelier-architecture.webp</image:loc><image:title>HaKING (haking.tr) — Yerel Öncelikli ve Edge Yazılım Mimarisi</image:title></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/ai-routing-prism.webp</image:loc><image:title>HaKING AI Prompt Modu ve Yapılandırılmış Yapay Zekâ Akışı</image:title></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/spatial-geodesic.webp</image:loc><image:title>HaKING 3D WebGL ve Uzamsal Mühendislik Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/hakkimda.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş Profil Kartı — haking.tr</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/projects.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>Halit Güneş — 19 Açık Kaynak Proje</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/araclar.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Online Mühendislik Araçları Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/durum.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Canlı Ekosistem Durumu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haking-ai-prompt-modu.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc><image:title>HaKING AI Prompt Modu v1.23.2</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/blog.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Mühendislik Yazıları</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haberler.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/tuval-web.webp</image:loc><image:title>HaKING Teknoloji Haberleri ve Sürüm Günlüğü</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/github.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş (HaKING06) GitHub Açık Kaynak Profili</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-yaptir.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş ile Proje Yaptır — Bionluk &amp; Özel Yazılım</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/iletisim.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş İletişim — LinkedIn, Bionluk, E-posta</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yayin-ilkeleri.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://haking.tr/gizlilik-politikasi.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/cerez-politikasi.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/terms.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/site-haritasi.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
   </url>

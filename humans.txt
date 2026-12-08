@@ -10,7 +10,7 @@ Location: Istanbul, Turkey
 Education: Istanbul Kultur University — Computer Programming
 
 /* SITE */
-Last update: 2026-12-07
+Last update: 2026-12-08
 Language: Turkish (tr-TR)
 Standards: HTML5, CSS3, ES2024, Schema.org JSON-LD, WCAG 2.1 AA, OpenGraph, PWA
 Architecture: Zero-Dependency Modular Node.js Static Site Generator (69 HTML pages)

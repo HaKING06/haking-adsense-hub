@@ -35,7 +35,7 @@ export function renderLayout({
     : `${SITE.domain}/`;
   const absOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.domain}/${ogImage.replace(/^\/+/, '')}`;
   const ogImgType = absOgImage.endsWith('.png') ? 'image/png' : absOgImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
-  const absPortrait = `${SITE.domain}/${SITE.author.photoJpg}`;
+  const absPortrait = `${SITE.domain}/${SITE.author.photo}`;
   const robotsContent = noindex
     ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
@@ -46,7 +46,7 @@ export function renderLayout({
       '@type': 'WebSite',
       '@id': `${SITE.domain}/#website`,
       name: 'HaKING (haking.tr)',
-      alternateName: [...SITE.brandAliases, 'Halit Güneş', 'Halit Gunes', 'Halit', 'Halit Güneş Portfolyo'],
+      alternateName: ['haking.tr', 'HaKING'],
       url: `${SITE.domain}/`,
       inLanguage: 'tr-TR',
       description: SITE.tagline,
@@ -81,7 +81,6 @@ export function renderLayout({
         url: `${SITE.domain}/`,
       },
       founder: { '@id': `${SITE.domain}/#person` },
-      sameAs: SITE.sameAs,
       contactPoint: {
         '@type': 'ContactPoint',
         email: SITE.author.email,
@@ -98,12 +97,13 @@ export function renderLayout({
       familyName: SITE.author.familyName,
       alternateName: SITE.author.altHandles,
       url: `${SITE.domain}/hakkimda.html`,
-      mainEntityOfPage: `${SITE.domain}/hakkimda.html`,
+      mainEntityOfPage: { '@id': `${SITE.domain}/hakkimda.html#profile` },
       image: {
         '@type': 'ImageObject',
         '@id': `${SITE.domain}/#halit-gunes-photo`,
         url: absPortrait,
         contentUrl: absPortrait,
+        encodingFormat: 'image/webp',
         width: 900,
         height: 900,
         caption: SITE.author.photoAlt,
@@ -208,7 +208,7 @@ export function renderLayout({
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}">
   <link rel="alternate" type="application/rss+xml" title="HaKING — Halit Güneş Haberler ve Mühendislik Yazıları" href="${SITE.domain}/rss.xml">
   <link rel="search" type="application/opensearchdescription+xml" title="HaKING Arama" href="${SITE.domain}/opensearch.xml">
-  <link rel="author" href="${SITE.domain}/humans.txt">
+  <link rel="author" href="${SITE.domain}/hakkimda.html">
   <link rel="me" href="${SITE.author.github}">
   <link rel="me" href="${SITE.author.linkedin}">
   <link rel="me" href="${SITE.author.bionluk}">

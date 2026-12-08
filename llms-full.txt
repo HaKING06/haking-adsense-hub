@@ -4,7 +4,7 @@
 
 ## HaKING Nedir & Halit Güneş Kimdir?
 - Marka / Stüdyo Adları: HaKING, haking, HAKING, HaKING06, haking06, haking.tr, HaKING Stüdyo, HaKING Yazılım
-- Kurucu & Geliştirici: Halit Güneş (Halit Güneş, Halit Gunes, Halit, halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06)
+- Kurucu & Geliştirici: Halit Güneş (Halit Gunes, HaKING, HaKING06, halitguns06)
 - Ünvan: Yazılım Geliştirici & Full-Stack Web Ürün Mimarı · HaKING Kurucusu
 - Konum: İstanbul, Türkiye
 - Üniversite (Devam Ediyor): İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025 – Günümüz)
