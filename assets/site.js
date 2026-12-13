@@ -613,15 +613,16 @@
 
     const runLivePing = async () => {
       const targets = [
+        ['to.haking.tr', 'https://to.haking.tr/'],
+        ['cs2studio.haking.tr', 'https://cs2studio.haking.tr/'],
         ['ai.haking.tr', 'https://ai.haking.tr/'],
         ['web.haking.tr', 'https://web.haking.tr/'],
         ['spread.haking.tr', 'https://spread.haking.tr/'],
-        ['cs2studio.haking.tr', 'https://cs2studio.haking.tr/'],
         ['forum.haking.tr', 'https://forum.haking.tr/'],
         ['vectra.haking.tr', 'https://vectra.haking.tr/'],
         ['vod.haking.tr', 'https://vod.haking.tr/'],
       ];
-      appendLine('Tarayıcınızdan 7 amiral *.haking.tr servisine paralel RTT ölçümü başlatılıyor…', 'cli-line-dim');
+      appendLine('Tarayıcınızdan 8 amiral *.haking.tr servisine paralel RTT ölçümü başlatılıyor…', 'cli-line-dim');
       await Promise.all(
         targets.map(async ([host, url]) => {
           const t0 = performance.now();
@@ -638,7 +639,7 @@
           }
         })
       );
-      appendLine('Tam 19 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>', 'cli-line-dim');
+      appendLine('Tam 20 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>', 'cli-line-dim');
     };
 
     const exec = (raw) => {
@@ -657,27 +658,27 @@
         appendLine('Rol       : Full-Stack Web, AI & 3D WebGL Ürün Mimarı');
         appendLine('Üniversite: İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025–)');
         appendLine('Lise      : Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)');
-        appendLine('Konum     : İstanbul, Türkiye · 19 Açık Kaynak Proje · 18 Canlı Servis');
+        appendLine('Konum     : İstanbul, Türkiye · 20 Açık Kaynak Proje · 19 Canlı Servis');
         appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
         return;
       }
       if (cmd.startsWith('project') || cmd === 'ls' || cmd === 'projeler') {
-        appendLine('Öne çıkan Aralık 2026 canlı sürümleri (19 toplam):', 'cli-line-ok');
+        appendLine('Öne çıkan Aralık 2026 canlı sürümleri (20 toplam):', 'cli-line-ok');
+        appendLine('  • TO by HaKING      v0.6.1  → <a href="proje-to.html">to.haking.tr</a> (74 araç, MODNet FP16 ONNX + PDF Stüdyosu)');
+        appendLine('  • CS2 Studio        v0.12.1 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (11.508 sayfa, 507 Pro, Config Lab)');
+        appendLine('  • SPREAD            v12.4.0 → <a href="proje-spread.html">spread.haking.tr</a> (Sepet çeşitlendirme + Monte Carlo CVaR)');
+        appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Gemini 3.8 / Groq GPT-OSS-120B + Prompt Modu)');
         appendLine('  • TUVAL Web Studio  v16.2   → <a href="proje-tuval.html">web.haking.tr</a> (74 blok, AES-256-GCM, Edge QR)');
-        appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Prompt & Çılgın Mod + Qt Desktop)');
-        appendLine('  • CS2 Studio        v0.6.0  → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (Singapore Major + 462 SEO URL)');
+        appendLine('  • VECTRA Gen-2      v2.1    → <a href="proje-vectra.html">vectra.haking.tr</a> (3D C-V2X + Durable Object mobil kumanda)');
         appendLine('  • HaKING Forum      v0.16.1 → <a href="proje-haking-forum.html">forum.haking.tr</a> (NodeBB + Gemini AI + Yama Testi)');
-        appendLine('  • SPREAD            v12.0.1 → <a href="proje-spread.html">spread.haking.tr</a> (Kanıt tabanlı quant motor)');
-        appendLine('  • VECTRA Gen-2      v2.0    → <a href="proje-vectra.html">vectra.haking.tr</a> (Three.js 3D C-V2X şehri)');
-        appendLine('  • VOD Studio        v2.0.6  → <a href="proje-vod-studio.html">vod.haking.tr</a> (Kick 0,01x + Space 2x eklenti)');
         appendLine('Tam katalog: <a href="projects.html">projects.html →</a>', 'cli-line-dim');
         return;
       }
       if (cmd === 'stack' || cmd === 'tech') {
-        appendLine('Frontend : ES2024 JS, TypeScript, React/Vite, Astro, OKLCH CSS, PWA', 'cli-line-ok');
-        appendLine('Backend  : Python FastAPI, Node.js 22 (Express, Socket.IO, NodeBB), Laravel 12');
-        appendLine('Edge/DB  : Cloudflare Workers, SQLite Durable Objects, Neon PostgreSQL, Vercel');
-        appendLine('3D & Ext : Three.js PBR/GLTF, HTML5 Canvas, Manifest V3 (Chrome/Edge/Firefox/Safari)');
+        appendLine('Frontend : ES2024 JS, TypeScript, Astro 5, React 19 + Vite 7, GSAP 3 + Lenis, OKLCH CSS', 'cli-line-ok');
+        appendLine('AI & ML  : ONNX Web Worker (MODNet FP16 / U²-Net), Gemini 3.8 Flash, Groq GPT-OSS-120B & Qwen 3.8');
+        appendLine('Backend  : Python FastAPI, Node.js 22 (Express, Socket.IO, NodeBB), LibreOffice/FFmpeg Worker');
+        appendLine('Edge/3D  : Cloudflare Workers, SQLite Durable Objects, Neon PostgreSQL, Three.js 0.187, MV3');
         return;
       }
       if (cmd === 'ping' || cmd === 'status' || cmd === 'durum') {
@@ -710,7 +711,7 @@
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v7.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('HaKING Interactive Console v8.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
     appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "ping", "hire" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
@@ -767,7 +768,7 @@
       { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
       { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
       { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
-      { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 19 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
+      { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
     ];
 
     const close = () => {
@@ -1737,18 +1738,18 @@
 
     const RECS = {
       ai: [
-        { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'AI uygulama tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve SSE sohbet.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
-        { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt tabanlı çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' },
-        { slug: 'haking-forum', name: 'HaKING Forum AI (v0.16.1)', desc: 'Teknik sorularda resmî sürüm notlarına dayalı kaynaklı HaKING AI ilk yanıtı.', live: 'https://forum.haking.tr/', page: 'proje-haking-forum.html' }
+        { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: 'Cihaz içi Web Worker MODNet FP16 ONNX arka plan kaldırma, fırça maske editörü ve 74 dönüştürücü.', live: 'https://to.haking.tr/tr/arka-plan-kaldir/', page: 'proje-to.html' },
+        { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'Gemini 3.8 Flash & Groq GPT-OSS-120B yönlendirmesi, Prompt Modu ve resmî kaynaklı Çılgın Mod.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
+        { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt tabanlı çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' }
       ],
       web: [
+        { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 araçlı evrensel dosya dönüştürücü (52 cihaz içi + 22 HTTPS) ve sıfırdan görsel PDF stüdyosu.', live: 'https://to.haking.tr/tr/', page: 'proje-to.html' },
         { slug: 'tuval-web', name: 'TUVAL Web Studio (v16.2)', desc: '74 blok, 36 şablon, AES-256-GCM şifreli paylaşım, Edge Mini QR ve Monaco Web IDE.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
-        { slug: 'vectra', name: 'VECTRA Gen-2 (v2.0)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Apple/NVIDIA tarzı otonom ulaşım lansmanı.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
-        { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: '6.000+ HEX renk, OKLCH 50–950 tema üretici, WCAG kontrast ve DTCG/CSS tokenları.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
+        { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' }
       ],
       cs2: [
-        { slug: 'spread', name: 'SPREAD (v12.0.1)', desc: 'Kanıt tabanlı yürütme fiyatlandırması, 354+ Doppler fazı ve 500 senaryo Monte Carlo CVaR.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
-        { slug: 'cs2studio', name: 'CS2 Studio (v0.6.0)', desc: 'Singapore Major 2026 Pick’Em, 11 görevli Viewer Pass, 3D Spray Arena ve 20 dilde 462 sayfa.', live: 'https://cs2studio.haking.tr/', page: 'proje-cs2studio.html' },
+        { slug: 'cs2studio', name: 'CS2 Studio (v0.12.1)', desc: '11.508 sayfa, 507 pro crosshair, yan yana karşılaştırıcı, Config Lab (.cfg) ve Performans Testi.', live: 'https://cs2studio.haking.tr/', page: 'proje-cs2studio.html' },
+        { slug: 'spread', name: 'SPREAD (v12.4.0)', desc: 'Sürdürülebilir hacim sepet çeşitlendirme, 354+ Doppler fazı ve 500 senaryo Monte Carlo CVaR.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
         { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12 aylık kümülatif kâr grafiği, ROI, satış süresi ve 8 günlük takas kilidi günlüğü.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
       ],
       topluluk: [
@@ -1963,7 +1964,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261207-7'),
+          import('./ecosystem-3d.js?v=20261213-8'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];

@@ -9,12 +9,12 @@ export function renderAboutPage() {
   ];
 
   const skillMatrix = [
-    { area: 'Frontend & Tasarım Sistemleri', tech: 'HTML5, Modern CSS (OKLCH, Grid), ES2024 JavaScript, TypeScript, React + Vite, Astro, PWA', level: 'İleri Seviye', projects: 'TUVAL v16.2, CS2 Studio v0.6.0, CopyHex, UTRZONE, haking.tr' },
-    { area: 'Backend, API & Gerçek Zamanlı', tech: 'Python (FastAPI, Uvicorn), Node.js 22 (Express, Socket.IO, NodeBB), WebRTC, SSE, Laravel 12 (PHP)', level: 'İleri Seviye', projects: 'HaKING AI v1.23, HaKING Forum v0.16, Haking Chat v2.0, UTRZONE API' },
-    { area: 'Edge, Bulut & Veritabanı', tech: 'Cloudflare Workers & Static Assets, SQLite Durable Objects, Neon PostgreSQL, Vercel, Northflank, GitHub Actions', level: 'İleri Seviye', projects: 'TUVAL Mini QR, SPREAD v12.0.1, HaKING AI, CSNAME, HaKING 3D Vault' },
-    { area: '3D WebGL & Etkileşimli Grafik', tech: 'Three.js (GLTF, PBR, RoomEnvironment, Reflector), HTML5 Canvas, Oyun Fizik Döngüsü', level: 'İleri Seviye', projects: 'VECTRA Gen-2, HaKING 3D Vault v2.6, CS2 Studio Spray Arena, COSMIC v12' },
-    { area: 'Tarayıcı Eklentileri (WebExtensions)', tech: 'Manifest V3, Chrome / Edge / Brave / Firefox / Safari paketleme, DOM Observer, İzole UI', level: 'İleri Seviye', projects: 'VOD Studio v2.0.6, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
-    { area: 'Masaüstü, Algoritma & Temeller', tech: 'Python 3.13 + Qt, BM25 + TF-IDF Hibrit Arama, C# (Visual Studio), Android Temel, Adobe Photoshop, Teknik SEO', level: 'Orta-İleri Seviye', projects: 'HaKING AI Desktop v0.4.0, MTAL C# & Android Projeleri, Teknik SEO & GEO' },
+    { area: 'Frontend & Tasarım Sistemleri', tech: 'HTML5, Modern CSS (OKLCH, Grid), ES2024 JS, TypeScript, React 19 + Vite 7, Astro 5, GSAP 3 + Lenis, PWA', level: 'İleri Seviye', projects: 'TO v0.6.1, TUVAL v16.2, CS2 Studio v0.12.1, CopyHex, UTRZONE v0.11.7, haking.tr' },
+    { area: 'Yapay Zekâ, ONNX & LLM Yönlendirme', tech: 'ONNX WebAssembly (MODNet FP16, U²-Net Lite) Web Worker, Gemini 3.8 Flash, Groq GPT-OSS-120B / Qwen 3.8, Prompt Engineering', level: 'İleri Seviye', projects: 'TO Arka Plan Kaldır, HaKING AI v1.23.2, HaKING Forum AI, AI Desktop v0.4.0' },
+    { area: 'Backend, API & Gerçek Zamanlı', tech: 'Python (FastAPI, Uvicorn, LibreOffice/FFmpeg Worker), Node.js 22 (Express, Socket.IO, NodeBB), WebRTC, SSE, Laravel 12', level: 'İleri Seviye', projects: 'TO Worker, HaKING AI, HaKING Forum v0.16.1, Haking Chat v2.0.2, UTRZONE API' },
+    { area: 'Edge, Bulut & Veritabanı', tech: 'Cloudflare Workers & Static Assets, SQLite Durable Objects, Neon PostgreSQL, Render Docker, Vercel, Northflank, GitHub Actions', level: 'İleri Seviye', projects: 'TO Proxy, TUVAL Mini QR, VECTRA Sunum, SPREAD v12.4.0, CSNAME, 3D Vault' },
+    { area: '3D WebGL & Etkileşimli Grafik', tech: 'Three.js 0.187 (GLTF, PBR, RoomEnvironment, Reflector), HTML5 Canvas, Oyun Fizik Döngüsü', level: 'İleri Seviye', projects: 'VECTRA Gen-2 v2.1, HaKING 3D Vault v2.6, CS2 Studio 3D Arena, COSMIC v12, haking.tr 3D Harita' },
+    { area: 'Tarayıcı Eklentileri & Teknik SEO', tech: 'Manifest V3 (Chrome/Edge/Firefox/Safari), Çok Dilli Sitemap Index (11.508 Sayfa), Schema.org JSON-LD, Core Web Vitals, C#, Android Temel', level: 'İleri Seviye', projects: 'CS2 Studio (20 Dil), VOD Studio v2.0.6, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
   ];
 
   const timeline = [
@@ -40,8 +40,8 @@ export function renderAboutPage() {
     },
     {
       date: '2026 Aralık (Güncel)',
-      title: 'TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1, HaKING AI v1.23.2, VECTRA Gen-2 & VOD Studio v2.0.6',
-      desc: 'Sıfır bulut web stüdyosu + AES-256-GCM + SQLite Durable Object Mini QR (TUVAL), NodeBB + Gemini AI topluluğu (HaKING Forum), 462 URL’li 20 dilli CS2 Studio + Singapore Major Pick’Em, kanıt tabanlı SPREAD v12, Three.js 3D C-V2X lansmanı VECTRA Gen-2, Kick eklentisi VOD Studio ve Qt Desktop v0.4.0 ile 19 ürünlü ekosisteme ulaşıldı.',
+      title: 'TO by HaKING v0.6.1, CS2 Studio v0.12.1 (11.508 Sayfa), SPREAD v12.4.0, TUVAL v16.2, VECTRA v2.1 & UTRZONE v0.11.7',
+      desc: 'Web Worker MODNet FP16 ONNX yapay zekâ kesimli 74 araçlı evrensel dosya dönüştürücü TO by HaKING (to.haking.tr), 507 kaynak doğrulamalı pro crosshair + Config Lab + 11.508 sayfalık CS2 Studio v0.12.1, sürdürülebilir hacim sepetli SPREAD v12.4.0, Cloudflare Durable Object mobil sunum kumandalı VECTRA v2.1, TUVAL v16.2, HaKING Forum v0.16.1 ve HaKING AI v1.23.2 ile 20 açık kaynak ürünlü ekosisteme ulaşıldı.',
     },
   ];
 
@@ -106,7 +106,7 @@ export function renderAboutPage() {
           <p><strong>HaKING (haking.tr)</strong> çatısı altında geliştirdiğim her projede üç temel disipline bağlı kalıyorum: <strong>gereksiz karmaşıklıktan kaçınan yüksek performans</strong>, <strong>kullanıcı verisini mümkün olduğunca cihazda tutan yerel öncelikli gizlilik (Local-First)</strong> ve <strong>mimari kararları açık kaynak kod + dürüst teknik dokümantasyonla paylaşmak</strong>.</p>
 
           <h2>Ne iş yaparım? Hangi alanlarda ürün üretiyorum?</h2>
-          <p>Portfolyomda yapay zekâ asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), sıfır bulut görsel web stüdyosu + Monaco IDE (<a href="proje-tuval.html">TUVAL v16.2</a>), nicel CS2 arbitraj terminali (<a href="proje-spread.html">SPREAD v12.0.1</a>), 20 dilli 462 sayfalık rekabetçi oyun paketi (<a href="proje-cs2studio.html">CS2 Studio v0.6.0</a>), NodeBB + AI topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.16.1</a>), 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2</a>), Kick VOD tarayıcı eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.6</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
+          <p>Portfolyomda 74 araçlı evrensel dosya dönüştürücü + MODNet FP16 ONNX AI arka plan silici (<a href="proje-to.html">TO by HaKING v0.6.1</a>), Gemini 3.8 Flash / Groq destekli yapay zekâ asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), sıfır bulut görsel web stüdyosu + Monaco IDE (<a href="proje-tuval.html">TUVAL v16.2</a>), 20 dilde 11.508 sayfalık rekabetçi oyun paketi (<a href="proje-cs2studio.html">CS2 Studio v0.12.1</a>), nicel CS2 arbitraj terminali (<a href="proje-spread.html">SPREAD v12.4.0</a>), NodeBB + AI topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.16.1</a>), mobil kumandalı 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2 v2.1</a>), Kick VOD tarayıcı eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.6</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
           <p>Bireysel açık kaynak çalışmalarımın yanı sıra <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk</a> ve <a href="proje-yaptir.html">haking.tr/proje-yaptir.html</a> üzerinden modern kurumsal/portfolyo web siteleri, özel SaaS/hesaplayıcı web uygulamaları, AI entegrasyonları, Chrome/Edge/Firefox uzantıları ve teknik SEO/hız dönüşümü hizmetleri sunuyorum.</p>
 
           <h2>Yayın sorumluluğu ve şeffaflık</h2>
@@ -173,7 +173,40 @@ export function renderAboutPage() {
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">TEKNİK YETKİNLİK VE SEVİYE MATRİSİ</div>
+            <div class="eyebrow">HALİT GÜNEŞ · ÖNE ÇIKAN ÜRÜN AFİŞLERİ &amp; GÖRSEL PORTFOLYO</div>
+            <h2>Yayındaki amiral ürünlerin tanıtım afişleri</h2>
+            <p><strong>Halit Güneş (HaKING)</strong> imzalı en yeni açık kaynak projelerin resmî tanıtım afişleri ve canlı servis bağlantıları.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="projects.html">Tüm ${PROJECTS.length} Proje →</a>
+        </div>
+        <div class="poster-gallery-grid mobile-snap-row">
+          ${SITE.posters
+            .slice(0, 6)
+            .map(
+              (poster) => `<article class="poster-card poster-tone-${esc(poster.tone)}" data-spotlight data-reveal>
+                <a class="poster-media" href="${poster.href}" aria-label="${esc(poster.title)}">
+                  <img src="${poster.image}?v=${SITE.assetVersion}" alt="${esc(poster.alt)}" width="1200" height="675" loading="lazy">
+                </a>
+                <div class="poster-body">
+                  <span class="tag tag-${esc(poster.tone)} poster-meta-tag">${esc(poster.badge)}</span>
+                  <h3><a href="${poster.href}">${esc(poster.title)}</a></h3>
+                  <p>${esc(poster.subtitle)}</p>
+                  <div class="poster-actions">
+                    <a class="btn btn-sm ${poster.tone === 'forest' ? 'btn-forest' : 'btn-accent'}" href="${esc(poster.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı Aç ↗</a>
+                    <a class="text-link" href="${poster.href}" style="font-size:0.83rem;margin-left:auto;">İncele →</a>
+                  </div>
+                </div>
+              </article>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">TEKNİK YETKİNLİK VE SEVİYE MATRİSİ</div>
             <h2>Kullandığım teknolojiler, yetkinlik seviyeleri ve kanıt projeler</h2>
           </div>
         </div>
@@ -208,7 +241,7 @@ export function renderAboutPage() {
       <div class="section-head">
         <div class="section-head-copy">
           <div class="eyebrow">EĞİTİM &amp; ÜRETİM KRONOLOJİSİ</div>
-          <h2>Liseden 19 projelik açık kaynak ekosistemine yolculuk</h2>
+          <h2>Liseden ${PROJECTS.length} projelik açık kaynak ekosistemine yolculuk</h2>
         </div>
       </div>
       <div class="timeline">
@@ -252,15 +285,16 @@ export function renderAboutPage() {
   `;
 
   return renderLayout({
-    title: 'Halit Güneş Kimdir? | HaKING06 Özgeçmişi',
+    title: 'Halit Güneş Kimdir? | Yazılım Geliştirici & HaKING06 Özgeçmişi',
     description:
-      'HaKING kurucusu ve yazılım geliştirici Halit Güneş’in özgeçmişi, eğitimi, proje geçmişi ve GitHub ile LinkedIn profilleri.',
+      `Halit Güneş (HaKING / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, TO v0.6.1, CS2 Studio v0.12.1, HaKING AI, TUVAL ve SPREAD dahil ${PROJECTS.length} açık kaynak projenin geliştiricisi. Özgeçmiş, LinkedIn, Bionluk ve GitHub.`,
     keywords:
-      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, haking.tr',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, TO by HaKING, haking.tr',
     canonicalPath: 'hakkimda.html',
     activeNav: 'about',
     ogType: 'profile',
     ogImage: SITE.author.photoOg,
+    secondaryOgImage: SITE.author.studioOg,
     ogImageAlt: SITE.author.photoAlt,
     extraHead: `<meta property="profile:first_name" content="Halit">
   <meta property="profile:last_name" content="Güneş">
@@ -481,7 +515,7 @@ export function renderHirePage() {
         <div class="studio-banner-copy">
           <span class="tag tag-forest">GÜVENLİ FREELANCE &amp; ÖZEL YAZILIM</span>
           <h2 style="margin:10px 0 8px;">Bionluk Üzerinden Hızlı ve Güvenli İş Alımı</h2>
-          <p style="margin:0 0 16px;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya 19 canlı referansımı inceleyebilirsiniz.</p>
+          <p style="margin:0 0 16px;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya ${PROJECTS.length} canlı referansımı inceleyebilirsiniz.</p>
           <div class="actions">
             <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">bionluk.com/halitguns06 ↗</a>
             <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Canlı Referans →</a>

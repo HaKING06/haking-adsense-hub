@@ -36,12 +36,12 @@ export function renderProjectCard(p) {
 }
 
 export function renderHomePage(allArticles, newsArticles) {
-  const showcaseSlugs = ['tuval-web', 'haking-ai', 'spread', 'cs2studio', 'haking-forum', 'vectra', 'vod-studio', 'cosmic'];
+  const showcaseSlugs = ['to-converter', 'cs2studio', 'haking-ai', 'tuval-web', 'spread', 'haking-forum', 'vectra', 'vod-studio'];
   const showcaseProjects = showcaseSlugs
     .map((slug) => PROJECTS.find((p) => p.slug === slug))
     .filter(Boolean);
 
-  const flagshipTop = ['haking-ai', 'tuval-web', 'spread', 'cs2studio', 'haking-forum']
+  const flagshipTop = ['to-converter', 'cs2studio', 'haking-ai', 'tuval-web', 'spread']
     .map((slug) => PROJECTS.find((p) => p.slug === slug))
     .filter(Boolean);
 
@@ -56,15 +56,15 @@ export function renderHomePage(allArticles, newsArticles) {
   const homeFaqs = [
     {
       q: 'HaKING (haking.tr) nedir?',
-      a: 'HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. HaKING AI, TUVAL Web Studio, SPREAD, CS2 Studio, HaKING Forum, VECTRA Gen-2 ve VOD Studio dahil 19 aktif ürün ile 18 canlı *.haking.tr servisini tek ekosistemde birleştirir.',
+      a: `HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. TO by HaKING v0.6.1, CS2 Studio v0.12.1 (11.508 sayfa), HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.4.0, HaKING Forum ve VECTRA Gen-2 v2.1 dahil ${PROJECTS.length} aktif ürün ile ${LIVE_SERVICES_COUNT} canlı *.haking.tr servisini tek ekosistemde birleştirir.`,
     },
     {
       q: 'Halit Güneş kimdir?',
-      a: 'Halit Güneş (GitHub: HaKING06, Bionluk: halitguns06), İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi ve Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu bağımsız full-stack yazılım geliştiricidir. Web uygulamaları, yapay zekâ arayüzleri, 3D WebGL projeleri, tarayıcı eklentileri ve teknik SEO çözümleri üretmektedir.',
+      a: 'Halit Güneş (GitHub: HaKING06, Bionluk: halitguns06, LinkedIn: halitgüneş06), İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi ve Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu bağımsız full-stack yazılım geliştiricidir. Web uygulamaları, cihaz içi ONNX/WebAssembly yapay zekâ araçları, LLM sohbet arayüzleri, 3D WebGL projeleri, tarayıcı eklentileri ve teknik SEO çözümleri üretmektedir.',
     },
     {
-      q: 'Halit Güneş (HaKING) hangi teknolojilerle hangi projeleri geliştirdi?',
-      a: 'JavaScript (ES2024+), TypeScript, React/Vite, Astro, Python/FastAPI, Node.js/Socket.IO, NodeBB, Three.js WebGL, Manifest V3, Cloudflare Workers & SQLite Durable Objects ve Neon PostgreSQL kullanarak 19 açık kaynak ürün geliştirdi. Tüm projeler canlı adresleri ve kaynak kodlarıyla haking.tr/projects.html sayfasında incelenebilir.',
+      q: 'Yeni proje TO by HaKING (to.haking.tr) ne işe yarar?',
+      a: 'TO by HaKING (v0.6.1), 6 format ailesinde 74 doğrulanmış dönüştürme yönü (52 tanesi %100 cihaz içi, 22 tanesi HTTPS işçi) sunan reklamsız ve üyeliksiz evrensel dosya dönüştürücüdür. Web Worker üzerinde çalışan MODNet FP16 & U²-Net Lite yapay zekâ arka plan kaldırma, fırça maske editörü ve sıfırdan Türkçe görsel PDF oluşturucu içerir.',
     },
     {
       q: 'Halit Güneş ile özel yazılım veya freelance proje için nasıl çalışabilirim?',
@@ -88,7 +88,7 @@ export function renderHomePage(allArticles, newsArticles) {
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ · HAKING YAZILIM STÜDYOSU (${SITE.studioVersion})</div>
           <h1 class="kinetic-title">Gerçek problemler için<br><span class="hero-title-accent">yüksek hızlı</span> ürünler<br>ve açık kaynak mimari.</h1>
-          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yapay zekâ asistanları, sıfır bulut web stüdyoları, CS2 nicel terminalleri, 3D WebGL deneyimleri ve çoklu tarayıcı eklentileri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> son sürümleriyle keşfedin.</p>
+          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yeni nesil dosya dönüştürücü <strong>TO (MODNet FP16 ONNX)</strong>, <strong>Gemini 3.8 Flash / Groq</strong> destekli yapay zekâ asistanı, sıfır bulut web stüdyosu, 11.508 sayfalık CS2 platformu ve 3D WebGL projeleri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> son sürümleriyle keşfedin.</p>
           <div class="actions hero-actions">
             <a class="btn btn-accent btn-magnetic" href="projects.html">Tüm ${PROJECTS.length} Projeyi Keşfet →</a>
             <a class="btn btn-secondary btn-magnetic" href="hakkimda.html">Halit Güneş Kimdir?</a>
@@ -155,7 +155,7 @@ export function renderHomePage(allArticles, newsArticles) {
                     data-live-label="Canlı Siteye Git ↗"
                     data-detail="${p.page}"
                     data-detail-label="İncele →"
-                    data-ext="true">${esc(p.name.replace(' Universe', '').replace(' (Web Studio)', '').replace(' for Kick', ''))}</button>`
+                    data-ext="true">${esc(p.name.replace(' Universe', '').replace(' (Web Studio)', '').replace(' for Kick', '').replace(' by HaKING', ''))}</button>`
                 )
                 .join('')}
             </div>
@@ -247,6 +247,47 @@ export function renderHomePage(allArticles, newsArticles) {
           </div>
         </div>
       </div>
+
+      <!-- High-Visibility Halit Güneş Authority & Proof Strip -->
+      <div class="halit-authority-bar" data-reveal>
+        <div class="authority-stat"><span class="mono">AD &amp; MARKA</span><strong>Halit Güneş · HaKING</strong></div>
+        <div class="authority-stat"><span class="mono">EN YENİ ÜRÜN</span><strong>TO v0.6.1 · 74 Araç</strong></div>
+        <div class="authority-stat"><span class="mono">YAPAY ZEKÂ MODELLERİ</span><strong>MODNet FP16 · Gemini 3.8 · GPT-OSS-120B</strong></div>
+        <div class="authority-stat"><span class="mono">ÖLÇEK &amp; SEO</span><strong>CS2 Studio · 11.508 Sayfa · 20 Dil</strong></div>
+      </div>
+    </section>
+
+    <!-- Prominent Poster Showcase Gallery: "Öne Çıkan Afişler & Aralık 2026 Lansman Galerisi" -->
+    <section class="section wrap" id="afisler" aria-labelledby="afisler-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ · ÖNE ÇIKAN AFİŞLER &amp; ARALIK 2026 VİTRİNİ</div>
+          <h2 id="afisler-title">Yeni TO afişleri, CS2 Studio kapakları ve HaKING stüdyo posterleri.</h2>
+          <p><strong>Halit Güneş (HaKING)</strong> ekosisteminin en yeni ürün afişleri, cihaz içi <strong>MODNet FP16 ONNX</strong> görsel kesim stüdyosu, sıfırdan PDF oluşturucu ve 20 dilli CS2 Studio kapak serisi. <span class="mobile-swipe-label mono">Mobilde yana kaydır →</span></p>
+        </div>
+        <a class="btn btn-accent btn-sm" href="https://to.haking.tr/tr/" target="_blank" rel="noopener noreferrer">Yeni TO’yu Dene ↗</a>
+      </div>
+
+      <div class="poster-gallery-grid mobile-snap-row">
+        ${SITE.posters
+          .map(
+            (poster) => `<article class="poster-card poster-tone-${esc(poster.tone)}" data-spotlight data-reveal>
+              <a class="poster-media" href="${poster.href}" aria-label="${esc(poster.title)} afişi">
+                <img src="${poster.image}?v=${SITE.assetVersion}" alt="${esc(poster.alt)}" width="1200" height="675" loading="lazy">
+              </a>
+              <div class="poster-body">
+                <span class="tag tag-${esc(poster.tone)} poster-meta-tag">${esc(poster.badge)}</span>
+                <h3><a href="${poster.href}">${esc(poster.title)}</a></h3>
+                <p>${esc(poster.subtitle)}</p>
+                <div class="poster-actions">
+                  <a class="btn btn-sm ${poster.tone === 'forest' ? 'btn-forest' : 'btn-accent'}" href="${esc(poster.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı Aç ↗</a>
+                  <a class="text-link" href="${poster.href}" style="font-size:0.83rem;margin-left:auto;">Teknik İnceleme →</a>
+                </div>
+              </div>
+            </article>`
+          )
+          .join('')}
+      </div>
     </section>
 
     <!-- Flagship Bento Showcase (Top 5 Signature Products) -->
@@ -273,7 +314,7 @@ export function renderHomePage(allArticles, newsArticles) {
                 </a>
                 <div class="bento-body">
                   <div class="project-top-meta">
-                    <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'AMİRAL · YAPAY ZEKÂ' : 'YENİ · SIFIR BULUT WEB IDE'}</span>
+                    <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'YENİ · EVRENSEL DÖNÜŞTÜRÜCÜ + ONNX' : 'GÜNCEL · 11.508 SAYFA · 507 PRO'}</span>
                     <span class="live-pill" style="font-size:0.74rem;">Yayında</span>
                   </div>
                   <h3><a href="${p.page}" style="text-decoration:none;font-size:1.48rem;">${esc(p.name)}</a></h3>
@@ -331,7 +372,7 @@ export function renderHomePage(allArticles, newsArticles) {
       <div class="section-head">
         <div class="section-head-copy">
           <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> THREE.JS WEBGL · ETKİLEŞİMLİ 3D EKOSİSTEM TOPOLOJİSİ</div>
-          <h2 id="eco3d-title">19 ürünü 3 boyutlu yörüngede döndürün, hover yapın ve tek tıkla inceleyin.</h2>
+          <h2 id="eco3d-title">${PROJECTS.length} ürünü 3 boyutlu yörüngede döndürün, hover yapın ve tek tıkla inceleyin.</h2>
           <p>HaKING çekirdeğinin etrafında 3 katmanda dönen tüm canlı servisler. Farenizle veya parmağınızla 360° döndürün, kategoriye göre süzün veya herhangi bir düğüme tıklayarak <strong>Hızlı Bakış</strong> çekmecesini açın.</p>
         </div>
         <a class="btn btn-secondary btn-sm" href="durum.html">Canlı Durum &amp; Ping →</a>
@@ -365,34 +406,34 @@ export function renderHomePage(allArticles, newsArticles) {
 
       <!-- Bespoke Architectural Visual Craft Showcase (Parallax Editorial Triptych) -->
       <div class="craft-triptych" id="mimari-vizyon" style="margin-top:26px;">
-        <a class="craft-card" href="projects.html" data-spotlight data-reveal>
+        <a class="craft-card" href="proje-to.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/brand/atelier-architecture.webp?v=${SITE.assetVersion}" alt="HaKING modüler donanım ve yazılım mimari stüdyo görseli" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">01 · LOCAL-FIRST &amp; EDGE</span>
+            <img src="assets/images/posters/to-wasm-engine.webp?v=${SITE.assetVersion}" alt="TO by HaKING WebAssembly ONNX MODNet FP16 dosya dönüştürme ve yerel AI mimari afişi — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">01 · TO · ONNX WEBASSEMBLY</span>
           </div>
           <div class="craft-body">
-            <h3>Sıfır Bulut ve Edge Mimarisi</h3>
-            <p>AES-256-GCM istemci şifrelemesi, Cloudflare Workers, SQLite Durable Objects ve gereksiz sunucu maliyeti olmadan milisaniyelik tepki.</p>
+            <h3>Cihaz İçi ONNX &amp; Sıfır Bulut Motoru</h3>
+            <p>TO v0.6.1’de Web Worker MODNet FP16 yapay zekâ kesim, 74 dönüştürme yönü ve TUVAL’da AES-256-GCM istemci şifrelemesi.</p>
           </div>
         </a>
         <a class="craft-card" href="haking-ai-prompt-modu.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/brand/ai-routing-prism.webp?v=${SITE.assetVersion}" alt="HaKING AI Prompt Modu ve çoklu model yönlendirme prizması görseli" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">02 · AI &amp; PROMPT ENGINE</span>
+            <img src="assets/images/brand/ai-routing-prism.webp?v=${SITE.assetVersion}" alt="HaKING AI Gemini 3.8 Flash ve Groq GPT-OSS-120B yönlendirme prizması görseli — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">02 · GEMINI 3.8 &amp; GROQ ROUTING</span>
           </div>
           <div class="craft-body">
-            <h3>Yapılandırılmış Yapay Zekâ Akışı</h3>
-            <p>SSE akışlı çoklu LLM yönlendirmesi, resmî kaynak doğrulamalı Çılgın Mod ve AI kodlama agentlarını tanıyan Prompt Modu.</p>
+            <h3>Son Nesil LLM &amp; Prompt Mimarisi</h3>
+            <p>Gemini 3.8 Flash, Groq GPT-OSS-120B ve Qwen 3.8 otomatik yedekli akış, resmî doküman taramalı Çılgın Mod ve Prompt Modu.</p>
           </div>
         </a>
-        <a class="craft-card" href="proje-yaptir.html" data-spotlight data-reveal>
+        <a class="craft-card" href="proje-cs2studio.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="HaKING 3D WebGL uzamsal mühendislik ve özel yazılım zanaati görseli" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">03 · 3D WEBGL &amp; CRAFT</span>
+            <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="Halit Güneş 3D WebGL, Astro 5 11.508 sayfalık SEO ve uzamsal mühendislik stüdyo afişi" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">03 · 3D WEBGL &amp; 11.508 SAYFA</span>
           </div>
           <div class="craft-body">
-            <h3>3D WebGL &amp; Yüksek Tasarım Zanaati</h3>
-            <p>Three.js PBR sahneleri, GSAP + Lenis koreografisi, teknik SEO ve Bionluk üzerinden anahtar teslim özel ürün geliştirme.</p>
+            <h3>3D WebGL, Quant &amp; Küresel SEO Ölçeği</h3>
+            <p>CS2 Studio v0.12.1 (20 dil, 11.508 sayfa), SPREAD v12.4.0 quant motoru, VECTRA Durable Object sunumu ve GSAP + Three.js.</p>
           </div>
         </a>
       </div>
@@ -640,19 +681,21 @@ export function renderHomePage(allArticles, newsArticles) {
   return renderLayout({
     title: SITE.fullTitle,
     description:
-      `Halit Güneş'in (HaKING06) yazılım geliştirici portföyü. HaKING AI, TUVAL ve diğer ${PROJECTS.length - 2} açık kaynak proje, web araçları ve teknik yazılar.`,
+      `Halit Güneş (HaKING / HaKING06 / haking.tr) resmi yazılım geliştirici portföyü: TO by HaKING v0.6.1 (MODNet FP16 ONNX), CS2 Studio v0.12.1 (11.508 sayfa), SPREAD v12.4.0, HaKING AI ve TUVAL dahil ${PROJECTS.length} açık kaynak proje.`,
     keywords:
-      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TO by HaKING, to.haking.tr, MODNet FP16, TUVAL web studio, HaKING AI, Gemini 3.8 Flash, SPREAD v12.4.0, CS2 Studio v0.12.1, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
     canonicalPath: '',
     activeNav: 'home',
     showSectionRail: true,
     ogImage: SITE.author.photoOg,
-    ogImageAlt: 'Halit Güneş (HaKING) — Yazılım Geliştirici, 19 Açık Kaynak Proje ve haking.tr Kurucusu',
+    secondaryOgImage: SITE.author.studioOg,
+    ogImageAlt: `Halit Güneş (HaKING) — Yazılım Geliştirici, ${PROJECTS.length} Açık Kaynak Proje (TO, CS2 Studio, HaKING AI, TUVAL, SPREAD) ve haking.tr Kurucusu`,
     bodyHtml,
     schemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
+        '@id': `${SITE.domain}/#homepage`,
         name: SITE.fullTitle,
         url: `${SITE.domain}/`,
         inLanguage: 'tr-TR',
@@ -660,6 +703,17 @@ export function renderHomePage(allArticles, newsArticles) {
         isPartOf: { '@id': `${SITE.domain}/#website` },
         about: { '@id': `${SITE.domain}/#person` },
         primaryImageOfPage: { '@id': `${SITE.domain}/#halit-gunes-photo` },
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'Halit Güneş (HaKING) Öne Çıkan Açık Kaynak Projeleri',
+          numberOfItems: PROJECTS.length,
+          itemListElement: PROJECTS.slice(0, 8).map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: `${p.name} (${p.version})`,
+            url: `${SITE.domain}/${p.page}`,
+          })),
+        },
       },
       {
         '@context': 'https://schema.org',

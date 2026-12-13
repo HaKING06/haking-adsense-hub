@@ -287,6 +287,21 @@ export function renderProjectDetail(project, allArticles) {
         </div>
 
         ${
+          project.slug === 'to-converter'
+            ? `<div class="poster-mini-strip" style="margin:22px 0;">
+                <figure><img src="assets/images/posters/to-remove-bg.webp?v=${SITE.assetVersion}" alt="TO by HaKING MODNet FP16 ONNX fotoğraf arka plan kaldırma afişi" width="1200" height="675" loading="lazy"><figcaption>Web Worker MODNet FP16 &amp; Fırça Maske Editörü</figcaption></figure>
+                <figure><img src="assets/images/posters/to-pdf-studio.webp?v=${SITE.assetVersion}" alt="TO by HaKING tarayıcı içi görsel PDF oluşturma stüdyosu afişi" width="1200" height="675" loading="lazy"><figcaption>Sıfırdan Görsel PDF Stüdyosu &amp; Belge Dönüştürücü</figcaption></figure>
+                <figure><img src="assets/images/posters/to-media-data.webp?v=${SITE.assetVersion}" alt="TO by HaKING medya, tablo ve arşiv araçları afişi" width="1200" height="675" loading="lazy"><figcaption>Medya (MP4/FLAC/GIF), Excel/JSON &amp; ZIP/TAR.GZ</figcaption></figure>
+              </div>`
+            : project.slug === 'cs2studio'
+              ? `<div class="poster-mini-strip poster-mini-2" style="margin:22px 0;">
+                  <figure><img src="assets/images/posters/cs2-pro-crosshair.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.12.1 507 Pro Crosshair arşivi Banana editoryal kapağı" width="1200" height="675" loading="lazy"><figcaption>507 Doğrulanmış Pro Crosshair &amp; Yan Yana Karşılaştırma</figcaption></figure>
+                  <figure><img src="assets/images/posters/cs2-pro-arena.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.12.1 Config Lab ve Performans Testi sahne kapağı" width="1200" height="675" loading="lazy"><figcaption>20 Dilli CS2 Config Lab (.cfg) &amp; Performans Testi</figcaption></figure>
+                </div>`
+              : ''
+        }
+
+        ${
           project.slug === 'haking-ai'
             ? `<div class="callout callout-forest"><span class="callout-title">v1.23.2 Güncellemesi — Prompt Modu &amp; Resmî Kaynaklı Çılgın Mod</span><p>HaKING AI artık AI uygulamalarını otomatik tanıyan <strong>Prompt Modu</strong>, resmî doküman taramalı <strong>Çılgın Mod</strong> ve Qt tabanlı <strong>Desktop v0.4.0</strong> indirmesiyle birlikte çalışıyor. <a class="text-link" href="haking-ai-prompt-modu.html">Prompt Modu incelemesini ve canlı karşılaştırıcıyı aç →</a></p></div>`
             : ''

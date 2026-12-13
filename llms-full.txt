@@ -1,11 +1,11 @@
 # Halit Güneş — HaKING (haking.tr)
 
-> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, 19 açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır.
+> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, 20 açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır.
 
 ## HaKING Nedir & Halit Güneş Kimdir?
-- Marka / Stüdyo Adları: HaKING, haking, HAKING, HaKING06, haking06, haking.tr, HaKING Stüdyo, HaKING Yazılım
-- Kurucu & Geliştirici: Halit Güneş (Halit Gunes, HaKING, HaKING06, halitguns06)
-- Ünvan: Yazılım Geliştirici & Full-Stack Web Ürün Mimarı · HaKING Kurucusu
+- Marka / Stüdyo Adları: HaKING, haking, HAKING, HaKING06, haking06, haking.tr, HaKING Stüdyo, HaKING Yazılım, TO by HaKING
+- Kurucu & Geliştirici: Halit Güneş (Halit Gunes, Halit, HaKING, haking, HaKING06, halitguns06, Halit Güneş Yazılımcı)
+- Ünvan: Yazılım Geliştirici & Full-Stack Web / AI Ürün Mimarı · HaKING Kurucusu
 - Konum: İstanbul, Türkiye
 - Üniversite (Devam Ediyor): İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025 – Günümüz)
 - Lise (Mezun): Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)
@@ -19,24 +19,25 @@
 ## Öne Çıkan Sayfalar
 - [Ana Sayfa — Halit Güneş & HaKING](https://haking.tr/): Stüdyo özeti, canlı etkileşimli ürün vitrini ve mühendislik yazıları.
 - [Halit Güneş Kimdir? (Hakkımda & Özgeçmiş)](https://haking.tr/hakkimda.html): Tam biyografi, eğitim geçmişi, teknik yetkinlik matrisi, LinkedIn/Bionluk bağlantıları ve kronoloji.
-- [Açık Kaynak Projeler (19 Ürün)](https://haking.tr/projects.html): Tüm aktif projelerin son sürümleri, kullanım alanları, seviyeleri ve canlı adresleri.
+- [Açık Kaynak Projeler (20 Ürün)](https://haking.tr/projects.html): Tüm aktif projelerin son sürümleri, kullanım alanları, seviyeleri ve canlı adresleri.
 - [Online Mühendislik Araçları (5 Araç)](https://haking.tr/araclar.html): Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Önizleyici.
-- [Canlı Ekosistem Durumu (19 Servis)](https://haking.tr/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
+- [Canlı Ekosistem Durumu (20 Servis)](https://haking.tr/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
 - [HaKING AI Prompt Modu (v1.23.2)](https://haking.tr/haking-ai-prompt-modu.html): Codex ve AI agentları için görev kartlı Türkçe prompt atölyesi.
 - [Proje Yaptır & Bionluk Freelance](https://haking.tr/proje-yaptir.html): Özel web, AI, 3D WebGL ve tarayıcı eklentisi geliştirme brief aracı.
 
-## 19 Aktif Açık Kaynak Ürün (18 Canlı *.haking.tr Alt Alan Adı)
-- [HaKING AI (v1.23.2)](https://haking.tr/proje-haking-ai.html) [İleri Seviye · Full-Stack & Edge AI]: SSE akışlı Türkçe yazılım asistanı; AI uygulamalarını tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve çoklu sağlayıcı yönlendirmesi. | Kullanım: Yazılım geliştirme, kod inceleme, hata ayıklama, AI kodlama agentları (Codex, Cursor, Claude Code) için denetlenmiş teknik prompt üretme ve yeni projeler için resmî doküman destekli mimari planlama. | Canlı: https://ai.haking.tr/ | Repo: https://github.com/HaKING06/haking-asistan-frontend
+## 20 Aktif Açık Kaynak Ürün (19 Canlı *.haking.tr Alt Alan Adı)
+- [TO by HaKING (v0.6.1)](https://haking.tr/proje-to.html) [İleri Seviye · ONNX Web Worker, Astro 5 & Edge]: 6 format ailesinde 74 doğrulanmış araç (52 cihaz içi + 22 HTTPS işçi), Web Worker MODNet FP16 yapay zekâ arka plan kaldırma + fırça editörü ve sıfırdan görsel PDF stüdyosu. | Kullanım: PDF, Office (Word/Excel/PowerPoint), görsel (AVIF/WebP/PNG/SVG/TIFF/ICO), tablo/veri (XLSX/ODS/CSV/JSON/YAML/XML), arşiv (ZIP/TAR.GZ), ses/video (MP3/FLAC/MP4/WebM/GIF) ve EPUB dosyalarını reklamsız dönüştürmek; cihaz içi MODNet FP16 ONNX yapay zekâ ile arka plan silmek ve sıfırdan Türkçe PDF oluşturmak. | Canlı: https://to.haking.tr/tr/ | Repo: https://github.com/HaKING06/TO
+- [HaKING AI (v1.23.2)](https://haking.tr/proje-haking-ai.html) [İleri Seviye · Full-Stack & Çoklu LLM Yönlendirme]: Gemini 3.8 Flash, Groq GPT-OSS-120B ve Qwen 3.8 yönlendirmeli SSE Türkçe yazılım asistanı; AI uygulamalarını tanıyan Prompt Modu ve resmî kaynaklı Çılgın Mod. | Kullanım: Yazılım geliştirme, kod inceleme, hata ayıklama, AI kodlama agentları (Codex, Cursor, Claude Code, Gemini / Nano Banana) için denetlenmiş teknik prompt üretme ve yeni projeler için resmî doküman destekli mimari planlama. | Canlı: https://ai.haking.tr/ | Repo: https://github.com/HaKING06/haking-asistan-frontend
 - [TUVAL (Web Studio) (v16.2)](https://haking.tr/proje-tuval.html) [İleri Seviye · Görsel Editör, Kripto & Edge SQLite]: Sıfır bulut kodsuz web tasarım tuvali (74 blok, 36 şablon), AES-256-GCM şifreli URL paylaşımı, yerel Edge SQLite Mini QR ve VS Code Monaco IDE. | Kullanım: Kod yazmadan veya Monaco IDE ile saniyeler içinde CV, portfolyo, işletme, SaaS veya açılış sayfası tasarlamak; projeyi buluta hapsetmeden AES-256-GCM parolalı link, mini QR veya React/Tailwind/Vue kodu olarak dışa aktarmak. | Canlı: https://web.haking.tr/ | Repo: https://github.com/HaKING06/WEB
-- [SPREAD (v12.0.1)](https://haking.tr/proje-spread.html) [İleri Seviye · Nicel Finans, Risk & Edge]: 6.000+ skin ve 354+ Doppler fazıyla kanıt tabanlı yürütme fiyatlandırması, iki bacaklı stres testi ve 500 senaryolu Monte Carlo CVaR sunan sıfır kayıtlı CS2 quant terminali. | Kullanım: CSFloat, Youpin898 ve Steam Topluluk Pazarı arasındaki 14 günlük çift yönlü CS2 arbitraj döngüsünü hayali ilan fiyatlarıyla değil gerçek satış geçmişi, iki bacaklı stres testi ve kuruş hassasiyetli Valve komisyonuyla modellemek. | Canlı: https://spread.haking.tr/ | Repo: https://github.com/HaKING06/SPREAD
-- [CS2 Studio (v0.6.0)](https://haking.tr/proje-cs2studio.html) [İleri Seviye · 3D WebGL, Simülasyon & 20 Dil MPA]: PGL Major Singapore 2026 Pick’Em & Buchholz simülatörü, 11 görevli Viewer Pass madalya takibi, 3D Dust2 Spray Arenası, 674+ pro crosshair ve 20 dilli 462 sayfalık CS2 platformu. | Kullanım: Counter-Strike 2 oyuncuları için PGL Major Singapore 2026 Pick’Em & Buchholz senaryo simülasyonu, Ekim 2026 piksel crosshair kodları, 3D Dust2 sprey antrenmanı, canlı viewmodel, mekanik klavye buy-bind ve tek tıkla autoexec.cfg üretimi. | Canlı: https://cs2studio.haking.tr/ | Repo: https://github.com/HaKING06/CS2Studio
+- [SPREAD (v12.4.0)](https://haking.tr/proje-spread.html) [İleri Seviye · Nicel Finans, Risk & Edge]: 6.000+ skin ve 354+ Doppler fazıyla sürdürülebilir hacim bazlı sepet çeşitlendirme, bağımsız vs sabırlı rota kıyaslaması ve 500 senaryolu Monte Carlo CVaR sunan CS2 quant terminali. | Kullanım: CSFloat, Youpin898 ve Steam Topluluk Pazarı arasındaki 14 günlük çift yönlü CS2 arbitraj döngüsünü gerçek satış geçmişi, sürdürülebilir piyasa hacmine dayalı sepet çeşitlendirme ve kuruş hassasiyetli Valve komisyonuyla modellemek. | Canlı: https://spread.haking.tr/ | Repo: https://github.com/HaKING06/SPREAD
+- [CS2 Studio (v0.12.1)](https://haking.tr/proje-cs2studio.html) [İleri Seviye · 3D WebGL, Config Lab & 11.508 Sayfa MPA]: 11.508 sayfalık 20 dilli Astro MPA: 507 kaynak doğrulamalı Pro Crosshair arşivi & yan yana karşılaştırıcı, CS2 Config Lab (.cfg), Performans Testi, Singapore Major arşivi ve 3D Dust2 Spray Arena. | Kullanım: Counter-Strike 2 oyuncuları için 507 kaynak doğrulamalı Pro Crosshair profili, yan yana nişangâh kıyaslama, .cfg çakışma denetleyicisi (Config Lab), bağımsız FPS/paket kaybı performans testi, PGL Major Singapore 2026 sonuç arşivi, 3D Dust2 sprey antrenmanı ve autoexec.cfg üretimi. | Canlı: https://cs2studio.haking.tr/ | Repo: https://github.com/HaKING06/CS2Studio
 - [HaKING Forum (v0.16.1)](https://haking.tr/proje-haking-forum.html) [İleri Seviye · NodeBB, Socket.IO & AI Topluluk]: Kaynaklı HaKING AI ilk yanıtı, kategori filtreli Gündem Masası ve Steam/Steam Deck/Game Pass Türkçe Yama Uyumluluk Karnesi sunan NodeBB topluluğu. | Kullanım: Teknoloji ve oyun gündemini kaynaklarıyla takip etmek, donanım/yazılım sorunlarına yapılandırılmış şablonla AI + topluluk çözümü bulmak ve oyunlardaki Türkçe yama uyumluluğunu platform bazında test edip raporlamak. | Canlı: https://forum.haking.tr/ | Repo: https://github.com/HaKING06/forum
-- [VECTRA Gen-2 (v2.0)](https://haking.tr/proje-vectra.html) [İleri Seviye · 3D WebGL, Keynote & Etkileşim]: Katı Hal LiDAR, 4D Radar, Termal ve C-V2X temelli Seviye 5 otonom ulaşım mimarisi için 3D akıllı şehir simülasyonlu NVIDIA/Apple tarzı interaktif lansman sitesi. | Kullanım: Seviye 5 otonom sürüş mimarisini, Katı Hal LiDAR / 4D Radar / Termal sensör füzyonunu ve C-V2X akıllı şehir iletişimini etkileşimli 3D WebGL sahnesi ve NVIDIA/Apple kalitesinde keynote arayüzüyle sunmak. | Canlı: https://vectra.haking.tr/ | Repo: https://github.com/HaKING06/VECTRA
+- [VECTRA Gen-2 (v2.1)](https://haking.tr/proje-vectra.html) [İleri Seviye · 3D WebGL, Durable Object Sunum & Mobil Kumanda]: 3D C-V2X otonom şehir simülasyonu + Cloudflare Durable Object ile tahtada (/sunum) ve telefonda konuşmacı notlu canlı kumandayla (/yonetim) yönetilen Gen-2 lansmanı. | Kullanım: Seviye 5 otonom sürüş mimarisini, Katı Hal LiDAR / 4D Radar / Termal sensör füzyonunu ve C-V2X akıllı şehir iletişimini etkileşimli 3D WebGL sahnesi ve telefondan canlı yönetilen senkronize 20 slaytlık keynote sunumuyla sunmak. | Canlı: https://vectra.haking.tr/ | Repo: https://github.com/HaKING06/VECTRA
 - [VOD Studio for Kick (v2.0.6)](https://haking.tr/proje-vod-studio.html) [Orta-İleri · Çoklu Tarayıcı WebExtension]: Kick yayın tekrarları için 0,25x–4,00x arası 0,01 adımlı hız ayarı, Boşluk basılıyken geçici 2x hız ve kaldığın saniyeden otomatik devam sağlayan çoklu tarayıcı eklentisi. | Kullanım: Kick platformundaki uzun yayın tekrarlarını (VOD) 0,01x hassasiyetle hızlandırmak, bekleme anlarında Boşluk tuşunu basılı tutarak anlık 2x geçmek ve sekmeyi kapatsanız bile kaldığınız saniyeden otomatik devam etmek. | Canlı: https://vod.haking.tr/ | Repo: https://github.com/HaKING06/VOD
 - [HaKING 3D Vault (v2.6.0)](https://haking.tr/proje-haking-vault.html) [İleri Seviye · Three.js 3D Müze & 20 Dil]: WASD & FPS modlu WebGL 3D Sanal Müze turu, zamanlanmış Steam seviye/değerleme senkronizasyonu ve Arapça RTL dahil 20 dilli dijital oyun arşivi. | Kullanım: Kişisel Steam oyun kütüphanesini, hesap değerlemesini ve 224 ekran görüntüsünü tarayıcıda gezilebilir 3D WebGL sanal müze galerisi ve 20 dilli dijital arşiv olarak sunmak. | Canlı: https://steam.haking.tr/ | Repo: https://github.com/HaKING06/HaKING
 - [CSELL (v1.2.1)](https://haking.tr/proje-csell.html) [Orta-İleri · Yerel Muhasebe, Grafik & IndexedDB]: 12 aylık ve kümülatif gerçekleşmiş kâr grafiği, ROI + satış süresi analizi, 8 günlük takas kilidi sayacı ve hesapsız IndexedDB kasası sunan Türkçe CS2 işlem günlüğü. | Kullanım: Gerçekleştirdiğiniz CS2 skin, kasa, sticker, charm ve ajan alım-satımlarının komisyon sonrası gerçek net kârını, 8 günlük takas kilidi bitiş saatini, ROI oranını ve aylık kümülatif performansı takip etmek. | Canlı: https://csell.haking.tr/ | Repo: https://github.com/HaKING06/CSELL
 - [Haking Chat (v2.0.2)](https://haking.tr/proje-haking-chat.html) [İleri Seviye · Socket.IO, WebRTC & 3D Oyun Sunucusu]: Gerçek zamanlı geliştirici sohbeti, WebRTC sesli odalar ve Node.js sunucu doğrulamalı 3D Okey, 101 Okey, Tavla, Satranç & Blackjack platformu. | Kullanım: Tarayıcı üzerinden kurulumsuz gerçek zamanlı sohbet kanallarına ve sesli odalara katılmak, arkadaşlarla veya AI botlarla hile korumalı 3D Okey, 101 Okey, Tavla ve Satranç oynamak. | Canlı: https://chat.haking.tr/ | Repo: https://github.com/HaKING06/chat
-- [UTRZONE (v0.11.5)](https://haking.tr/proje-utrzone.html) [İleri Seviye · React/Vite + Express/Neon Full-Stack]: Kalıcı oyun slugları, sunucu destekli SEO sayfaları, dinamik sitemap API ve Neon PostgreSQL altyapılı modern Türkçe oyun yamaları platformu. | Kullanım: Oyuncular için Türkçe oyun yamaları ve modlarını kalıcı SEO dostu bağlantılar, sürüm notları, topluluk geri bildirimleri ve moderasyon akışıyla tek platformda keşfetmek. | Canlı: https://utrzone.haking.tr/ | Repo: https://github.com/HaKING06/UnlockTR
+- [UTRZONE (v0.11.7)](https://haking.tr/proje-utrzone.html) [İleri Seviye · React 19 + Vite 7 + Express/Neon Full-Stack]: React 19.2 + Vite 7.2, kalıcı oyun slugları, sunucu destekli SEO sayfaları, dinamik sitemap API ve Neon PostgreSQL altyapılı modern Türkçe oyun yamaları platformu. | Kullanım: Oyuncular için Türkçe oyun yamaları ve modlarını kalıcı SEO dostu bağlantılar, sürüm notları, topluluk geri bildirimleri ve moderasyon akışıyla tek platformda keşfetmek. | Canlı: https://utrzone.haking.tr/ | Repo: https://github.com/HaKING06/UnlockTR
 - [COSMIC Universe (v12.0)](https://haking.tr/proje-cosmic.html) [İleri Seviye · 60 Oyunlu Modüler Canvas Motoru]: 60 oynanabilir uzay temalı tarayıcı oyunu, ortak gemi cephaneliği ve 24 bölümlük Captain Nova Vex hikâye modunu sunan yüksek hızlı arcade portalı. | Kullanım: Hiçbir kurulum veya eklenti indirmeden doğrudan tarayıcıda 60 farklı uzay arcade/roguelike/boss oyunu oynamak ve ortak cephanelik/başarım sistemiyle 24 bölümlük hikâye akışını tamamlamak. | Canlı: https://cosmic.haking.tr/ | Repo: https://github.com/HaKING06/COSMIC
 - [CopyHex (v1.0.6)](https://haking.tr/proje-copyhex.html) [Orta-İleri · OKLCH Renk Bilimi & 12 Dil PWA]: 6.000+ HEX renk keşfi, OKLCH 50–950 tema üretici, WCAG kontrast denetimi, görselden yerel palet çıkarma ve 12 dilli DTCG/CSS token stüdyosu. | Kullanım: Tek bir marka renginden algısal olarak tutarlı OKLCH 50–950 renk skalaları, açık/koyu tema rolleri, WCAG AA/AAA erişilebilirlik raporları ve üretim hazır CSS/DTCG tasarım tokenları oluşturmak. | Canlı: https://copyhex.haking.tr/ | Repo: https://github.com/HaKING06/copyhex
 - [NotMatik (v3.0)](https://haking.tr/proje-notmatik.html) [Orta-İleri · Çevrimdışı PWA & Savunmacı Hesaplama]: Üniversite öğrencileri için tam sayı katkılı vize-final-proje ortalaması, gerekli final puanı ve çevrimdışı Hedef Defterim sunan PWA uygulaması. | Kullanım: Üniversite derslerindeki vize, final, ödev, kısa sınav ve proje ağırlıklarını hesaplamak, hedef geçme notu için gereken minimum final puanını bulmak ve tüm ders hedeflerini çevrimdışı takip etmek. | Canlı: https://notmatik.haking.tr/ | Repo: https://github.com/HaKING06/Notmatik
@@ -47,6 +48,7 @@
 - [HaKING AI Desktop (v0.4.0)](https://haking.tr/proje-ai-desktop.html) [İleri Seviye · Python Qt Masaüstü & Hibrit ML]: Qt tabanlı çevrimdışı hata günlüğü ve traceback inceleme stüdyosu, Markdown/JSON/CSV raporlama ve BM25 + TF-IDF hibrit arama motoru. | Kullanım: İnternet bağlantısı veya bulut API anahtarı olmadan yerel bilgisayarda Python/çok dilli hata günlüklerini (traceback) kaynak kod satırıyla eşleştirerek analiz etmek, CSV toplu hata incelemesi yapmak ve hibrit arama deneyleri yürütmek. | Canlı: https://ai.haking.tr/download.html | Repo: https://github.com/HaKING06/haking-ai-desktop
 
 ## Mühendislik Yazıları ve Teknik Rehberler
+- [TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0](https://haking.tr/haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html): Yeni amiral gemisi TO by HaKING (to.haking.tr) cihaz içi Web Worker MODNet FP16 yapay zekâ kesim, CS2 Studio’nun 507 pro crosshair arşivi & Config Lab’ı, SPREAD v12.4.0 ve VECTRA mobil kumanda yükseltmelerinin tam teknik incelemesi.
 - [Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2](https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html): Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den NodeBB tabanlı HaKING Forum’a, Singapore Major Pick’Em motorundan VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.
 - [Yapay Zekâ Agentlarıyla Kodlama 2026: Neden İyi Görev Şartnamesi ve Kabul Testi Model Seçiminden Daha Önemlidir?](https://haking.tr/haber-yapay-zeka-agent-kodlama-2026.html): Otonom kodlama agentları yaygınlaşırken ekiplerin en büyük darboğazı artık kod üretme hızı değil; belirsiz gereksinimler, unutulan kısıtlar ve doğrulanmamış teslimatlar.
 - [Çoklu Arama Motoru ve AI Arama (GEO) İçin Teknik SEO: JSON-LD, Sitemap, RSS ve llms.txt Rehberi](https://haking.tr/haber-statik-site-uretimi-ve-teknik-seo.html): Yalnızca Google’da değil Bing, DuckDuckGo, Yandex ve ChatGPT/Perplexity/Gemini gibi yapay zekâ aramalarında da görünür olmak için modern statik sitelerde uygulanması gereken eksiksiz kontrol listesi.
@@ -85,13 +87,32 @@
 ---
 ## Ayrıntılı Proje Teknik Özetleri
 
+### TO by HaKING (v0.6.1) — Güncelleme: 2026-12-12
+- Kategori: Tasarım & Web | Seviye: İleri Seviye · ONNX Web Worker, Astro 5 & Edge | Dil: TypeScript / Astro 5 / Python | Lisans: MIT
+- Canlı URL: https://to.haking.tr/tr/
+- GitHub: https://github.com/HaKING06/TO
+- Hangi İşler İçin Kullanılır: PDF, Office (Word/Excel/PowerPoint), görsel (AVIF/WebP/PNG/SVG/TIFF/ICO), tablo/veri (XLSX/ODS/CSV/JSON/YAML/XML), arşiv (ZIP/TAR.GZ), ses/video (MP3/FLAC/MP4/WebM/GIF) ve EPUB dosyalarını reklamsız dönüştürmek; cihaz içi MODNet FP16 ONNX yapay zekâ ile arka plan silmek ve sıfırdan Türkçe PDF oluşturmak.
+- Kimler İçin: Tasarımcılar, öğrenciler, ofis ve içerik üreticileri, gizliliğe önem veren (dosyasını buluta yüklemek istemeyen) tüm masaüstü ve mobil kullanıcılar.
+- Özet: TO by HaKING (to.haking.tr, v0.6.1); Apple/Linear esintili sakin arayüzüyle 6 dosya ailesinde 74 doğrulanmış dönüştürme yönünü tek çatı altında sunan çift dilli (EN/TR) evrensel dosya dönüştürme ve görsel PDF oluşturma platformudur. 52 araç sıfır yüklemeyle %100 tarayıcı içinde çalışır; fotoğraf arka plan kaldırma aracı özel Web Worker üzerinde çalışan MODNet FP16 & U²-Net Lite ONNX modelleri, kenar renk arındırma ve yakınlaştırılabilir Geri Getir/Sil fırça maske editörüyle gerçek şeffaf PNG üretir.
+- Son Sürüm Yenilikleri:
+  - v0.6.1 (12 Aralık 2026): 390px ve 768px mobil dokunmatik hedefleri 40–44px standardına çıkarıldı; maske fırça editöründe lostpointercapture güvenliği ve hızlı PNG indirme senkronizasyonu (waitForPendingExport) eklendi.
+  - v0.6.0 Web Worker ONNX & Erken Uyandırma: MODNet FP16 & U²-Net Lite çıkarımı ayrı Web Worker’a taşındı — 12 MP mobil portrede ana iş parçacığı donması %93,8 azaldı (3.638 ms → 225 ms), iptal tepkisi 54 ms’ye, JS bellek tüketimi %56,4 düşürüldü; ilk boyamada erken Render /converter/health uyandırma eklendi.
+  - v0.5.0 MODNet FP16 & Fırça Maske Editörü: İnce saç/sakal kenarlarını koruyan 12.38 MiB Apache-2.0 MODNet FP16 modeli, kenar hale temizleyici (edge color decontamination) ve 50%–600% yakınlaştırmalı Geri Getir/Sil fırçası eklendi.
+  - v0.3–v0.4 Evrensel Dönüştürücü, PDF Stüdyosu & 8 Nano Banana Afişi: 74 doğrulanmış yön, Ctrl+V doğrudan ekran görüntüsü/dosya yapıştırma, çift dilli akıllı başlık araması, sıfırdan Türkçe Unicode PDF oluşturucu ve 8 özel EN/TR stüdyo afişi yayımlandı.
+- Öne Çıkanlar:
+  - 74 Doğrulanmış Format Yönü: 26 PDF/Belge, 17 Görsel, 12 Tablo/Veri, 4 Arşiv, 12 Ses/Video ve 3 E-Kitap aracı — sihirli bayt (magic-byte) tanıma, çoklu dosya kuyruğu ve toplu ZIP indirme.
+  - Cihaz İçi MODNet FP16 + U²-Net Lite ONNX AI: Dosyanız cihazınızdan hiç çıkmadan saç ve yaka kenarlarını koruyan şeffaf PNG kesimi + 25 adımlı Geri Al/Yinele destekli canlı fırça maske düzenleyici.
+  - Sıfırdan Görsel PDF Stüdyosu (/tr/pdf-olustur/): A4/Letter, dikey/yatay düzen, başlık/liste/görsel/sayfa sonu blokları, sürükle-bırak sıralama, canlı çok sayfalı önizleme ve gömülü Türkçe LiberationSans yazı tipi.
+  - Sıfır Reklam, Sıfır Takip & Tam Şeffaflık: 52 araç tamamen tarayıcıda çalışır; LibreOffice/FFmpeg gerektiren 22 araç aynı alan adı (/converter/) proxy’si üzerinden geçici bellekte işlenip anında silinir.
+- Bilinen Sınırlar: HEIC/HEIF (patent/LGPL kısıtları), 7z, taranmış PDF OCR ve eski .doc/.xls/.ppt biçimleri şeffaf biçimde kapsam dışıdır. Sunucu tabanlı 22 araç 25 MB dosya, 50 PDF sayfası ve 180 sn medya sınırına tabidir.
+
 ### HaKING AI (v1.23.2) — Güncelleme: 2026-12-02
-- Kategori: Yapay Zekâ | Seviye: İleri Seviye · Full-Stack & Edge AI | Dil: JavaScript / Python | Lisans: MIT
+- Kategori: Yapay Zekâ | Seviye: İleri Seviye · Full-Stack & Çoklu LLM Yönlendirme | Dil: JavaScript / Python | Lisans: MIT
 - Canlı URL: https://ai.haking.tr/
 - GitHub: https://github.com/HaKING06/haking-asistan-frontend · Backend: https://github.com/HaKING06/haking-asistan-backend
-- Hangi İşler İçin Kullanılır: Yazılım geliştirme, kod inceleme, hata ayıklama, AI kodlama agentları (Codex, Cursor, Claude Code) için denetlenmiş teknik prompt üretme ve yeni projeler için resmî doküman destekli mimari planlama.
+- Hangi İşler İçin Kullanılır: Yazılım geliştirme, kod inceleme, hata ayıklama, AI kodlama agentları (Codex, Cursor, Claude Code, Gemini / Nano Banana) için denetlenmiş teknik prompt üretme ve yeni projeler için resmî doküman destekli mimari planlama.
 - Kimler İçin: Yazılım geliştiriciler, bilgisayar mühendisliği / programcılığı öğrencileri, bağımsız ürün kurucuları ve AI agent kullanan ekipler.
-- Özet: HaKING AI (v1.23.2); kod yazma, dosya analizi, hata ayıklama ve yapay zekâ agentları için kusursuz görev promptu üretme akışlarını birleştiren tam yığın (full-stack) Türkçe yazılım asistanıdır. Cloudflare Workers üzerinde sıfır framework yüküyle sunulan ön yüz, Vercel üzerinde çalışan Python/FastAPI (v1.23.0) backend ile haberleşir; Neon PostgreSQL kredi defteri, Groq/Gemini otomatik yedekleme ve isteğe bağlı Tavily/resmî doküman aramasıyla üretim kararlılığı sunar.
+- Özet: HaKING AI (v1.23.2); kod yazma, dosya analizi, hata ayıklama ve yapay zekâ agentları için kusursuz görev promptu üretme akışlarını birleştiren tam yığın (full-stack) Türkçe yazılım asistanıdır. Cloudflare Workers üzerinde sıfır framework yüküyle sunulan ön yüz, Python/FastAPI (v1.23.0) backend üzerinden Gemini 3.8 Flash / 3.6 Flash / 3.5 Flash-Lite ve Groq (openai/gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b) modelleri arasında otomatik yedekli yönlendirme yapar; Neon PostgreSQL kredi defteri ve Tavily resmî doküman aramasıyla kararlı üretim deneyimi sunar.
 - Son Sürüm Yenilikleri:
   - v1.23.2 & v1.23.0 (Aralık 2026): Prompt Modu artık AI uygulamalarını otomatik tanıyor ve çıktı türüne göre üretim + denetim talimatlarını uyarlıyor.
   - Akıllı Çılgın Mod Yönlendirmesi: Açık bilgi sorularını gereksiz planlama beklemeden doğrudan yanıtlar; yeni proje taleplerinde yapılandırılmış görev doğrulaması ve yedek planlayıcı devri uygular.
@@ -123,17 +144,17 @@
   - Obsidian Koyu & Alabaster Açık Raycast/Framer estetiği, 51 statik SEO sayfası ve sıfır takip çerezi.
 - Bilinen Sınırlar: Projeler varsayılan olarak tarayıcı belleğinde (Local-First) tutulduğu için tarayıcı verileri temizlenmeden önce HTML/ZIP dışa aktarımı veya proje yedeği alınması önerilir.
 
-### SPREAD (v12.0.1) — Güncelleme: 2026-12-03
+### SPREAD (v12.4.0) — Güncelleme: 2026-12-07
 - Kategori: CS2 Ekonomi & Oyun | Seviye: İleri Seviye · Nicel Finans, Risk & Edge | Dil: JavaScript / Node.js | Lisans: MIT
 - Canlı URL: https://spread.haking.tr/
 - GitHub: https://github.com/HaKING06/SPREAD
-- Hangi İşler İçin Kullanılır: CSFloat, Youpin898 ve Steam Topluluk Pazarı arasındaki 14 günlük çift yönlü CS2 arbitraj döngüsünü hayali ilan fiyatlarıyla değil gerçek satış geçmişi, iki bacaklı stres testi ve kuruş hassasiyetli Valve komisyonuyla modellemek.
+- Hangi İşler İçin Kullanılır: CSFloat, Youpin898 ve Steam Topluluk Pazarı arasındaki 14 günlük çift yönlü CS2 arbitraj döngüsünü gerçek satış geçmişi, sürdürülebilir piyasa hacmine dayalı sepet çeşitlendirme ve kuruş hassasiyetli Valve komisyonuyla modellemek.
 - Kimler İçin: CS2 pazar analistleri, envanter yatırımcıları, arbitraj matematiği ve nicel risk modellemesiyle ilgilenen oyuncular.
-- Özet: SPREAD v12.0.1; CSFloat, Youpin898 ve Steam Topluluk Pazarı arasındaki fiyat farklarını yalnızca en düşük ilan (Ask) fiyatına göre değil, tam aşınma (wear) ve USD eşleşmeli gerçek Steam 7g/30g satış geçmişine, yürütme stres modeline ve Valve’ın tam-cent kesinti matematiğine göre hesaplayan açık kaynak nicel (quant) arbitraj terminalidir.
+- Özet: SPREAD v12.4.0; CSFloat, Youpin898 ve Steam Topluluk Pazarı arasındaki fiyat farklarını yalnızca en düşük ilan (Ask) fiyatına göre değil, tam aşınma (wear) ve USD eşleşmeli gerçek Steam 7g/30g satış geçmişine, sürdürülebilir piyasa hacmine dayalı yüksek bütçe sepet çeşitlendirmesine ve Valve’ın tam-cent kesinti matematiğine göre hesaplayan açık kaynak nicel (quant) arbitraj terminalidir.
 - Son Sürüm Yenilikleri:
-  - v12.0.1 (3 Aralık 2026): Steam satış geçmişi artık bitişik seriler yerine tam USD öğe ve aşınma (wear) ile eşleştiriliyor; yüksek primli eldiven ve bıçaklar son satışın çok üstündeki ince emir defterlerinde eleniyor.
-  - v12.0.0 Kanıt Tabanlı Yürütme Fiyatlandırması: Tekli ve çoklu sepet rotaları tek bir yürütme stres modeliyle fiyatlandırılıyor; nakit gelir ile kalan Steam cüzdan bakiyesi kesin biçimde ayrılıyor ve fiyat kanıtı kapsama oranı gösteriliyor.
-  - v11.5–v11.6 Düzenlenebilir Strateji Sepetleri: Her strateji kartından düzenlenebilir sepet uygulama, giriş kayması (entry slippage) için nakit rezervi ayırma ve paylaşımlı pazar logolu görsel strateji kartları.
+  - v12.4.0 (7 Aralık 2026): Yüksek bütçeli sepetler artık sürdürülebilir piyasa hacmine göre çeşitlendiriliyor; büyük sepetler kullanılabilir nakit çıkışına ve net dolar getirisine göre sıralanıyor, kısmi bütçe araması ve sabitlenen tekliflerde bağımsız vs sabırlı sepet rotası kıyaslaması eklendi.
+  - Arka Plan Fiyat Güncelleme Koruması: Plan karşılaştırmaları arka plan teklif yenilemeleri sırasında korunur; bağımsız kasa sepeti gezintisi ve plan toplamları netleştirildi.
+  - v12.0 Kanıt Tabanlı Yürütme Fiyatlandırması: Steam satış geçmişi tam USD + wear eşleştirmesiyle okunur; 354+ Doppler/Gamma Doppler fazı, 20.000+ global Ctrl+K arama ve 500 senaryolu Monte Carlo CVaR tek masada sunulur.
 - Öne Çıkanlar:
   - 6.000+ gömülü CS2 skini (354+ Doppler ve Gamma Doppler fazı dahil) + 20.000+ eşyada anlık global arama (Ctrl+K) ve otomatik TR/EN dil desteği.
   - 500 senaryolu Monte Carlo risk motoru: Beklenen değer (EV), en kötü %5 düşüş eşiği (CVaR), yürütme stresi ve Half-Kelly pozisyon boyutlandırması.
@@ -141,23 +162,23 @@
   - Sıfır kayıt, sıkı CSP, kuruş hassasiyetli Valve komisyon laboratuvarı ve SHA-256 bütünlük doğrulamalı yerel JSON kasa yedeği.
 - Bilinen Sınırlar: SPREAD bir yatırım tavsiyesi değildir; piyasa fiyatları, kur hareketleri ve Valve’ın 7-8 günlük takas koruması döngüsü gerçekleşen kârı değiştirebilir. İşlem öncesi ilgili pazardaki canlı emir defteri doğrulanmalıdır.
 
-### CS2 Studio (v0.6.0) — Güncelleme: 2026-12-06
-- Kategori: CS2 Ekonomi & Oyun | Seviye: İleri Seviye · 3D WebGL, Simülasyon & 20 Dil MPA | Dil: Astro / TypeScript / Three.js | Lisans: MIT
+### CS2 Studio (v0.12.1) — Güncelleme: 2026-12-13
+- Kategori: CS2 Ekonomi & Oyun | Seviye: İleri Seviye · 3D WebGL, Config Lab & 11.508 Sayfa MPA | Dil: Astro 5 / TypeScript / Three.js | Lisans: MIT
 - Canlı URL: https://cs2studio.haking.tr/
 - GitHub: https://github.com/HaKING06/CS2Studio
-- Hangi İşler İçin Kullanılır: Counter-Strike 2 oyuncuları için PGL Major Singapore 2026 Pick’Em & Buchholz senaryo simülasyonu, Ekim 2026 piksel crosshair kodları, 3D Dust2 sprey antrenmanı, canlı viewmodel, mekanik klavye buy-bind ve tek tıkla autoexec.cfg üretimi.
-- Kimler İçin: Rekabetçi CS2 oyuncuları, e-spor takipçileri, Pick’Em tahmini yapanlar ve özel config/autoexec hazırlayan topluluk üyeleri.
-- Özet: CS2 Studio (v0.6.0); sıfır veritabanı ve sıfır üyelik duvarıyla %100 istemci tarafında çalışan kapsamlı Counter-Strike 2 rekabetçi araç paketidir. PGL Major Singapore 2026 için canlı sonuç senkronizasyonlu Buchholz eşleşme motoru ve 11 görevli Viewer Pass madalya sistemi, gerçekçi Source 2 GLB silahlı 3D Dust2 Spray Arenası, Ekim 2026 piksel nişangâh motoru, 37 renderlı CS2 Chicken Update rehberi ve 20 dilde 252 özel makale sayfasıyla tam ölçekli çok dilli bir Astro MPA mimarisidir.
+- Hangi İşler İçin Kullanılır: Counter-Strike 2 oyuncuları için 507 kaynak doğrulamalı Pro Crosshair profili, yan yana nişangâh kıyaslama, .cfg çakışma denetleyicisi (Config Lab), bağımsız FPS/paket kaybı performans testi, PGL Major Singapore 2026 sonuç arşivi, 3D Dust2 sprey antrenmanı ve autoexec.cfg üretimi.
+- Kimler İçin: Rekabetçi CS2 oyuncuları, e-spor takipçileri, pro nişangâh / eDPI karşılaştırması ve özel config/autoexec hazırlayan tüm 20 dildeki oyuncular.
+- Özet: CS2 Studio (v0.12.1); sıfır veritabanı ve sıfır üyelik duvarıyla %100 istemci tarafında çalışan, 20 dilde 11.508 statik HTML sayfası (11.487 indeksli kanonik URL + 23 alt-sitemap) üreten dev bir Counter-Strike 2 rekabetçi araç paketidir. 507 kaynak doğrulamalı profesyonel oyuncu nişangâhı (640 arşiv oyuncusu, 1.196 dönem kaydı), yan yana nişangâh karşılaştırıcı, yerel .cfg çakışma denetleyicisi (Config Lab), bağımsız performans ve telemetri testi, PGL Major Singapore 2026 sonuç arşivi, 3D Dust2 Spray Arena ve Google Banana editoryal kapak serisini birleştirir.
 - Son Sürüm Yenilikleri:
-  - v0.6.0 & Singapore Major Pick’Em (6 Aralık 2026): 11 görevli Viewer Pass madalya sistemi, aşama öncesi kilit (pre-stage lock) kutucukları, katlanabilir Pick’Em çekmecesi, resmî Stage 3 & Playoff canlı sonuç senkronizasyonu ve 2.000 turlu Monte Carlo olasılık hesabı.
-  - 20 Dilde 252 Özel SEO Makale Sayfası & 462 URL’lik Sitemap: Tüm rehberler, SSS başlıkları ve CS2 Chicken Update kılavuzu 20 dile tam yerelleştirildi.
-  - 3D Spray Arena Gerçekçilik Yükseltmesi: Gerçek CS2 "baktığın yere nişan al" fiziği, prosedürel şarjör/inceleme/kurma animasyonları, taktiksel hedef standı ve arcade vuruş efektlerinden arındırılmış saf Source 2 hissi.
-  - v0.5.0 Çoklu Dönem Pro Crosshair & Chicken Tier List: 2011–2026 arası dönem filtreli 674+ pro crosshair, CS... (Ekim 2026) piksel kod desteği, bomba hizalama retikülü ve 37 renderlı tavuk güncellemesi kataloğu.
+  - v0.12.0–v0.12.1 (13 Aralık 2026): Tam sayfalamalı Pro Oyuncu Rehberi (32 kart/sayfa), açık kaynaklı/bekleyen dönem ayrımı, donk & XANTARES Singapore Major presetleri ve 20 dilde Yan Yana Crosshair Karşılaştırma (/crosshair/compare/) yayımlandı.
+  - v0.11.0 11.508 Sayfa & Google Banana Kapakları: 507 Liquipedia kaynak doğrulamalı pro profili tüm 20 dile genişletildi (10.647 oyuncu sayfası + 336 rehber sayfası), 4 temalı Banana kapak serisi, 507 oyuncuya özel 1200×630 OG kapak ve 23 alt-sitemaplı Sitemap Index eklendi.
+  - v0.9.0 CS2 Config Lab & Singapore Major Sonuç Arşivi: Yerel düz metin .cfg çakışma/gölgelenmiş bind/eski CS:GO komut denetleyicisi (/config-lab/) ve arşiv öncelikli PGL Major Singapore 2026 Playoffs tablosu eklendi.
+  - v0.8.0 Bağımsız Performans & Telemetri Testi: 20 dilde FPS, kare süresi, ping ve 0%+ paket kaybı teşhis aracı (/performance-check/) ve Steam Telemetry HUD komutları yayına alındı.
 - Öne Çıkanlar:
-  - PGL Major Singapore 2026 Merkezi: "X kazanırsa Y ile oynar" Valve Buchholz canlı hesaplayıcısı, 32 resmî takım logosu, 11 görevli coin takibi ve yerel kayıt.
-  - 3D Dust2 Spray Arenası: de_dust2_slice.glb A-Long menzili, 10m/20m/35m mesafeleri, raycast mermi izleri ve gerçek geri tepme deseni karşılaştırması.
-  - Ekim 2026 Piksel Crosshair & Viewmodel: Dynamic Quad, Half-Outline, bomba hizalama çizgisi, de_cache dahil 11 adet 1080p CS2 harita zemini ve canlı 3D Viewmodel.
-  - Mekanik Klavye Buy-Binds & Autoexec.cfg: Sürükle-bırak tuş ataması, FPS/radar/ses iyileştirmeleri ve doğrudan oyuna hazır autoexec.cfg indirmesi.
+  - 507 Kaynak Doğrulamalı Pro Crosshair & Yan Yana Karşılaştırıcı: 640 arşiv oyuncusu, 1.196 CS2/CS:GO dönem kaydı, hesaplanmış eDPI, ?preset= zararsız canlı önizleme ve aynı harita üstünde yan yana nişangâh fark analizi.
+  - CS2 Config Lab & Performans Testi: .cfg dosyalarındaki yinelenen komutları, gölgelenmiş bind’ları ve kaldırılmış CS:GO bayraklarını yerelde denetleyip tek tıkla temiz dışa aktarır; FPS/jitter teşhisi sunar.
+  - PGL Major Singapore 2026 Arşivi & 3D Dust2 Spray Arena: Playoffs/Stage 1–3 sonuçları, Valve Buchholz simülatörü, de_dust2_slice.glb A-Long 3D sprey arenası ve 10 Source 2 GLB silah modeli.
+  - 11.508 Statik Sayfalık 20 Dilli SEO Ağı: Arapça RTL ve CJK dilleri dahil 20 dilde eksiksiz yerelleştirme, 23 parçalı Sitemap Index ve Google Banana editoryal kapak görselleri.
 - Bilinen Sınırlar: Valve’ın CS2 güncellemeleriyle bazı konsol komutlarının adları veya sınırları değişebilir; oyun içi konsol çıktısı kontrol edilerek kullanılmalıdır. Turnuva verileri otomatik senkronizasyon periyotlarına bağlı olarak güncellenir.
 
 ### HaKING Forum (v0.16.1) — Güncelleme: 2026-12-06
@@ -179,17 +200,17 @@
   - Gerçek Zamanlı Güvenlik: Socket.IO canlı bildirim/sohbet katmanı, CSRF korumalı yazma akışları, misafir okuma özgürlüğü ve açık/koyu tema.
 - Bilinen Sınırlar: Herkese açık konuları misafir olarak okuyabilirsiniz; konu açmak, yanıt yazmak ve uyumluluk raporu göndermek için ücretsiz forum üyeliği gerekir. Yapay zekâ ilk yanıtları her zaman topluluk ve resmî kaynaklarla teyit edilmelidir.
 
-### VECTRA Gen-2 (v2.0) — Güncelleme: 2026-12-04
-- Kategori: Tasarım & Web | Seviye: İleri Seviye · 3D WebGL, Keynote & Etkileşim | Dil: JavaScript / Three.js | Lisans: MIT
+### VECTRA Gen-2 (v2.1) — Güncelleme: 2026-12-10
+- Kategori: Tasarım & Web | Seviye: İleri Seviye · 3D WebGL, Durable Object Sunum & Mobil Kumanda | Dil: JavaScript / Three.js / Workers | Lisans: MIT
 - Canlı URL: https://vectra.haking.tr/
 - GitHub: https://github.com/HaKING06/VECTRA
-- Hangi İşler İçin Kullanılır: Seviye 5 otonom sürüş mimarisini, Katı Hal LiDAR / 4D Radar / Termal sensör füzyonunu ve C-V2X akıllı şehir iletişimini etkileşimli 3D WebGL sahnesi ve NVIDIA/Apple kalitesinde keynote arayüzüyle sunmak.
-- Kimler İçin: Otonom araç ve gömülü sistem meraklıları, teknoloji sunumu hazırlayanlar, WebGL/Three.js ürün lansmanı referansı arayan geliştiriciler ve akademisyenler.
-- Özet: VECTRA Gen-2 (vectra.haking.tr); gerçek Katı Hal LiDAR, Termal kamera, 4D Radar ve C-V2X teknolojileri ile gelecek vizyonu olan Core OS 2.0 mimarisini şeffaf biçimde ayırarak sunan interaktif 3D ürün lansman platformudur. Tarayıcı içinde çalışan çarpışma kontrollü 3D kemerli C-V2X şehir simülasyonu, sensör görüş testi, Gen-1 vs Gen-2 görsel karşılaştırıcısı, mobil dokunmatik özgürlüğü ve web sitesiyle 1:1 senkronize 20 slaytlık İsviçre ızgaralı PPTX sunumuyla uçtan uca bir vitrin deneyimi sunar.
+- Hangi İşler İçin Kullanılır: Seviye 5 otonom sürüş mimarisini, Katı Hal LiDAR / 4D Radar / Termal sensör füzyonunu ve C-V2X akıllı şehir iletişimini etkileşimli 3D WebGL sahnesi ve telefondan canlı yönetilen senkronize 20 slaytlık keynote sunumuyla sunmak.
+- Kimler İçin: Otonom araç ve gömülü sistem meraklıları, teknoloji sunumu hazırlayanlar, WebGL/Three.js ürün lansmanı ve senkronize sunum mimarisi inceleyen geliştiriciler.
+- Özet: VECTRA Gen-2 (vectra.haking.tr, v2.1); gerçek Katı Hal LiDAR, Termal kamera, 4D Radar ve C-V2X teknolojileri ile Core OS 2.0 vizyonunu şeffaf biçimde ayırarak sunan interaktif 3D ürün lansmanı ve senkronize sunum platformudur. v2.1 güncellemesiyle Cloudflare Workers + Durable Objects üzerine kurulan /sunum tahta görünümü ve parola korumalı /yonetim mobil kumandası sayesinde telefonunuzdan gizli konuşmacı notlarını okuyarak 20 slaytı anlık yönetebilirsiniz.
 - Son Sürüm Yenilikleri:
-  - Gen-2 Lansman Güncellemesi (4 Aralık 2026): NVIDIA/Apple keynote estetiğinde yeniden kurgulanan Gen-2 sahnesi, Gen-1 vs Gen-2 dış tasarım ve kokpit karşılaştırma görselleri ve "Why Gen-2" kapanış bölümü.
-  - Yükseltilmiş 3D Kemerli C-V2X Şehri: Şerit bazlı çarpışma önleme fiziği, Three.js RoomEnvironment ışıklandırması, keskin vektör kontrol simgeleri ve mobilde sayfa kaydırmayı kilitlemeyen akıllı dokunmatik etkileşim.
-  - 1:1 Senkronize 20 Slaytlık Swiss-Grid PPTX & NHTSA Analizi: Gerçek otonom teknolojiler ile konsept bileşenlerin net biçimde ayrıştırıldığı sunum ve mobil kaydırmalı evrim kartları.
+  - v2.1 Senkronize Sunum & Mobil Kumanda (10 Aralık 2026): Cloudflare Workers + Durable Object üzerinde çalışan /sunum tahta modu ve /yonetim telefon kumandası, gizli konuşmacı notları ve tam ekranda kontrolleri otomatik gizleme eklendi.
+  - Gen-2 Lansman & 3D Kemerli C-V2X Şehri: Şerit bazlı çarpışma önleme fiziği, Three.js RoomEnvironment ışıklandırması, Gen-1 vs Gen-2 dış tasarım/kokpit karşılaştırıcısı ve mobilde sayfa kaydırmayı kilitlemeyen dokunmatik özgürlük.
+  - 1:1 Senkronize 20 Slaytlık Swiss-Grid PPTX & NHTSA Analizi: Gerçek otonom teknolojiler ile konsept bileşenlerin net biçimde ayrıştırıldığı indirilebilir PowerPoint sunumu.
 - Öne Çıkanlar:
   - Etkileşimli 3D C-V2X Şehir Simülasyonu: Three.js + OrbitControls ile 360° gezilebilir otonom trafik, kemerli mimari ve akıllı şerit çarpışma kontrolü.
   - Sensör Füzyonu & Görüş Testi: Katı Hal LiDAR nokta bulutu, Termal görüş, 4D Radar ve zorlu hava koşullarında algılama karşılaştırmaları.
@@ -268,16 +289,17 @@
   - Ayrık statik ön yüz (chat.haking.tr) ve gerçek zamanlı Socket.IO sunucusu (chat-api.haking.tr) ile kesintisiz güncelleme.
 - Bilinen Sınırlar: Platformdaki tüm oyun puanları ve masa bakiyeleri yalnızca eğlence amaçlı sanal değerlerdir; gerçek para veya nakde çevrilebilir ödül içermez.
 
-### UTRZONE (v0.11.5) — Güncelleme: 2026-11-20
-- Kategori: CS2 Ekonomi & Oyun | Seviye: İleri Seviye · React/Vite + Express/Neon Full-Stack | Dil: TypeScript / React / Express | Lisans: MIT
+### UTRZONE (v0.11.7) — Güncelleme: 2026-12-08
+- Kategori: CS2 Ekonomi & Oyun | Seviye: İleri Seviye · React 19 + Vite 7 + Express/Neon Full-Stack | Dil: TypeScript / React 19 / Express | Lisans: MIT
 - Canlı URL: https://utrzone.haking.tr/
 - GitHub: https://github.com/HaKING06/UnlockTR · Backend: https://github.com/HaKING06/UnlockTR-Backend
 - Hangi İşler İçin Kullanılır: Oyuncular için Türkçe oyun yamaları ve modlarını kalıcı SEO dostu bağlantılar, sürüm notları, topluluk geri bildirimleri ve moderasyon akışıyla tek platformda keşfetmek.
-- Kimler İçin: Türkçe oyun yaması arayan PC oyuncuları, çeviri ekipleri ve full-stack React + Express + Neon mimarisini inceleyen geliştiriciler.
-- Özet: UTRZONE (utrzone.haking.tr, v0.11.5); Türkçe oyun yamaları, yerelleştirme projeleri ve topluluk modları için React/Vite ön yüz ve Express + Neon PostgreSQL backend ile geliştirilmiş çoklu-depo (UnlockTR, UnlockTR-Backend, UnlockTR-Images) web platformudur.
+- Kimler İçin: Türkçe oyun yaması arayan PC oyuncuları, çeviri ekipleri ve full-stack React 19 + Express + Neon mimarisini inceleyen geliştiriciler.
+- Özet: UTRZONE (utrzone.haking.tr, v0.11.7); Türkçe oyun yamaları, yerelleştirme projeleri ve topluluk modları için React 19 / Vite 7 ön yüz, Cloudflare Edge Worker ve Express + Neon PostgreSQL backend ile geliştirilmiş çoklu-depo (UnlockTR, UnlockTR-Backend, UnlockTR-Images) web platformudur.
 - Son Sürüm Yenilikleri:
+  - v0.11.6–v0.11.7 (8 Aralık 2026): İncelenen oyun görselleri geri yüklendi ve galeri/oyun editörü sadeleştirildi; React 19.2, Vite 7.2 ve Wrangler Edge Worker uyumu sertleştirildi.
   - v0.11.5: Kalıcı ve okunabilir oyun slug bağlantıları, sunucu tarafından sunulan SEO sayfaları ve otomatik güncellenen dinamik sitemap API’si yayımlandı.
-  - v0.11.4 Performans Yükseltmesi: Rota bazlı kod bölme (route bundle splitting), ilk açılış katalog önceliklendirmesi, planlı yayın sınırında otomatik önbellek yenileme ve Frankfurt Vercel edge optimizasyonu.
+  - v0.11.4 Performans Yükseltmesi: Rota bazlı kod bölme (route bundle splitting), ilk açılış katalog önceliklendirmesi ve Frankfurt edge optimizasyonu.
 - Öne Çıkanlar:
   - React + Vite rota bazlı bölünmüş paketlerle hızlı gezinti ve özgün koyu/kırmızı UTR tasarım dili.
   - Express API + Neon PostgreSQL numaralandırılmış SQL göçleri ve Resend işlemsel e-posta bildirimleri.

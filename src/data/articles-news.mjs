@@ -1,5 +1,71 @@
 export const NEWS_ARTICLES = [
   {
+    slug: 'haber-to-evrensel-donusturme-ve-aralik-guncellemesi',
+    file: 'haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html',
+    kind: 'Lansman & Mimari Dosyası',
+    category: 'Yapay Zekâ',
+    projectSlug: 'to-converter',
+    date: '2026-12-13',
+    dateDisplay: '13 Aralık 2026',
+    readTime: '11 dk okuma',
+    featured: true,
+    title: 'TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0',
+    shortDesc:
+      'Yeni amiral gemisi TO by HaKING (to.haking.tr) cihaz içi Web Worker MODNet FP16 yapay zekâ kesim, CS2 Studio’nun 507 pro crosshair arşivi & Config Lab’ı, SPREAD v12.4.0 ve VECTRA mobil kumanda yükseltmelerinin tam teknik incelemesi.',
+    image: 'assets/images/projects/to-universal.webp',
+    tags: ['TO by HaKING', 'MODNet FP16 ONNX', 'CS2 Studio v0.12.1', 'SPREAD v12.4.0', 'VECTRA v2.1'],
+    sections: [
+      {
+        id: 'yeni-urun-ve-surumler',
+        heading: 'HaKING ekosistemi 20 açık kaynak ürüne ve 19 canlı *.haking.tr servisine ulaştı',
+        html: `
+          <p><strong>Halit Güneş (HaKING)</strong> yazılım stüdyosunda Aralık 2026’nın ikinci haftasıyla birlikte yepyeni bir amiral gemisi yayına girdi: <a href="proje-to.html"><strong>TO by HaKING (to.haking.tr, v0.6.1)</strong></a>. Aynı dönemde <a href="proje-cs2studio.html">CS2 Studio v0.12.1</a> 20 dilde <strong>11.508 statik HTML sayfasına</strong> genişledi, <a href="proje-spread.html">SPREAD v12.4.0</a> sürdürülebilir hacim bazlı sepet çeşitlendirmesini tamamladı, <a href="proje-vectra.html">VECTRA Gen-2 v2.1</a> Cloudflare Durable Object mobil sunum kumandasına kavuştu ve <a href="proje-utrzone.html">UTRZONE v0.11.7</a> yayınlandı.</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Ürün</th><th>Güncel Sürüm</th><th>Öne Çıkan Aralık 2026 Yeniliği</th><th>Canlı Adres</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><a href="proje-to.html">TO by HaKING</a></strong></td><td class="mono">v0.6.1 (YENİ)</td><td>74 doğrulanmış dönüştürücü (52 cihaz içi + 22 HTTPS işçi), Web Worker MODNet FP16 AI arka plan silme + fırça maske editörü ve görsel PDF stüdyosu</td><td><code>to.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-cs2studio.html">CS2 Studio</a></strong></td><td class="mono">v0.12.1</td><td>11.508 statik sayfa, 507 kaynak doğrulamalı pro crosshair, 20 dilli Yan Yana Karşılaştırıcı, Config Lab (.cfg) &amp; Performans Testi</td><td><code>cs2studio.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-spread.html">SPREAD</a></strong></td><td class="mono">v12.4.0</td><td>Sürdürülebilir hacimle yüksek bütçe sepet çeşitlendirme, net dolar sıralama ve bağımsız vs sabırlı rota kıyaslaması</td><td><code>spread.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-vectra.html">VECTRA Gen-2</a></strong></td><td class="mono">v2.1</td><td>Cloudflare Durable Object ile tahtada <code>/sunum</code>, telefonda gizli konuşmacı notlu <code>/yonetim</code> canlı kumanda</td><td><code>vectra.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-utrzone.html">UTRZONE</a></strong></td><td class="mono">v0.11.7</td><td>React 19.2 + Vite 7.2 + Wrangler Edge Worker, gözden geçirilmiş oyun görselleri ve editör iyileştirmeleri</td><td><code>utrzone.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-haking-ai.html">HaKING AI</a></strong></td><td class="mono">v1.23.2</td><td>Gemini 3.8 Flash / 3.6 Flash ve Groq GPT-OSS-120B / Qwen 3.8 yönlendirmesi, AI uygulama tanıyan Prompt Modu</td><td><code>ai.haking.tr</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+      },
+      {
+        id: 'to-onnx-mimarisi',
+        heading: 'TO by HaKING v0.6.1: Web Worker MODNet FP16 ONNX ile %93,8 daha az donma',
+        html: `
+          <p>Ücretsiz çevrimiçi dosya dönüştürücülerin çoğu reklam bombardımanı, gizli dosya yükleme ve kalite kaybıyla doludur. <strong>TO by HaKING</strong> bu deneyimi sıfırdan yeniden kurguladı: <strong>6 format ailesindeki 74 doğrulanmış yönün 52’si</strong> (PDF oluşturma, görsel dönüşüm, Excel/ODS/JSON/YAML/XML, ZIP/TAR.GZ, WAV/GIF ve EPUB dahil) dosyanız cihazınızdan hiç çıkmadan <strong>%100 tarayıcı içinde</strong> çalışır.</p>
+          <p>v0.5.0 ve v0.6.0–v0.6.1 ile fotoğraf arka plan kaldırma motoru <strong>Apache-2.0 lisanslı MODNet FP16 (12.38 MiB)</strong> ve yedek <strong>U²-Net Lite</strong> ONNX modellerini ayrı bir <strong>Web Worker (<code>onnxruntime-web/wasm</code>)</strong> iş parçacığına taşıdı. 12 MP mobil portre testinde ana iş parçacığı donması <strong>%93,8 azaldı (<code>3.638 ms → 225 ms</code>)</strong>, işlem ortasında iptal tepkisi <strong><code>54 ms</code></strong>’ye indi ve bellek kullanımı <strong>%56,4 düştü (<code>94 MB → 41 MB</code>)</strong>. Kesim sonrasında <code>50%–600%</code> yakınlaştırmalı <strong>Geri Getir / Sil fırça editörü</strong> ile kenarları milimetrik düzeltebilirsiniz.</p>
+        `,
+      },
+      {
+        id: 'cs2-ve-spread-sicrama',
+        heading: 'CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0 mühendislik sıçraması',
+        html: `
+          <p><a href="proje-cs2studio.html">CS2 Studio</a> bir haftada <code>v0.6.0</code>’dan <strong><code>v0.12.1</code></strong> sürümüne ulaşarak 20 dilde <strong>11.508 statik HTML sayfası</strong> ve 23 parçalı Sitemap Index yapısına geçti. <strong>507 Liquipedia kaynak doğrulamalı pro crosshair profili</strong> (<code>donk</code>, <code>XANTARES</code>, <code>ZywOo</code>, <code>m0NESY</code>, <code>NiKo</code>, <code>s1mple</code>, <code>ropz</code> dahil), 20 dilli <strong>Yan Yana Crosshair Karşılaştırıcı</strong>, yerel <code>.cfg</code> çakışma denetleyicisi <strong>CS2 Config Lab</strong>, bağımsız <strong>Performans &amp; Telemetri Testi</strong> ve <strong>Google Banana editoryal kapak serisi</strong> tamamen ücretsiz ve girişsiz olarak eklendi.</p>
+          <p>Aynı dönemde <a href="proje-spread.html">SPREAD v12.4.0</a> yüksek bütçeli CS2 arbitraj sepetlerini sürdürülebilir piyasa hacmine göre otomatik çeşitlendirip kullanılabilir nakit çıkışı ve net dolar getirisine göre sıralamaya başladı; <a href="proje-vectra.html">VECTRA Gen-2 v2.1</a> ise Cloudflare Durable Objects destekli canlı sunum + telefon kumandası akışını üretime aldı.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        q: 'TO by HaKING ile dönüştürdüğüm PDF ve fotoğraflar sunucuya gönderiliyor mu?',
+        a: '74 aracın 52’si (Görsel dönüşümleri, MODNet FP16 yapay zekâ arka plan silme, Sıfırdan PDF Oluşturma, Excel/CSV/JSON ve arşivler) %100 tarayıcınızda çalışır ve sunucuya tek bayt göndermez. LibreOffice/FFmpeg gerektiren 22 araç ise yalnızca siz "Dönüştür" dediğinizde aynı alan adı (/converter/) üzerinden işlenir ve geçici bellekten anında silinir.',
+      },
+      {
+        q: 'CS2 Studio v0.12.1’deki 507 Pro Crosshair profili hangi kaynaklara dayanıyor?',
+        a: 'Tüm doğrulanmış profiller Liquipedia CC-BY-SA kayıtlarından gözlem tarihi, takım dönemi ve hesaplanmış eDPI bilgisiyle alınır; henüz kaynak bekleyen arşiv kayıtları ise açık etiketle ayırt edilir.',
+      },
+    ],
+  },
+  {
     slug: 'haber-tuval-sifir-bulut-web-studyosu',
     file: 'haber-tuval-sifir-bulut-web-studyosu.html',
     kind: 'Sürüm & Mimari Dosyası',

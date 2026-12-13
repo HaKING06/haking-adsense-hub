@@ -3,121 +3,143 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://haking.tr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/atelier-architecture.webp</image:loc><image:title>HaKING (haking.tr) — Yerel Öncelikli ve Edge Yazılım Mimarisi</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/ai-routing-prism.webp</image:loc><image:title>HaKING AI Prompt Modu ve Yapılandırılmış Yapay Zekâ Akışı</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/spatial-geodesic.webp</image:loc><image:title>HaKING 3D WebGL ve Uzamsal Mühendislik Stüdyosu</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi</image:title><image:caption>Halit Güneş bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING — 74 Araçlı Evrensel Dosya Dönüştürücü — Halit Güneş (HaKING)</image:title><image:caption>TO by HaKING v0.6.1 evrensel dosya dönüştürme platformu Türkçe tanıtım afişi — Halit Güneş</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-remove-bg.webp</image:loc><image:title>Fotoğraf Arka Planını Tarayıcıda Kaldır — Halit Güneş (HaKING)</image:title><image:caption>TO by HaKING MODNet FP16 ONNX tarayıcı içi yapay zekâ arka plan kaldırma afişi — Halit Güneş</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-pdf-studio.webp</image:loc><image:title>Sıfırdan Görsel PDF Oluştur &amp; Belge Dönüştür — Halit Güneş (HaKING)</image:title><image:caption>TO by HaKING sıfırdan tarayıcı PDF oluşturucu ve belge dönüştürme stüdyosu afişi — Halit Güneş</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-crosshair.webp</image:loc><image:title>507 Pro Crosshair Arşivi, Karşılaştırıcı &amp; Config Lab — Halit Güneş (HaKING)</image:title><image:caption>CS2 Studio v0.12.1 20 dilli Pro Crosshair arşivi ve Singapore Major kapak afişi — Halit Güneş</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-quant-esports.webp</image:loc><image:title>CS2 Çift Yönlü Arbitraj &amp; Sepet Çeşitlendirme — Halit Güneş (HaKING)</image:title><image:caption>SPREAD v12.4.0 CS2 arbitraj terminali ve CS2 Studio optik hassasiyet afişi — Halit Güneş</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/haking-halit-gunes-flagship.webp</image:loc><image:title>20 Açık Kaynak Ürün · 19 Canlı *.haking.tr Servisi — Halit Güneş (HaKING)</image:title><image:caption>Halit Güneş (HaKING) bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi afişi</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-wasm-engine.webp</image:loc><image:title>TO by HaKING — Cihaz İçi ONNX WebAssembly Dönüştürme Motoru Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/ai-routing-prism.webp</image:loc><image:title>HaKING AI — Gemini 3.8 Flash &amp; Groq Yönlendirme Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/spatial-geodesic.webp</image:loc><image:title>Halit Güneş — 3D WebGL ve Uzamsal Mühendislik Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/hakkimda.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş Profil Kartı — haking.tr</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş Profil Kartı — haking.tr</image:title><image:caption>Halit Güneş (HaKING / HaKING06 / halitguns06) resmi portfolyo kartı</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Güneş — HaKING Yazılım Stüdyosu Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 — Halit Güneş Evrensel Dosya Dönüştürücü Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-remove-bg.webp</image:loc><image:title>TO by HaKING — MODNet FP16 ONNX Yapay Zekâ Arka Plan Kaldırma Afişi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/projects.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>Halit Güneş — 19 Açık Kaynak Proje</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Güneş — 20 Açık Kaynak Proje</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 — 74 Araçlı Evrensel Dönüştürücü</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/araclar.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Online Mühendislik Araçları Stüdyosu</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Online Mühendislik Araçları Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/durum.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Canlı Ekosistem Durumu</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Canlı Ekosistem Durumu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haking-ai-prompt-modu.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc><image:title>HaKING AI Prompt Modu v1.23.2</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/ai-routing-prism.webp</image:loc><image:title>HaKING AI Gemini 3.8 Flash &amp; Groq Prompt Mimarisi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/blog.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/og-haking.png</image:loc><image:title>HaKING Mühendislik Yazıları</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Mühendislik Yazıları</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haberler.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/tuval-web.webp</image:loc><image:title>HaKING Teknoloji Haberleri ve Sürüm Günlüğü</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 ve HaKING Teknoloji Haberleri</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/github.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş (HaKING06) GitHub Açık Kaynak Profili</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-yaptir.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş ile Proje Yaptır — Bionluk &amp; Özel Yazılım</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/iletisim.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş İletişim — LinkedIn, Bionluk, E-posta</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yayin-ilkeleri.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://haking.tr/gizlilik-politikasi.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/cerez-politikasi.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/terms.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/site-haritasi.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/proje-to.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING (v0.6.1) — Halit Güneş</image:title><image:caption>TO by HaKING v0.6.1 evrensel dosya dönüştürme platformu, MODNet FP16 ONNX yapay zekâ arka plan kaldırma ve tarayıcı PDF stüdyosu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-remove-bg.webp</image:loc><image:title>TO by HaKING — MODNet FP16 ONNX Fotoğraf Arka Plan Kaldırma Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-pdf-studio.webp</image:loc><image:title>TO by HaKING — Sıfırdan Görsel PDF Oluşturucu Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/to-media-data.webp</image:loc><image:title>TO by HaKING — Medya, Tablo ve Arşiv Dönüştürücü Afişi</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-haking-ai.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>HaKING AI (v1.23.2) — Halit Güneş</image:title><image:caption>HaKING AI v1.23.2 Türkçe yazılım asistanı, Prompt Modu ve Çılgın Mod arayüzü</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>HaKING AI (v1.23.2) — Halit Güneş</image:title><image:caption>HaKING AI v1.23.2 Gemini 3.8 Flash ve Groq GPT-OSS-120B destekli Türkçe yazılım asistanı, Prompt Modu ve Çılgın Mod</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-tuval.html</loc>
@@ -128,17 +150,19 @@
   </url>
   <url>
     <loc>https://haking.tr/proje-spread.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>SPREAD (v12.0.1) — Halit Güneş</image:title><image:caption>SPREAD v12.0.1 kanıt tabanlı fiyatlandırma motorlu CS2 Arbitraj Terminali ve Quant Desk</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>SPREAD (v12.4.0) — Halit Güneş</image:title><image:caption>SPREAD v12.4.0 kanıt tabanlı fiyatlandırma ve sepet çeşitlendirme motorlu CS2 Arbitraj Terminali</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-cs2studio.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.6.0) — Halit Güneş</image:title><image:caption>CS2 Studio v0.6.0 PGL Major Singapore 2026 PickEm simülatörü, 3D Dust2 Spray Arenası ve 20 dilli CS2 araç paketi</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.12.1) — Halit Güneş</image:title><image:caption>CS2 Studio v0.12.1 507 kaynak doğrulamalı Pro Crosshair arşivi, Yan Yana Karşılaştırma, Config Lab ve 11.508 sayfalık 20 dilli CS2 paketi</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-crosshair.webp</image:loc><image:title>CS2 Studio v0.12.1 — 507 Pro Crosshair Arşivi Kapağı</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-arena.webp</image:loc><image:title>CS2 Studio v0.12.1 — E-Spor Crosshair Karşılaştırıcı &amp; Config Lab</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-haking-forum.html</loc>
@@ -149,10 +173,10 @@
   </url>
   <url>
     <loc>https://haking.tr/proje-vectra.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/vectra.webp</image:loc><image:title>VECTRA Gen-2 (v2.0) — Halit Güneş</image:title><image:caption>VECTRA Gen-2 Seviye 5 otonom ulaşım mimarisi, Three.js 3D C-V2X şehir simülasyonu ve Core OS 2.0 lansmanı</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/vectra.webp</image:loc><image:title>VECTRA Gen-2 (v2.1) — Halit Güneş</image:title><image:caption>VECTRA Gen-2 v2.1 Seviye 5 otonom ulaşım mimarisi, Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-vod-studio.html</loc>
@@ -184,10 +208,10 @@
   </url>
   <url>
     <loc>https://haking.tr/proje-utrzone.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc><image:title>UTRZONE (v0.11.5) — Halit Güneş</image:title><image:caption>UTRZONE v0.11.5 Türkçe oyun yamaları, kalıcı slug URL ve dinamik sitemap altyapılı React/Neon platformu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc><image:title>UTRZONE (v0.11.7) — Halit Güneş</image:title><image:caption>UTRZONE v0.11.7 React 19 ve Vite 7 tabanlı Türkçe oyun yamaları, kalıcı slug URL ve dinamik sitemap platformu</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-cosmic.html</loc>
@@ -244,6 +268,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc><image:title>HaKING AI Desktop (v0.4.0) — Halit Güneş</image:title><image:caption>HaKING AI Desktop v0.4.0 Qt tabanlı çevrimdışı yazılım hata analizi, traceback inceleyici ve hibrit arama</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</loc>

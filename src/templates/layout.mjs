@@ -12,13 +12,14 @@ export function esc(str = '') {
 export function renderLayout({
   title,
   description,
-  keywords = 'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+  keywords = 'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, TO by HaKING, to.haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, MODNet ONNX, CS2 Studio, SPREAD, TUVAL, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
   canonicalPath = '',
   activeNav = '',
-  ogImage = 'assets/images/brand/og-haking.png',
-  ogImageAlt = 'Halit Güneş (HaKING) — Yazılım Stüdyosu ve Açık Kaynak Ekosistemi (haking.tr)',
+  ogImage = 'assets/images/brand/haking-studio-og.jpg',
+  ogImageAlt = 'Halit Güneş (HaKING) — Yazılım Stüdyosu, 20 Açık Kaynak Proje ve haking.tr Ekosistemi',
   ogImageWidth = 1200,
   ogImageHeight = 630,
+  secondaryOgImage = '',
   ogType = 'website',
   extraHead = '',
   schemas = [],
@@ -35,7 +36,12 @@ export function renderLayout({
     : `${SITE.domain}/`;
   const absOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.domain}/${ogImage.replace(/^\/+/, '')}`;
   const ogImgType = absOgImage.endsWith('.png') ? 'image/png' : absOgImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+  const absSecondaryOg = secondaryOgImage
+    ? (secondaryOgImage.startsWith('http') ? secondaryOgImage : `${SITE.domain}/${secondaryOgImage.replace(/^\/+/, '')}`)
+    : '';
   const absPortrait = `${SITE.domain}/${SITE.author.photo}`;
+  const absPortraitJpg = `${SITE.domain}/${SITE.author.photoJpg}`;
+  const absStudioOg = `${SITE.domain}/${SITE.author.studioOg}`;
   const robotsContent = noindex
     ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
@@ -96,19 +102,48 @@ export function renderLayout({
       givenName: SITE.author.givenName,
       familyName: SITE.author.familyName,
       alternateName: SITE.author.altHandles,
+      identifier: 'HaKING06',
+      disambiguatingDescription:
+        'Halit Güneş (HaKING / HaKING06 / halitguns06), İstanbul merkezli bağımsız full-stack yazılım geliştirici, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, haking.tr kurucusu ve TO, HaKING AI, TUVAL, CS2 Studio ile SPREAD açık kaynak ürünlerinin geliştiricisidir.',
       url: `${SITE.domain}/hakkimda.html`,
       mainEntityOfPage: { '@id': `${SITE.domain}/hakkimda.html#profile` },
-      image: {
-        '@type': 'ImageObject',
-        '@id': `${SITE.domain}/#halit-gunes-photo`,
-        url: absPortrait,
-        contentUrl: absPortrait,
-        encodingFormat: 'image/webp',
-        width: 900,
-        height: 900,
-        caption: SITE.author.photoAlt,
-      },
+      image: [
+        {
+          '@type': 'ImageObject',
+          '@id': `${SITE.domain}/#halit-gunes-photo`,
+          url: absPortrait,
+          contentUrl: absPortrait,
+          encodingFormat: 'image/webp',
+          width: 900,
+          height: 900,
+          caption: SITE.author.photoAlt,
+        },
+        {
+          '@type': 'ImageObject',
+          url: absPortraitJpg,
+          contentUrl: absPortraitJpg,
+          encodingFormat: 'image/jpeg',
+          width: 900,
+          height: 900,
+          caption: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu Portresi',
+        },
+        {
+          '@type': 'ImageObject',
+          url: absStudioOg,
+          contentUrl: absStudioOg,
+          encodingFormat: 'image/jpeg',
+          width: 1200,
+          height: 630,
+          caption: 'Halit Güneş — HaKING Yazılım Stüdyosu (haking.tr) Afişi',
+        },
+      ],
       jobTitle: SITE.author.role,
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'Full-Stack Yazılım Geliştirici & Web/AI Ürün Mimarı',
+        occupationLocation: { '@type': 'City', name: 'İstanbul' },
+        skills: SITE.author.skills.slice(0, 10).join(', '),
+      },
       description: SITE.author.bioShort,
       email: `mailto:${SITE.author.email}`,
       nationality: { '@type': 'Country', name: 'Türkiye' },
@@ -131,6 +166,12 @@ export function renderLayout({
         },
       ],
       worksFor: { '@id': `${SITE.domain}/#organization` },
+      makesOffer: {
+        '@type': 'Offer',
+        name: 'Özel Web Uygulaması, Yapay Zekâ Arayüzü, 3D WebGL & Tarayıcı Eklentisi Geliştirme',
+        url: `${SITE.domain}/proje-yaptir.html`,
+        seller: { '@id': `${SITE.domain}/#person` },
+      },
       knowsAbout: SITE.author.skills,
       knowsLanguage: ['tr', 'en'],
       sameAs: SITE.sameAs,
@@ -181,12 +222,32 @@ export function renderLayout({
   <meta name="author" content="Halit Güneş (HaKING / HaKING06)">
   <meta name="creator" content="Halit Güneş (HaKING06)">
   <meta name="publisher" content="HaKING — Halit Güneş">
+  <meta name="copyright" content="Halit Güneş (HaKING / haking.tr)">
+  <meta name="owner" content="Halit Güneş">
+  <meta name="designer" content="Halit Güneş (HaKING06)">
+  <meta name="reply-to" content="${SITE.author.email}">
   <meta name="application-name" content="HaKING">
-  <meta name="subject" content="Halit Güneş (HaKING) — Yazılım Geliştirme, Açık Kaynak Projeler ve Teknoloji Yayını">
-  <meta name="classification" content="Software Engineering, Portfolio, Open Source, AI, Web Development">
+  <meta name="msapplication-tooltip" content="Halit Güneş (HaKING) — Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje">
+  <meta name="subject" content="Halit Güneş (HaKING) — Yazılım Geliştirme, Açık Kaynak Projeler, TO, AI ve Teknoloji Yayını">
+  <meta name="classification" content="Software Engineering, Portfolio, Open Source, AI, Web Development, ONNX, 3D WebGL">
+  <meta name="coverage" content="Worldwide">
+  <meta name="distribution" content="Global">
+  <meta name="revisit-after" content="3 days">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="rating" content="general">
+  <meta name="pinterest-rich-pin" content="true">
+  <meta name="DC.title" content="${esc(title)}">
+  <meta name="DC.creator" content="Halit Güneş (HaKING06)">
+  <meta name="DC.subject" content="Halit Güneş, HaKING, Yazılım Geliştirme, Açık Kaynak Projeler, TO by HaKING, Yapay Zekâ">
+  <meta name="DC.description" content="${esc(description)}">
+  <meta name="DC.publisher" content="HaKING (haking.tr)">
+  <meta name="DC.language" content="tr-TR">
+  <meta name="DC.identifier" content="${esc(canonicalUrl)}">
+  <meta name="DC.rights" content="© 2026 Halit Güneş (haking.tr)">
   <meta name="geo.region" content="TR-34">
   <meta name="geo.placename" content="İstanbul">
+  <meta name="geo.position" content="41.0082;28.9784">
+  <meta name="ICBM" content="41.0082, 28.9784">
   <meta name="robots" content="${robotsContent}">
   <meta name="googlebot" content="${robotsContent}">
   <meta name="bingbot" content="${robotsContent}">
@@ -229,13 +290,20 @@ export function renderLayout({
   <meta property="og:image:alt" content="${esc(ogImageAlt)}">
   <meta property="og:image:width" content="${ogImageWidth}">
   <meta property="og:image:height" content="${ogImageHeight}">
+  ${absSecondaryOg ? `<meta property="og:image" content="${esc(absSecondaryOg)}">\n  <meta property="og:image:alt" content="Halit Güneş (HaKING) Yazılım Stüdyosu Afişi">` : ''}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@HaKING06">
+  <meta name="twitter:creator" content="@HaKING06">
   <meta name="twitter:domain" content="haking.tr">
   <meta name="twitter:url" content="${esc(canonicalUrl)}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(absOgImage)}">
   <meta name="twitter:image:alt" content="${esc(ogImageAlt)}">
+  <meta name="twitter:label1" content="Geliştirici">
+  <meta name="twitter:data1" content="Halit Güneş (HaKING06)">
+  <meta name="twitter:label2" content="Ekosistem">
+  <meta name="twitter:data2" content="${PROJECTS.length} Açık Kaynak Proje · ${LIVE_SERVICES_COUNT} Canlı Servis">
   ${extraHead}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,10 +355,11 @@ export function renderLayout({
       ? `<nav class="section-rail" aria-label="Bölüm gezintisi" data-section-rail>
     <a href="#giris" data-rail-link="giris" aria-label="Giriş"><span>Giriş</span></a>
     <a href="#halit-gunes" data-rail-link="halit-gunes" aria-label="Halit Güneş"><span>Halit Güneş</span></a>
+    <a href="#afisler" data-rail-link="afisler" aria-label="Öne Çıkan Afişler"><span>Afişler</span></a>
     <a href="#amiral" data-rail-link="amiral" aria-label="Amiral Ürünler"><span>Amiral</span></a>
     <a href="#ekosistem-3d" data-rail-link="ekosistem-3d" aria-label="3D Ekosistem Haritası"><span>3D Harita</span></a>
     <a href="#surumler" data-rail-link="surumler" aria-label="Son Sürümler"><span>Sürümler</span></a>
-    <a href="#projeler" data-rail-link="projeler" aria-label="19 Proje"><span>Projeler</span></a>
+    <a href="#projeler" data-rail-link="projeler" aria-label="20 Proje"><span>Projeler</span></a>
     <a href="#haberler" data-rail-link="haberler" aria-label="Haberler"><span>Haberler</span></a>
     <a href="#haking-nedir" data-rail-link="haking-nedir" aria-label="HaKING & SSS"><span>HaKING</span></a>
   </nav>`
@@ -324,11 +393,11 @@ ${bodyHtml}
         <div class="footer-col">
           <h4>Amiral Ürünler</h4>
           <ul>
+            <li><a href="proje-to.html">TO by HaKING (v0.6.1)</a></li>
+            <li><a href="proje-cs2studio.html">CS2 Studio (v0.12.1)</a></li>
             <li><a href="proje-haking-ai.html">HaKING AI (v1.23.2)</a></li>
             <li><a href="proje-tuval.html">TUVAL Web Studio (v16.2)</a></li>
-            <li><a href="proje-spread.html">SPREAD (v12.0.1)</a></li>
-            <li><a href="proje-cs2studio.html">CS2 Studio (v0.6.0)</a></li>
-            <li><a href="proje-haking-forum.html">HaKING Forum (v0.16.1)</a></li>
+            <li><a href="proje-spread.html">SPREAD (v12.4.0)</a></li>
             <li><a href="projects.html">Tüm ${PROJECTS.length} Proje →</a></li>
           </ul>
         </div>

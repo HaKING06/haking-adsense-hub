@@ -1,7 +1,7 @@
 [
   {
-    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 19 Açık Kaynak Proje",
-    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 19 açık kaynak proje ve 18 canlı *.haking.tr servisi.",
+    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 20 Açık Kaynak Proje",
+    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 20 açık kaynak proje (TO v0.6.1, CS2 Studio v0.12.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve 19 canlı servis.",
     "url": "index.html",
     "type": "HaKING",
     "tags": [
@@ -12,12 +12,14 @@
       "halit güneş",
       "halit gunes",
       "stüdyo",
-      "ana sayfa"
+      "ana sayfa",
+      "to",
+      "afişler"
     ]
   },
   {
     "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş",
-    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, LinkedIn, Bionluk ve 19 açık kaynak proje.",
+    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, LinkedIn, Bionluk ve 20 açık kaynak proje.",
     "url": "hakkimda.html",
     "type": "Halit Güneş",
     "tags": [
@@ -36,15 +38,17 @@
     ]
   },
   {
-    "title": "Açık Kaynak Projeler Kataloğu (19 Ürün)",
-    "desc": "HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6 ve daha fazlası.",
+    "title": "Açık Kaynak Projeler Kataloğu (20 Ürün)",
+    "desc": "TO by HaKING v0.6.1, CS2 Studio v0.12.1, SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.",
     "url": "projects.html",
     "type": "Katalog",
     "tags": [
       "projeler",
       "tüm projeler",
       "açık kaynak",
-      "github"
+      "github",
+      "to",
+      "modnet"
     ]
   },
   {
@@ -63,7 +67,7 @@
     ]
   },
   {
-    "title": "Canlı Ekosistem Durumu & Mimari Harita (19 Servis)",
+    "title": "Canlı Ekosistem Durumu & Mimari Harita (20 Servis)",
     "desc": "Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.",
     "url": "durum.html",
     "type": "Durum",
@@ -103,8 +107,8 @@
     ]
   },
   {
-    "title": "GitHub Sayfam (github.com/HaKING06 · 19 Ürün)",
-    "desc": "19 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
+    "title": "GitHub Sayfam (github.com/HaKING06 · 20 Ürün)",
+    "desc": "20 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
     "url": "github.html",
     "type": "Açık Kaynak",
     "tags": [
@@ -129,21 +133,39 @@
     ]
   },
   {
+    "title": "TO by HaKING (v0.6.1)",
+    "desc": "6 format ailesinde 74 doğrulanmış araç (52 cihaz içi + 22 HTTPS işçi), Web Worker MODNet FP16 yapay zekâ arka plan kaldırma + fırça editörü ve sıfırdan görsel PDF stüdyosu.",
+    "url": "proje-to.html",
+    "type": "Proje",
+    "tags": [
+      "Tasarım & Web",
+      "TypeScript / Astro 5 / Python",
+      "İleri Seviye · ONNX Web Worker, Astro 5 & Edge",
+      "Astro 5 + TypeScript",
+      "ONNX Web Worker (MODNet FP16)",
+      "U²-Net Lite + Mask Brush",
+      "PDF-Lib & PDF.js",
+      "Cloudflare Workers",
+      "LibreOffice / FFmpeg Worker",
+      "TO"
+    ]
+  },
+  {
     "title": "HaKING AI (v1.23.2)",
-    "desc": "SSE akışlı Türkçe yazılım asistanı; AI uygulamalarını tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve çoklu sağlayıcı yönlendirmesi.",
+    "desc": "Gemini 3.8 Flash, Groq GPT-OSS-120B ve Qwen 3.8 yönlendirmeli SSE Türkçe yazılım asistanı; AI uygulamalarını tanıyan Prompt Modu ve resmî kaynaklı Çılgın Mod.",
     "url": "proje-haking-ai.html",
     "type": "Proje",
     "tags": [
       "Yapay Zekâ",
       "JavaScript / Python",
-      "İleri Seviye · Full-Stack & Edge AI",
+      "İleri Seviye · Full-Stack & Çoklu LLM Yönlendirme",
       "FastAPI v1.23",
+      "Gemini 3.8 / 3.6 Flash",
+      "Groq GPT-OSS-120B & Qwen 3.8",
       "SSE Akışı",
       "Cloudflare Workers",
       "Neon PostgreSQL",
-      "Groq / Gemini",
       "Tavily Araştırma",
-      "Cloudflare Turnstile",
       "haking-asistan-frontend"
     ]
   },
@@ -166,8 +188,8 @@
     ]
   },
   {
-    "title": "SPREAD (v12.0.1)",
-    "desc": "6.000+ skin ve 354+ Doppler fazıyla kanıt tabanlı yürütme fiyatlandırması, iki bacaklı stres testi ve 500 senaryolu Monte Carlo CVaR sunan sıfır kayıtlı CS2 quant terminali.",
+    "title": "SPREAD (v12.4.0)",
+    "desc": "6.000+ skin ve 354+ Doppler fazıyla sürdürülebilir hacim bazlı sepet çeşitlendirme, bağımsız vs sabırlı rota kıyaslaması ve 500 senaryolu Monte Carlo CVaR sunan CS2 quant terminali.",
     "url": "proje-spread.html",
     "type": "Proje",
     "tags": [
@@ -175,7 +197,7 @@
       "JavaScript / Node.js",
       "İleri Seviye · Nicel Finans, Risk & Edge",
       "Cloudflare Workers",
-      "Evidence Pricing v12",
+      "Evidence Pricing v12.4",
       "Monte Carlo CVaR",
       "Steam 7g/30g Veri",
       "Valve Cent Matematiği",
@@ -184,20 +206,20 @@
     ]
   },
   {
-    "title": "CS2 Studio (v0.6.0)",
-    "desc": "PGL Major Singapore 2026 Pick’Em & Buchholz simülatörü, 11 görevli Viewer Pass madalya takibi, 3D Dust2 Spray Arenası, 674+ pro crosshair ve 20 dilli 462 sayfalık CS2 platformu.",
+    "title": "CS2 Studio (v0.12.1)",
+    "desc": "11.508 sayfalık 20 dilli Astro MPA: 507 kaynak doğrulamalı Pro Crosshair arşivi & yan yana karşılaştırıcı, CS2 Config Lab (.cfg), Performans Testi, Singapore Major arşivi ve 3D Dust2 Spray Arena.",
     "url": "proje-cs2studio.html",
     "type": "Proje",
     "tags": [
       "CS2 Ekonomi & Oyun",
-      "Astro / TypeScript / Three.js",
-      "İleri Seviye · 3D WebGL, Simülasyon & 20 Dil MPA",
-      "Astro Static MPA",
-      "Three.js GLB Arena",
-      "Valve Buchholz Sim",
-      "20 Dil · 462 SEO URL",
-      "Oct 2026 Crosshair Engine",
-      "Autoexec.cfg",
+      "Astro 5 / TypeScript / Three.js",
+      "İleri Seviye · 3D WebGL, Config Lab & 11.508 Sayfa MPA",
+      "Astro 5 Static MPA (11.508 Sayfa)",
+      "Three.js 0.187 GLB Arena",
+      "507 Pro Crosshair & Compare",
+      "CS2 Config Lab (.cfg)",
+      "Performance Check",
+      "20 Dil · 23 Sitemap",
       "CS2Studio"
     ]
   },
@@ -220,19 +242,19 @@
     ]
   },
   {
-    "title": "VECTRA Gen-2 (v2.0)",
-    "desc": "Katı Hal LiDAR, 4D Radar, Termal ve C-V2X temelli Seviye 5 otonom ulaşım mimarisi için 3D akıllı şehir simülasyonlu NVIDIA/Apple tarzı interaktif lansman sitesi.",
+    "title": "VECTRA Gen-2 (v2.1)",
+    "desc": "3D C-V2X otonom şehir simülasyonu + Cloudflare Durable Object ile tahtada (/sunum) ve telefonda konuşmacı notlu canlı kumandayla (/yonetim) yönetilen Gen-2 lansmanı.",
     "url": "proje-vectra.html",
     "type": "Proje",
     "tags": [
       "Tasarım & Web",
-      "JavaScript / Three.js",
-      "İleri Seviye · 3D WebGL, Keynote & Etkileşim",
+      "JavaScript / Three.js / Workers",
+      "İleri Seviye · 3D WebGL, Durable Object Sunum & Mobil Kumanda",
       "Three.js ES Modules",
+      "Cloudflare Durable Objects",
+      "Senkronize Mobil Kumanda",
       "3D C-V2X Şehir",
-      "OrbitControls & RoomEnv",
-      "Gen-1 vs Gen-2 Karşılaştırıcı",
-      "NHTSA & LiDAR Analizi",
+      "Gen-1 vs Gen-2",
       "20 Slayt PPTX",
       "VECTRA"
     ]
@@ -307,20 +329,20 @@
     ]
   },
   {
-    "title": "UTRZONE (v0.11.5)",
-    "desc": "Kalıcı oyun slugları, sunucu destekli SEO sayfaları, dinamik sitemap API ve Neon PostgreSQL altyapılı modern Türkçe oyun yamaları platformu.",
+    "title": "UTRZONE (v0.11.7)",
+    "desc": "React 19.2 + Vite 7.2, kalıcı oyun slugları, sunucu destekli SEO sayfaları, dinamik sitemap API ve Neon PostgreSQL altyapılı modern Türkçe oyun yamaları platformu.",
     "url": "proje-utrzone.html",
     "type": "Proje",
     "tags": [
       "CS2 Ekonomi & Oyun",
-      "TypeScript / React / Express",
-      "İleri Seviye · React/Vite + Express/Neon Full-Stack",
-      "React + Vite",
+      "TypeScript / React 19 / Express",
+      "İleri Seviye · React 19 + Vite 7 + Express/Neon Full-Stack",
+      "React 19 + Vite 7",
+      "Cloudflare Worker",
       "Express REST API",
       "Neon PostgreSQL",
       "Kalıcı SEO Slugları",
       "Dinamik Sitemap API",
-      "Resend E-posta",
       "UnlockTR"
     ]
   },
@@ -461,6 +483,20 @@
       "CSV Toplu Analiz",
       "Markdown / JSON",
       "haking-ai-desktop"
+    ]
+  },
+  {
+    "title": "TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0",
+    "desc": "Yeni amiral gemisi TO by HaKING (to.haking.tr) cihaz içi Web Worker MODNet FP16 yapay zekâ kesim, CS2 Studio’nun 507 pro crosshair arşivi & Config Lab’ı, SPREAD v12.4.0 ve VECTRA mobil kumanda yükseltmelerinin tam teknik incelemesi.",
+    "url": "haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html",
+    "type": "Lansman & Mimari Dosyası",
+    "tags": [
+      "Yapay Zekâ",
+      "TO by HaKING",
+      "MODNet FP16 ONNX",
+      "CS2 Studio v0.12.1",
+      "SPREAD v12.4.0",
+      "VECTRA v2.1"
     ]
   },
   {
