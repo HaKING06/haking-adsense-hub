@@ -1,7 +1,7 @@
 import { SITE } from '../data/site.mjs';
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderHoloPass, esc } from './layout.mjs';
-import { iconGitHub, iconLinkedIn, iconBionluk, iconVCard, iconExpand } from './icons.mjs';
+import { iconGitHub, iconLinkedIn, iconBionluk, iconVCard, iconExpand, iconGoogleDev } from './icons.mjs';
 
 export function renderProjectCard(p) {
   const liveBtn = p.liveUrl
@@ -324,9 +324,9 @@ export function renderHomePage(allArticles, newsArticles) {
           <div class="actions identity-actions" style="margin-top:20px;">
             <a class="btn btn-accent btn-sm btn-magnetic" href="hakkimda.html">Halit Güneş Kimdir? →</a>
             <a class="btn btn-forest btn-sm btn-magnetic btn-icon" href="proje-yaptir.html">${iconBionluk(15)}<span>Site / Proje Yaptır →</span></a>
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-gdev" href="hakkimda.html#google-developer">${iconGoogleDev(15)}<span>Google Dev (${SITE.googleDevBadges.length} Rozet)</span></a>
             <a class="btn btn-secondary btn-sm btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn ↗</span></a>
             <a class="btn btn-secondary btn-sm btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub ↗</span></a>
-            <a class="btn btn-secondary btn-sm" href="iletisim.html">İletişime Geç →</a>
           </div>
         </div>
       </div>

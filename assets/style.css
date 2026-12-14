@@ -3857,6 +3857,11 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   border-color: rgba(244, 190, 79, 0.55) !important;
   background: rgba(244, 190, 79, 0.1) !important;
 }
+.social-gdev:hover,
+.social-btn-gdev:hover {
+  border-color: rgba(66, 133, 244, 0.6) !important;
+  background: color-mix(in srgb, #4285f4 12%, var(--surface)) !important;
+}
 
 /* 3D Metallic Holographic Flip Developer Pass */
 .identity-photo-col,
@@ -3882,7 +3887,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  min-height: 390px;
+  min-height: 420px;
   transform-style: preserve-3d;
   transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
   transform: rotateX(var(--hrx)) rotateY(var(--hry));
@@ -4073,14 +4078,15 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   text-align: right;
 }
 .holo-back-socials {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin-top: auto;
   padding-top: 6px;
 }
 .holo-back-socials .social-pill {
-  padding: 5px 9px;
+  justify-content: center;
+  padding: 5px 8px;
   font-size: 0.72rem;
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(243, 241, 235, 0.16);
@@ -5056,6 +5062,198 @@ html.js-scrub-ready .scrub-word {
   border-left: 4px solid var(--forest);
 }
 
+/* ==========================================================================
+   v9.4 Google Developer Program & 24 Verified Badges Showcase (g.dev/halitgunes)
+   ========================================================================== */
+.gdev-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.gdev-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, #4285f4 36%, var(--border-strong));
+  background:
+    radial-gradient(ellipse 46% 65% at 96% 12%, rgba(66, 133, 244, 0.12), transparent 70%),
+    radial-gradient(ellipse 38% 60% at 8% 95%, rgba(52, 168, 83, 0.1), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.gdev-banner-copy h2 {
+  font-size: clamp(1.42rem, 2.3vw, 2rem);
+  margin-bottom: 10px;
+}
+.gdev-banner-copy p {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  margin: 0 0 16px;
+  max-width: 64ch;
+}
+.gdev-tier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gdev-tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gdev-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.gdev-dot-blue { background: #4285f4; }
+.gdev-dot-green { background: #34a853; }
+.gdev-dot-yellow { background: #fbbc04; }
+
+.gdev-banner-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+.gdev-stat-box {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+.gdev-stat-box strong {
+  font-size: 2.35rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.gdev-stat-box span {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.gdev-stat-box small {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.gdev-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gdev-count {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+.gdev-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.gdev-badge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.gdev-badge-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, #4285f4 58%, var(--border-strong));
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+}
+.gdev-badge-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gdev-badge-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.gdev-badge-icon-wrap img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.gdev-badge-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.gdev-badge-meta .tag {
+  font-size: 0.65rem;
+  padding: 2px 7px;
+}
+.gdev-badge-date {
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+}
+.gdev-badge-card h3 {
+  font-size: 0.98rem;
+  line-height: 1.28;
+  color: var(--ink);
+}
+.gdev-badge-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+.gdev-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+@media (max-width: 1120px) {
+  .gdev-badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) {
+  .gdev-banner { grid-template-columns: 1fr; }
+  .gdev-badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .gdev-badge-grid { grid-template-columns: 1fr; }
+}
+
 /* v9.0 / v9.3 Comprehensive Mobile-Native Perfection & Scroll Isolation */
 .mobile-drawer-extras {
   display: none;
@@ -5313,7 +5511,7 @@ html.modal-open {
     min-height: 46px;
   }
   .holo-card-scene { max-width: 306px; }
-  .holo-card { aspect-ratio: auto; min-height: 416px; }
+  .holo-card { aspect-ratio: auto; min-height: 438px; }
   .holo-back-body { padding: 13px 14px 12px; gap: 6px; }
   .holo-back-body h3 { font-size: 1.16rem; }
   .holo-back-role { font-size: 0.74rem; }

@@ -1,4 +1,4 @@
-/* HaKING (haking.tr) — v9.3 GSAP + Lenis + Three.js + Scroll Cinema + Lightbox + Mobile-Native Engine */
+/* HaKING (haking.tr) — v9.4 GSAP + Lenis + Three.js + Scroll Cinema + Google Dev Badges + Mobile Engine */
 (() => {
   'use strict';
 
@@ -666,7 +666,7 @@
         appendLine('Üniversite: İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025–)');
         appendLine('Lise      : Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)');
         appendLine('Konum     : İstanbul, Türkiye · 20 Açık Kaynak Proje · 19 Canlı Servis');
-        appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
+        appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://g.dev/halitgunes" target="_blank" rel="noopener">g.dev/halitgunes (24 Rozet) ↗</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
         return;
       }
       if (cmd.startsWith('project') || cmd === 'ls' || cmd === 'projeler') {
@@ -724,7 +724,7 @@
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v9.3 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('HaKING Interactive Console v9.4 — Halit Güneş (haking.tr)', 'cli-line-ok');
     appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "site-yaptir", "ping" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
@@ -782,6 +782,7 @@
       { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
       { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
       { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '20 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
+      { title: 'Google Developer Profilini Aç (g.dev/halitgunes · 24 Rozet)', desc: 'Google Developer Program Premium, GDG Istanbul ve 24 doğrulanmış rozet', type: 'Komut', url: 'https://g.dev/halitgunes', ext: true },
       { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
       { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
       { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
@@ -2500,6 +2501,45 @@
     update();
   }
 
+  function initGoogleDevBadges() {
+    const root = $('[data-gdev-showcase]');
+    if (!root) return;
+    const pills = $$('[data-gdev-filter]', root);
+    const cards = $$('[data-gdev-card]', root);
+    const countEl = $('[data-gdev-count]', root);
+    const toggleAllBtn = $('[data-gdev-toggle-all]', root);
+    const total = cards.length;
+    let activeFilter = 'featured';
+
+    const apply = (filter, play = false) => {
+      activeFilter = filter;
+      let shown = 0;
+      cards.forEach((c) => {
+        const cat = c.dataset.gdevCat;
+        const feat = c.dataset.gdevFeatured === 'true';
+        const show =
+          filter === 'all' ? true : filter === 'featured' ? feat : cat === filter;
+        c.hidden = !show;
+        if (show) shown += 1;
+      });
+      pills.forEach((p) => {
+        const on = p.dataset.gdevFilter === filter;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-selected', String(on));
+      });
+      if (countEl) countEl.textContent = `${shown} / ${total} rozet gösteriliyor`;
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = filter === 'all' ? 'Yalnızca Öne Çıkanları Göster ↑' : `Tüm ${total} Rozeti Göster ↓`;
+      }
+      if (play) playSynthFn('tick');
+      if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
+    };
+
+    pills.forEach((p) => p.addEventListener('click', () => apply(p.dataset.gdevFilter, true)));
+    toggleAllBtn?.addEventListener('click', () => apply(activeFilter === 'all' ? 'featured' : 'all', true));
+    apply('featured', false);
+  }
+
   function initVelocityMarquee() {
     if (prefersReducedMotion()) return;
     const track = $('.marquee-track');
@@ -2660,7 +2700,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261214-12'),
+          import('./ecosystem-3d.js?v=20261215-1'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -2758,6 +2798,7 @@
     initHoloCards();
     initLightbox();
     initProjectComparator();
+    initGoogleDevBadges();
     initVelocityMarquee();
     initMicroSynth();
     initScrambleText();

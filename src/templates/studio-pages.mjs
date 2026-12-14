@@ -10,6 +10,7 @@ import {
   iconDiscord,
   iconCoffee,
   iconVCard,
+  iconGoogleDev,
 } from './icons.mjs';
 
 export function renderAboutPage() {
@@ -85,15 +86,15 @@ export function renderAboutPage() {
             <p class="lead"><strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> öğrencisi, <strong>Şehit Büyükelçi İsmail Erez MTAL</strong> mezunu, <strong>${PROJECTS.length} açık kaynak ürünün</strong> geliştiricisi ve <strong>haking.tr</strong> kurucusu.</p>
             <div class="spec-pills-row" style="margin-top:16px;">
               <span class="spec-pill mono">@HaKING06 · @halitguns06</span>
+              <span class="spec-pill mono">Google Dev Premium · ${SITE.googleDevBadges.length} Rozet</span>
+              <span class="spec-pill mono">GDG Istanbul Member</span>
               <span class="spec-pill mono">${PROJECTS.length} Açık Kaynak Proje</span>
-              <span class="spec-pill mono">${LIVE_SERVICES_COUNT} Canlı *.haking.tr Servisi</span>
-              <span class="spec-pill mono">İstanbul, Türkiye</span>
             </div>
             <div class="actions" style="margin-top:22px;">
               <a class="btn btn-accent btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk’ta İş Ver ↗</span></a>
               <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(16)}<span>LinkedIn Profilim ↗</span></a>
-              <a class="btn btn-secondary btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(16)}<span>GitHub (HaKING06) ↗</span></a>
-              <a class="btn btn-secondary btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(16)}<span>Rehbere Kaydet (.vcf)</span></a>
+              <a class="btn btn-secondary btn-icon social-btn-gdev" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${iconGoogleDev(16)}<span>Google Dev (g.dev) ↗</span></a>
+              <a class="btn btn-secondary btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(16)}<span>GitHub ↗</span></a>
             </div>
           </div>
 
@@ -133,6 +134,7 @@ export function renderAboutPage() {
                   <tr><th>Konum</th><td>${esc(SITE.author.city)}</td></tr>
                   <tr><th>E-posta</th><td><a href="mailto:${SITE.author.email}">${SITE.author.email}</a></td></tr>
                   <tr><th>LinkedIn</th><td><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${SITE.author.linkedinDisplay} ↗</a></td></tr>
+                  <tr><th>Google Dev</th><td><a href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${SITE.author.googleDevDisplay} (${SITE.googleDevBadges.length} Rozet) ↗</a></td></tr>
                   <tr><th>Bionluk</th><td><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${SITE.author.bionlukDisplay} ↗</a></td></tr>
                   <tr><th>GitHub</th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">github.com/HaKING06 ↗</a></td></tr>
                   <tr><th>Canlı Ekosistem</th><td>${PROJECTS.length} ürün · ${LIVE_SERVICES_COUNT} aktif <code>*.haking.tr</code> servisi</td></tr>
@@ -162,6 +164,7 @@ export function renderAboutPage() {
           <div class="panel">
             <div class="eyebrow">DOĞRULANMIŞ PROFİLLER &amp; İŞ KANALLARI</div>
             <div class="social-pills">
+              <a class="social-pill social-gdev" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${iconGoogleDev(15)}<span>Google Dev (g.dev)</span></a>
               <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk</span></a>
               <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
               <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
@@ -172,6 +175,69 @@ export function renderAboutPage() {
               <a class="social-pill" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>vCard (.vcf)</span></a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Google Developer Program Profile & 24 Badges Showcase (g.dev/halitgunes) -->
+    <section class="section wrap" id="google-developer" aria-labelledby="gdev-heading">
+      <div class="gdev-showcase" data-gdev-showcase data-reveal>
+        <div class="gdev-banner" data-spotlight>
+          <div class="gdev-banner-copy">
+            <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> GOOGLE DEVELOPER PROGRAM · G.DEV/HALITGUNES</div>
+            <h2 id="gdev-heading">Google Developer Profili &amp; ${SITE.googleDevBadges.length} Doğrulanmış Rozet</h2>
+            <p><strong>Google Developer Program Premium Tier</strong> üyesi, <strong>GDG Istanbul</strong> ve <strong>Google Cloud &amp; NVIDIA</strong> topluluğu geliştiricisi olarak; Gemini AI ajanları, NVIDIA NIM / GPU çıkarımı, TensorFlow, Core Web Vitals ve Firebase öğrenme yolları kapsamında kazanılan resmî Google rozetleri.</p>
+            <div class="gdev-tier-pills">
+              <span class="gdev-tier-chip"><span class="gdev-dot gdev-dot-blue"></span>Google Developer Program Premium</span>
+              <span class="gdev-tier-chip"><span class="gdev-dot gdev-dot-green"></span>GDG Istanbul Member</span>
+              <span class="gdev-tier-chip"><span class="gdev-dot gdev-dot-yellow"></span>Google Cloud &amp; NVIDIA Community</span>
+            </div>
+          </div>
+          <div class="gdev-banner-side">
+            <div class="gdev-stat-box">
+              <strong class="mono">${SITE.googleDevBadges.length}</strong>
+              <span>Doğrulanmış Google Rozeti</span>
+              <small class="mono">Üyelik: 4 Ekim 2026’dan beri</small>
+            </div>
+            <a class="btn btn-accent btn-icon" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${iconGoogleDev(16)}<span>g.dev/halitgunes ↗</span></a>
+          </div>
+        </div>
+
+        <div class="gdev-controls">
+          <div class="filter-pills mobile-pill-scroll" role="tablist" aria-label="Google Developer rozet kategorileri">
+            <button type="button" class="filter-pill is-active" data-gdev-filter="featured" aria-selected="true">Öne Çıkanlar (8)</button>
+            <button type="button" class="filter-pill" data-gdev-filter="all" aria-selected="false">Tüm Rozetler (${SITE.googleDevBadges.length})</button>
+            <button type="button" class="filter-pill" data-gdev-filter="ai" aria-selected="false">Yapay Zekâ &amp; GPU (${SITE.googleDevBadges.filter((b) => b.category === 'ai').length})</button>
+            <button type="button" class="filter-pill" data-gdev-filter="web" aria-selected="false">Web &amp; Firebase (${SITE.googleDevBadges.filter((b) => b.category === 'web').length})</button>
+            <button type="button" class="filter-pill" data-gdev-filter="program" aria-selected="false">Program &amp; Topluluk (${SITE.googleDevBadges.filter((b) => b.category === 'program').length})</button>
+            <button type="button" class="filter-pill" data-gdev-filter="learning" aria-selected="false">Eğitim (${SITE.googleDevBadges.filter((b) => b.category === 'learning').length})</button>
+          </div>
+          <span class="mono gdev-count" data-gdev-count>8 / ${SITE.googleDevBadges.length} rozet gösteriliyor</span>
+        </div>
+
+        <div class="gdev-badge-grid" data-gdev-grid>
+          ${SITE.googleDevBadges
+            .map(
+              (b) => `<a class="gdev-badge-card" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" data-gdev-card data-gdev-cat="${esc(b.category)}" data-gdev-featured="${b.featured ? 'true' : 'false'}"${b.featured ? '' : ' hidden'}>
+                <div class="gdev-badge-head">
+                  <div class="gdev-badge-icon-wrap">
+                    <img src="${b.image}?v=${SITE.assetVersion}" alt="${esc(b.title)} — Halit Güneş Google Developer Rozeti" width="56" height="56" loading="lazy">
+                  </div>
+                  <div class="gdev-badge-meta">
+                    <span class="tag">${esc(b.categoryLabel)}</span>
+                    <span class="mono gdev-badge-date">${esc(b.date)}</span>
+                  </div>
+                </div>
+                <h3>${esc(b.title)}</h3>
+                <p>${esc(b.desc)}</p>
+              </a>`
+            )
+            .join('')}
+        </div>
+
+        <div class="gdev-foot-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-gdev-toggle-all>Tüm ${SITE.googleDevBadges.length} Rozeti Göster ↓</button>
+          <a class="text-link" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me" style="font-size:0.86rem;">Resmî Google Developer Profilinde Doğrula (g.dev/halitgunes) ↗</a>
         </div>
       </div>
     </section>
@@ -297,7 +363,7 @@ export function renderAboutPage() {
     description:
       `Halit Güneş (HaKING / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, TO v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI, TUVAL ve SPREAD dahil ${PROJECTS.length} açık kaynak projenin geliştiricisi. Özgeçmiş, fotoğraflar, LinkedIn, Bionluk ve GitHub.`,
     keywords:
-      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, TO by HaKING, haking.tr',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Google Developer, g.dev/halitgunes, GDG Istanbul, Halit Güneş Bionluk, halitguns06, HaKING06, TO by HaKING, haking.tr',
     canonicalPath: 'hakkimda.html',
     activeNav: 'about',
     ogType: 'profile',
@@ -923,10 +989,10 @@ export function renderContactPage() {
 
   const channels = [
     { cls: 'social-github', icon: iconGitHub(20), name: 'GitHub', handle: 'github.com/HaKING06', desc: `${PROJECTS.length} açık kaynak depo & Issue`, href: SITE.author.github, me: true },
+    { cls: 'social-gdev', icon: iconGoogleDev(20), name: 'Google Developer', handle: 'g.dev/halitgunes', desc: `${SITE.googleDevBadges.length} rozet · Premium & GDG Istanbul`, href: SITE.author.googleDev, me: true },
     { cls: 'social-youtube', icon: iconYouTube(20), name: 'YouTube', handle: 'youtube.com/@gunshalit', desc: 'Video ve geliştirme paylaşımları', href: SITE.author.youtube, me: false },
     { cls: 'social-discord', icon: iconDiscord(20), name: 'Discord', handle: 'Halit Güneş · HaKING', desc: 'Topluluk & hızlı geliştirici sohbeti', href: SITE.author.discord, me: false },
     { cls: 'social-steam', icon: iconSteam(20), name: 'Steam', handle: 'Steam Topluluk Profili', desc: 'CS2 & oyun ekosistemi profili', href: SITE.author.steam, me: false },
-    { cls: 'social-coffee', icon: iconCoffee(20), name: 'Destek Ol', handle: 'buymeacoffee.com/haking', desc: 'Açık kaynak çalışmaları destekle', href: SITE.author.support, me: false },
     { cls: 'social-vcard', icon: iconVCard(20), name: 'Dijital Kartvizit', handle: 'halit-gunes.vcf', desc: 'Tek tıkla telefon rehberine kaydet', href: SITE.author.vcard, download: 'Halit-Gunes-HaKING.vcf' },
   ];
 

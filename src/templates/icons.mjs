@@ -39,3 +39,7 @@ export function iconSound(size = 15) {
 export function iconExpand(size = 15) {
   return `<svg class="brand-ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
 }
+
+export function iconGoogleDev(size = 16) {
+  return `<svg class="brand-ic brand-ic-gdev" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 6.2 3 12l5.6 5.8 1.9-1.9L6.8 12l3.7-3.9-1.9-1.9z" fill="#4285F4"/><path d="M15.4 6.2 21 12l-5.6 5.8-1.9-1.9L17.2 12l-3.7-3.9 1.9-1.9z" fill="#34A853"/><path d="M9.6 18.8 12.6 5.2h2l-3 13.6h-2z" fill="#FBBC04"/></svg>`;
+}

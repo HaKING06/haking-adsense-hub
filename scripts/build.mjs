@@ -213,6 +213,7 @@ writeOut(
     `URL:${SITE.domain}/`,
     `URL;TYPE=PROFILE:${SITE.domain}/hakkimda.html`,
     `URL;TYPE=GITHUB:${SITE.author.github}`,
+    `URL;TYPE=GOOGLE-DEV:${SITE.author.googleDev}`,
     `URL;TYPE=LINKEDIN:${SITE.author.linkedin}`,
     `URL;TYPE=FREELANCE:${SITE.author.bionluk}`,
     'ADR;TYPE=WORK:;;İstanbul;;İstanbul;;Türkiye',
@@ -283,7 +284,7 @@ ${rssItems
 // 4. Generate search-index.json (powers instant Ctrl+K command palette)
 const searchIndex = [
   { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (TO v0.6.1, CS2 Studio v0.13.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'to', 'afişler'] },
-  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Fotoğraflar & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, resmî portreler, vCard, LinkedIn, Bionluk ve ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'fotoğraf', 'portre', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
+  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (${SITE.googleDevBadges.length} rozet · g.dev/halitgunes), GDG Istanbul, LinkedIn, Bionluk ve ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'google developer', 'g.dev', 'gdg istanbul', 'rozet', 'rozetler', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
   { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'to', 'modnet', 'valve major'] },
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
   { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
@@ -412,6 +413,7 @@ const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 - LinkedIn: ${SITE.author.linkedin} (${SITE.author.linkedinDisplay})
 - Bionluk (Freelance / İş Alımı): ${SITE.author.bionluk} (${SITE.author.bionlukDisplay})
 - GitHub: ${SITE.author.github}
+- Google Developer Program (${SITE.googleDevBadges.length} Rozet · Premium Tier · GDG Istanbul): ${SITE.author.googleDev}
 - YouTube: ${SITE.author.youtube}
 
 ## Öne Çıkan Sayfalar
@@ -505,6 +507,7 @@ Founder & Lead Developer: Halit Güneş (HaKING06 / halitguns06)
 Site: https://haking.tr
 About: https://haking.tr/hakkimda.html
 GitHub: https://github.com/HaKING06
+Google Developer: https://g.dev/halitgunes
 LinkedIn: https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
 Bionluk: https://bionluk.com/halitguns06
 Contact: merhaba@haking.tr

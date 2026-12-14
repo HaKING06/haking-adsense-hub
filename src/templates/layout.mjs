@@ -9,6 +9,7 @@ import {
   iconCoffee,
   iconVCard,
   iconSound,
+  iconGoogleDev,
 } from './icons.mjs';
 
 export function esc(str = '') {
@@ -202,6 +203,11 @@ export function renderLayout({
         },
       ],
       worksFor: { '@id': `${SITE.domain}/#organization` },
+      memberOf: [
+        { '@type': 'Organization', name: 'Google Developer Program (Premium Tier)', url: SITE.author.googleDev },
+        { '@type': 'Organization', name: 'GDG Istanbul (Google Developer Group Istanbul)', url: 'https://gdg.community.dev/gdg-istanbul/' },
+        { '@type': 'Organization', name: 'Google Cloud & NVIDIA Community' },
+      ],
       makesOffer: {
         '@type': 'Offer',
         name: 'Özel Web Uygulaması, Yapay Zekâ Arayüzü, 3D WebGL & Tarayıcı Eklentisi Geliştirme',
@@ -313,6 +319,7 @@ export function renderLayout({
   <link rel="search" type="application/opensearchdescription+xml" title="HaKING Arama" href="${SITE.domain}/opensearch.xml">
   <link rel="author" href="${SITE.domain}/hakkimda.html">
   <link rel="me" href="${SITE.author.github}">
+  <link rel="me" href="${SITE.author.googleDev}">
   <link rel="me" href="${SITE.author.linkedin}">
   <link rel="me" href="${SITE.author.bionluk}">
   <link rel="manifest" href="manifest.webmanifest">
@@ -379,6 +386,7 @@ export function renderLayout({
             <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk</span></a>
             <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
             <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
+            <a class="social-pill social-gdev" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${iconGoogleDev(15)}<span>g.dev</span></a>
             <a class="social-pill" href="iletisim.html"><span>İletişime Geç →</span></a>
           </div>
         </div>
@@ -441,6 +449,7 @@ ${bodyHtml}
             <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
             <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk</span></a>
             <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
+            <a class="social-pill social-gdev" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${iconGoogleDev(15)}<span>g.dev</span></a>
             <a class="social-pill social-youtube" href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">${iconYouTube(15)}<span>YouTube</span></a>
             <a class="social-pill social-steam" href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">${iconSteam(15)}<span>Steam</span></a>
             <a class="social-pill social-coffee" href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">${iconCoffee(15)}<span>Destek</span></a>
@@ -471,6 +480,7 @@ ${bodyHtml}
           <h4>Halit Güneş</h4>
           <ul>
             <li><a href="hakkimda.html">Halit Güneş Kimdir?</a></li>
+            <li><a href="hakkimda.html#google-developer">Google Dev (${SITE.googleDevBadges.length} Rozet)</a></li>
             <li><a href="github.html">GitHub (${PROJECTS.length} Depo)</a></li>
             <li><a href="proje-yaptir.html">Web Sitesi &amp; Proje Yaptır</a></li>
             <li><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk Freelance ↗</a></li>
@@ -676,9 +686,10 @@ export function renderHoloPass({ eager = false } = {}) {
             <div><dt class="mono">E-posta</dt><dd class="mono">${SITE.author.email}</dd></div>
           </dl>
           <div class="holo-back-socials" data-holo-stop>
-            <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş GitHub">${iconGitHub(15)}<span>GitHub</span></a>
-            <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş LinkedIn">${iconLinkedIn(15)}<span>LinkedIn</span></a>
-            <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş Bionluk">${iconBionluk(15)}<span>Bionluk</span></a>
+            <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş GitHub">${iconGitHub(14)}<span>GitHub</span></a>
+            <a class="social-pill social-gdev" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş Google Developer">${iconGoogleDev(14)}<span>g.dev</span></a>
+            <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş LinkedIn">${iconLinkedIn(14)}<span>LinkedIn</span></a>
+            <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş Bionluk">${iconBionluk(14)}<span>Bionluk</span></a>
           </div>
           <a class="btn btn-accent btn-sm btn-icon holo-vcard-btn" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf" data-holo-stop>${iconVCard(15)}<span>Rehbere Kaydet (.vcf)</span></a>
         </div>
@@ -696,6 +707,7 @@ export function renderAuthorBox() {
       <p>${esc(SITE.author.bioShort)}</p>
       <div class="social-pills" style="margin-top:12px;">
         <a class="social-pill" href="hakkimda.html"><span>Halit Güneş Kimdir? →</span></a>
+        <a class="social-pill social-gdev" href="${SITE.author.googleDev}" target="_blank" rel="noopener noreferrer me">${iconGoogleDev(14)}<span>g.dev (${SITE.googleDevBadges.length} Rozet)</span></a>
         <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(14)}<span>LinkedIn</span></a>
         <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(14)}<span>Bionluk</span></a>
         <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(14)}<span>GitHub</span></a>
