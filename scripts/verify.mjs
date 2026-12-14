@@ -83,12 +83,26 @@ for (const file of htmlFiles) {
 }
 
 // Validate required root files
-for (const reqFile of ['ads.txt', 'robots.txt', 'sitemap.xml', 'rss.xml', 'llms.txt', 'llms-full.txt', 'search-index.json', 'projects-quickview.json', 'manifest.webmanifest', 'browserconfig.xml', 'humans.txt', 'opensearch.xml', '_headers', 'favicon.ico']) {
+for (const reqFile of ['ads.txt', 'robots.txt', 'sitemap.xml', 'sitemap-images.xml', 'halit-gunes.vcf', '.well-known/security.txt', 'rss.xml', 'llms.txt', 'llms-full.txt', 'search-index.json', 'projects-quickview.json', 'manifest.webmanifest', 'browserconfig.xml', 'humans.txt', 'opensearch.xml', '_headers', 'favicon.ico']) {
   if (!fs.existsSync(path.join(ROOT, reqFile))) errors.push(`Missing required root file: ${reqFile}`);
 }
 const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8').trim();
 if (adsTxt !== 'google.com, pub-2827419116684137, DIRECT, f08c47fec0942fa0') {
   errors.push(`ads.txt altered unexpectedly: ${adsTxt}`);
+}
+const robotsTxt = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+if (!robotsTxt.includes('sitemap-images.xml')) {
+  errors.push('robots.txt missing sitemap-images.xml directive');
+}
+const imgSm = fs.readFileSync(path.join(ROOT, 'sitemap-images.xml'), 'utf8');
+const imgLocs = [...imgSm.matchAll(/<image:loc>https:\/\/haking\.tr\/([^<]+)<\/image:loc>/g)].map((m) => m[1]);
+if (imgLocs.length < 25) errors.push(`sitemap-images.xml has too few images (${imgLocs.length})`);
+for (const rel of imgLocs) {
+  if (!fs.existsSync(path.join(ROOT, rel))) errors.push(`sitemap-images.xml broken image -> ${rel}`);
+}
+const vcf = fs.readFileSync(path.join(ROOT, 'halit-gunes.vcf'), 'utf8');
+if (!vcf.includes('BEGIN:VCARD') || !vcf.includes('Halit Güneş')) {
+  errors.push('halit-gunes.vcf invalid vCard content');
 }
 JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.json'), 'utf8'));
 JSON.parse(fs.readFileSync(path.join(ROOT, 'projects-quickview.json'), 'utf8'));
@@ -98,7 +112,7 @@ JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const smCount = (sm.match(/<loc>/g) || []).length;
 
-console.log(`VERIFIED ${htmlFiles.length} HTML files | ${smCount} sitemap URLs | ${errors.length} errors | ${warnings.length} warnings`);
+console.log(`VERIFIED ${htmlFiles.length} HTML files | ${smCount} sitemap URLs | ${imgLocs.length} indexed images | ${errors.length} errors | ${warnings.length} warnings`);
 if (warnings.length) {
   console.log('WARNINGS:');
   warnings.forEach((w) => console.log('  !', w));

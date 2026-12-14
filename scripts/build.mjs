@@ -48,7 +48,10 @@ const pages = [
     priority: '1.0',
     changefreq: 'weekly',
     images: [
-      { loc: SITE.author.photo, title: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu', caption: SITE.author.photoAlt },
+      { loc: SITE.author.photo, title: 'Halit Güneş (HaKING) — Yazılım Geliştirici ve haking.tr Kurucusu', caption: SITE.author.photoAlt },
+      { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Profil Fotoğrafı (HaKING06 · İstanbul)', caption: 'Halit Güneş (Halit · HaKING · HaKING06) — Full-Stack Yazılım Geliştirici ve İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi' },
+      { loc: SITE.author.photoDev, title: 'Halit Güneş — Yazılım Geliştirici Portresi', caption: 'Halit Güneş (HaKING06) yazılım geliştirici, açık kaynak üreticisi ve Bionluk freelance geliştirici fotoğrafı' },
+      { loc: SITE.author.photoWide, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Basın Kartı', caption: 'Halit Güneş — HaKING (haking.tr) bağımsız yazılım stüdyosu ve 20 açık kaynak ürün portre kartı' },
       { loc: SITE.author.studioOg, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi', caption: 'Halit Güneş bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi' },
       ...SITE.posters.map((ps) => ({ loc: ps.image, title: `${ps.title} — Halit Güneş (HaKING)`, caption: ps.alt })),
       { loc: 'assets/images/posters/to-wasm-engine.webp', title: 'TO by HaKING — Cihaz İçi ONNX WebAssembly Dönüştürme Motoru Afişi' },
@@ -65,10 +68,15 @@ const pages = [
     changefreq: 'weekly',
     images: [
       { loc: SITE.author.photo, title: 'Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi', caption: SITE.author.photoAlt },
+      { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Portre Fotoğrafı (JPG)', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmî profil fotoğrafı' },
+      { loc: SITE.author.photoDev, title: 'Halit Güneş — Full-Stack Yazılım Geliştirici Fotoğrafı', caption: 'Halit Güneş (HaKING06) yazılım geliştirici ve açık kaynak ürün üreticisi portresi' },
+      { loc: SITE.author.photoDevJpg, title: 'Halit Güneş — Yazılım Geliştirici (Yüksek Çözünürlük JPG)', caption: 'Halit Güneş — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı ve haking.tr kurucusu' },
+      { loc: SITE.author.photoWide, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre', caption: 'Halit Güneş (HaKING) 16:9 basın ve sunum portre kartı (haking.tr)' },
+      { loc: SITE.author.photoWideJpg, title: 'Halit Güneş (HaKING) — Geniş Portre JPG', caption: 'Halit Güneş — HaKING bağımsız yazılım stüdyosu basın fotoğrafı' },
       { loc: SITE.author.photoOg, title: 'Halit Güneş Profil Kartı — haking.tr', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmi portfolyo kartı' },
       { loc: SITE.author.studioOg, title: 'Halit Güneş — HaKING Yazılım Stüdyosu Afişi' },
       { loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 — Halit Güneş Evrensel Dosya Dönüştürücü Afişi' },
-      { loc: 'assets/images/posters/to-remove-bg.webp', title: 'TO by HaKING — MODNet FP16 ONNX Yapay Zekâ Arka Plan Kaldırma Afişi' },
+      { loc: 'assets/images/posters/cs2-tournaments-hub.webp', title: 'CS2 Studio v0.13.1 — 25 Valve Major Turnuva Arşivi Kapağı (Halit Güneş)' },
     ],
   },
   { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Güneş — ${PROJECTS.length} Açık Kaynak Proje` }, { loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 — 74 Araçlı Evrensel Dönüştürücü' }] },
@@ -98,8 +106,9 @@ for (const p of PROJECTS) {
         ]
       : p.slug === 'cs2studio'
         ? [
-            { loc: 'assets/images/posters/cs2-pro-crosshair.webp', title: 'CS2 Studio v0.12.1 — 507 Pro Crosshair Arşivi Kapağı' },
-            { loc: 'assets/images/posters/cs2-pro-arena.webp', title: 'CS2 Studio v0.12.1 — E-Spor Crosshair Karşılaştırıcı & Config Lab' },
+            { loc: 'assets/images/posters/cs2-tournaments-hub.webp', title: 'CS2 Studio v0.13.1 — 25 Valve Major Turnuva Arşivi (2013–2026) ve 6 Sütunlu Swiss Ağacı' },
+            { loc: 'assets/images/posters/cs2-pro-crosshair.webp', title: 'CS2 Studio v0.13.1 — 507 Pro Crosshair Arşivi Kapağı' },
+            { loc: 'assets/images/posters/cs2-pro-arena.webp', title: 'CS2 Studio v0.13.1 — E-Spor Crosshair Karşılaştırıcı & Config Lab' },
           ]
         : [];
   pages.push({
@@ -160,6 +169,76 @@ ${sitemapEntries}
 `
 );
 
+// 2b. Generate dedicated Google Images Sitemap (sitemap-images.xml)
+const imageSitemapEntries = pages
+  .filter((p) => !p.excludeSitemap && (p.images || []).length > 0)
+  .map((p) => {
+    const loc = p.urlPath ? `${SITE.domain}/${p.urlPath}` : `${SITE.domain}/`;
+    const seen = new Set();
+    const imgBlock = (p.images || [])
+      .filter((img) => {
+        if (!img.loc || seen.has(img.loc)) return false;
+        seen.add(img.loc);
+        return true;
+      })
+      .map((img) => {
+        const titleTag = img.title ? `<image:title>${xmlEsc(img.title)}</image:title>` : '';
+        const capTag = img.caption ? `<image:caption>${xmlEsc(img.caption)}</image:caption>` : '';
+        return `\n    <image:image><image:loc>${xmlEsc(`${SITE.domain}/${img.loc}`)}</image:loc>${titleTag}${capTag}</image:image>`;
+      })
+      .join('');
+    return `  <url>
+    <loc>${xmlEsc(loc)}</loc>${imgBlock}
+  </url>`;
+  })
+  .join('\n');
+
+writeOut(
+  'sitemap-images.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${imageSitemapEntries}
+</urlset>
+`
+);
+
+// 2c. Generate Halit Güneş Digital Contact vCard (halit-gunes.vcf) & .well-known/security.txt
+writeOut(
+  SITE.author.vcard,
+  [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Güneş;Halit;;;',
+    'FN:Halit Güneş (HaKING)',
+    'NICKNAME:HaKING,HaKING06,halitguns06',
+    'ORG:HaKING Yazılım Stüdyosu (haking.tr)',
+    'TITLE:Full-Stack Yazılım Geliştirici & AI Ürün Mimarı',
+    `EMAIL;TYPE=INTERNET,PREF:${SITE.author.email}`,
+    `URL:${SITE.domain}/`,
+    `URL;TYPE=PROFILE:${SITE.domain}/hakkimda.html`,
+    `URL;TYPE=GITHUB:${SITE.author.github}`,
+    `URL;TYPE=LINKEDIN:${SITE.author.linkedin}`,
+    `URL;TYPE=FREELANCE:${SITE.author.bionluk}`,
+    'ADR;TYPE=WORK:;;İstanbul;;İstanbul;;Türkiye',
+    `PHOTO;VALUE=URI;TYPE=JPEG:${SITE.domain}/${SITE.author.photoJpg}`,
+    `NOTE:Halit Güneş (HaKING / HaKING06) — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı · ${PROJECTS.length} Açık Kaynak Proje · ${LIVE_SERVICES_COUNT} Canlı *.haking.tr Servisi`,
+    `REV:${SITE.buildDate}T12:00:00Z`,
+    'END:VCARD',
+    '',
+  ].join('\r\n')
+);
+
+writeOut(
+  '.well-known/security.txt',
+  `Contact: mailto:${SITE.author.email}
+Canonical: ${SITE.domain}/.well-known/security.txt
+Policy: ${SITE.domain}/iletisim.html
+Preferred-Languages: tr, en
+Expires: 2027-12-31T23:59:59.000Z
+`
+);
+
 // 3. Generate rss.xml (RSS 2.0 + Atom self link)
 const rssItems = [
   {
@@ -208,9 +287,9 @@ ${rssItems
 
 // 4. Generate search-index.json (powers instant Ctrl+K command palette)
 const searchIndex = [
-  { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (TO v0.6.1, CS2 Studio v0.12.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'to', 'afişler'] },
-  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, LinkedIn, Bionluk ve ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
-  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'TO by HaKING v0.6.1, CS2 Studio v0.12.1, SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'to', 'modnet'] },
+  { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (TO v0.6.1, CS2 Studio v0.13.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'to', 'afişler'] },
+  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Fotoğraflar & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, resmî portreler, vCard, LinkedIn, Bionluk ve ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'fotoğraf', 'portre', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
+  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'to', 'modnet', 'valve major'] },
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
   { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
   { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai', 'çılgın mod'] },
@@ -279,6 +358,9 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /assets/images/
 
+User-agent: YandexImages
+Allow: /assets/images/
+
 User-agent: Bingbot
 Allow: /
 
@@ -313,6 +395,7 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: ${SITE.domain}/sitemap.xml
+Sitemap: ${SITE.domain}/sitemap-images.xml
 Host: haking.tr
 `
 );
@@ -472,6 +555,19 @@ writeOut(
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/sitemap-images.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/halit-gunes.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="Halit-Gunes-HaKING.vcf"
+  Cache-Control: public, max-age=86400
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
+
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -483,4 +579,4 @@ writeOut(
 
 writeOut('ads.txt', `${SITE.adsTxtLine}\n`);
 
-console.log(`BUILD COMPLETE: ${pages.length} HTML pages + sitemap.xml + rss.xml + llms.txt + llms-full.txt + search-index.json + projects-quickview.json + robots.txt + manifest + browserconfig.xml + humans.txt + opensearch + _headers + ads.txt`);
+console.log(`BUILD COMPLETE: ${pages.length} HTML pages + sitemap.xml + sitemap-images.xml + halit-gunes.vcf + .well-known/security.txt + rss.xml + llms.txt + llms-full.txt + search-index.json + projects-quickview.json + robots.txt + manifest + browserconfig.xml + humans.txt + opensearch + _headers + ads.txt`);

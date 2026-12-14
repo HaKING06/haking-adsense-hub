@@ -1,7 +1,7 @@
 [
   {
     "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 20 Açık Kaynak Proje",
-    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 20 açık kaynak proje (TO v0.6.1, CS2 Studio v0.12.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve 19 canlı servis.",
+    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 20 açık kaynak proje (TO v0.6.1, CS2 Studio v0.13.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve 19 canlı servis.",
     "url": "index.html",
     "type": "HaKING",
     "tags": [
@@ -18,8 +18,8 @@
     ]
   },
   {
-    "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Eğitim & Özgeçmiş",
-    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, LinkedIn, Bionluk ve 20 açık kaynak proje.",
+    "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Fotoğraflar & Özgeçmiş",
+    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, resmî portreler, vCard, LinkedIn, Bionluk ve 20 açık kaynak proje.",
     "url": "hakkimda.html",
     "type": "Halit Güneş",
     "tags": [
@@ -30,6 +30,8 @@
       "haking06",
       "kimdir",
       "hakkımda",
+      "fotoğraf",
+      "portre",
       "linkedin",
       "bionluk",
       "halitguns06",
@@ -39,7 +41,7 @@
   },
   {
     "title": "Açık Kaynak Projeler Kataloğu (20 Ürün)",
-    "desc": "TO by HaKING v0.6.1, CS2 Studio v0.12.1, SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.",
+    "desc": "TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.",
     "url": "projects.html",
     "type": "Katalog",
     "tags": [
@@ -48,7 +50,8 @@
       "açık kaynak",
       "github",
       "to",
-      "modnet"
+      "modnet",
+      "valve major"
     ]
   },
   {
@@ -206,20 +209,20 @@
     ]
   },
   {
-    "title": "CS2 Studio (v0.12.1)",
-    "desc": "11.508 sayfalık 20 dilli Astro MPA: 507 kaynak doğrulamalı Pro Crosshair arşivi & yan yana karşılaştırıcı, CS2 Config Lab (.cfg), Performans Testi, Singapore Major arşivi ve 3D Dust2 Spray Arena.",
+    "title": "CS2 Studio (v0.13.1)",
+    "desc": "12.054 sayfalık 20 dilli Astro MPA: 2013–2026 tüm 25 Valve Major & 1.478 maç arşivi (6 sütunlu Swiss + Playoffs + 568 Valve varlığı), 507 Pro Crosshair & Karşılaştırıcı, Config Lab ve 3D Spray Arena.",
     "url": "proje-cs2studio.html",
     "type": "Proje",
     "tags": [
       "CS2 Ekonomi & Oyun",
       "Astro 5 / TypeScript / Three.js",
-      "İleri Seviye · 3D WebGL, Config Lab & 11.508 Sayfa MPA",
-      "Astro 5 Static MPA (11.508 Sayfa)",
-      "Three.js 0.187 GLB Arena",
+      "İleri Seviye · 12.054 Sayfa MPA, 25 Valve Major & 3D WebGL",
+      "Astro 5 Static MPA (12.054 Sayfa)",
+      "25 Valve Major & 568 Valve Varlığı",
+      "6 Sütunlu Swiss & Playoffs Ağacı",
       "507 Pro Crosshair & Compare",
       "CS2 Config Lab (.cfg)",
-      "Performance Check",
-      "20 Dil · 23 Sitemap",
+      "Three.js 0.187 GLB Arena",
       "CS2Studio"
     ]
   },
@@ -486,17 +489,17 @@
     ]
   },
   {
-    "title": "TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0",
-    "desc": "Yeni amiral gemisi TO by HaKING (to.haking.tr) cihaz içi Web Worker MODNet FP16 yapay zekâ kesim, CS2 Studio’nun 507 pro crosshair arşivi & Config Lab’ı, SPREAD v12.4.0 ve VECTRA mobil kumanda yükseltmelerinin tam teknik incelemesi.",
+    "title": "TO by HaKING v0.6.1 & CS2 Studio v0.13.1 Yayında: 74 Araçlı ONNX Dönüştürücü, 25 Valve Major Arşivi (12.054 Sayfa) ve SPREAD v12.4.0",
+    "desc": "Yeni amiral gemisi TO by HaKING (MODNet FP16 ONNX), CS2 Studio v0.13.1’in 20 dilli 25 Valve Major arşivi & 6 sütunlu Swiss/Playoffs ağaçları (568 resmî Valve varlığı), SPREAD v12.4.0 ve VECTRA v2.1 incelemesi.",
     "url": "haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html",
     "type": "Lansman & Mimari Dosyası",
     "tags": [
       "Yapay Zekâ",
       "TO by HaKING",
       "MODNet FP16 ONNX",
-      "CS2 Studio v0.12.1",
-      "SPREAD v12.4.0",
-      "VECTRA v2.1"
+      "CS2 Studio v0.13.1",
+      "25 Valve Major",
+      "SPREAD v12.4.0"
     ]
   },
   {

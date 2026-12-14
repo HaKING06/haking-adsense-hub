@@ -1,5 +1,16 @@
 import { SITE } from '../data/site.mjs';
 import { PROJECTS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
+import {
+  iconGitHub,
+  iconLinkedIn,
+  iconBionluk,
+  iconYouTube,
+  iconSteam,
+  iconCoffee,
+  iconVCard,
+  iconXRay,
+  iconSound,
+} from './icons.mjs';
 
 export function esc(str = '') {
   return String(str)
@@ -41,6 +52,8 @@ export function renderLayout({
     : '';
   const absPortrait = `${SITE.domain}/${SITE.author.photo}`;
   const absPortraitJpg = `${SITE.domain}/${SITE.author.photoJpg}`;
+  const absPortraitDev = `${SITE.domain}/${SITE.author.photoDevJpg}`;
+  const absPortraitWide = `${SITE.domain}/${SITE.author.photoWideJpg}`;
   const absStudioOg = `${SITE.domain}/${SITE.author.studioOg}`;
   const robotsContent = noindex
     ? 'noindex, follow'
@@ -116,7 +129,12 @@ export function renderLayout({
           encodingFormat: 'image/webp',
           width: 900,
           height: 900,
+          representativeOfPage: true,
           caption: SITE.author.photoAlt,
+          creditText: 'Halit Güneş (HaKING)',
+          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          creator: { '@id': `${SITE.domain}/#person` },
+          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
         },
         {
           '@type': 'ImageObject',
@@ -126,6 +144,36 @@ export function renderLayout({
           width: 900,
           height: 900,
           caption: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu Portresi',
+          creditText: 'Halit Güneş (HaKING)',
+          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          creator: { '@id': `${SITE.domain}/#person` },
+          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
+        },
+        {
+          '@type': 'ImageObject',
+          url: absPortraitDev,
+          contentUrl: absPortraitDev,
+          encodingFormat: 'image/jpeg',
+          width: 900,
+          height: 900,
+          caption: 'Halit Güneş — Full-Stack Yazılım Geliştirici (HaKING06 · İstanbul)',
+          creditText: 'Halit Güneş (HaKING)',
+          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          creator: { '@id': `${SITE.domain}/#person` },
+          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
+        },
+        {
+          '@type': 'ImageObject',
+          url: absPortraitWide,
+          contentUrl: absPortraitWide,
+          encodingFormat: 'image/jpeg',
+          width: 1200,
+          height: 675,
+          caption: 'Halit Güneş (HaKING) — Yazılım Geliştirici Geniş Portre Kartı (haking.tr)',
+          creditText: 'Halit Güneş (HaKING)',
+          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          creator: { '@id': `${SITE.domain}/#person` },
+          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
         },
         {
           '@type': 'ImageObject',
@@ -135,6 +183,9 @@ export function renderLayout({
           width: 1200,
           height: 630,
           caption: 'Halit Güneş — HaKING Yazılım Stüdyosu (haking.tr) Afişi',
+          creditText: 'Halit Güneş (HaKING)',
+          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          creator: { '@id': `${SITE.domain}/#person` },
         },
       ],
       jobTitle: SITE.author.role,
@@ -198,9 +249,15 @@ export function renderLayout({
 
   const navHtml = SITE.nav
     .map((item) => {
-      const cls = item.cta ? ' class="nav-cta"' : '';
+      const classes = [];
+      if (item.cta) classes.push('nav-cta');
+      if (item.id === 'github') classes.push('nav-brand-link');
+      const cls = classes.length ? ` class="${classes.join(' ')}"` : '';
       const cur = activeNav === item.id ? ' aria-current="page"' : '';
-      return `<a href="${item.href}"${cls}${cur}>${esc(item.label)}</a>`;
+      const inner = item.id === 'github'
+        ? `${iconGitHub(15)}<span>${esc(item.label)}</span>`
+        : esc(item.label);
+      return `<a href="${item.href}"${cls}${cur}>${inner}</a>`;
     })
     .join('');
 
@@ -338,6 +395,13 @@ export function renderLayout({
           <span class="search-btn-label">Ara</span>
           <kbd>Ctrl K</kbd>
         </button>
+        <button type="button" class="icon-btn nav-xray-btn" data-xray-toggle aria-label="Mimari X-Ray Blueprint Modunu aç/kapat (Kısayol: X)" aria-pressed="false" title="Mimari X-Ray Modu (Kısayol: X)">
+          ${iconXRay(15)}
+          <span class="tool-kbd mono">X</span>
+        </button>
+        <button type="button" class="icon-btn nav-sound-btn" data-sound-toggle aria-label="Etkileşimli mikro ses efektlerini aç/kapat" aria-pressed="false" title="Web Audio Mikro Ses Efektleri">
+          ${iconSound(15)}
+        </button>
         <button type="button" class="icon-btn" data-open-bookmarks aria-label="Okuma listem">
           <span aria-hidden="true">★</span>
           <span class="bookmark-count" data-bookmark-count hidden>0</span>
@@ -355,6 +419,7 @@ export function renderLayout({
       ? `<nav class="section-rail" aria-label="Bölüm gezintisi" data-section-rail>
     <a href="#giris" data-rail-link="giris" aria-label="Giriş"><span>Giriş</span></a>
     <a href="#halit-gunes" data-rail-link="halit-gunes" aria-label="Halit Güneş"><span>Halit Güneş</span></a>
+    <a href="#hikaye-akis" data-rail-link="hikaye-akis" aria-label="Scroll Cinema"><span>Akış</span></a>
     <a href="#afisler" data-rail-link="afisler" aria-label="Öne Çıkan Afişler"><span>Afişler</span></a>
     <a href="#amiral" data-rail-link="amiral" aria-label="Amiral Ürünler"><span>Amiral</span></a>
     <a href="#ekosistem-3d" data-rail-link="ekosistem-3d" aria-label="3D Ekosistem Haritası"><span>3D Harita</span></a>
@@ -382,19 +447,20 @@ ${bodyHtml}
             </span>
           </a>
           <p><strong>Halit Güneş (HaKING)</strong> bağımsız yazılım stüdyosu ve Türkçe teknoloji yayını. ${PROJECTS.length} açık kaynak GitHub projesi, ${LIVE_SERVICES_COUNT} canlı <code>*.haking.tr</code> servisi ve derin mühendislik analizleri.</p>
-          <div class="chips" style="margin-top:14px;">
-            <a class="chip" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
-            <a class="chip" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk ↗</a>
-            <a class="chip" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">GitHub ↗</a>
-            <a class="chip" href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-            <a class="chip" href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">Destek ↗</a>
+          <div class="social-pills" style="margin-top:16px;">
+            <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
+            <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk</span></a>
+            <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
+            <a class="social-pill social-youtube" href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">${iconYouTube(15)}<span>YouTube</span></a>
+            <a class="social-pill social-steam" href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">${iconSteam(15)}<span>Steam</span></a>
+            <a class="social-pill social-coffee" href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">${iconCoffee(15)}<span>Destek</span></a>
           </div>
         </div>
         <div class="footer-col">
           <h4>Amiral Ürünler</h4>
           <ul>
             <li><a href="proje-to.html">TO by HaKING (v0.6.1)</a></li>
-            <li><a href="proje-cs2studio.html">CS2 Studio (v0.12.1)</a></li>
+            <li><a href="proje-cs2studio.html">CS2 Studio (v0.13.1)</a></li>
             <li><a href="proje-haking-ai.html">HaKING AI (v1.23.2)</a></li>
             <li><a href="proje-tuval.html">TUVAL Web Studio (v16.2)</a></li>
             <li><a href="proje-spread.html">SPREAD (v12.4.0)</a></li>
@@ -477,6 +543,27 @@ ${bodyHtml}
   <!-- Live Toast Feedback Stack -->
   <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Live Architectural X-Ray Telemetry HUD (Visible only when X-Ray Mode is active) -->
+  <div class="xray-hud mono" id="xray-hud" role="status" aria-live="off" hidden>
+    <span class="xray-hud-dot" aria-hidden="true"></span>
+    <span class="xray-hud-title">X-RAY BLUEPRINT</span>
+    <span class="xray-hud-sep">|</span>
+    <span data-xray-fps>FPS --</span>
+    <span class="xray-hud-sep">|</span>
+    <span data-xray-vp>VP --</span>
+    <span class="xray-hud-sep">|</span>
+    <span data-xray-scroll>Y 0px</span>
+    <span class="xray-hud-sep">|</span>
+    <span data-xray-dom>DOM --</span>
+    <button type="button" class="xray-hud-close" data-xray-toggle aria-label="X-Ray modunu kapat">✕ [X]</button>
+  </div>
+
+  <!-- Custom Tactile Magnetic Cursor Aura (Desktop Fine-Pointer Only, OS cursor stays visible) -->
+  <div class="kinetic-cursor" id="kinetic-cursor" aria-hidden="true">
+    <span class="kinetic-cursor-ring"></span>
+    <span class="kinetic-cursor-label mono"></span>
+  </div>
+
   <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->
   <div class="modal-backdrop sheet-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
     <div class="modal-box sheet-box">
@@ -556,18 +643,69 @@ export function renderBreadcrumbs(items) {
   </nav>`;
 }
 
+export function renderHoloPass({ eager = false } = {}) {
+  return `<div class="holo-card-scene" data-holo-card data-cursor="Kartı Çevir ↻" role="button" tabindex="0" aria-pressed="false" aria-label="Halit Güneş 3D holografik kimlik kartını çevir">
+    <div class="holo-card">
+      <div class="holo-face holo-face-front">
+        <span class="holo-foil" aria-hidden="true"></span>
+        <span class="holo-glare" aria-hidden="true"></span>
+        <div class="holo-top-bar">
+          <span class="holo-serial mono">ID // HAKING-06</span>
+          <span class="live-pill holo-live">İş Birliği Açık</span>
+        </div>
+        <figure class="holo-photo-wrap">
+          <img src="${SITE.author.photo}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''}>
+          <figcaption class="holo-caption">
+            <div>
+              <strong>Halit Güneş</strong>
+              <span class="mono">Full-Stack &amp; AI · İstanbul</span>
+            </div>
+            <span class="holo-flip-cue mono">↻ Çevir</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="holo-face holo-face-back">
+        <span class="holo-foil" aria-hidden="true"></span>
+        <span class="holo-glare" aria-hidden="true"></span>
+        <div class="holo-top-bar">
+          <span class="holo-serial mono">HALİT GÜNEŞ · KİMLİK</span>
+          <span class="holo-flip-cue mono">↻ Ön Yüz</span>
+        </div>
+        <div class="holo-back-body">
+          <div class="holo-back-eyebrow mono">HAKING.TR · KURUCU KARTI</div>
+          <h3>${esc(SITE.author.name)}</h3>
+          <p class="holo-back-role">Yazılım Geliştirici &amp; Full-Stack / AI Ürün Mimarı</p>
+          <dl class="holo-back-specs">
+            <div><dt class="mono">Üniversite</dt><dd>İstanbul Kültür Üni. · Bilgisayar Prog.</dd></div>
+            <div><dt class="mono">Ekosistem</dt><dd>${PROJECTS.length} Açık Kaynak · ${LIVE_SERVICES_COUNT} Canlı Servis</dd></div>
+            <div><dt class="mono">Yığın</dt><dd>JS/TS, ONNX AI, FastAPI, Three.js, Workers</dd></div>
+            <div><dt class="mono">E-posta</dt><dd class="mono">${SITE.author.email}</dd></div>
+          </dl>
+          <div class="holo-back-socials" data-holo-stop>
+            <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş GitHub">${iconGitHub(15)}<span>GitHub</span></a>
+            <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş LinkedIn">${iconLinkedIn(15)}<span>LinkedIn</span></a>
+            <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me" aria-label="Halit Güneş Bionluk">${iconBionluk(15)}<span>Bionluk</span></a>
+          </div>
+          <a class="btn btn-accent btn-sm btn-icon holo-vcard-btn" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf" data-holo-stop>${iconVCard(15)}<span>Rehbere Kaydet (.vcf)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
 export function renderAuthorBox() {
   return `<section class="author-card" aria-label="Yazar Halit Güneş (HaKING) hakkında">
-    <img src="${SITE.author.photo}?v=${SITE.assetVersion}" alt="${esc(SITE.author.photoAlt)}" width="84" height="84" loading="lazy">
+    <img src="${SITE.author.photo}" alt="${esc(SITE.author.photoAlt)}" width="84" height="84" loading="lazy">
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">YAZAR &amp; GELİŞTİRİCİ · HAKING KURUCUSU</div>
       <h3>${esc(SITE.author.name)} (${esc(SITE.author.handle)})</h3>
       <p>${esc(SITE.author.bioShort)}</p>
-      <div class="actions" style="gap:14px;">
-        <a class="text-link" href="hakkimda.html">Halit Güneş Kimdir? →</a>
-        <a class="text-link" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="text-link" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk ↗</a>
-        <a class="text-link" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <div class="social-pills" style="margin-top:12px;">
+        <a class="social-pill" href="hakkimda.html"><span>Halit Güneş Kimdir? →</span></a>
+        <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(14)}<span>LinkedIn</span></a>
+        <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(14)}<span>Bionluk</span></a>
+        <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(14)}<span>GitHub</span></a>
+        <a class="social-pill" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(14)}<span>vCard</span></a>
       </div>
     </div>
   </section>`;

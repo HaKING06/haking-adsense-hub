@@ -2,6 +2,7 @@ import { SITE } from '../data/site.mjs';
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderBreadcrumbs, renderAuthorBox, renderReadingControls, esc } from './layout.mjs';
 import { renderProjectCard } from './home.mjs';
+import { iconGitHub } from './icons.mjs';
 
 export function renderProjectsCatalog() {
   const breadcrumbs = [
@@ -109,7 +110,7 @@ export function renderProjectsCatalog() {
   return renderLayout({
     title: `Açık Kaynak Projeler (${PROJECTS.length} Aktif Ürün) | Halit Güneş — HaKING`,
     description:
-      `Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje: HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.0.1, CS2 Studio v0.6.0, HaKING Forum v0.16.1, VECTRA Gen-2, VOD Studio v2.0.6, HaKING 3D Vault v2.6.0 ve daha fazlası.`,
+      `Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje: TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA Gen-2 v2.1 ve daha fazlası.`,
     keywords:
       'Halit Güneş projeler, HaKING açık kaynak, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA Gen-2, VOD Studio Kick, CSELL, Haking Chat, UTRZONE, COSMIC, CopyHex, NotMatik',
     canonicalPath: 'projects.html',
@@ -211,7 +212,7 @@ export function renderProjectDetail(project, allArticles) {
         <div class="actions" style="margin-top:22px;">
           ${project.liveUrl ? `<a class="btn btn-accent btn-magnetic" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(primaryActionLabel)}</a>` : ''}
           ${project.secondaryLiveUrl ? `<a class="btn btn-forest" href="${esc(project.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.secondaryLiveLabel)} ↗</a>` : ''}
-          <a class="btn btn-secondary" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Kaynak Kodu ↗</a>
+          <a class="btn btn-secondary btn-icon social-btn-github" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${iconGitHub(15)}<span>GitHub Kaynak Kodu ↗</span></a>
           ${project.backendRepoUrl ? `<a class="btn btn-secondary" href="${esc(project.backendRepoUrl)}" target="_blank" rel="noopener noreferrer">Backend Deposu ↗</a>` : ''}
           <button type="button" class="btn btn-secondary btn-sm" data-bookmark-toggle data-url="${project.page}" data-title="${esc(project.name)}" data-type="Proje">☆ Okuma listesine ekle</button>
         </div>
@@ -237,7 +238,7 @@ export function renderProjectDetail(project, allArticles) {
           <div class="sticky-launch-btns">
             <a class="btn btn-accent btn-sm" style="width:100%;" href="${esc(primaryActionUrl)}" target="_blank" rel="noopener noreferrer">${esc(primaryActionLabel)}</a>
             ${project.secondaryLiveUrl ? `<a class="btn btn-forest btn-sm" style="width:100%;" href="${esc(project.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.secondaryLiveLabel)} ↗</a>` : ''}
-            <a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Kaynak Kodu ↗</a>
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-github" style="width:100%;" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${iconGitHub(14)}<span>GitHub Kaynak Kodu ↗</span></a>
           </div>
           <div class="sticky-launch-mini">
             <button type="button" class="mini-util-btn" data-bookmark-toggle data-url="${project.page}" data-title="${esc(project.name)}" data-type="Proje">☆ Kaydet</button>
@@ -294,9 +295,10 @@ export function renderProjectDetail(project, allArticles) {
                 <figure><img src="assets/images/posters/to-media-data.webp?v=${SITE.assetVersion}" alt="TO by HaKING medya, tablo ve arşiv araçları afişi" width="1200" height="675" loading="lazy"><figcaption>Medya (MP4/FLAC/GIF), Excel/JSON &amp; ZIP/TAR.GZ</figcaption></figure>
               </div>`
             : project.slug === 'cs2studio'
-              ? `<div class="poster-mini-strip poster-mini-2" style="margin:22px 0;">
-                  <figure><img src="assets/images/posters/cs2-pro-crosshair.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.12.1 507 Pro Crosshair arşivi Banana editoryal kapağı" width="1200" height="675" loading="lazy"><figcaption>507 Doğrulanmış Pro Crosshair &amp; Yan Yana Karşılaştırma</figcaption></figure>
-                  <figure><img src="assets/images/posters/cs2-pro-arena.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.12.1 Config Lab ve Performans Testi sahne kapağı" width="1200" height="675" loading="lazy"><figcaption>20 Dilli CS2 Config Lab (.cfg) &amp; Performans Testi</figcaption></figure>
+              ? `<div class="poster-mini-strip" style="margin:22px 0;">
+                  <figure><img src="assets/images/posters/cs2-tournaments-hub.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.13.1 25 Valve Major Turnuva Arşivi ve 6 sütunlu Swiss ağacı kapağı" width="1200" height="675" loading="lazy"><figcaption>25 Valve Major Turnuva Arşivi (2013–2026) &amp; 6 Sütunlu Swiss</figcaption></figure>
+                  <figure><img src="assets/images/posters/cs2-pro-crosshair.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.13.1 507 Pro Crosshair arşivi editoryal kapağı" width="1200" height="675" loading="lazy"><figcaption>507 Doğrulanmış Pro Crosshair &amp; Yan Yana Karşılaştırma</figcaption></figure>
+                  <figure><img src="assets/images/posters/cs2-pro-arena.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.13.1 Config Lab ve Performans Testi sahne kapağı" width="1200" height="675" loading="lazy"><figcaption>20 Dilli CS2 Config Lab (.cfg) &amp; Performans Testi</figcaption></figure>
                 </div>`
               : ''
         }

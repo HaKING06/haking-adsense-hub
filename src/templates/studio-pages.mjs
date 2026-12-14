@@ -1,6 +1,16 @@
 import { SITE } from '../data/site.mjs';
 import { PROJECTS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
-import { renderLayout, renderBreadcrumbs, esc } from './layout.mjs';
+import { renderLayout, renderBreadcrumbs, renderHoloPass, esc } from './layout.mjs';
+import {
+  iconGitHub,
+  iconLinkedIn,
+  iconBionluk,
+  iconYouTube,
+  iconSteam,
+  iconDiscord,
+  iconCoffee,
+  iconVCard,
+} from './icons.mjs';
 
 export function renderAboutPage() {
   const breadcrumbs = [
@@ -9,12 +19,12 @@ export function renderAboutPage() {
   ];
 
   const skillMatrix = [
-    { area: 'Frontend & Tasarım Sistemleri', tech: 'HTML5, Modern CSS (OKLCH, Grid), ES2024 JS, TypeScript, React 19 + Vite 7, Astro 5, GSAP 3 + Lenis, PWA', level: 'İleri Seviye', projects: 'TO v0.6.1, TUVAL v16.2, CS2 Studio v0.12.1, CopyHex, UTRZONE v0.11.7, haking.tr' },
+    { area: 'Frontend & Tasarım Sistemleri', tech: 'HTML5, Modern CSS (OKLCH, Grid), ES2024 JS, TypeScript, React 19 + Vite 7, Astro 5, GSAP 3 + Lenis, PWA', level: 'İleri Seviye', projects: 'TO v0.6.1, TUVAL v16.2, CS2 Studio v0.13.1, CopyHex, UTRZONE v0.11.7, haking.tr' },
     { area: 'Yapay Zekâ, ONNX & LLM Yönlendirme', tech: 'ONNX WebAssembly (MODNet FP16, U²-Net Lite) Web Worker, Gemini 3.8 Flash, Groq GPT-OSS-120B / Qwen 3.8, Prompt Engineering', level: 'İleri Seviye', projects: 'TO Arka Plan Kaldır, HaKING AI v1.23.2, HaKING Forum AI, AI Desktop v0.4.0' },
     { area: 'Backend, API & Gerçek Zamanlı', tech: 'Python (FastAPI, Uvicorn, LibreOffice/FFmpeg Worker), Node.js 22 (Express, Socket.IO, NodeBB), WebRTC, SSE, Laravel 12', level: 'İleri Seviye', projects: 'TO Worker, HaKING AI, HaKING Forum v0.16.1, Haking Chat v2.0.2, UTRZONE API' },
     { area: 'Edge, Bulut & Veritabanı', tech: 'Cloudflare Workers & Static Assets, SQLite Durable Objects, Neon PostgreSQL, Render Docker, Vercel, Northflank, GitHub Actions', level: 'İleri Seviye', projects: 'TO Proxy, TUVAL Mini QR, VECTRA Sunum, SPREAD v12.4.0, CSNAME, 3D Vault' },
     { area: '3D WebGL & Etkileşimli Grafik', tech: 'Three.js 0.187 (GLTF, PBR, RoomEnvironment, Reflector), HTML5 Canvas, Oyun Fizik Döngüsü', level: 'İleri Seviye', projects: 'VECTRA Gen-2 v2.1, HaKING 3D Vault v2.6, CS2 Studio 3D Arena, COSMIC v12, haking.tr 3D Harita' },
-    { area: 'Tarayıcı Eklentileri & Teknik SEO', tech: 'Manifest V3 (Chrome/Edge/Firefox/Safari), Çok Dilli Sitemap Index (11.508 Sayfa), Schema.org JSON-LD, Core Web Vitals, C#, Android Temel', level: 'İleri Seviye', projects: 'CS2 Studio (20 Dil), VOD Studio v2.0.6, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
+    { area: 'Tarayıcı Eklentileri & Teknik SEO', tech: 'Manifest V3 (Chrome/Edge/Firefox/Safari), Çok Dilli Sitemap Index (12.054 Sayfa · 24 Sitemap), Schema.org JSON-LD, Core Web Vitals, C#, Android Temel', level: 'İleri Seviye', projects: 'CS2 Studio v0.13.1 (20 Dil · 25 Major), VOD Studio v2.0.6, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
   ];
 
   const timeline = [
@@ -40,8 +50,8 @@ export function renderAboutPage() {
     },
     {
       date: '2026 Aralık (Güncel)',
-      title: 'TO by HaKING v0.6.1, CS2 Studio v0.12.1 (11.508 Sayfa), SPREAD v12.4.0, TUVAL v16.2, VECTRA v2.1 & UTRZONE v0.11.7',
-      desc: 'Web Worker MODNet FP16 ONNX yapay zekâ kesimli 74 araçlı evrensel dosya dönüştürücü TO by HaKING (to.haking.tr), 507 kaynak doğrulamalı pro crosshair + Config Lab + 11.508 sayfalık CS2 Studio v0.12.1, sürdürülebilir hacim sepetli SPREAD v12.4.0, Cloudflare Durable Object mobil sunum kumandalı VECTRA v2.1, TUVAL v16.2, HaKING Forum v0.16.1 ve HaKING AI v1.23.2 ile 20 açık kaynak ürünlü ekosisteme ulaşıldı.',
+      title: 'TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 Sayfa · 25 Valve Major), SPREAD v12.4.0, TUVAL v16.2, VECTRA v2.1 & UTRZONE v0.11.7',
+      desc: 'Web Worker MODNet FP16 ONNX yapay zekâ kesimli 74 araçlı evrensel dosya dönüştürücü TO by HaKING (to.haking.tr), 20 dilde 25 resmî Valve Major (2013–2026 · 1.478 maç · 568 Valve varlığı) + 6 sütunlu PGL Swiss ağacı + 507 pro crosshair + 12.054 sayfalık CS2 Studio v0.13.1, sürdürülebilir hacim sepetli SPREAD v12.4.0, Cloudflare Durable Object mobil sunum kumandalı VECTRA v2.1, TUVAL v16.2, HaKING Forum v0.16.1 ve HaKING AI v1.23.2 ile 20 açık kaynak ürünlü ekosisteme ulaşıldı.',
     },
   ];
 
@@ -60,7 +70,7 @@ export function renderAboutPage() {
     },
     {
       q: 'Halit Güneş’in açık kaynak projelerine nereden ulaşabilirim?',
-      a: 'Tüm 19 büyük açık kaynak ürünün kaynak kodlarına github.com/HaKING06 üzerinden, çalışan canlı sürümlerine ise haking.tr/projects.html sayfasından tek tıkla ulaşabilirsiniz.',
+      a: `Tüm ${PROJECTS.length} büyük açık kaynak ürünün kaynak kodlarına github.com/HaKING06 üzerinden, çalışan canlı sürümlerine ise haking.tr/projects.html sayfasından tek tıkla ulaşabilirsiniz.`,
     },
   ];
 
@@ -80,20 +90,16 @@ export function renderAboutPage() {
               <span class="spec-pill mono">İstanbul, Türkiye</span>
             </div>
             <div class="actions" style="margin-top:22px;">
-              <a class="btn btn-accent btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk’ta İş Ver ↗</a>
-              <a class="btn btn-forest btn-magnetic" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn Profilim ↗</a>
-              <a class="btn btn-secondary" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">GitHub (HaKING06) ↗</a>
-              <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Projeyi İncele →</a>
+              <a class="btn btn-accent btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk’ta İş Ver ↗</span></a>
+              <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(16)}<span>LinkedIn Profilim ↗</span></a>
+              <a class="btn btn-secondary btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(16)}<span>GitHub (HaKING06) ↗</span></a>
+              <a class="btn btn-secondary btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(16)}<span>Rehbere Kaydet (.vcf)</span></a>
             </div>
           </div>
 
-          <figure class="about-portrait-card" data-tilt data-spotlight>
-            <img src="${SITE.author.photo}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" fetchpriority="high">
-            <figcaption>
-              <strong>Halit Güneş</strong>
-              <span>Yazılım Geliştirici &amp; HaKING Kurucusu</span>
-            </figcaption>
-          </figure>
+          <div class="about-holo-col">
+            ${renderHoloPass({ eager: true })}
+          </div>
         </div>
       </div>
     </header>
@@ -106,7 +112,7 @@ export function renderAboutPage() {
           <p><strong>HaKING (haking.tr)</strong> çatısı altında geliştirdiğim her projede üç temel disipline bağlı kalıyorum: <strong>gereksiz karmaşıklıktan kaçınan yüksek performans</strong>, <strong>kullanıcı verisini mümkün olduğunca cihazda tutan yerel öncelikli gizlilik (Local-First)</strong> ve <strong>mimari kararları açık kaynak kod + dürüst teknik dokümantasyonla paylaşmak</strong>.</p>
 
           <h2>Ne iş yaparım? Hangi alanlarda ürün üretiyorum?</h2>
-          <p>Portfolyomda 74 araçlı evrensel dosya dönüştürücü + MODNet FP16 ONNX AI arka plan silici (<a href="proje-to.html">TO by HaKING v0.6.1</a>), Gemini 3.8 Flash / Groq destekli yapay zekâ asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), sıfır bulut görsel web stüdyosu + Monaco IDE (<a href="proje-tuval.html">TUVAL v16.2</a>), 20 dilde 11.508 sayfalık rekabetçi oyun paketi (<a href="proje-cs2studio.html">CS2 Studio v0.12.1</a>), nicel CS2 arbitraj terminali (<a href="proje-spread.html">SPREAD v12.4.0</a>), NodeBB + AI topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.16.1</a>), mobil kumandalı 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2 v2.1</a>), Kick VOD tarayıcı eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.6</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
+          <p>Portfolyomda 74 araçlı evrensel dosya dönüştürücü + MODNet FP16 ONNX AI arka plan silici (<a href="proje-to.html">TO by HaKING v0.6.1</a>), Gemini 3.8 Flash / Groq destekli yapay zekâ asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), sıfır bulut görsel web stüdyosu + Monaco IDE (<a href="proje-tuval.html">TUVAL v16.2</a>), 20 dilde 12.054 sayfalık ve 25 Valve Major arşivli rekabetçi oyun paketi (<a href="proje-cs2studio.html">CS2 Studio v0.13.1</a>), nicel CS2 arbitraj terminali (<a href="proje-spread.html">SPREAD v12.4.0</a>), NodeBB + AI topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.16.1</a>), mobil kumandalı 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2 v2.1</a>), Kick VOD tarayıcı eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.6</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
           <p>Bireysel açık kaynak çalışmalarımın yanı sıra <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk</a> ve <a href="proje-yaptir.html">haking.tr/proje-yaptir.html</a> üzerinden modern kurumsal/portfolyo web siteleri, özel SaaS/hesaplayıcı web uygulamaları, AI entegrasyonları, Chrome/Edge/Firefox uzantıları ve teknik SEO/hız dönüşümü hizmetleri sunuyorum.</p>
 
           <h2>Yayın sorumluluğu ve şeffaflık</h2>
@@ -155,17 +161,64 @@ export function renderAboutPage() {
 
           <div class="panel">
             <div class="eyebrow">DOĞRULANMIŞ PROFİLLER &amp; İŞ KANALLARI</div>
-            <div class="actions">
-              <a class="btn btn-accent btn-sm" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk (Freelance) ↗</a>
-              <a class="btn btn-forest btn-sm" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
-              <a class="btn btn-sm" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">GitHub ↗</a>
-              <a class="btn btn-secondary btn-sm" href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-              <a class="btn btn-secondary btn-sm" href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">Steam ↗</a>
-              <a class="btn btn-secondary btn-sm" href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-              <a class="btn btn-secondary btn-sm" href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ↗</a>
+            <div class="social-pills">
+              <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk</span></a>
+              <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
+              <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
+              <a class="social-pill social-youtube" href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">${iconYouTube(15)}<span>YouTube</span></a>
+              <a class="social-pill social-steam" href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">${iconSteam(15)}<span>Steam</span></a>
+              <a class="social-pill social-discord" href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">${iconDiscord(15)}<span>Discord</span></a>
+              <a class="social-pill social-coffee" href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">${iconCoffee(15)}<span>Buy Me a Coffee</span></a>
+              <a class="social-pill" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>vCard (.vcf)</span></a>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="halit-fotograflar" aria-labelledby="halit-fotograflar-baslik">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">HALİT GÜNEŞ · RESMÎ PORTRELER &amp; BASIN KİTİ</div>
+          <h2 id="halit-fotograflar-baslik">Halit Güneş (HaKING) doğrulanmış profil görselleri</h2>
+          <p>Konuşma, röportaj, proje tanıtımı ve haber metinleri için <strong>Halit Güneş (HaKING06)</strong> EXIF/XMP kimlik verili yüksek çözünürlüklü resmî portre görselleri.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>Dijital Kartvizit (.vcf)</span></a>
+      </div>
+      <div class="halit-photo-gallery">
+        <figure class="halit-photo-card" data-spotlight data-reveal>
+          <div class="halit-photo-media">
+            <img src="${SITE.author.photo}" alt="Halit Güneş (HaKING) — Resmî Kare Profil Fotoğrafı (İstanbul)" width="900" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <span class="tag tag-accent">RESMÎ PROFİL · 1:1</span>
+            <h3>Halit Güneş — Resmî Portre</h3>
+            <p>Web, LinkedIn, GitHub ve basın profilleri için birincil kare portre (900×900 · EXIF/XMP doğrulamalı).</p>
+            <a class="text-link" href="${SITE.author.photoJpg}" target="_blank" rel="noopener noreferrer">Yüksek Çözünürlüklü JPG ↗</a>
+          </figcaption>
+        </figure>
+        <figure class="halit-photo-card" data-spotlight data-reveal>
+          <div class="halit-photo-media">
+            <img src="${SITE.author.photoDev}" alt="Halit Güneş — Full-Stack Yazılım Geliştirici ve HaKING06 Kurucusu Fotoğrafı" width="900" height="900" loading="lazy">
+          </div>
+          <figcaption>
+            <span class="tag tag-forest">GELİŞTİRİCİ · 1:1</span>
+            <h3>Halit Güneş — Yazılım Geliştirici</h3>
+            <p>Teknik makale yazar kutusu, Bionluk ve açık kaynak topluluk tanıtımları için doğrulamalı portre.</p>
+            <a class="text-link" href="${SITE.author.photoDevJpg}" target="_blank" rel="noopener noreferrer">Yüksek Çözünürlüklü JPG ↗</a>
+          </figcaption>
+        </figure>
+        <figure class="halit-photo-card" data-spotlight data-reveal>
+          <div class="halit-photo-media halit-photo-media-wide">
+            <img src="${SITE.author.photoWide}" alt="Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre ve Basın Kartı (haking.tr)" width="1200" height="675" loading="lazy">
+          </div>
+          <figcaption>
+            <span class="tag tag-ochre">BASIN &amp; SUNUM · 16:9</span>
+            <h3>Halit Güneş — HaKING Stüdyo Kartı</h3>
+            <p>16:9 sosyal medya paylaşımı, sunum kapakları ve geniş ekran önizlemeler için hazırlanmış stüdyo portresi.</p>
+            <a class="text-link" href="${SITE.author.photoWideJpg}" target="_blank" rel="noopener noreferrer">Yüksek Çözünürlüklü JPG ↗</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -277,8 +330,9 @@ export function renderAboutPage() {
         </div>
         <div class="actions">
           <a class="btn" href="proje-yaptir.html">Proje Brief'i Oluştur →</a>
-          <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk Profili ↗</a>
-          <a class="btn btn-secondary" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-forest btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">${iconBionluk(16)}<span>Bionluk Profili ↗</span></a>
+          <a class="btn btn-secondary btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">${iconLinkedIn(16)}<span>LinkedIn ↗</span></a>
+          <a class="btn btn-secondary btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">${iconGitHub(16)}<span>GitHub ↗</span></a>
         </div>
       </div>
     </section>
@@ -287,7 +341,7 @@ export function renderAboutPage() {
   return renderLayout({
     title: 'Halit Güneş Kimdir? | Yazılım Geliştirici & HaKING06 Özgeçmişi',
     description:
-      `Halit Güneş (HaKING / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, TO v0.6.1, CS2 Studio v0.12.1, HaKING AI, TUVAL ve SPREAD dahil ${PROJECTS.length} açık kaynak projenin geliştiricisi. Özgeçmiş, LinkedIn, Bionluk ve GitHub.`,
+      `Halit Güneş (HaKING / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, TO v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI, TUVAL ve SPREAD dahil ${PROJECTS.length} açık kaynak projenin geliştiricisi. Özgeçmiş, fotoğraflar, LinkedIn, Bionluk ve GitHub.`,
     keywords:
       'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Bionluk, halitguns06, HaKING06, TO by HaKING, haking.tr',
     canonicalPath: 'hakkimda.html',
@@ -347,7 +401,7 @@ export function renderGitHubPage() {
         <h1>Halit Güneş GitHub Profili ve ${PROJECTS.length} Açık Kaynak Ürün.</h1>
         <p class="lead">HaKING projelerinin kaynak kodları <strong>github.com/HaKING06</strong> altında açık kaynak olarak yayımlanır. Aşağıda tüm <strong>${PROJECTS.length} büyük ürün deposunu</strong>, eşlik eden backend repolarını, güncel sürümlerini ve canlı dağıtım adreslerini inceleyebilirsiniz.</p>
         <div class="actions" style="margin-top:20px;">
-          <a class="btn btn-accent btn-magnetic" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">github.com/HaKING06 Profilini Aç ↗</a>
+          <a class="btn btn-accent btn-magnetic btn-icon" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">${iconGitHub(16)}<span>github.com/HaKING06 Profilini Aç ↗</span></a>
           <button type="button" class="btn btn-secondary" id="gh-live-refresh">GitHub API ile Canlı Doğrula</button>
           <a class="btn btn-secondary" href="projects.html">Görsel Proje Kataloğu →</a>
         </div>
@@ -442,9 +496,9 @@ export function renderGitHubPage() {
           <h3>Hata bildirimi ve Pull Request ilkeleri</h3>
           <p style="font-size:0.92rem;">Büyük depolarda <code>README.md</code>, <code>CHANGELOG.md</code> ve <code>SECURITY.md</code> belgeleri bulunur. Hata bildirimi için ilgili depoda Issue açabilir, güvenlik bildirimi için doğrudan <a href="mailto:${SITE.author.email}">${SITE.author.email}</a> adresine yazabilirsiniz.</p>
           <div class="actions" style="margin-top:14px;">
-            <a class="btn btn-sm" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">GitHub'da Takip Et ↗</a>
-            <a class="btn btn-forest btn-sm" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk ↗</a>
-            <a class="btn btn-secondary btn-sm" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-sm btn-icon" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">${iconGitHub(15)}<span>GitHub'da Takip Et ↗</span></a>
+            <a class="btn btn-forest btn-sm btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">${iconBionluk(15)}<span>Bionluk ↗</span></a>
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">${iconLinkedIn(15)}<span>LinkedIn ↗</span></a>
           </div>
         </div>
       </div>
@@ -500,9 +554,9 @@ export function renderHirePage() {
         <h1>Fikrini temiz kodlu, hızlı ve yayına hazır bir ürüne dönüştürelim.</h1>
         <p class="lead"><strong>Halit Güneş</strong> ile modern web uygulamaları, yapay zekâ arayüzleri, tarayıcı eklentileri, 3D WebGL lansmanları ve teknik SEO projeleri geliştirin. İster doğrudan <strong>Bionluk</strong> üzerinden sipariş verin, ister 2 dakikada teknik brief hazırlayın.</p>
         <div class="actions" style="margin-top:22px;">
-          <a class="btn btn-forest btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk Profilimde Sipariş Ver ↗</a>
+          <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk Profilimde Sipariş Ver ↗</span></a>
           <a class="btn btn-accent btn-magnetic" href="#brief-olustur">Brief Oluşturucuya İn ↓</a>
-          <a class="btn btn-secondary" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ile Bağlan ↗</a>
+          <a class="btn btn-secondary btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(16)}<span>LinkedIn ile Bağlan ↗</span></a>
         </div>
       </div>
     </header>
@@ -517,7 +571,7 @@ export function renderHirePage() {
           <h2 style="margin:10px 0 8px;">Bionluk Üzerinden Hızlı ve Güvenli İş Alımı</h2>
           <p style="margin:0 0 16px;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya ${PROJECTS.length} canlı referansımı inceleyebilirsiniz.</p>
           <div class="actions">
-            <a class="btn btn-forest" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">bionluk.com/halitguns06 ↗</a>
+            <a class="btn btn-forest btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>bionluk.com/halitguns06 ↗</span></a>
             <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Canlı Referans →</a>
           </div>
         </div>
@@ -629,7 +683,7 @@ export function renderHirePage() {
           <div class="actions">
             <button type="submit" class="btn btn-accent">E-posta ile Gönder ↗</button>
             <button type="button" class="btn btn-secondary" id="brief-copy" data-copy-text="">Özeti Kopyala</button>
-            <a class="btn btn-forest btn-sm" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk’ta Paylaş ↗</a>
+            <a class="btn btn-forest btn-sm btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">${iconBionluk(15)}<span>Bionluk’ta Paylaş ↗</span></a>
           </div>
           <p id="brief-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -714,6 +768,7 @@ export function renderContactPage() {
             <div class="actions" style="margin-top:16px;">
               <a class="btn btn-accent" href="mailto:${SITE.author.email}">E-posta Gönder ↗</a>
               <button type="button" class="btn btn-secondary" data-copy-text="${SITE.author.email}">Adresi Kopyala</button>
+              <a class="btn btn-secondary btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>Rehbere Ekle (.vcf)</span></a>
             </div>
           </div>
 
@@ -722,13 +777,13 @@ export function renderContactPage() {
             <div class="table-scroll" style="margin:0;">
               <table>
                 <tbody>
-                  <tr><th>LinkedIn</th><td><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${SITE.author.linkedinDisplay} ↗</a></td></tr>
-                  <tr><th>Bionluk</th><td><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${SITE.author.bionlukDisplay} ↗</a></td></tr>
-                  <tr><th>GitHub</th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">github.com/HaKING06 ↗</a></td></tr>
-                  <tr><th>YouTube</th><td><a href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">youtube.com/@gunshalit ↗</a></td></tr>
-                  <tr><th>Discord</th><td><a href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">Discord Profili ↗</a></td></tr>
-                  <tr><th>Steam</th><td><a href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">Steam Topluluk Profili ↗</a></td></tr>
-                  <tr><th>Destek</th><td><a href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">buymeacoffee.com/haking ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-linkedin">${iconLinkedIn(16)}LinkedIn</span></th><td><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${SITE.author.linkedinDisplay} ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-bionluk">${iconBionluk(16)}Bionluk</span></th><td><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${SITE.author.bionlukDisplay} ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-github">${iconGitHub(16)}GitHub</span></th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">github.com/HaKING06 ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-youtube">${iconYouTube(16)}YouTube</span></th><td><a href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">youtube.com/@gunshalit ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-discord">${iconDiscord(16)}Discord</span></th><td><a href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">Discord Profili ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-steam">${iconSteam(16)}Steam</span></th><td><a href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">Steam Topluluk Profili ↗</a></td></tr>
+                  <tr><th><span class="brand-row-label social-coffee">${iconCoffee(16)}Destek</span></th><td><a href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">buymeacoffee.com/haking ↗</a></td></tr>
                   <tr><th>Konum</th><td>${esc(SITE.author.city)}</td></tr>
                 </tbody>
               </table>

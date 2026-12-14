@@ -3,9 +3,9 @@
   <channel>
     <title>Halit Güneş (HaKING) | Yazılım Geliştirici, Açık Kaynak Projeler &amp; haking.tr</title>
     <link>https://haking.tr/</link>
-    <description>Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: TO v0.6.1, HaKING AI, TUVAL v16.2, CS2 Studio v0.12.1 ve SPREAD v12.4.0 dahil 20 açık kaynak proje, 19 canlı *.haking.tr servisi ve teknik yayın.</description>
+    <description>Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: TO v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI, TUVAL v16.2 ve SPREAD v12.4.0 dahil 20 açık kaynak proje, 19 canlı *.haking.tr servisi.</description>
     <language>tr-tr</language>
-    <lastBuildDate>Sun, 13 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 11:00:00 GMT</lastBuildDate>
     <atom:link href="https://haking.tr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>HaKING AI v1.23.2 &amp; Prompt Modu: AI Uygulamalarını Tanıyan Görev Kartı ve Resmî Kaynaklı Çılgın Mod</title>
@@ -16,12 +16,12 @@
       <description>Görev kartı (prompt_state), ücretsiz keşif soruları, 7+ görev türü, resmî doküman taraması ve canlı öncesi/sonrası prompt karşılaştırıcısı.</description>
     </item>
     <item>
-      <title>TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0</title>
+      <title>TO by HaKING v0.6.1 &amp; CS2 Studio v0.13.1 Yayında: 74 Araçlı ONNX Dönüştürücü, 25 Valve Major Arşivi (12.054 Sayfa) ve SPREAD v12.4.0</title>
       <link>https://haking.tr/haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html</link>
       <guid isPermaLink="true">https://haking.tr/haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html</guid>
-      <pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
       <category>Yapay Zekâ</category>
-      <description>Yeni amiral gemisi TO by HaKING (to.haking.tr) cihaz içi Web Worker MODNet FP16 yapay zekâ kesim, CS2 Studio’nun 507 pro crosshair arşivi &amp; Config Lab’ı, SPREAD v12.4.0 ve VECTRA mobil kumanda yükseltmelerinin tam teknik incelemesi.</description>
+      <description>Yeni amiral gemisi TO by HaKING (MODNet FP16 ONNX), CS2 Studio v0.13.1’in 20 dilli 25 Valve Major arşivi &amp; 6 sütunlu Swiss/Playoffs ağaçları (568 resmî Valve varlığı), SPREAD v12.4.0 ve VECTRA v2.1 incelemesi.</description>
     </item>
     <item>
       <title>Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2</title>

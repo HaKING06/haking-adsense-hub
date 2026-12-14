@@ -10,6 +10,9 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /assets/images/
 
+User-agent: YandexImages
+Allow: /assets/images/
+
 User-agent: Bingbot
 Allow: /
 
@@ -44,4 +47,5 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://haking.tr/sitemap.xml
+Sitemap: https://haking.tr/sitemap-images.xml
 Host: haking.tr

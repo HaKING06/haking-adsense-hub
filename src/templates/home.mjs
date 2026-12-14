@@ -1,11 +1,12 @@
 import { SITE } from '../data/site.mjs';
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
-import { renderLayout, esc } from './layout.mjs';
+import { renderLayout, renderHoloPass, esc } from './layout.mjs';
+import { iconGitHub, iconLinkedIn, iconBionluk, iconVCard } from './icons.mjs';
 
 export function renderProjectCard(p) {
   const liveBtn = p.liveUrl
     ? `<a class="btn btn-sm" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.downloadLabel || 'Canlı Site ↗')}</a>`
-    : `<a class="btn btn-sm" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.downloadLabel || "GitHub'da İncele")} ↗</a>`;
+    : `<a class="btn btn-sm btn-icon" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${iconGitHub(14)}<span>${esc(p.downloadLabel || "GitHub'da İncele")} ↗</span></a>`;
 
   return `<article class="project-card" data-project-card data-category="${esc(p.category)}" data-level="${esc(p.levelCode || 'orta-ileri')}" data-updated="${esc(p.updated)}" data-name="${esc(p.name)}" data-spotlight data-tilt data-reveal>
     <a class="project-thumb" href="${p.page}" aria-label="${esc(p.name)} detaylı inceleme">
@@ -56,7 +57,7 @@ export function renderHomePage(allArticles, newsArticles) {
   const homeFaqs = [
     {
       q: 'HaKING (haking.tr) nedir?',
-      a: `HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. TO by HaKING v0.6.1, CS2 Studio v0.12.1 (11.508 sayfa), HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.4.0, HaKING Forum ve VECTRA Gen-2 v2.1 dahil ${PROJECTS.length} aktif ürün ile ${LIVE_SERVICES_COUNT} canlı *.haking.tr servisini tek ekosistemde birleştirir.`,
+      a: `HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.4.0, HaKING Forum ve VECTRA Gen-2 v2.1 dahil ${PROJECTS.length} aktif ürün ile ${LIVE_SERVICES_COUNT} canlı *.haking.tr servisini tek ekosistemde birleştirir.`,
     },
     {
       q: 'Halit Güneş kimdir?',
@@ -79,6 +80,93 @@ export function renderHomePage(allArticles, newsArticles) {
     page: p.page,
   }));
 
+  const manifestoWords = [
+    { text: 'Kod', accent: false },
+    { text: 'yazmak', accent: false },
+    { text: 'sadece', accent: false },
+    { text: 'arayüz', accent: false },
+    { text: 'boyamak', accent: false },
+    { text: 'değil;', accent: false },
+    { text: 'cihaz', accent: false },
+    { text: 'içinde', accent: false },
+    { text: 'yapay', accent: true },
+    { text: 'zekâ', accent: true },
+    { text: 'çalıştıran,', accent: false },
+    { text: '12.054', accent: true },
+    { text: 'sayfayı', accent: true },
+    { text: '20', accent: false },
+    { text: 'dilde', accent: false },
+    { text: 'derleyen,', accent: false },
+    { text: '3D', accent: true },
+    { text: 'dünyaları', accent: true },
+    { text: 'tarayıcıya', accent: false },
+    { text: 'sığdıran', accent: false },
+    { text: 'ölçülebilir', accent: true },
+    { text: 'mühendislik', accent: true },
+    { text: 'ürünleri', accent: false },
+    { text: 'inşa', accent: false },
+    { text: 'etmektir.', accent: false },
+  ];
+
+  const cinemaChapters = [
+    {
+      num: '01 / 04',
+      tag: 'CİHAZ İÇİ ONNX AI · TO v0.6.1',
+      title: 'Dosyanı buluta göndermeden, doğrudan tarayıcıda yapay zekâyla işle.',
+      desc: 'TO by HaKING (to.haking.tr), Web Worker üzerinde çalışan MODNet FP16 & U²-Net Lite modelleriyle fotoğraf arka planını tarayıcıda keser, fırça maske editörüyle inceltir ve 74 dönüştürme yönünde reklamsız çalışır.',
+      image: 'assets/images/posters/to-remove-bg.webp',
+      alt: 'TO by HaKING v0.6.1 MODNet FP16 ONNX Web Worker arka plan silme afişi',
+      metrics: ['74 Dönüştürme Yönü', 'MODNet FP16 ONNX', '%93,8 Akıcı UI'],
+      hudEngine: 'ONNX WASM WORKER',
+      hudScale: '52 YEREL + 22 HTTPS',
+      liveUrl: 'https://to.haking.tr/tr/',
+      detailHref: 'proje-to.html',
+      tone: 'accent',
+    },
+    {
+      num: '02 / 04',
+      tag: 'CS2 STUDIO v0.13.1 · 25 VALVE MAJOR',
+      title: '12.054 statik sayfa, 20 dil ve 2013–2026 tam Valve Major arşivi.',
+      desc: 'Astro 5 statik motoruyla derlenen CS2 Studio v0.13.1; 25 resmî Valve Major + 2020 RMR (1.478 maç), 6 sütunlu PGL Swiss ağacı, 568 yerel Valve Steam varlığı, 507 Pro Crosshair ve PGL Major Singapore 2026 final arşivini tek platformda sunar.',
+      image: 'assets/images/posters/cs2-tournaments-hub.webp',
+      alt: 'CS2 Studio v0.13.1 25 Valve Major Turnuva Arşivi ve 6 sütunlu İsviçre ağacı kapağı',
+      metrics: ['12.054 Statik Sayfa', '25 Valve Major · 1.478 Maç', '568 Valve Varlığı'],
+      hudEngine: 'ASTRO 5 · 20 DİL',
+      hudScale: '24 ALT SİTEMAP',
+      liveUrl: 'https://cs2studio.haking.tr/tournaments/',
+      detailHref: 'proje-cs2studio.html',
+      tone: 'ochre',
+    },
+    {
+      num: '03 / 04',
+      tag: 'ÇOKLU MODEL LLM · HAKING AI v1.23.2',
+      title: 'Gemini 3.8 Flash & Groq GPT-OSS-120B yedekli gerçek zamanlı AI akışı.',
+      desc: 'FastAPI SSE motoru üzerinden çalışan HaKING AI; yapay zekâ uygulamalarını tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve Qt Masaüstü istemcisiyle kesintisiz Türkçe mühendislik asistanı sunar.',
+      image: 'assets/images/brand/ai-routing-prism.webp',
+      alt: 'HaKING AI Gemini 3.8 Flash ve Groq GPT-OSS-120B yönlendirme prizması',
+      metrics: ['Gemini 3.8 & Groq', 'Prompt Görev Kartı', 'SSE Akışlı Yanıt'],
+      hudEngine: 'FASTAPI SSE ROUTER',
+      hudScale: 'ÇOKLU MODEL YEDEK',
+      liveUrl: 'https://ai.haking.tr/',
+      detailHref: 'haking-ai-prompt-modu.html',
+      tone: 'accent',
+    },
+    {
+      num: '04 / 04',
+      tag: '3D WEBGL · QUANT & SIFIR BULUT',
+      title: 'Three.js 3D sahneler, Durable Object kumanda ve SPREAD quant motoru.',
+      desc: 'VECTRA Gen-2’de telefonundan 3D otonom şehri yönet, SPREAD v12.4.0’da 500 senaryo Monte Carlo CVaR ile CS2 arbitraj sepetleri kur, TUVAL v16.2’de AES-256-GCM şifreli sıfır bulut siteler üret.',
+      image: 'assets/images/posters/cs2-quant-esports.webp',
+      alt: 'SPREAD v12.4.0 CS2 arbitraj terminali, VECTRA 3D ve TUVAL mühendislik vitrini',
+      metrics: ['Three.js 0.187 PBR', 'SPREAD v12.4.0 CVaR', 'TUVAL AES-256-GCM'],
+      hudEngine: 'WEBGL + EDGE DO',
+      hudScale: '19 CANLI SERVİS',
+      liveUrl: 'https://spread.haking.tr/',
+      detailHref: 'proje-spread.html',
+      tone: 'forest',
+    },
+  ];
+
   const bodyHtml = `
     <!-- Kinetic Flagship Hero with Ambient Interactive Mesh & Dual-Mode Stage (Live Preview + HaKING CLI) -->
     <section class="hero hero-arch hero-kinetic" id="giris">
@@ -86,13 +174,13 @@ export function renderHomePage(allArticles, newsArticles) {
       <div class="hero-ambient-glow" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ · HAKING YAZILIM STÜDYOSU (${SITE.studioVersion})</div>
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> <span data-scramble>HALİT GÜNEŞ · HAKING YAZILIM STÜDYOSU (${SITE.studioVersion})</span></div>
           <h1 class="kinetic-title">Gerçek problemler için<br><span class="hero-title-accent">yüksek hızlı</span> ürünler<br>ve açık kaynak mimari.</h1>
-          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yeni nesil dosya dönüştürücü <strong>TO (MODNet FP16 ONNX)</strong>, <strong>Gemini 3.8 Flash / Groq</strong> destekli yapay zekâ asistanı, sıfır bulut web stüdyosu, 11.508 sayfalık CS2 platformu ve 3D WebGL projeleri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> son sürümleriyle keşfedin.</p>
+          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yeni nesil dosya dönüştürücü <strong>TO (MODNet FP16 ONNX)</strong>, <strong>Gemini 3.8 Flash / Groq</strong> destekli yapay zekâ asistanı, sıfır bulut web stüdyosu, <strong>12.054 sayfalık 25 Valve Major arşivli CS2 Studio v0.13.1</strong> ve 3D WebGL projeleri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> son sürümleriyle keşfedin.</p>
           <div class="actions hero-actions">
             <a class="btn btn-accent btn-magnetic" href="projects.html">Tüm ${PROJECTS.length} Projeyi Keşfet →</a>
             <a class="btn btn-secondary btn-magnetic" href="hakkimda.html">Halit Güneş Kimdir?</a>
-            <a class="btn btn-forest btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk’ta İş Ver ↗</a>
+            <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk’ta İş Ver ↗</span></a>
           </div>
           <div class="hero-meta-strip" aria-label="Stüdyo özeti">
             <div class="metric-box"><span class="metric-val" data-count-to="${PROJECTS.length}">${PROJECTS.length}</span><span class="metric-lbl">Açık kaynak ürün</span></div>
@@ -199,22 +287,30 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </div>
 
-    <!-- Personal Brand Spotlight: "Halit Güneş (HaKING) Kimdir?" -->
+    <!-- Personal Brand Spotlight: "Halit Güneş (HaKING) Kimdir?" with 3D Holographic Flip Pass -->
     <section class="section wrap" id="halit-gunes" aria-labelledby="halit-gunes-baslik">
       <div class="identity-showcase" data-spotlight data-reveal>
         <div class="identity-photo-col">
-          <figure class="identity-portrait-frame" data-tilt>
-            <img src="${SITE.author.photo}" alt="${esc(SITE.author.photoAlt)}" width="900" height="900" loading="eager">
-            <figcaption class="identity-portrait-badge">
-              <span class="live-pill" style="font-size:0.74rem;">İş Birliği &amp; Freelance Açık</span>
-              <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">İstanbul, TR</span>
-            </figcaption>
-          </figure>
+          ${renderHoloPass({ eager: true })}
+          <div class="identity-photo-strip" aria-label="Halit Güneş diğer resmî görselleri">
+            <a class="photo-thumb-chip" href="hakkimda.html#halit-fotograflar" title="Halit Güneş — Yazılım Geliştirici Portresi">
+              <img src="${SITE.author.photoDev}" alt="Halit Güneş — Yazılım Geliştirici Portresi (HaKING06)" width="96" height="96" loading="lazy">
+              <span>Portre 02</span>
+            </a>
+            <a class="photo-thumb-chip" href="hakkimda.html#halit-fotograflar" title="Halit Güneş — HaKING Stüdyo Geniş Portre">
+              <img src="${SITE.author.photoWide}" alt="Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre Kartı" width="120" height="68" loading="lazy">
+              <span>Basın Kartı</span>
+            </a>
+            <a class="photo-thumb-chip photo-thumb-vcard" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf" title="Halit Güneş iletişim kartını (.vcf) indir">
+              ${iconVCard(18)}
+              <span>vCard İndir</span>
+            </a>
+          </div>
         </div>
         <div class="identity-copy-col">
-          <div class="eyebrow">HALİT GÜNEŞ (HAKING) KİMDİR? · KURUCU &amp; GELİŞTİRİCİ</div>
+          <div class="eyebrow"><span data-scramble>HALİT GÜNEŞ (HAKING) KİMDİR? · KURUCU &amp; GELİŞTİRİCİ</span></div>
           <h2 id="halit-gunes-baslik">Merhaba, ben <span class="hero-title-accent">Halit Güneş</span>.<br>Fikri hızlı ve ölçülebilir yazılıma dönüştürürüm.</h2>
-          <p class="lead" style="margin-top:12px;">İstanbul’da yaşayan bağımsız <strong>Full-Stack Yazılım Geliştirici</strong>, <strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> öğrencisi ve <strong>Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri</strong> mezunuyum. <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) çatısı altında yapay zekâ, sıfır bulut web stüdyoları, CS2 nicel analiz, 3D WebGL, gerçek zamanlı topluluk platformları ve çoklu tarayıcı eklentileri geliştiriyorum.</p>
+          <p class="lead" style="margin-top:12px;">İstanbul’da yaşayan bağımsız <strong>Full-Stack Yazılım Geliştirici</strong>, <strong>İstanbul Kültür Üniversitesi Bilgisayar Programcılığı</strong> öğrencisi ve <strong>Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri</strong> mezunuyum. <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) çatısı altında yapay zekâ, sıfır bulut web stüdyoları, CS2 nicel analiz, 3D WebGL, gerçek zamanlı topluluk platformları ve çoklu tarayıcı eklentileri geliştiriyorum. <em>Sol taraftaki 3D holografik kimlik kartına tıklayarak arka yüzünü çevirebilirsiniz.</em></p>
 
           <div class="identity-facts-grid">
             <div class="identity-fact">
@@ -230,7 +326,7 @@ export function renderHomePage(allArticles, newsArticles) {
             <div class="identity-fact">
               <span class="mono identity-fact-lbl">UZMANLIK ALANI</span>
               <strong>Full-Stack, AI &amp; 3D WebGL</strong>
-              <small>JS/TS, Python FastAPI, Node.js, React, Astro, Workers, Three.js</small>
+              <small>JS/TS, ONNX AI, FastAPI, Node.js, React, Astro 5, Workers, Three.js</small>
             </div>
             <div class="identity-fact">
               <span class="mono identity-fact-lbl">FREELANCE &amp; İŞ ALIMI</span>
@@ -240,10 +336,11 @@ export function renderHomePage(allArticles, newsArticles) {
           </div>
 
           <div class="actions identity-actions" style="margin-top:20px;">
-            <a class="btn btn-accent btn-sm btn-magnetic" href="hakkimda.html">Özgeçmiş &amp; Hikâyem →</a>
-            <a class="btn btn-forest btn-sm btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">Bionluk (İş Ver) ↗</a>
-            <a class="btn btn-secondary btn-sm" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">LinkedIn ↗</a>
-            <a class="btn btn-secondary btn-sm" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">GitHub (HaKING06) ↗</a>
+            <a class="btn btn-accent btn-sm btn-magnetic" href="hakkimda.html">Tam Biyografi &amp; Fotoğraflar →</a>
+            <a class="btn btn-forest btn-sm btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk (İş Ver) ↗</span></a>
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn ↗</span></a>
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub ↗</span></a>
+            <a class="btn btn-secondary btn-sm btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>vCard</span></a>
           </div>
         </div>
       </div>
@@ -253,7 +350,85 @@ export function renderHomePage(allArticles, newsArticles) {
         <div class="authority-stat"><span class="mono">AD &amp; MARKA</span><strong>Halit Güneş · HaKING</strong></div>
         <div class="authority-stat"><span class="mono">EN YENİ ÜRÜN</span><strong>TO v0.6.1 · 74 Araç</strong></div>
         <div class="authority-stat"><span class="mono">YAPAY ZEKÂ MODELLERİ</span><strong>MODNet FP16 · Gemini 3.8 · GPT-OSS-120B</strong></div>
-        <div class="authority-stat"><span class="mono">ÖLÇEK &amp; SEO</span><strong>CS2 Studio · 11.508 Sayfa · 20 Dil</strong></div>
+        <div class="authority-stat"><span class="mono">ÖLÇEK &amp; E-SPOR</span><strong>CS2 Studio v0.13.1 · 12.054 Sayfa · 25 Major</strong></div>
+      </div>
+    </section>
+
+    <!-- Apple/Rockstar-Style Scroll-Scrubbed Kinetic Manifesto + Sticky 4-Chapter Scroll Cinema -->
+    <section class="section section-band scroll-cinema-section" id="hikaye-akis" aria-labelledby="cinema-heading">
+      <div class="wrap">
+        <div class="scroll-manifesto-band" data-word-scrub>
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> <span data-scramble>MÜHENDİSLİK MANİFESTOSU · KAYDIRDIKÇA CANLANAN AKIŞ</span></div>
+          <p class="scroll-manifesto-text" id="cinema-heading">
+            ${manifestoWords
+              .map((w) => `<span class="scrub-word${w.accent ? ' is-accent' : ''}">${esc(w.text)}</span>`)
+              .join(' ')}
+          </p>
+        </div>
+
+        <div class="scroll-cinema" data-scroll-cinema>
+          <div class="cinema-spine" aria-hidden="true">
+            <div class="cinema-spine-track"><div class="cinema-spine-fill" data-cinema-spine></div></div>
+          </div>
+
+          <div class="cinema-narrative">
+            ${cinemaChapters
+              .map(
+                (ch, idx) => `<article class="cinema-step${idx === 0 ? ' is-active' : ''}" data-cinema-step="${idx}">
+                  <div class="cinema-step-head">
+                    <span class="cinema-step-num mono">${esc(ch.num)}</span>
+                    <span class="tag tag-${esc(ch.tone)}">${esc(ch.tag)}</span>
+                  </div>
+                  <h3>${esc(ch.title)}</h3>
+                  <p>${esc(ch.desc)}</p>
+                  <div class="cinema-step-metrics">
+                    ${ch.metrics.map((m) => `<span class="spec-pill mono">${esc(m)}</span>`).join('')}
+                  </div>
+                  <div class="cinema-step-mobile-img">
+                    <img src="${ch.image}?v=${SITE.assetVersion}" alt="${esc(ch.alt)}" width="1200" height="675" loading="lazy">
+                  </div>
+                  <div class="actions" style="margin-top:16px;">
+                    <a class="btn btn-sm ${ch.tone === 'forest' ? 'btn-forest' : 'btn-accent'}" href="${esc(ch.liveUrl)}" target="_blank" rel="noopener noreferrer">Canlı Aç ↗</a>
+                    <a class="text-link" href="${ch.detailHref}" style="font-size:0.85rem;">Teknik Mimari →</a>
+                  </div>
+                </article>`
+              )
+              .join('')}
+          </div>
+
+          <div class="cinema-stage-wrap">
+            <div class="cinema-stage" data-cinema-stage data-cursor="Bölüm Seç">
+              <div class="cinema-stage-bar">
+                <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="mono cinema-stage-engine" data-cinema-hud-engine>${esc(cinemaChapters[0].hudEngine)}</span>
+                <span class="live-pill mono" style="font-size:0.7rem;" data-cinema-hud-scale>${esc(cinemaChapters[0].hudScale)}</span>
+              </div>
+              <div class="cinema-viewport">
+                ${cinemaChapters
+                  .map(
+                    (ch, idx) => `<figure class="cinema-slide${idx === 0 ? ' is-active' : ''}" data-cinema-slide="${idx}">
+                      <img src="${ch.image}?v=${SITE.assetVersion}" alt="${esc(ch.alt)}" width="1200" height="675" loading="lazy">
+                      <figcaption class="cinema-slide-caption">
+                        <span class="mono">${esc(ch.num)} · ${esc(ch.tag)}</span>
+                        <strong>${esc(ch.title)}</strong>
+                      </figcaption>
+                    </figure>`
+                  )
+                  .join('')}
+              </div>
+              <div class="cinema-stage-nav" role="tablist" aria-label="Scroll Cinema bölümleri">
+                ${cinemaChapters
+                  .map(
+                    (ch, idx) => `<button type="button" class="cinema-nav-pill${idx === 0 ? ' is-active' : ''}" data-cinema-jump="${idx}">
+                      <span class="mono">${String(idx + 1).padStart(2, '0')}</span>
+                      <span>${idx === 0 ? 'TO ONNX' : idx === 1 ? 'CS2 Major' : idx === 2 ? 'HaKING AI' : '3D & Quant'}</span>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -314,7 +489,7 @@ export function renderHomePage(allArticles, newsArticles) {
                 </a>
                 <div class="bento-body">
                   <div class="project-top-meta">
-                    <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'YENİ · EVRENSEL DÖNÜŞTÜRÜCÜ + ONNX' : 'GÜNCEL · 11.508 SAYFA · 507 PRO'}</span>
+                    <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'YENİ · EVRENSEL DÖNÜŞTÜRÜCÜ + ONNX' : 'GÜNCEL · 12.054 SAYFA · 25 MAJOR'}</span>
                     <span class="live-pill" style="font-size:0.74rem;">Yayında</span>
                   </div>
                   <h3><a href="${p.page}" style="text-decoration:none;font-size:1.48rem;">${esc(p.name)}</a></h3>
@@ -388,7 +563,7 @@ export function renderHomePage(allArticles, newsArticles) {
             <button type="button" class="btn btn-secondary btn-sm" data-eco3d-reset>↻ Sıfırla</button>
           </div>
         </div>
-        <div class="eco3d-canvas-wrap" data-eco3d-canvas-wrap>
+        <div class="eco3d-canvas-wrap" data-eco3d-canvas-wrap data-cursor="360° Döndür">
           <div class="eco3d-loader mono">Three.js WebGL sahnesi hazırlanıyor…</div>
         </div>
         <div class="eco3d-tooltip" data-eco3d-tooltip hidden></div>
@@ -428,12 +603,12 @@ export function renderHomePage(allArticles, newsArticles) {
         </a>
         <a class="craft-card" href="proje-cs2studio.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="Halit Güneş 3D WebGL, Astro 5 11.508 sayfalık SEO ve uzamsal mühendislik stüdyo afişi" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">03 · 3D WEBGL &amp; 11.508 SAYFA</span>
+            <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="Halit Güneş 3D WebGL, Astro 5 12.054 sayfalık SEO ve uzamsal mühendislik stüdyo afişi" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">03 · 3D WEBGL &amp; 12.054 SAYFA</span>
           </div>
           <div class="craft-body">
-            <h3>3D WebGL, Quant &amp; Küresel SEO Ölçeği</h3>
-            <p>CS2 Studio v0.12.1 (20 dil, 11.508 sayfa), SPREAD v12.4.0 quant motoru, VECTRA Durable Object sunumu ve GSAP + Three.js.</p>
+            <h3>3D WebGL, 25 Major &amp; Küresel SEO Ölçeği</h3>
+            <p>CS2 Studio v0.13.1 (20 dil, 12.054 sayfa, 25 Valve Major), SPREAD v12.4.0 quant motoru, VECTRA Durable Object sunumu ve GSAP + Three.js.</p>
           </div>
         </a>
       </div>
@@ -671,8 +846,9 @@ export function renderHomePage(allArticles, newsArticles) {
         </div>
         <div class="actions">
           <a class="btn btn-magnetic" href="proje-yaptir.html">Proje Brief'i Oluştur →</a>
-          <a class="btn btn-forest btn-magnetic" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk’ta Sipariş Ver ↗</a>
-          <a class="btn btn-secondary" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">${iconBionluk(16)}<span>Bionluk’ta Sipariş Ver ↗</span></a>
+          <a class="btn btn-secondary btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">${iconLinkedIn(16)}<span>LinkedIn ↗</span></a>
+          <a class="btn btn-secondary btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">${iconGitHub(16)}<span>GitHub ↗</span></a>
         </div>
       </div>
     </section>
@@ -681,9 +857,9 @@ export function renderHomePage(allArticles, newsArticles) {
   return renderLayout({
     title: SITE.fullTitle,
     description:
-      `Halit Güneş (HaKING / HaKING06 / haking.tr) resmi yazılım geliştirici portföyü: TO by HaKING v0.6.1 (MODNet FP16 ONNX), CS2 Studio v0.12.1 (11.508 sayfa), SPREAD v12.4.0, HaKING AI ve TUVAL dahil ${PROJECTS.length} açık kaynak proje.`,
+      `Halit Güneş (HaKING / HaKING06 / haking.tr) resmi yazılım geliştirici portföyü: TO by HaKING v0.6.1 (MODNet FP16 ONNX), CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI ve TUVAL dahil ${PROJECTS.length} açık kaynak proje.`,
     keywords:
-      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TO by HaKING, to.haking.tr, MODNet FP16, TUVAL web studio, HaKING AI, Gemini 3.8 Flash, SPREAD v12.4.0, CS2 Studio v0.12.1, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TO by HaKING, to.haking.tr, MODNet FP16, TUVAL web studio, HaKING AI, Gemini 3.8 Flash, SPREAD v12.4.0, CS2 Studio v0.13.1, Valve Major Archive, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
     canonicalPath: '',
     activeNav: 'home',
     showSectionRail: true,

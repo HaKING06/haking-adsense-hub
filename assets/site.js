@@ -1,10 +1,11 @@
-/* HaKING (haking.tr) — v7.0 GSAP + Lenis + Three.js Kinetic Studio & Mobile-Native Engine */
+/* HaKING (haking.tr) — v9.0 GSAP + Lenis + Three.js + Scroll Cinema + Holo Pass + X-Ray Engine */
 (() => {
   'use strict';
 
   const STORAGE_THEME = 'haking_theme_v2';
   const STORAGE_BOOKMARKS = 'haking_bookmarks_v2';
   const STORAGE_COOKIE = 'haking_cookie_pref_v2';
+  const STORAGE_SOUND = 'haking_sound_v1';
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -14,6 +15,9 @@
 
   let lenisInstance = null;
   let openQuickViewSlugFn = null;
+  let toggleXRayFn = null;
+  let toggleSoundFn = null;
+  let playSynthFn = () => {};
 
   function isAnyModalOpen() {
     return Boolean(
@@ -665,7 +669,7 @@
       if (cmd.startsWith('project') || cmd === 'ls' || cmd === 'projeler') {
         appendLine('Öne çıkan Aralık 2026 canlı sürümleri (20 toplam):', 'cli-line-ok');
         appendLine('  • TO by HaKING      v0.6.1  → <a href="proje-to.html">to.haking.tr</a> (74 araç, MODNet FP16 ONNX + PDF Stüdyosu)');
-        appendLine('  • CS2 Studio        v0.12.1 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (11.508 sayfa, 507 Pro, Config Lab)');
+        appendLine('  • CS2 Studio        v0.13.1 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (12.054 sayfa, 25 Valve Major, 568 Valve varlığı)');
         appendLine('  • SPREAD            v12.4.0 → <a href="proje-spread.html">spread.haking.tr</a> (Sepet çeşitlendirme + Monte Carlo CVaR)');
         appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Gemini 3.8 / Groq GPT-OSS-120B + Prompt Modu)');
         appendLine('  • TUVAL Web Studio  v16.2   → <a href="proje-tuval.html">web.haking.tr</a> (74 blok, AES-256-GCM, Edge QR)');
@@ -698,6 +702,16 @@
         appendLine('Tema değiştirildi ✓', 'cli-line-ok');
         return;
       }
+      if (cmd === 'xray' || cmd === 'blueprint') {
+        if (toggleXRayFn) toggleXRayFn();
+        appendLine('Mimari X-Ray Blueprint Modu değiştirildi ✓', 'cli-line-ok');
+        return;
+      }
+      if (cmd === 'sound' || cmd === 'ses') {
+        if (toggleSoundFn) toggleSoundFn();
+        appendLine('Web Audio mikro ses sentezleyici değiştirildi ✓', 'cli-line-ok');
+        return;
+      }
       if (cmd === 'help' || cmd === '?') {
         appendLine('Kullanılabilir komutlar:', 'cli-line-ok');
         appendLine('  whoami   — Halit Güneş (HaKING) kimlik ve eğitim özeti');
@@ -705,14 +719,16 @@
         appendLine('  stack    — Kullanılan diller, altyapı ve 3D teknolojileri');
         appendLine('  ping     — Canlı *.haking.tr servislerine anlık RTT testi yap');
         appendLine('  hire     — Bionluk, LinkedIn ve proje brief bağlantıları');
+        appendLine('  xray     — Canlı Mimari X-Ray Blueprint Modu + FPS HUD');
+        appendLine('  sound    — Web Audio mikro ses efektlerini aç/kapat');
         appendLine('  theme    — Koyu / Açık tema geçişi · clear — Ekranı temizle');
         return;
       }
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v8.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
-    appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "ping", "hire" yazın.', 'cli-line-dim');
+    appendLine('HaKING Interactive Console v9.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "xray", "ping" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -765,6 +781,8 @@
 
     const QUICK_ACTIONS = [
       { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
+      { title: 'Mimari X-Ray Blueprint Modu (Kısayol: X)', desc: 'CAD ızgara katmanı ve canlı FPS / DOM telemetri HUD ekranı', type: 'Komut', action: 'xray' },
+      { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
       { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
       { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
       { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
@@ -794,6 +812,8 @@
           btn.addEventListener('click', () => {
             close();
             if (it.action === 'theme') toggleTheme(true);
+            else if (it.action === 'xray' && toggleXRayFn) toggleXRayFn();
+            else if (it.action === 'sound' && toggleSoundFn) toggleSoundFn();
             else if (it.action === 'cli') {
               if (switchHeroStageMode) {
                 switchHeroStageMode('cli');
@@ -913,6 +933,8 @@
         open();
       } else if (e.key.toLowerCase() === 't' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
         toggleTheme(true);
+      } else if (e.key.toLowerCase() === 'x' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
+        if (toggleXRayFn) toggleXRayFn();
       } else if (e.key === 'Escape' && !modal.hidden) {
         close();
       }
@@ -1748,7 +1770,7 @@
         { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' }
       ],
       cs2: [
-        { slug: 'cs2studio', name: 'CS2 Studio (v0.12.1)', desc: '11.508 sayfa, 507 pro crosshair, yan yana karşılaştırıcı, Config Lab (.cfg) ve Performans Testi.', live: 'https://cs2studio.haking.tr/', page: 'proje-cs2studio.html' },
+        { slug: 'cs2studio', name: 'CS2 Studio (v0.13.1)', desc: '12.054 sayfa, 25 Valve Major arşivi (1.478 maç), 6 sütunlu Swiss, 568 Valve varlığı ve 507 pro crosshair.', live: 'https://cs2studio.haking.tr/tournaments/', page: 'proje-cs2studio.html' },
         { slug: 'spread', name: 'SPREAD (v12.4.0)', desc: 'Sürdürülebilir hacim sepet çeşitlendirme, 354+ Doppler fazı ve 500 senaryo Monte Carlo CVaR.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
         { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12 aylık kümülatif kâr grafiği, ROI, satış süresi ve 8 günlük takas kilidi günlüğü.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
       ],
@@ -1949,10 +1971,430 @@
         );
       });
     }
+
+    // v9.0 Scroll-Scrubbed Kinetic Word-Highlight Manifesto
+    const manifestoRoot = $('[data-word-scrub]');
+    if (manifestoRoot) {
+      const words = $$('.scrub-word', manifestoRoot);
+      if (words.length) {
+        document.documentElement.classList.add('js-scrub-ready');
+        gsap.to(words, {
+          opacity: 1,
+          color: 'var(--scrub-lit)',
+          stagger: 0.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: manifestoRoot,
+            start: 'top 82%',
+            end: 'bottom 42%',
+            scrub: 0.45,
+          },
+        });
+      }
+    }
   }
 
   /* -----------------------------------------------------------------------
-     16. Lazy-Loaded Interactive 3D Ecosystem Topology (Three.js r170)
+     16. v9.0 Scroll Cinema (Sticky 4-Chapter Choreography + Spine Progress)
+     ----------------------------------------------------------------------- */
+  function initScrollCinema() {
+    const cinema = $('[data-scroll-cinema]');
+    if (!cinema) return;
+    const steps = $$('[data-cinema-step]', cinema);
+    const slides = $$('[data-cinema-slide]', cinema);
+    const jumps = $$('[data-cinema-jump]', cinema);
+    const spineFill = $('[data-cinema-spine]', cinema);
+    const hudEngine = $('[data-cinema-hud-engine]', cinema);
+    const hudScale = $('[data-cinema-hud-scale]', cinema);
+    const hudMeta = [
+      ['ONNX WASM WORKER', '52 YEREL + 22 HTTPS'],
+      ['ASTRO 5 · 20 DİL', '24 ALT SİTEMAP'],
+      ['FASTAPI SSE ROUTER', 'ÇOKLU MODEL YEDEK'],
+      ['WEBGL + EDGE DO', '19 CANLI SERVİS'],
+    ];
+
+    let activeIndex = 0;
+    const activate = (idx, fromUser = false) => {
+      const next = Math.max(0, Math.min(steps.length - 1, idx));
+      if (next === activeIndex && !fromUser) return;
+      activeIndex = next;
+      steps.forEach((s, i) => s.classList.toggle('is-active', i === next));
+      slides.forEach((sl, i) => sl.classList.toggle('is-active', i === next));
+      jumps.forEach((j, i) => j.classList.toggle('is-active', i === next));
+      if (hudEngine && hudMeta[next]) hudEngine.textContent = hudMeta[next][0];
+      if (hudScale && hudMeta[next]) hudScale.textContent = hudMeta[next][1];
+      if (fromUser) playSynthFn('tick');
+    };
+
+    jumps.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.cinemaJump) || 0;
+        activate(idx, true);
+        if (window.innerWidth >= 1060 && steps[idx]) {
+          smoothScrollToTarget(steps[idx]);
+        }
+      });
+    });
+
+    const hasST = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+    if (hasST && !prefersReducedMotion()) {
+      const ST = window.ScrollTrigger;
+      steps.forEach((step, idx) => {
+        ST.create({
+          trigger: step,
+          start: 'top 56%',
+          end: 'bottom 44%',
+          onEnter: () => activate(idx),
+          onEnterBack: () => activate(idx),
+        });
+      });
+      if (spineFill) {
+        window.gsap.fromTo(
+          spineFill,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: cinema,
+              start: 'top 65%',
+              end: 'bottom 65%',
+              scrub: 0.35,
+            },
+          }
+        );
+      }
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              const idx = Number(en.target.dataset.cinemaStep) || 0;
+              activate(idx);
+            }
+          });
+        },
+        { rootMargin: '-34% 0px -46% 0px', threshold: 0.1 }
+      );
+      steps.forEach((s) => io.observe(s));
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     17. v9.0 3D Metallic Holographic Flip Developer Pass (Halit Güneş)
+     ----------------------------------------------------------------------- */
+  function initHoloCards() {
+    const cards = $$('[data-holo-card]');
+    if (!cards.length) return;
+
+    cards.forEach((scene) => {
+      const card = $('.holo-card', scene);
+      if (!card) return;
+
+      const toggleFlip = () => {
+        const flipped = scene.classList.toggle('is-flipped');
+        scene.setAttribute('aria-pressed', String(flipped));
+        const nextLabel = flipped ? 'Ön Yüzü Gör ↻' : 'Kartı Çevir ↻';
+        scene.setAttribute('data-cursor', nextLabel);
+        const curLbl = $('.kinetic-cursor-label');
+        if (curLbl && $('#kinetic-cursor')?.classList.contains('is-labeled')) {
+          curLbl.textContent = nextLabel;
+        }
+        playSynthFn('flip');
+      };
+
+      scene.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, [data-holo-stop]')) return;
+        toggleFlip();
+      });
+
+      scene.addEventListener('keydown', (e) => {
+        if (e.target.closest('a, button')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+
+      if (hasFinePointer() && !prefersReducedMotion()) {
+        let frame = 0;
+        scene.addEventListener('pointermove', (e) => {
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            const r = scene.getBoundingClientRect();
+            const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+            const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+            scene.style.setProperty('--hx', `${(nx * 100).toFixed(1)}%`);
+            scene.style.setProperty('--hy', `${(ny * 100).toFixed(1)}%`);
+            const rx = (0.5 - ny) * 11;
+            const ry = (nx - 0.5) * 12;
+            scene.style.setProperty('--hrx', `${rx.toFixed(2)}deg`);
+            scene.style.setProperty('--hry', `${ry.toFixed(2)}deg`);
+          });
+        }, { passive: true });
+
+        scene.addEventListener('pointerleave', () => {
+          if (frame) { cancelAnimationFrame(frame); frame = 0; }
+          scene.style.setProperty('--hx', '50%');
+          scene.style.setProperty('--hy', '50%');
+          scene.style.setProperty('--hrx', '0deg');
+          scene.style.setProperty('--hry', '0deg');
+        });
+      }
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     18. v9.0 Live Architectural X-Ray / Blueprint Mode + Telemetry HUD
+     ----------------------------------------------------------------------- */
+  function initXRayMode() {
+    const hud = $('#xray-hud');
+    const btns = $$('[data-xray-toggle]');
+    const fpsEl = $('[data-xray-fps]', hud || document);
+    const vpEl = $('[data-xray-vp]', hud || document);
+    const scrollEl = $('[data-xray-scroll]', hud || document);
+    const domEl = $('[data-xray-dom]', hud || document);
+    let active = false;
+    let rafId = 0;
+    let frameCount = 0;
+    let lastFpsTick = performance.now();
+
+    const loopHud = (now) => {
+      if (!active) {
+        rafId = 0;
+        return;
+      }
+      frameCount += 1;
+      if (now - lastFpsTick >= 350) {
+        const fps = Math.min(144, Math.round((frameCount * 1000) / Math.max(1, now - lastFpsTick)));
+        if (fpsEl) fpsEl.textContent = `FPS ${fps}`;
+        if (vpEl) vpEl.textContent = `VP ${window.innerWidth}×${window.innerHeight}`;
+        if (scrollEl) scrollEl.textContent = `Y ${Math.round(window.scrollY)}px`;
+        if (domEl) domEl.textContent = `DOM ${document.getElementsByTagName('*').length}`;
+        frameCount = 0;
+        lastFpsTick = now;
+      }
+      rafId = requestAnimationFrame(loopHud);
+    };
+
+    const setXRay = (on, announce = true) => {
+      active = Boolean(on);
+      document.documentElement.classList.toggle('is-xray', active);
+      if (hud) hud.hidden = !active;
+      btns.forEach((b) => {
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (active) {
+        if (vpEl) vpEl.textContent = `VP ${window.innerWidth}×${window.innerHeight}`;
+        if (scrollEl) scrollEl.textContent = `Y ${Math.round(window.scrollY)}px`;
+        if (domEl) domEl.textContent = `DOM ${document.getElementsByTagName('*').length}`;
+        frameCount = 0;
+        lastFpsTick = performance.now();
+        if (!rafId) rafId = requestAnimationFrame(loopHud);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      playSynthFn('xray');
+      if (announce) showToast(active ? 'Mimari X-Ray Blueprint Modu aktif [X]' : 'X-Ray Modu kapatıldı');
+    };
+
+    toggleXRayFn = () => setXRay(!active, true);
+    btns.forEach((b) => b.addEventListener('click', () => setXRay(!active, true)));
+  }
+
+  /* -----------------------------------------------------------------------
+     19. v9.0 Opt-In Procedural Web Audio Micro-Synth (0 KB External Audio)
+     ----------------------------------------------------------------------- */
+  function initMicroSynth() {
+    const btns = $$('[data-sound-toggle]');
+    let enabled = localStorage.getItem(STORAGE_SOUND) === 'on';
+    let audioCtx = null;
+
+    const getCtx = () => {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    };
+
+    const play = (type = 'tick') => {
+      if (!enabled) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'flip') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'xray') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.14);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.17);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(380, now + 0.045);
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.055);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch {}
+    };
+
+    playSynthFn = play;
+
+    const syncUI = () => {
+      btns.forEach((b) => {
+        b.classList.toggle('is-active', enabled);
+        b.setAttribute('aria-pressed', String(enabled));
+      });
+    };
+
+    toggleSoundFn = () => {
+      enabled = !enabled;
+      localStorage.setItem(STORAGE_SOUND, enabled ? 'on' : 'off');
+      syncUI();
+      if (enabled) play('flip');
+      showToast(enabled ? 'Web Audio mikro ses efektleri açık' : 'Mikro ses efektleri kapatıldı');
+    };
+
+    btns.forEach((b) => b.addEventListener('click', toggleSoundFn));
+    syncUI();
+
+    document.addEventListener('click', (e) => {
+      if (!enabled) return;
+      if (e.target.closest('button, .btn, .social-pill, .stage-tab, .filter-pill, .finder-pill')) {
+        if (!e.target.closest('[data-sound-toggle], [data-xray-toggle], [data-holo-card]')) {
+          play('tick');
+        }
+      }
+    }, { passive: true });
+  }
+
+  /* -----------------------------------------------------------------------
+     20. v9.0 Custom Tactile Magnetic Cursor Aura & Cipher Text Scramble
+     ----------------------------------------------------------------------- */
+  function initKineticCursor() {
+    const cursor = $('#kinetic-cursor');
+    if (!cursor || !hasFinePointer() || prefersReducedMotion()) return;
+    const labelEl = $('.kinetic-cursor-label', cursor);
+
+    let tx = -120;
+    let ty = -120;
+    let cx = -120;
+    let cy = -120;
+    let visible = false;
+    let rafId = 0;
+
+    const render = () => {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!visible) {
+        visible = true;
+        cx = tx;
+        cy = ty;
+        cursor.classList.add('is-visible');
+      }
+      const target = e.target instanceof Element ? e.target.closest('[data-cursor], a, button') : null;
+      const customLabel = target?.getAttribute('data-cursor') || '';
+      if (customLabel) {
+        cursor.classList.add('is-labeled');
+        cursor.classList.remove('is-hover');
+        if (labelEl) labelEl.textContent = customLabel;
+      } else if (target) {
+        cursor.classList.remove('is-labeled');
+        cursor.classList.add('is-hover');
+        if (labelEl) labelEl.textContent = '';
+      } else {
+        cursor.classList.remove('is-labeled', 'is-hover');
+        if (labelEl) labelEl.textContent = '';
+      }
+      if (!rafId) rafId = requestAnimationFrame(render);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      visible = false;
+      cursor.classList.remove('is-visible', 'is-hover', 'is-labeled');
+    });
+  }
+
+  function initScrambleText() {
+    const els = $$('[data-scramble]');
+    if (!els.length || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+    const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+
+    const decode = (el) => {
+      const original = el.dataset.scrambleOrig || el.textContent;
+      el.dataset.scrambleOrig = original;
+      let iter = 0;
+      const total = Math.min(18, Math.max(10, Math.round(original.length * 0.38)));
+      const step = () => {
+        iter += 1;
+        const revealCount = Math.floor((iter / total) * original.length);
+        let out = '';
+        for (let i = 0; i < original.length; i += 1) {
+          const ch = original[i];
+          if (i < revealCount || ch === ' ' || ch === '·' || ch === '(' || ch === ')') {
+            out += ch;
+          } else {
+            out += GLYPHS[(i + iter * 3) % GLYPHS.length];
+          }
+        }
+        el.textContent = out;
+        if (iter < total) requestAnimationFrame(step);
+        else el.textContent = original;
+      };
+      requestAnimationFrame(step);
+    };
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            decode(en.target);
+            obs.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    els.forEach((el) => obs.observe(el));
+  }
+
+  /* -----------------------------------------------------------------------
+     21. Lazy-Loaded Interactive 3D Ecosystem Topology (Three.js r170)
      ----------------------------------------------------------------------- */
   function initEcosystem3D() {
     const root = $('[data-eco3d-root]');
@@ -1964,7 +2406,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261213-8'),
+          import('./ecosystem-3d.js?v=20261214-9'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -1973,7 +2415,7 @@
         });
       } catch {
         const statusEl = $('[data-eco3d-status]', root);
-        if (statusEl) statusEl.textContent = '3D harita yüklenemedi — tüm 19 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
+        if (statusEl) statusEl.textContent = '3D harita yüklenemedi — tüm 20 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
       }
     };
 
@@ -2057,6 +2499,12 @@
     initGitHubRefresh();
     initCookieBanner();
     initMotionEngine();
+    initScrollCinema();
+    initHoloCards();
+    initXRayMode();
+    initMicroSynth();
+    initKineticCursor();
+    initScrambleText();
     initEcosystem3D();
     $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
   });

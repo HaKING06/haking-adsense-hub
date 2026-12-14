@@ -1,0 +1,18 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Güneş;Halit;;;
+FN:Halit Güneş (HaKING)
+NICKNAME:HaKING,HaKING06,halitguns06
+ORG:HaKING Yazılım Stüdyosu (haking.tr)
+TITLE:Full-Stack Yazılım Geliştirici & AI Ürün Mimarı
+EMAIL;TYPE=INTERNET,PREF:merhaba@haking.tr
+URL:https://haking.tr/
+URL;TYPE=PROFILE:https://haking.tr/hakkimda.html
+URL;TYPE=GITHUB:https://github.com/HaKING06
+URL;TYPE=LINKEDIN:https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
+URL;TYPE=FREELANCE:https://bionluk.com/halitguns06
+ADR;TYPE=WORK:;;İstanbul;;İstanbul;;Türkiye
+PHOTO;VALUE=URI;TYPE=JPEG:https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg
+NOTE:Halit Güneş (HaKING / HaKING06) — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı · 20 Açık Kaynak Proje · 19 Canlı *.haking.tr Servisi
+REV:2026-12-14T12:00:00Z
+END:VCARD

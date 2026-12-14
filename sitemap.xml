@@ -3,15 +3,18 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://haking.tr/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>Halit Güneş (HaKING) — Yazılım Geliştirici ve haking.tr Kurucusu</image:title><image:caption>Halit Güneş (Halit · HaKING · HaKING06) — Yazılım Geliştirici, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı ve haking.tr Kurucusu Fotoğrafı</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Resmî Profil Fotoğrafı (HaKING06 · İstanbul)</image:title><image:caption>Halit Güneş (Halit · HaKING · HaKING06) — Full-Stack Yazılım Geliştirici ve İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes-yazilim-gelistirici.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici Portresi</image:title><image:caption>Halit Güneş (HaKING06) yazılım geliştirici, açık kaynak üreticisi ve Bionluk freelance geliştirici fotoğrafı</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes-haking-portre.webp</image:loc><image:title>Halit Güneş (HaKING) — Yazılım Stüdyosu Basın Kartı</image:title><image:caption>Halit Güneş — HaKING (haking.tr) bağımsız yazılım stüdyosu ve 20 açık kaynak ürün portre kartı</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi</image:title><image:caption>Halit Güneş bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING — 74 Araçlı Evrensel Dosya Dönüştürücü — Halit Güneş (HaKING)</image:title><image:caption>TO by HaKING v0.6.1 evrensel dosya dönüştürme platformu Türkçe tanıtım afişi — Halit Güneş</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/posters/to-remove-bg.webp</image:loc><image:title>Fotoğraf Arka Planını Tarayıcıda Kaldır — Halit Güneş (HaKING)</image:title><image:caption>TO by HaKING MODNet FP16 ONNX tarayıcı içi yapay zekâ arka plan kaldırma afişi — Halit Güneş</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/posters/to-pdf-studio.webp</image:loc><image:title>Sıfırdan Görsel PDF Oluştur &amp; Belge Dönüştür — Halit Güneş (HaKING)</image:title><image:caption>TO by HaKING sıfırdan tarayıcı PDF oluşturucu ve belge dönüştürme stüdyosu afişi — Halit Güneş</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-crosshair.webp</image:loc><image:title>507 Pro Crosshair Arşivi, Karşılaştırıcı &amp; Config Lab — Halit Güneş (HaKING)</image:title><image:caption>CS2 Studio v0.12.1 20 dilli Pro Crosshair arşivi ve Singapore Major kapak afişi — Halit Güneş</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-tournaments-hub.webp</image:loc><image:title>25 Valve Major Arşivi, 6 Sütunlu Swiss &amp; 507 Pro Crosshair — Halit Güneş (HaKING)</image:title><image:caption>CS2 Studio v0.13.1 20 dilli 25 Valve Major Turnuva Arşivi ve 6 sütunlu İsviçre ağacı kapağı — Halit Güneş</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-quant-esports.webp</image:loc><image:title>CS2 Çift Yönlü Arbitraj &amp; Sepet Çeşitlendirme — Halit Güneş (HaKING)</image:title><image:caption>SPREAD v12.4.0 CS2 arbitraj terminali ve CS2 Studio optik hassasiyet afişi — Halit Güneş</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/posters/haking-halit-gunes-flagship.webp</image:loc><image:title>20 Açık Kaynak Ürün · 19 Canlı *.haking.tr Servisi — Halit Güneş (HaKING)</image:title><image:caption>Halit Güneş (HaKING) bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi afişi</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/posters/to-wasm-engine.webp</image:loc><image:title>TO by HaKING — Cihaz İçi ONNX WebAssembly Dönüştürme Motoru Afişi</image:title></image:image>
@@ -20,18 +23,23 @@
   </url>
   <url>
     <loc>https://haking.tr/hakkimda.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi</image:title><image:caption>Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi ve haking.tr Kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi</image:title><image:caption>Halit Güneş (Halit · HaKING · HaKING06) — Yazılım Geliştirici, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı ve haking.tr Kurucusu Fotoğrafı</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg</image:loc><image:title>Halit Güneş — Resmî Portre Fotoğrafı (JPG)</image:title><image:caption>Halit Güneş (HaKING / HaKING06 / halitguns06) resmî profil fotoğrafı</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes-yazilim-gelistirici.webp</image:loc><image:title>Halit Güneş — Full-Stack Yazılım Geliştirici Fotoğrafı</image:title><image:caption>Halit Güneş (HaKING06) yazılım geliştirici ve açık kaynak ürün üreticisi portresi</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes-yazilim-gelistirici.jpg</image:loc><image:title>Halit Güneş — Yazılım Geliştirici (Yüksek Çözünürlük JPG)</image:title><image:caption>Halit Güneş — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı ve haking.tr kurucusu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes-haking-portre.webp</image:loc><image:title>Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre</image:title><image:caption>Halit Güneş (HaKING) 16:9 basın ve sunum portre kartı (haking.tr)</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes-haking-portre.jpg</image:loc><image:title>Halit Güneş (HaKING) — Geniş Portre JPG</image:title><image:caption>Halit Güneş — HaKING bağımsız yazılım stüdyosu basın fotoğrafı</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş Profil Kartı — haking.tr</image:title><image:caption>Halit Güneş (HaKING / HaKING06 / halitguns06) resmi portfolyo kartı</image:caption></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Güneş — HaKING Yazılım Stüdyosu Afişi</image:title></image:image>
     <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 — Halit Güneş Evrensel Dosya Dönüştürücü Afişi</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/to-remove-bg.webp</image:loc><image:title>TO by HaKING — MODNet FP16 ONNX Yapay Zekâ Arka Plan Kaldırma Afişi</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-tournaments-hub.webp</image:loc><image:title>CS2 Studio v0.13.1 — 25 Valve Major Turnuva Arşivi Kapağı (Halit Güneş)</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/projects.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Güneş — 20 Açık Kaynak Proje</image:title></image:image>
@@ -39,21 +47,21 @@
   </url>
   <url>
     <loc>https://haking.tr/araclar.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Online Mühendislik Araçları Stüdyosu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/durum.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Canlı Ekosistem Durumu</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haking-ai-prompt-modu.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/prompt-mode.webp</image:loc><image:title>HaKING AI Prompt Modu v1.23.2</image:title></image:image>
@@ -61,66 +69,66 @@
   </url>
   <url>
     <loc>https://haking.tr/blog.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Mühendislik Yazıları</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haberler.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 ve HaKING Teknoloji Haberleri</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/github.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş (HaKING06) GitHub Açık Kaynak Profili</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg</image:loc><image:title>Halit Güneş (HaKING06) GitHub Açık Kaynak Profili</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-yaptir.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Güneş ile Proje Yaptır — Bionluk &amp; Özel Yazılım</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/iletisim.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes.jpg</image:loc><image:title>Halit Güneş İletişim — LinkedIn, Bionluk, E-posta</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg</image:loc><image:title>Halit Güneş İletişim — LinkedIn, Bionluk, E-posta</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/yayin-ilkeleri.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://haking.tr/gizlilik-politikasi.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/cerez-politikasi.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/terms.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://haking.tr/site-haritasi.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -160,9 +168,10 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.12.1) — Halit Güneş</image:title><image:caption>CS2 Studio v0.12.1 507 kaynak doğrulamalı Pro Crosshair arşivi, Yan Yana Karşılaştırma, Config Lab ve 11.508 sayfalık 20 dilli CS2 paketi</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-crosshair.webp</image:loc><image:title>CS2 Studio v0.12.1 — 507 Pro Crosshair Arşivi Kapağı</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-arena.webp</image:loc><image:title>CS2 Studio v0.12.1 — E-Spor Crosshair Karşılaştırıcı &amp; Config Lab</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.13.1) — Halit Güneş</image:title><image:caption>CS2 Studio v0.13.1 20 dilli 25 Valve Major Turnuva Arşivi, 6 sütunlu İsviçre ağacı, 507 Pro Crosshair ve 12.054 sayfalık CS2 platformu</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-tournaments-hub.webp</image:loc><image:title>CS2 Studio v0.13.1 — 25 Valve Major Turnuva Arşivi (2013–2026) ve 6 Sütunlu Swiss Ağacı</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-crosshair.webp</image:loc><image:title>CS2 Studio v0.13.1 — 507 Pro Crosshair Arşivi Kapağı</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-pro-arena.webp</image:loc><image:title>CS2 Studio v0.13.1 — E-Spor Crosshair Karşılaştırıcı &amp; Config Lab</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/proje-haking-forum.html</loc>
@@ -271,10 +280,10 @@
   </url>
   <url>
     <loc>https://haking.tr/haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 Yayında: 74 Araçlı Evrensel Dönüştürücü, MODNet FP16 ONNX, CS2 Studio v0.12.1 (11.508 Sayfa) ve SPREAD v12.4.0</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING v0.6.1 &amp; CS2 Studio v0.13.1 Yayında: 74 Araçlı ONNX Dönüştürücü, 25 Valve Major Arşivi (12.054 Sayfa) ve SPREAD v12.4.0</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</loc>
