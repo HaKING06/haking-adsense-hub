@@ -8,7 +8,6 @@ import {
   iconSteam,
   iconCoffee,
   iconVCard,
-  iconXRay,
   iconSound,
 } from './icons.mjs';
 
@@ -52,6 +51,7 @@ export function renderLayout({
     : '';
   const absPortrait = `${SITE.domain}/${SITE.author.photo}`;
   const absPortraitJpg = `${SITE.domain}/${SITE.author.photoJpg}`;
+  const absPortraitOg = `${SITE.domain}/${SITE.author.photoOg}`;
   const absStudioOg = `${SITE.domain}/${SITE.author.studioOg}`;
   const robotsContent = noindex
     ? 'noindex, follow'
@@ -142,6 +142,19 @@ export function renderLayout({
           width: 900,
           height: 900,
           caption: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu Portresi',
+          creditText: 'Halit Güneş (HaKING)',
+          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          creator: { '@id': `${SITE.domain}/#person` },
+          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
+        },
+        {
+          '@type': 'ImageObject',
+          url: absPortraitOg,
+          contentUrl: absPortraitOg,
+          encodingFormat: 'image/jpeg',
+          width: 1200,
+          height: 630,
+          caption: 'Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici Resmî Profil Kartı',
           creditText: 'Halit Güneş (HaKING)',
           copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
           creator: { '@id': `${SITE.domain}/#person` },
@@ -367,10 +380,6 @@ export function renderLayout({
           <span class="search-btn-label">Ara</span>
           <kbd>Ctrl K</kbd>
         </button>
-        <button type="button" class="icon-btn nav-xray-btn" data-xray-toggle aria-label="Mimari X-Ray Blueprint Modunu aç/kapat (Kısayol: X)" aria-pressed="false" title="Mimari X-Ray Modu (Kısayol: X)">
-          ${iconXRay(15)}
-          <span class="tool-kbd mono">X</span>
-        </button>
         <button type="button" class="icon-btn nav-sound-btn" data-sound-toggle aria-label="Etkileşimli mikro ses efektlerini aç/kapat" aria-pressed="false" title="Web Audio Mikro Ses Efektleri">
           ${iconSound(15)}
         </button>
@@ -515,19 +524,29 @@ ${bodyHtml}
   <!-- Live Toast Feedback Stack -->
   <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Live Architectural X-Ray Telemetry HUD (Visible only when X-Ray Mode is active) -->
-  <div class="xray-hud mono" id="xray-hud" role="status" aria-live="off" hidden>
-    <span class="xray-hud-dot" aria-hidden="true"></span>
-    <span class="xray-hud-title">X-RAY BLUEPRINT</span>
-    <span class="xray-hud-sep">|</span>
-    <span data-xray-fps>FPS --</span>
-    <span class="xray-hud-sep">|</span>
-    <span data-xray-vp>VP --</span>
-    <span class="xray-hud-sep">|</span>
-    <span data-xray-scroll>Y 0px</span>
-    <span class="xray-hud-sep">|</span>
-    <span data-xray-dom>DOM --</span>
-    <button type="button" class="xray-hud-close" data-xray-toggle aria-label="X-Ray modunu kapat">✕ [X]</button>
+  <!-- Apple-Style Glassmorphism Artwork & Poster Lightbox Viewer -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <div class="lightbox-meta">
+          <span class="tag tag-accent" id="lightbox-badge">VİTRİN</span>
+          <strong id="lightbox-title">Görsel Önizleme</strong>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev" aria-label="Önceki görsel">←</button>
+          <span class="mono lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next" aria-label="Sonraki görsel">→</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-close-lightbox aria-label="Kapat">✕</button>
+        </div>
+      </div>
+      <figure class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" width="1200" height="675">
+      </figure>
+      <div class="lightbox-foot">
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-actions" id="lightbox-actions"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->

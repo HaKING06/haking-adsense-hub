@@ -302,9 +302,10 @@ export function renderAboutPage() {
     activeNav: 'about',
     ogType: 'profile',
     ogImage: SITE.author.photoOg,
-    secondaryOgImage: SITE.author.studioOg,
+    secondaryOgImage: SITE.author.photoJpg,
     ogImageAlt: SITE.author.photoAlt,
-    extraHead: `<meta property="profile:first_name" content="Halit">
+    extraHead: `<link rel="image_src" href="${SITE.domain}/${SITE.author.photoJpg}">
+  <meta property="profile:first_name" content="Halit">
   <meta property="profile:last_name" content="Güneş">
   <meta property="profile:username" content="HaKING06">`,
     breadcrumbs,

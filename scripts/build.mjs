@@ -50,6 +50,7 @@ const pages = [
     images: [
       { loc: SITE.author.photo, title: 'Halit Güneş (HaKING) — Yazılım Geliştirici ve haking.tr Kurucusu', caption: SITE.author.photoAlt },
       { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Profil Fotoğrafı (HaKING06 · İstanbul)', caption: 'Halit Güneş (Halit · HaKING · HaKING06) — Full-Stack Yazılım Geliştirici ve İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi' },
+      { loc: SITE.author.photoOg, title: 'Halit Güneş (HaKING) — Yazılım Geliştirici Profil Kartı', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmî OpenGraph profil görseli' },
       { loc: SITE.author.studioOg, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi', caption: 'Halit Güneş bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi' },
       ...SITE.posters.map((ps) => ({ loc: ps.image, title: `${ps.title} — Halit Güneş (HaKING)`, caption: ps.alt })),
       { loc: 'assets/images/posters/to-wasm-engine.webp', title: 'TO by HaKING — Cihaz İçi ONNX WebAssembly Dönüştürme Motoru Afişi' },

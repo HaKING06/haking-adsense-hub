@@ -3755,20 +3755,9 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   gap: 8px;
   font-weight: 600;
 }
-.nav-xray-btn,
 .nav-sound-btn {
   min-width: 38px;
   padding: 0 9px;
-}
-.nav-xray-btn .tool-kbd {
-  font-size: 0.67rem;
-  opacity: 0.72;
-}
-.nav-xray-btn.is-active {
-  background: color-mix(in srgb, #38bdf8 18%, var(--surface));
-  border-color: #38bdf8;
-  color: #38bdf8;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
 }
 .nav-sound-btn.is-active {
   background: color-mix(in srgb, var(--forest) 18%, var(--surface));
@@ -4314,67 +4303,235 @@ html.js-scrub-ready .scrub-word {
   color: #ef6f48;
 }
 
-/* Live Architectural X-Ray / Blueprint Wireframe Mode */
-html.is-xray body {
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+/* ==========================================================================
+   v9.2 Artwork Lightbox Gallery & Interactive 2-Project Comparator
+   ========================================================================== */
+.poster-media-wrap {
+  position: relative;
 }
-html.is-xray section,
-html.is-xray article,
-html.is-xray .panel,
-html.is-xray .identity-showcase,
-html.is-xray .eco3d-shell,
-html.is-xray .cinema-stage,
-html.is-xray .holo-face {
-  outline: 1px dashed rgba(56, 189, 248, 0.55) !important;
-  outline-offset: -1px;
-}
-html.is-xray .wrap {
-  box-shadow: inset 1px 0 0 rgba(239, 111, 72, 0.35), inset -1px 0 0 rgba(239, 111, 72, 0.35);
-}
-.xray-hud {
-  position: fixed;
-  left: 16px;
-  bottom: 18px;
-  z-index: 1180;
+.poster-zoom-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(243, 241, 235, 0.24);
+  background: rgba(13, 15, 19, 0.76);
+  color: #f3f1eb;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease);
+}
+.poster-zoom-btn:hover {
+  transform: scale(1.07);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.lightbox-backdrop {
+  padding: 20px;
+}
+.lightbox-box {
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #101318;
+  color: #f3f1eb;
+  border: 1px solid rgba(243, 241, 235, 0.16);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+}
+.lightbox-head {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: rgba(13, 15, 19, 0.96);
+  border-bottom: 1px solid rgba(243, 241, 235, 0.1);
+}
+.lightbox-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.lightbox-meta strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #f3f1eb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.lightbox-controls .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(243, 241, 235, 0.18);
+  color: #f3f1eb;
+  min-height: 32px;
+  padding: 4px 10px;
+}
+.lightbox-controls .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.lightbox-counter {
+  font-size: 0.74rem;
+  color: #a6aab2;
+  padding: 0 4px;
+}
+.lightbox-stage {
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080a0d;
+  padding: 12px;
+  overflow: hidden;
+}
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 64vh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.lightbox-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: rgba(13, 15, 19, 0.96);
+  border-top: 1px solid rgba(243, 241, 235, 0.1);
+}
+.lightbox-foot p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b7bbc2;
+  flex: 1;
+  min-width: 220px;
+}
+.lightbox-actions {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 8px 13px;
-  border-radius: 12px;
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  background: rgba(8, 13, 20, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #bae6fd;
-  font-size: 0.72rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
 }
-.xray-hud[hidden] { display: none !important; }
-.xray-hud-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+
+/* Side-by-Side 2-Project Architecture Comparator (projects.html) */
+.compare-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-.xray-hud-title { color: #38bdf8; font-weight: 700; }
-.xray-hud-sep { opacity: 0.35; }
-.xray-hud-close {
-  margin-left: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  background: rgba(56, 189, 248, 0.14);
-  color: #e0f2fe;
-  font-family: var(--font-mono);
+.compare-selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+.compare-select-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.compare-select-box label {
   font-size: 0.68rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
-.xray-hud-close:hover { background: rgba(56, 189, 248, 0.28); }
+.compare-select-box select {
+  width: 100%;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.compare-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.compare-thumb {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 9;
+  background: #0d0f11;
+}
+.compare-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.compare-card h3 { font-size: 1.26rem; }
+.compare-card h3 a { text-decoration: none; }
+.compare-tagline {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.compare-specs {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compare-specs > div {
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.compare-specs dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.compare-specs dd {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
 
 /* ==========================================================================
    v9.1 Modern Hire ("Web Sitesi Yaptır") & Contact Studio UI System
@@ -4877,10 +5034,7 @@ html.is-xray .wrap {
   border-left: 4px solid var(--forest);
 }
 
-/* v9.0 / v9.1 Responsive Breakpoints */
-@media (max-width: 1320px) {
-  .nav-xray-btn .tool-kbd { display: none; }
-}
+/* v9.0 / v9.2 Responsive Breakpoints */
 @media (max-width: 1059px) {
   .scroll-cinema {
     grid-template-columns: 1fr;
@@ -4904,7 +5058,11 @@ html.is-xray .wrap {
   }
   .hire-config-summary { position: static; }
   .hire-packages-grid,
-  .contact-hub-grid {
+  .contact-hub-grid,
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .compare-selectors {
     grid-template-columns: 1fr;
   }
   .hire-process-strip {
@@ -4912,15 +5070,7 @@ html.is-xray .wrap {
   }
 }
 @media (max-width: 880px) {
-  .nav-xray-btn,
   .nav-sound-btn { display: none; }
-  .xray-hud {
-    left: 10px;
-    right: 10px;
-    bottom: 78px;
-    justify-content: center;
-    font-size: 0.66rem;
-  }
   .holo-card { min-height: 360px; }
 }
 @media (max-width: 680px) {
@@ -4941,7 +5091,7 @@ html.is-xray .wrap {
   html.js-scrub-ready .scrub-word { opacity: 1 !important; }
 }
 @media print {
-  .site-header, .site-footer, .cookie-bar, .article-aside, .mobile-toc, .reading-progress, .btn, .cta-band, .mobile-sticky-bar, .back-to-top, .mobile-app-dock, .section-rail, .toast-stack, .eco3d-shell, .xray-hud { display: none !important; }
+  .site-header, .site-footer, .cookie-bar, .article-aside, .mobile-toc, .reading-progress, .btn, .cta-band, .mobile-sticky-bar, .back-to-top, .mobile-app-dock, .section-rail, .toast-stack, .eco3d-shell, .lightbox-backdrop { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; padding-bottom: 0 !important; }
   .wrap, .prose { width: 100%; max-width: 100%; }
 }

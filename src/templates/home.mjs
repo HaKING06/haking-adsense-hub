@@ -1,7 +1,7 @@
 import { SITE } from '../data/site.mjs';
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderHoloPass, esc } from './layout.mjs';
-import { iconGitHub, iconLinkedIn, iconBionluk, iconVCard } from './icons.mjs';
+import { iconGitHub, iconLinkedIn, iconBionluk, iconVCard, iconExpand } from './icons.mjs';
 
 export function renderProjectCard(p) {
   const liveBtn = p.liveUrl
@@ -429,13 +429,25 @@ export function renderHomePage(allArticles, newsArticles) {
         <a class="btn btn-accent btn-sm" href="https://to.haking.tr/tr/" target="_blank" rel="noopener noreferrer">Yeni TO’yu Dene ↗</a>
       </div>
 
-      <div class="poster-gallery-grid mobile-snap-row">
+      <div class="poster-gallery-grid mobile-snap-row" data-lightbox-group="afisler">
         ${SITE.posters
           .map(
             (poster) => `<article class="poster-card poster-tone-${esc(poster.tone)}" data-spotlight data-reveal>
-              <a class="poster-media" href="${poster.href}" aria-label="${esc(poster.title)} afişi">
-                <img src="${poster.image}?v=${SITE.assetVersion}" alt="${esc(poster.alt)}" width="1200" height="675" loading="lazy">
-              </a>
+              <div class="poster-media-wrap">
+                <a class="poster-media" href="${poster.href}" aria-label="${esc(poster.title)} afişi">
+                  <img src="${poster.image}?v=${SITE.assetVersion}" alt="${esc(poster.alt)}" width="1200" height="675" loading="lazy">
+                </a>
+                <button type="button" class="poster-zoom-btn" data-lightbox
+                  data-lb-src="${poster.image}?v=${SITE.assetVersion}"
+                  data-lb-alt="${esc(poster.alt)}"
+                  data-lb-badge="${esc(poster.badge)}"
+                  data-lb-title="${esc(poster.title)}"
+                  data-lb-desc="${esc(poster.subtitle)}"
+                  data-lb-live="${esc(poster.liveUrl)}"
+                  data-lb-href="${poster.href}"
+                  aria-label="${esc(poster.title)} afişini tam ekran incele"
+                  title="Tam ekran incele">${iconExpand(14)}</button>
+              </div>
               <div class="poster-body">
                 <span class="tag tag-${esc(poster.tone)} poster-meta-tag">${esc(poster.badge)}</span>
                 <h3><a href="${poster.href}">${esc(poster.title)}</a></h3>
@@ -854,8 +866,9 @@ export function renderHomePage(allArticles, newsArticles) {
     activeNav: 'home',
     showSectionRail: true,
     ogImage: SITE.author.photoOg,
-    secondaryOgImage: SITE.author.studioOg,
+    secondaryOgImage: SITE.author.photoJpg,
     ogImageAlt: `Halit Güneş (HaKING) — Yazılım Geliştirici, ${PROJECTS.length} Açık Kaynak Proje (TO, CS2 Studio, HaKING AI, TUVAL, SPREAD) ve haking.tr Kurucusu`,
+    extraHead: `<link rel="image_src" href="${SITE.domain}/${SITE.author.photoJpg}">`,
     bodyHtml,
     schemas: [
       {

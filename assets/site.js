@@ -1,4 +1,4 @@
-/* HaKING (haking.tr) — v9.0 GSAP + Lenis + Three.js + Scroll Cinema + Holo Pass + X-Ray Engine */
+/* HaKING (haking.tr) — v9.2 GSAP + Lenis + Three.js + Scroll Cinema + Lightbox + Comparator Engine */
 (() => {
   'use strict';
 
@@ -15,7 +15,6 @@
 
   let lenisInstance = null;
   let openQuickViewSlugFn = null;
-  let toggleXRayFn = null;
   let toggleSoundFn = null;
   let playSynthFn = () => {};
 
@@ -23,7 +22,8 @@
     return Boolean(
       ($('#search-modal') && !$('#search-modal').hidden) ||
       ($('#bookmarks-modal') && !$('#bookmarks-modal').hidden) ||
-      ($('#project-quickview-modal') && !$('#project-quickview-modal').hidden)
+      ($('#project-quickview-modal') && !$('#project-quickview-modal').hidden) ||
+      ($('#lightbox-modal') && !$('#lightbox-modal').hidden)
     );
   }
 
@@ -689,22 +689,17 @@
         runLivePing();
         return;
       }
-      if (cmd === 'hire' || cmd === 'bionluk' || cmd === 'contact' || cmd === 'iletisim') {
-        appendLine('Freelance & Özel Yazılım Kanalları:', 'cli-line-ok');
+      if (cmd === 'hire' || cmd === 'bionluk' || cmd === 'contact' || cmd === 'iletisim' || cmd === 'site-yaptir' || cmd === 'hizmetler') {
+        appendLine('Web Sitesi Yaptır & Özel Yazılım Kanalları:', 'cli-line-ok');
+        appendLine('  • Hesapla  : <a href="proje-yaptir.html#kapsam-hesapla">haking.tr/proje-yaptir.html (Canlı Kapsam & Süre) →</a>');
         appendLine('  • Bionluk  : <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">bionluk.com/halitguns06 ↗</a>');
         appendLine('  • LinkedIn : <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">linkedin.com/in/halitgüneş06 ↗</a>');
-        appendLine('  • Brief    : <a href="proje-yaptir.html">haking.tr/proje-yaptir.html →</a>');
-        appendLine('  • E-posta  : <a href="mailto:merhaba@haking.tr">merhaba@haking.tr</a>');
+        appendLine('  • İletişim : <a href="iletisim.html">iletisim.html</a> · <a href="mailto:merhaba@haking.tr">merhaba@haking.tr</a>');
         return;
       }
       if (cmd === 'theme' || cmd === 'tema') {
         toggleTheme(true);
         appendLine('Tema değiştirildi ✓', 'cli-line-ok');
-        return;
-      }
-      if (cmd === 'xray' || cmd === 'blueprint') {
-        if (toggleXRayFn) toggleXRayFn();
-        appendLine('Mimari X-Ray Blueprint Modu değiştirildi ✓', 'cli-line-ok');
         return;
       }
       if (cmd === 'sound' || cmd === 'ses') {
@@ -714,21 +709,20 @@
       }
       if (cmd === 'help' || cmd === '?') {
         appendLine('Kullanılabilir komutlar:', 'cli-line-ok');
-        appendLine('  whoami   — Halit Güneş (HaKING) kimlik ve eğitim özeti');
-        appendLine('  projects — Son sürüm açık kaynak projeleri listele');
-        appendLine('  stack    — Kullanılan diller, altyapı ve 3D teknolojileri');
-        appendLine('  ping     — Canlı *.haking.tr servislerine anlık RTT testi yap');
-        appendLine('  hire     — Bionluk, LinkedIn ve proje brief bağlantıları');
-        appendLine('  xray     — Canlı Mimari X-Ray Blueprint Modu + FPS HUD');
-        appendLine('  sound    — Web Audio mikro ses efektlerini aç/kapat');
-        appendLine('  theme    — Koyu / Açık tema geçişi · clear — Ekranı temizle');
+        appendLine('  whoami      — Halit Güneş (HaKING) kimlik ve eğitim özeti');
+        appendLine('  projects    — Son sürüm açık kaynak projeleri listele');
+        appendLine('  stack       — Kullanılan diller, altyapı ve 3D teknolojileri');
+        appendLine('  ping        — Canlı *.haking.tr servislerine anlık RTT testi yap');
+        appendLine('  site-yaptir — Web sitesi / özel yazılım teklif & Bionluk bağlantıları');
+        appendLine('  sound       — Web Audio mikro ses efektlerini aç/kapat');
+        appendLine('  theme       — Koyu / Açık tema geçişi · clear — Ekranı temizle');
         return;
       }
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v9.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
-    appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "xray", "ping" yazın.', 'cli-line-dim');
+    appendLine('HaKING Interactive Console v9.2 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "site-yaptir", "ping" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -780,10 +774,11 @@
     let activeScope = 'all';
 
     const QUICK_ACTIONS = [
+      { title: 'Web Sitesi Yaptır — Canlı Kapsam & Süre Hesaplayıcı', desc: '30 saniyede proje planı çıkar ve teklif / Bionluk briefi hazırla', type: 'Komut', url: 'proje-yaptir.html#kapsam-hesapla' },
       { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
-      { title: 'Mimari X-Ray Blueprint Modu (Kısayol: X)', desc: 'CAD ızgara katmanı ve canlı FPS / DOM telemetri HUD ekranı', type: 'Komut', action: 'xray' },
       { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
       { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
+      { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '20 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
       { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
       { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
       { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
@@ -812,7 +807,6 @@
           btn.addEventListener('click', () => {
             close();
             if (it.action === 'theme') toggleTheme(true);
-            else if (it.action === 'xray' && toggleXRayFn) toggleXRayFn();
             else if (it.action === 'sound' && toggleSoundFn) toggleSoundFn();
             else if (it.action === 'cli') {
               if (switchHeroStageMode) {
@@ -933,8 +927,6 @@
         open();
       } else if (e.key.toLowerCase() === 't' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
         toggleTheme(true);
-      } else if (e.key.toLowerCase() === 'x' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey && !isAnyModalOpen()) {
-        if (toggleXRayFn) toggleXRayFn();
       } else if (e.key === 'Escape' && !modal.hidden) {
         close();
       }
@@ -2346,67 +2338,181 @@
   }
 
   /* -----------------------------------------------------------------------
-     18. v9.0 Live Architectural X-Ray / Blueprint Mode + Telemetry HUD
+     18. v9.2 Apple-Style Glassmorphism Artwork Lightbox & 2-Project Comparator
      ----------------------------------------------------------------------- */
-  function initXRayMode() {
-    const hud = $('#xray-hud');
-    const btns = $$('[data-xray-toggle]');
-    const fpsEl = $('[data-xray-fps]', hud || document);
-    const vpEl = $('[data-xray-vp]', hud || document);
-    const scrollEl = $('[data-xray-scroll]', hud || document);
-    const domEl = $('[data-xray-dom]', hud || document);
-    let active = false;
-    let rafId = 0;
-    let frameCount = 0;
-    let lastFpsTick = performance.now();
+  function initLightbox() {
+    const modal = $('#lightbox-modal');
+    if (!modal) return;
+    const imgEl = $('#lightbox-img', modal);
+    const badgeEl = $('#lightbox-badge', modal);
+    const titleEl = $('#lightbox-title', modal);
+    const descEl = $('#lightbox-desc', modal);
+    const actionsEl = $('#lightbox-actions', modal);
+    const counterEl = $('#lightbox-counter', modal);
+    const prevBtn = $('#lightbox-prev', modal);
+    const nextBtn = $('#lightbox-next', modal);
+    const stageEl = $('#lightbox-stage', modal);
 
-    const loopHud = (now) => {
-      if (!active) {
-        rafId = 0;
-        return;
+    let activeList = [];
+    let currentIdx = 0;
+
+    const render = () => {
+      const btn = activeList[currentIdx];
+      if (!btn) return;
+      if (imgEl) {
+        imgEl.src = btn.dataset.lbSrc || '';
+        imgEl.alt = btn.dataset.lbAlt || btn.dataset.lbTitle || 'Görsel';
       }
-      frameCount += 1;
-      if (now - lastFpsTick >= 350) {
-        const fps = Math.min(144, Math.round((frameCount * 1000) / Math.max(1, now - lastFpsTick)));
-        if (fpsEl) fpsEl.textContent = `FPS ${fps}`;
-        if (vpEl) vpEl.textContent = `VP ${window.innerWidth}×${window.innerHeight}`;
-        if (scrollEl) scrollEl.textContent = `Y ${Math.round(window.scrollY)}px`;
-        if (domEl) domEl.textContent = `DOM ${document.getElementsByTagName('*').length}`;
-        frameCount = 0;
-        lastFpsTick = now;
+      if (badgeEl) badgeEl.textContent = btn.dataset.lbBadge || 'VİTRİN';
+      if (titleEl) titleEl.textContent = btn.dataset.lbTitle || 'Görsel Önizleme';
+      if (descEl) descEl.textContent = btn.dataset.lbDesc || '';
+      if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${activeList.length}`;
+      const multi = activeList.length > 1;
+      if (prevBtn) prevBtn.hidden = !multi;
+      if (nextBtn) nextBtn.hidden = !multi;
+      if (counterEl) counterEl.hidden = !multi;
+      if (actionsEl) {
+        const live = btn.dataset.lbLive;
+        const href = btn.dataset.lbHref;
+        actionsEl.innerHTML =
+          (live ? `<a class="btn btn-accent btn-sm" href="${escHtml(live)}" target="_blank" rel="noopener noreferrer">Canlı Aç ↗</a>` : '') +
+          (href ? `<a class="btn btn-secondary btn-sm" href="${escHtml(href)}">Teknik İnceleme →</a>` : '');
       }
-      rafId = requestAnimationFrame(loopHud);
     };
 
-    const setXRay = (on, announce = true) => {
-      active = Boolean(on);
-      document.documentElement.classList.toggle('is-xray', active);
-      if (hud) hud.hidden = !active;
-      btns.forEach((b) => {
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      if (active) {
-        if (vpEl) vpEl.textContent = `VP ${window.innerWidth}×${window.innerHeight}`;
-        if (scrollEl) scrollEl.textContent = `Y ${Math.round(window.scrollY)}px`;
-        if (domEl) domEl.textContent = `DOM ${document.getElementsByTagName('*').length}`;
-        frameCount = 0;
-        lastFpsTick = performance.now();
-        if (!rafId) rafId = requestAnimationFrame(loopHud);
-      } else if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      playSynthFn('xray');
-      if (announce) showToast(active ? 'Mimari X-Ray Blueprint Modu aktif [X]' : 'X-Ray Modu kapatıldı');
+    const close = () => {
+      modal.hidden = true;
+      syncBodyScrollLock();
     };
 
-    toggleXRayFn = () => setXRay(!active, true);
-    btns.forEach((b) => b.addEventListener('click', () => setXRay(!active, true)));
+    const openFrom = (trigger) => {
+      const group = trigger.closest('[data-lightbox-group]');
+      activeList = group ? $$('[data-lightbox]', group) : [trigger];
+      currentIdx = Math.max(0, activeList.indexOf(trigger));
+      render();
+      closeMobileDrawerIfOpen();
+      modal.hidden = false;
+      syncBodyScrollLock();
+      playSynthFn('tick');
+    };
+
+    const step = (dir) => {
+      if (activeList.length < 2) return;
+      currentIdx = (currentIdx + dir + activeList.length) % activeList.length;
+      render();
+      playSynthFn('tick');
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox]');
+      if (trigger) {
+        e.preventDefault();
+        openFrom(trigger);
+      }
+    });
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
+    $$('[data-close-lightbox]', modal).forEach((b) => b.addEventListener('click', close));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+
+    if (stageEl) {
+      let sx = 0;
+      stageEl.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      stageEl.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+  }
+
+  function initProjectComparator() {
+    const root = $('[data-project-compare]');
+    if (!root) return;
+    const selA = $('[data-compare-a]', root);
+    const selB = $('[data-compare-b]', root);
+    const swapBtn = $('[data-compare-swap]', root);
+    const out = $('[data-compare-out]', root);
+    if (!selA || !selB || !out) return;
+
+    const renderCard = (p, label) => {
+      if (!p) return '';
+      const liveBtn = p.liveUrl
+        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || 'Canlı Site ↗')}</a>`
+        : `<a class="btn btn-accent btn-sm" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`;
+      return `<article class="compare-card">
+        <div class="compare-card-top">
+          <span class="tag tag-accent">${escHtml(label)} · ${escHtml(p.category)}</span>
+          <span class="mono" style="font-size:0.74rem;color:var(--forest);">${escHtml(p.version)} · ${escHtml(p.updated)}</span>
+        </div>
+        <a class="compare-thumb" href="${escHtml(p.page)}">
+          <img src="${escHtml(p.image)}" alt="${escHtml(p.imageAlt)}" width="1200" height="675" loading="lazy">
+        </a>
+        <h3><a href="${escHtml(p.page)}">${escHtml(p.name)}</a></h3>
+        <div class="project-level-line mono">${escHtml(p.level)}</div>
+        <p class="compare-tagline">${escHtml(p.tagline)}</p>
+        <dl class="compare-specs">
+          <div><dt class="mono">KULLANIM AMACI</dt><dd>${escHtml(p.useCase)}</dd></div>
+          <div><dt class="mono">HEDEF KİTLE</dt><dd>${escHtml(p.audience)}</dd></div>
+          <div><dt class="mono">ÖLÇEK / METRİK</dt><dd>${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join(' ') || escHtml(p.language)}</dd></div>
+          <div><dt class="mono">TEKNOLOJİ YIĞINI</dt><dd class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</dd></div>
+        </dl>
+        <div class="actions" style="margin-top:auto;padding-top:12px;">
+          ${liveBtn}
+          <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">Teknik İnceleme →</a>
+        </div>
+      </article>`;
+    };
+
+    const update = async () => {
+      const map = await loadQuickViewData();
+      const a = map.get(selA.value);
+      const b = map.get(selB.value);
+      out.innerHTML = renderCard(a, 'ÜRÜN A') + renderCard(b, 'ÜRÜN B');
+    };
+
+    selA.addEventListener('change', () => { update(); playSynthFn('tick'); });
+    selB.addEventListener('change', () => { update(); playSynthFn('tick'); });
+    swapBtn?.addEventListener('click', () => {
+      const tmp = selA.value;
+      selA.value = selB.value;
+      selB.value = tmp;
+      update();
+      playSynthFn('flip');
+    });
+    update();
+  }
+
+  function initVelocityMarquee() {
+    if (prefersReducedMotion()) return;
+    const track = $('.marquee-track');
+    if (!track || typeof track.getAnimations !== 'function') return;
+    let lastY = window.scrollY;
+    let resetTimer = 0;
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const dy = Math.min(120, Math.abs(y - lastY));
+      lastY = y;
+      const anim = track.getAnimations()[0];
+      if (!anim) return;
+      const rate = 1 + (dy / 120) * 1.9;
+      try { anim.playbackRate = rate; } catch {}
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        try { anim.playbackRate = 1; } catch {}
+      }, 140);
+    }, { passive: true });
   }
 
   /* -----------------------------------------------------------------------
-     19. v9.0 Opt-In Procedural Web Audio Micro-Synth (0 KB External Audio)
+     19. Opt-In Procedural Web Audio Micro-Synth (0 KB External Audio)
      ----------------------------------------------------------------------- */
   function initMicroSynth() {
     const btns = $$('[data-sound-toggle]');
@@ -2442,14 +2548,6 @@
           gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
           osc.start(now);
           osc.stop(now + 0.15);
-        } else if (type === 'xray') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(780, now + 0.14);
-          gain.gain.setValueAtTime(0.045, now);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.17);
-          osc.start(now);
-          osc.stop(now + 0.18);
         } else {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(680, now);
@@ -2485,7 +2583,7 @@
     document.addEventListener('click', (e) => {
       if (!enabled) return;
       if (e.target.closest('button, .btn, .social-pill, .stage-tab, .filter-pill, .finder-pill')) {
-        if (!e.target.closest('[data-sound-toggle], [data-xray-toggle], [data-holo-card]')) {
+        if (!e.target.closest('[data-sound-toggle], [data-holo-card]')) {
           play('tick');
         }
       }
@@ -2551,7 +2649,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261214-10'),
+          import('./ecosystem-3d.js?v=20261214-11'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -2647,7 +2745,9 @@
     initMotionEngine();
     initScrollCinema();
     initHoloCards();
-    initXRayMode();
+    initLightbox();
+    initProjectComparator();
+    initVelocityMarquee();
     initMicroSynth();
     initScrambleText();
     initEcosystem3D();

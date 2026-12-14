@@ -2,7 +2,7 @@ import { SITE } from '../data/site.mjs';
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS, LIVE_SERVICES_COUNT } from '../data/projects.mjs';
 import { renderLayout, renderBreadcrumbs, renderAuthorBox, renderReadingControls, esc } from './layout.mjs';
 import { renderProjectCard } from './home.mjs';
-import { iconGitHub } from './icons.mjs';
+import { iconGitHub, iconExpand } from './icons.mjs';
 
 export function renderProjectsCatalog() {
   const breadcrumbs = [
@@ -51,6 +51,34 @@ export function renderProjectsCatalog() {
         ${PROJECTS.map(renderProjectCard).join('')}
       </div>
       <p id="project-empty" hidden style="text-align:center;padding:36px;color:var(--ink-muted);">Aramanızla eşleşen proje bulunamadı. Farklı bir anahtar kelime, seviye veya kategori deneyin.</p>
+    </section>
+
+    <section class="section wrap" id="karsilastir" aria-labelledby="compare-heading">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">ETKİLEŞİMLİ MİMARİ KARŞILAŞTIRICI</div>
+          <h2 id="compare-heading">İki HaKING ürününü yan yana karşılaştırın.</h2>
+          <p>İstediğiniz iki açık kaynak ürünü seçin; sürüm, mühendislik seviyesi, teknoloji yığını ve kullanım amacını anlık olarak kıyaslayın.</p>
+        </div>
+      </div>
+      <div class="compare-shell" data-project-compare>
+        <div class="compare-selectors">
+          <div class="compare-select-box">
+            <label for="compare-select-a" class="mono">ÜRÜN A</label>
+            <select id="compare-select-a" class="filter-select" data-compare-a>
+              ${PROJECTS.map((p, idx) => `<option value="${esc(p.slug)}"${idx === 0 ? ' selected' : ''}>${esc(p.name)} (${esc(p.version)})</option>`).join('')}
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm compare-swap-btn" data-compare-swap aria-label="Ürünleri yer değiştir">⇄ Değiştir</button>
+          <div class="compare-select-box">
+            <label for="compare-select-b" class="mono">ÜRÜN B</label>
+            <select id="compare-select-b" class="filter-select" data-compare-b>
+              ${PROJECTS.map((p, idx) => `<option value="${esc(p.slug)}"${idx === 1 ? ' selected' : ''}>${esc(p.name)} (${esc(p.version)})</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="compare-grid" data-compare-out></div>
+      </div>
     </section>
 
     <section class="section section-band">
@@ -267,8 +295,19 @@ export function renderProjectDetail(project, allArticles) {
           <ul class="toc-list">${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>
         </details>
 
-        <figure style="margin:0 0 28px;">
-          <img src="${project.image}?v=${SITE.assetVersion}" alt="${esc(project.imageAlt)}" width="1200" height="675" style="border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+        <figure class="detail-hero-figure" style="margin:0 0 28px;" data-lightbox-group="project-media">
+          <div class="poster-media-wrap">
+            <img src="${project.image}?v=${SITE.assetVersion}" alt="${esc(project.imageAlt)}" width="1200" height="675" style="border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+            <button type="button" class="poster-zoom-btn" data-lightbox
+              data-lb-src="${project.image}?v=${SITE.assetVersion}"
+              data-lb-alt="${esc(project.imageAlt)}"
+              data-lb-badge="${esc(project.category)} · ${esc(project.version)}"
+              data-lb-title="${esc(project.name)}"
+              data-lb-desc="${esc(project.tagline)}"
+              data-lb-live="${esc(project.liveUrl || project.repoUrl)}"
+              aria-label="${esc(project.name)} görselini tam ekran büyüt"
+              title="Tam ekran büyüt">${iconExpand(14)}</button>
+          </div>
           <figcaption style="margin-top:8px;font-size:0.84rem;color:var(--ink-muted);">${esc(project.name)} (${esc(project.version)}) — ${esc(SITE.author.name)} tarafından geliştirilen açık kaynak ürün vitrini.</figcaption>
         </figure>
 
