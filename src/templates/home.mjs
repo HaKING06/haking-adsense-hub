@@ -251,7 +251,7 @@ export function renderHomePage(allArticles, newsArticles) {
 
           <!-- Mode 2: Interactive Live Developer Terminal (HaKING CLI) -->
           <div class="stage-panel-cli" data-stage-panel="cli" hidden>
-            <div class="cli-output mono" id="haking-cli-output" aria-live="polite"></div>
+            <div class="cli-output mono" id="haking-cli-output" data-lenis-prevent aria-live="polite"></div>
             <div class="cli-quick-chips" aria-label="Hızlı terminal komutları">
               <button type="button" class="cli-chip" data-cli-cmd="whoami">whoami</button>
               <button type="button" class="cli-chip" data-cli-cmd="projects">projects</button>

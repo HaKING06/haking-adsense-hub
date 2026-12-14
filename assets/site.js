@@ -1,4 +1,4 @@
-/* HaKING (haking.tr) — v9.2 GSAP + Lenis + Three.js + Scroll Cinema + Lightbox + Comparator Engine */
+/* HaKING (haking.tr) — v9.3 GSAP + Lenis + Three.js + Scroll Cinema + Lightbox + Mobile-Native Engine */
 (() => {
   'use strict';
 
@@ -30,6 +30,7 @@
   function closeMobileDrawerIfOpen() {
     const menu = $('#nav-links');
     const toggle = $('.nav-toggle');
+    document.documentElement.classList.remove('drawer-open');
     if (menu && menu.classList.contains('is-open')) {
       menu.classList.remove('is-open');
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
@@ -40,6 +41,7 @@
     const drawerOpen = Boolean($('#nav-links')?.classList.contains('is-open'));
     const modalOpen = isAnyModalOpen();
     const locked = drawerOpen || modalOpen;
+    document.documentElement.classList.toggle('modal-open', locked);
     document.body.style.overflow = locked ? 'hidden' : '';
     if (lenisInstance) {
       if (locked) lenisInstance.stop();
@@ -130,6 +132,7 @@
     if (!toggle || !menu) return;
     const setOpen = (open) => {
       menu.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('drawer-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       syncBodyScrollLock();
     };
@@ -721,7 +724,7 @@
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v9.2 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('HaKING Interactive Console v9.3 — Halit Güneş (haking.tr)', 'cli-line-ok');
     appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "site-yaptir", "ping" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
@@ -1023,6 +1026,7 @@
       `;
 
       modal.hidden = false;
+      bodyEl.scrollTop = 0;
       syncBodyScrollLock();
       $('[data-close-quickview]', modal)?.focus({ preventScroll: true });
     };
@@ -2079,6 +2083,13 @@
           smoothWheel: true,
           wheelMultiplier: 0.95,
           touchMultiplier: 1.5,
+          prevent: (node) => {
+            if (!node || !(node instanceof HTMLElement)) return false;
+            if (node.closest('.modal-backdrop, .nav-links.is-open, .cli-output, .table-scroll, .code-block pre')) return true;
+            const oy = window.getComputedStyle(node).overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 2) return true;
+            return false;
+          },
         });
         document.documentElement.classList.add('lenis-active');
 
@@ -2649,7 +2660,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261214-11'),
+          import('./ecosystem-3d.js?v=20261214-12'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];

@@ -1252,6 +1252,11 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > * {
+  min-width: 0;
+}
 
 .form-grid {
   display: grid;
@@ -1454,6 +1459,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   gap: 10px;
   padding: 14px 18px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 .modal-search-bar input {
   flex: 1;
@@ -1463,7 +1469,12 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   outline: none;
 }
 .modal-results {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -1500,6 +1511,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
 /* Cookie / Storage Preference Bar */
@@ -2670,6 +2682,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   padding: 14px 20px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
+  flex-shrink: 0;
 }
 .quickview-head .btn {
   white-space: nowrap;
@@ -2682,7 +2695,14 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   gap: 7px;
 }
 .quickview-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -2732,6 +2752,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   padding: 14px 20px;
   border-top: 1px solid var(--border);
   background: var(--surface-2);
+  flex-shrink: 0;
 }
 
 /* Enhanced Spring Scroll Reveal */
@@ -2985,6 +3006,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   background: var(--surface-2);
   overflow-x: auto;
   scrollbar-width: none;
+  flex-shrink: 0;
 }
 .cmd-scope-bar::-webkit-scrollbar { display: none; }
 .cmd-scope {
@@ -3033,7 +3055,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparen
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.sheet-handle { display: none; }
+.sheet-handle { display: none; flex-shrink: 0; }
 .mobile-app-dock { display: none; }
 .mobile-swipe-label { display: none; color: var(--accent); font-size: 0.74rem; }
 
@@ -5034,7 +5056,30 @@ html.js-scrub-ready .scrub-word {
   border-left: 4px solid var(--forest);
 }
 
-/* v9.0 / v9.2 Responsive Breakpoints */
+/* v9.0 / v9.3 Comprehensive Mobile-Native Perfection & Scroll Isolation */
+.mobile-drawer-extras {
+  display: none;
+}
+html.modal-open {
+  overscroll-behavior: none;
+}
+.quickview-body::-webkit-scrollbar,
+.modal-results::-webkit-scrollbar,
+.cli-output::-webkit-scrollbar {
+  width: 7px;
+}
+.quickview-body::-webkit-scrollbar-track,
+.modal-results::-webkit-scrollbar-track,
+.cli-output::-webkit-scrollbar-track {
+  background: transparent;
+}
+.quickview-body::-webkit-scrollbar-thumb,
+.modal-results::-webkit-scrollbar-thumb,
+.cli-output::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
 @media (max-width: 1059px) {
   .scroll-cinema {
     grid-template-columns: 1fr;
@@ -5069,19 +5114,234 @@ html.js-scrub-ready .scrub-word {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 @media (max-width: 880px) {
   .nav-sound-btn { display: none; }
-  .holo-card { min-height: 360px; }
+
+  /* Mobile Full-Screen Glass Drawer — avoids backdrop-filter fixed trap on header */
+  html.drawer-open .site-header {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg) !important;
+  }
+  html.drawer-open .mobile-app-dock {
+    display: none !important;
+  }
+  .nav-links {
+    z-index: 1080 !important;
+    height: calc(100dvh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    bottom: auto !important;
+    background: var(--bg);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 18px calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .nav-links a {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    touch-action: manipulation;
+  }
+  .mobile-drawer-extras {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .mobile-drawer-divider {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--ink-muted);
+  }
+
+  /* Zero iOS Safari input auto-zoom & responsive touch ergonomics */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  .btn, button, .filter-pill, .finder-pill, .topic-pill, .stage-tab, .social-pill, .holo-card-scene {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active, .hire-type-btn:active, .channel-card:active {
+    transform: scale(0.98);
+  }
+
+  .holo-card-scene {
+    max-width: 320px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .holo-card { min-height: 350px; }
 }
+
 @media (max-width: 680px) {
+  .section { padding-block: 38px; }
+  .section-tight { padding-block: 26px; }
+  .page-intro { padding-block: 22px 26px; }
+  .page-intro h1 { font-size: clamp(1.75rem, 7.6vw, 2.3rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.38rem, 6vw, 1.85rem); }
+
+  /* Crisp Mobile Snap Peek Carousels */
+  .mobile-snap-row {
+    scroll-padding-inline: 14px;
+  }
+  .mobile-snap-row > * {
+    flex: 0 0 84vw;
+    max-width: 320px;
+  }
+
+  /* Mobile Filter Bar — clean 2-col selects + full-width search */
+  .filter-controls-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .filter-controls-right .search-box {
+    grid-column: 1 / -1;
+    min-width: 0 !important;
+    width: 100%;
+  }
+  .filter-select {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  /* Mobile QuickView Bottom Sheet — silky internal scroll + compact 2-col footer */
+  .quickview-box {
+    max-height: 90dvh !important;
+  }
+  .quickview-head {
+    padding: 10px 14px;
+  }
+  .quickview-body {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .quickview-body .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .quickview-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .quickview-foot .btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+  .quickview-foot .text-link {
+    grid-column: 1 / -1;
+    margin-left: 0 !important;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  /* Mobile Artwork Lightbox — comfortable touch arrows & unclipped actions */
+  .lightbox-backdrop {
+    padding: 10px;
+    align-items: center;
+  }
+  .lightbox-box {
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+  .lightbox-head {
+    padding: 10px 12px;
+  }
+  .lightbox-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .lightbox-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .lightbox-controls .btn-secondary {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .lightbox-stage {
+    padding: 8px;
+  }
+  .lightbox-stage img {
+    max-height: 52dvh;
+  }
+  .lightbox-foot {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .lightbox-foot p {
+    font-size: 0.8rem;
+    min-width: 0;
+  }
+  .lightbox-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lightbox-actions .btn { width: 100%; }
+
+  /* Mobile Hire, Contact, Comparator & Holo Card */
   .hire-type-grid,
   .hire-addon-grid,
   .contact-channels-grid,
   .hire-process-strip {
     grid-template-columns: 1fr;
   }
-  .holo-card { min-height: 350px; }
-  .holo-back-specs > div { font-size: 0.7rem; }
+  .hire-type-btn,
+  .hire-addon-pill {
+    min-height: 50px;
+  }
+  .cta-band {
+    padding: 22px 18px;
+  }
+  .cta-band .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .cta-band .actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+  .holo-card-scene { max-width: 306px; }
+  .holo-card { aspect-ratio: auto; min-height: 416px; }
+  .holo-back-body { padding: 13px 14px 12px; gap: 6px; }
+  .holo-back-body h3 { font-size: 1.16rem; }
+  .holo-back-role { font-size: 0.74rem; }
+  .holo-back-specs { gap: 5px; }
+  .holo-back-specs > div { font-size: 0.71rem; padding-bottom: 4px; }
+  .holo-back-socials { gap: 5px; padding-top: 4px; }
+  .holo-back-socials .social-pill { padding: 5px 8px; font-size: 0.7rem; }
+
+  /* Compact 2x2 Mobile Footer Grid (cuts footer scroll height in half!) */
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 16px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-col a {
+    display: inline-block;
+    padding-block: 3px;
+  }
+}
+
+@media (max-width: 400px) {
+  .wrap { width: calc(100% - 22px); }
+  .hero-actions { grid-template-columns: 1fr; }
+  .identity-actions { grid-template-columns: 1fr; }
+  .stage-actions { grid-template-columns: 1fr; }
+  .dock-item { font-size: 0.63rem; }
 }
 
 /* Reduced Motion & Print */

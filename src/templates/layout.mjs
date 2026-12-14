@@ -371,8 +371,17 @@ export function renderLayout({
           <span class="brand-sub">Halit Güneş · Stüdyo</span>
         </span>
       </a>
-      <div class="nav-links" id="nav-links">
+      <div class="nav-links" id="nav-links" data-lenis-prevent>
         ${navHtml}
+        <div class="mobile-drawer-extras">
+          <div class="mobile-drawer-divider mono">HIZLI KANALLAR &amp; TERCİHLER</div>
+          <div class="social-pills">
+            <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk</span></a>
+            <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
+            <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
+            <a class="social-pill" href="iletisim.html"><span>İletişime Geç →</span></a>
+          </div>
+        </div>
       </div>
       <div class="nav-tools">
         <button type="button" class="icon-btn" data-open-search aria-label="Site içinde ara (Ctrl+K)">
@@ -525,7 +534,7 @@ ${bodyHtml}
   <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Apple-Style Glassmorphism Artwork & Poster Lightbox Viewer -->
-  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-box">
       <div class="lightbox-head">
         <div class="lightbox-meta">
@@ -550,7 +559,7 @@ ${bodyHtml}
   </div>
 
   <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->
-  <div class="modal-backdrop sheet-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+  <div class="modal-backdrop sheet-backdrop" id="search-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
     <div class="modal-box sheet-box">
       <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="modal-search-bar">
@@ -574,7 +583,7 @@ ${bodyHtml}
   </div>
 
   <!-- Reading List / Bookmarks Modal -->
-  <div class="modal-backdrop sheet-backdrop" id="bookmarks-modal" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
+  <div class="modal-backdrop sheet-backdrop" id="bookmarks-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
     <div class="modal-box sheet-box">
       <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="modal-search-bar">
@@ -589,14 +598,14 @@ ${bodyHtml}
   </div>
 
   <!-- Interactive Project Quick-Inspect Drawer / Mobile Bottom Sheet -->
-  <div class="modal-backdrop quickview-backdrop sheet-backdrop" id="project-quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
-    <div class="modal-box quickview-box sheet-box">
+  <div class="modal-backdrop quickview-backdrop sheet-backdrop" id="project-quickview-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-box quickview-box sheet-box" data-lenis-prevent>
       <div class="sheet-handle" aria-hidden="true"><span></span></div>
       <div class="quickview-head">
         <div class="quickview-badges" id="qv-badges"></div>
         <button type="button" class="btn btn-secondary btn-sm" data-close-quickview aria-label="Hızlı önizlemeyi kapat">Kapat ✕</button>
       </div>
-      <div class="quickview-body" id="qv-body"></div>
+      <div class="quickview-body" id="qv-body" data-lenis-prevent></div>
       <div class="quickview-foot" id="qv-foot"></div>
     </div>
   </div>
