@@ -292,20 +292,6 @@ export function renderHomePage(allArticles, newsArticles) {
       <div class="identity-showcase" data-spotlight data-reveal>
         <div class="identity-photo-col">
           ${renderHoloPass({ eager: true })}
-          <div class="identity-photo-strip" aria-label="Halit Güneş diğer resmî görselleri">
-            <a class="photo-thumb-chip" href="hakkimda.html#halit-fotograflar" title="Halit Güneş — Yazılım Geliştirici Portresi">
-              <img src="${SITE.author.photoDev}" alt="Halit Güneş — Yazılım Geliştirici Portresi (HaKING06)" width="96" height="96" loading="lazy">
-              <span>Portre 02</span>
-            </a>
-            <a class="photo-thumb-chip" href="hakkimda.html#halit-fotograflar" title="Halit Güneş — HaKING Stüdyo Geniş Portre">
-              <img src="${SITE.author.photoWide}" alt="Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre Kartı" width="120" height="68" loading="lazy">
-              <span>Basın Kartı</span>
-            </a>
-            <a class="photo-thumb-chip photo-thumb-vcard" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf" title="Halit Güneş iletişim kartını (.vcf) indir">
-              ${iconVCard(18)}
-              <span>vCard İndir</span>
-            </a>
-          </div>
         </div>
         <div class="identity-copy-col">
           <div class="eyebrow"><span data-scramble>HALİT GÜNEŞ (HAKING) KİMDİR? · KURUCU &amp; GELİŞTİRİCİ</span></div>
@@ -330,17 +316,17 @@ export function renderHomePage(allArticles, newsArticles) {
             </div>
             <div class="identity-fact">
               <span class="mono identity-fact-lbl">FREELANCE &amp; İŞ ALIMI</span>
-              <strong>Bionluk &amp; Doğrudan Brief</strong>
-              <small>Web uygulamaları, AI entegrasyonu, SEO ve tarayıcı eklentileri</small>
+              <strong>Web Sitesi &amp; Özel Yazılım</strong>
+              <small>Bionluk güvenli sipariş, kurumsal web, AI ve tarayıcı eklentisi</small>
             </div>
           </div>
 
           <div class="actions identity-actions" style="margin-top:20px;">
-            <a class="btn btn-accent btn-sm btn-magnetic" href="hakkimda.html">Tam Biyografi &amp; Fotoğraflar →</a>
-            <a class="btn btn-forest btn-sm btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk (İş Ver) ↗</span></a>
+            <a class="btn btn-accent btn-sm btn-magnetic" href="hakkimda.html">Halit Güneş Kimdir? →</a>
+            <a class="btn btn-forest btn-sm btn-magnetic btn-icon" href="proje-yaptir.html">${iconBionluk(15)}<span>Site / Proje Yaptır →</span></a>
             <a class="btn btn-secondary btn-sm btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn ↗</span></a>
             <a class="btn btn-secondary btn-sm btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub ↗</span></a>
-            <a class="btn btn-secondary btn-sm btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>vCard</span></a>
+            <a class="btn btn-secondary btn-sm" href="iletisim.html">İletişime Geç →</a>
           </div>
         </div>
       </div>
@@ -397,7 +383,7 @@ export function renderHomePage(allArticles, newsArticles) {
           </div>
 
           <div class="cinema-stage-wrap">
-            <div class="cinema-stage" data-cinema-stage data-cursor="Bölüm Seç">
+            <div class="cinema-stage" data-cinema-stage>
               <div class="cinema-stage-bar">
                 <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                 <span class="mono cinema-stage-engine" data-cinema-hud-engine>${esc(cinemaChapters[0].hudEngine)}</span>
@@ -563,7 +549,7 @@ export function renderHomePage(allArticles, newsArticles) {
             <button type="button" class="btn btn-secondary btn-sm" data-eco3d-reset>↻ Sıfırla</button>
           </div>
         </div>
-        <div class="eco3d-canvas-wrap" data-eco3d-canvas-wrap data-cursor="360° Döndür">
+        <div class="eco3d-canvas-wrap" data-eco3d-canvas-wrap>
           <div class="eco3d-loader mono">Three.js WebGL sahnesi hazırlanıyor…</div>
         </div>
         <div class="eco3d-tooltip" data-eco3d-tooltip hidden></div>
@@ -836,19 +822,23 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
-    <!-- Commission / Hire CTA Band (Direct + Bionluk + LinkedIn) -->
+    <!-- Commission / Hire CTA Band (Site Yaptır + Bionluk + İletişim) -->
     <section class="section-tight wrap">
-      <div class="cta-band" data-reveal>
+      <div class="cta-band cta-band-flagship" data-spotlight data-reveal>
         <div>
-          <div class="eyebrow">06 / PROJE YAPTIR, FREELANCE &amp; İŞ BİRLİĞİ</div>
-          <h2>Aklında modern bir web sitesi, AI aracı veya tarayıcı eklentisi mi var?</h2>
-          <p>İnteraktif brief oluşturucuyla ihtiyacını 2 dakikada netleştir veya doğrudan <strong>Bionluk</strong> üzerinden güvenli sipariş oluşturarak Halit Güneş ile çalış.</p>
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> WEB SİTESİ YAPTIR · FREELANCE &amp; ÖZEL YAZILIM</div>
+          <h2>Profesyonel web sitesi, yapay zekâ aracı veya özel yazılım mı yaptırmak istiyorsun?</h2>
+          <p>Etkileşimli kapsam hesaplayıcı ile projeni 2 dakikada planla, <strong>Bionluk</strong> güvencesiyle sipariş ver veya doğrudan <strong>Halit Güneş</strong> ile iletişime geç.</p>
+          <div class="cta-trust-row mono">
+            <span>✓ 100/100 Mobil &amp; SEO</span>
+            <span>✓ %100 Kaynak Kod Teslimi</span>
+            <span>✓ Ortalama Yanıt &lt; 24 Saat</span>
+          </div>
         </div>
         <div class="actions">
-          <a class="btn btn-magnetic" href="proje-yaptir.html">Proje Brief'i Oluştur →</a>
-          <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">${iconBionluk(16)}<span>Bionluk’ta Sipariş Ver ↗</span></a>
-          <a class="btn btn-secondary btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">${iconLinkedIn(16)}<span>LinkedIn ↗</span></a>
-          <a class="btn btn-secondary btn-icon social-btn-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer">${iconGitHub(16)}<span>GitHub ↗</span></a>
+          <a class="btn btn-accent btn-magnetic" href="proje-yaptir.html">Web Sitesi &amp; Proje Yaptır →</a>
+          <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk’ta Sipariş Ver ↗</span></a>
+          <a class="btn btn-secondary" href="iletisim.html">İletişime Geç →</a>
         </div>
       </div>
     </section>

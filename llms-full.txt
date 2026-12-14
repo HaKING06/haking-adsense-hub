@@ -23,7 +23,7 @@
 - [Online Mühendislik Araçları (5 Araç)](https://haking.tr/araclar.html): Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Önizleyici.
 - [Canlı Ekosistem Durumu (20 Servis)](https://haking.tr/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
 - [HaKING AI Prompt Modu (v1.23.2)](https://haking.tr/haking-ai-prompt-modu.html): Codex ve AI agentları için görev kartlı Türkçe prompt atölyesi.
-- [Proje Yaptır & Bionluk Freelance](https://haking.tr/proje-yaptir.html): Özel web, AI, 3D WebGL ve tarayıcı eklentisi geliştirme brief aracı.
+- [Web Sitesi Yaptır & Özel Yazılım (Site Yaptır / Bionluk)](https://haking.tr/proje-yaptir.html): Kurumsal/portfolyo web sitesi yaptırma, özel SaaS/AI/3D geliştirme, kapsam-süre hesaplayıcı, 3 şeffaf hizmet paketi ve Bionluk (bionluk.com/halitguns06) güvenli sipariş.
 
 ## 20 Aktif Açık Kaynak Ürün (19 Canlı *.haking.tr Alt Alan Adı)
 - [TO by HaKING (v0.6.1)](https://haking.tr/proje-to.html) [İleri Seviye · ONNX Web Worker, Astro 5 & Edge]: 6 format ailesinde 74 doğrulanmış araç (52 cihaz içi + 22 HTTPS işçi), Web Worker MODNet FP16 yapay zekâ arka plan kaldırma + fırça editörü ve sıfırdan görsel PDF stüdyosu. | Kullanım: PDF, Office (Word/Excel/PowerPoint), görsel (AVIF/WebP/PNG/SVG/TIFF/ICO), tablo/veri (XLSX/ODS/CSV/JSON/YAML/XML), arşiv (ZIP/TAR.GZ), ses/video (MP3/FLAC/MP4/WebM/GIF) ve EPUB dosyalarını reklamsız dönüştürmek; cihaz içi MODNet FP16 ONNX yapay zekâ ile arka plan silmek ve sıfırdan Türkçe PDF oluşturmak. | Canlı: https://to.haking.tr/tr/ | Repo: https://github.com/HaKING06/TO

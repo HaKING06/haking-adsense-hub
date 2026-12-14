@@ -52,8 +52,6 @@ export function renderLayout({
     : '';
   const absPortrait = `${SITE.domain}/${SITE.author.photo}`;
   const absPortraitJpg = `${SITE.domain}/${SITE.author.photoJpg}`;
-  const absPortraitDev = `${SITE.domain}/${SITE.author.photoDevJpg}`;
-  const absPortraitWide = `${SITE.domain}/${SITE.author.photoWideJpg}`;
   const absStudioOg = `${SITE.domain}/${SITE.author.studioOg}`;
   const robotsContent = noindex
     ? 'noindex, follow'
@@ -144,32 +142,6 @@ export function renderLayout({
           width: 900,
           height: 900,
           caption: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu Portresi',
-          creditText: 'Halit Güneş (HaKING)',
-          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
-          creator: { '@id': `${SITE.domain}/#person` },
-          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
-        },
-        {
-          '@type': 'ImageObject',
-          url: absPortraitDev,
-          contentUrl: absPortraitDev,
-          encodingFormat: 'image/jpeg',
-          width: 900,
-          height: 900,
-          caption: 'Halit Güneş — Full-Stack Yazılım Geliştirici (HaKING06 · İstanbul)',
-          creditText: 'Halit Güneş (HaKING)',
-          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
-          creator: { '@id': `${SITE.domain}/#person` },
-          acquireLicensePage: `${SITE.domain}/hakkimda.html`,
-        },
-        {
-          '@type': 'ImageObject',
-          url: absPortraitWide,
-          contentUrl: absPortraitWide,
-          encodingFormat: 'image/jpeg',
-          width: 1200,
-          height: 675,
-          caption: 'Halit Güneş (HaKING) — Yazılım Geliştirici Geniş Portre Kartı (haking.tr)',
           creditText: 'Halit Güneş (HaKING)',
           copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
           creator: { '@id': `${SITE.domain}/#person` },
@@ -482,7 +454,7 @@ ${bodyHtml}
           <ul>
             <li><a href="hakkimda.html">Halit Güneş Kimdir?</a></li>
             <li><a href="github.html">GitHub (${PROJECTS.length} Depo)</a></li>
-            <li><a href="proje-yaptir.html">Proje Yaptır &amp; Teklif</a></li>
+            <li><a href="proje-yaptir.html">Web Sitesi &amp; Proje Yaptır</a></li>
             <li><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk Freelance ↗</a></li>
             <li><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn Profili ↗</a></li>
           </ul>
@@ -556,12 +528,6 @@ ${bodyHtml}
     <span class="xray-hud-sep">|</span>
     <span data-xray-dom>DOM --</span>
     <button type="button" class="xray-hud-close" data-xray-toggle aria-label="X-Ray modunu kapat">✕ [X]</button>
-  </div>
-
-  <!-- Custom Tactile Magnetic Cursor Aura (Desktop Fine-Pointer Only, OS cursor stays visible) -->
-  <div class="kinetic-cursor" id="kinetic-cursor" aria-hidden="true">
-    <span class="kinetic-cursor-ring"></span>
-    <span class="kinetic-cursor-label mono"></span>
   </div>
 
   <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->
@@ -644,7 +610,7 @@ export function renderBreadcrumbs(items) {
 }
 
 export function renderHoloPass({ eager = false } = {}) {
-  return `<div class="holo-card-scene" data-holo-card data-cursor="Kartı Çevir ↻" role="button" tabindex="0" aria-pressed="false" aria-label="Halit Güneş 3D holografik kimlik kartını çevir">
+  return `<div class="holo-card-scene" data-holo-card role="button" tabindex="0" aria-pressed="false" aria-label="Halit Güneş 3D holografik kimlik kartını çevir">
     <div class="holo-card">
       <div class="holo-face holo-face-front">
         <span class="holo-foil" aria-hidden="true"></span>

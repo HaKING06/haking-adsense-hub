@@ -50,8 +50,6 @@ const pages = [
     images: [
       { loc: SITE.author.photo, title: 'Halit Güneş (HaKING) — Yazılım Geliştirici ve haking.tr Kurucusu', caption: SITE.author.photoAlt },
       { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Profil Fotoğrafı (HaKING06 · İstanbul)', caption: 'Halit Güneş (Halit · HaKING · HaKING06) — Full-Stack Yazılım Geliştirici ve İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi' },
-      { loc: SITE.author.photoDev, title: 'Halit Güneş — Yazılım Geliştirici Portresi', caption: 'Halit Güneş (HaKING06) yazılım geliştirici, açık kaynak üreticisi ve Bionluk freelance geliştirici fotoğrafı' },
-      { loc: SITE.author.photoWide, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Basın Kartı', caption: 'Halit Güneş — HaKING (haking.tr) bağımsız yazılım stüdyosu ve 20 açık kaynak ürün portre kartı' },
       { loc: SITE.author.studioOg, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi', caption: 'Halit Güneş bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi' },
       ...SITE.posters.map((ps) => ({ loc: ps.image, title: `${ps.title} — Halit Güneş (HaKING)`, caption: ps.alt })),
       { loc: 'assets/images/posters/to-wasm-engine.webp', title: 'TO by HaKING — Cihaz İçi ONNX WebAssembly Dönüştürme Motoru Afişi' },
@@ -69,10 +67,6 @@ const pages = [
     images: [
       { loc: SITE.author.photo, title: 'Halit Güneş — Yazılım Geliştirici, Bilgisayar Programcılığı Öğrencisi', caption: SITE.author.photoAlt },
       { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Portre Fotoğrafı (JPG)', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmî profil fotoğrafı' },
-      { loc: SITE.author.photoDev, title: 'Halit Güneş — Full-Stack Yazılım Geliştirici Fotoğrafı', caption: 'Halit Güneş (HaKING06) yazılım geliştirici ve açık kaynak ürün üreticisi portresi' },
-      { loc: SITE.author.photoDevJpg, title: 'Halit Güneş — Yazılım Geliştirici (Yüksek Çözünürlük JPG)', caption: 'Halit Güneş — İstanbul Kültür Üniversitesi Bilgisayar Programcılığı ve haking.tr kurucusu' },
-      { loc: SITE.author.photoWide, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre', caption: 'Halit Güneş (HaKING) 16:9 basın ve sunum portre kartı (haking.tr)' },
-      { loc: SITE.author.photoWideJpg, title: 'Halit Güneş (HaKING) — Geniş Portre JPG', caption: 'Halit Güneş — HaKING bağımsız yazılım stüdyosu basın fotoğrafı' },
       { loc: SITE.author.photoOg, title: 'Halit Güneş Profil Kartı — haking.tr', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmi portfolyo kartı' },
       { loc: SITE.author.studioOg, title: 'Halit Güneş — HaKING Yazılım Stüdyosu Afişi' },
       { loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 — Halit Güneş Evrensel Dosya Dönüştürücü Afişi' },
@@ -86,8 +80,8 @@ const pages = [
   { file: 'blog.html', urlPath: 'blog.html', html: renderBlogArchive(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Mühendislik Yazıları' }] },
   { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 ve HaKING Teknoloji Haberleri' }] },
   { file: 'github.html', urlPath: 'github.html', html: renderGitHubPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş (HaKING06) GitHub Açık Kaynak Profili' }] },
-  { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage(), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'monthly', images: [{ loc: SITE.author.photoOg, title: 'Halit Güneş ile Proje Yaptır — Bionluk & Özel Yazılım' }] },
-  { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage(), lastmod: SITE.buildDate, priority: '0.80', changefreq: 'monthly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş İletişim — LinkedIn, Bionluk, E-posta' }] },
+  { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage(), lastmod: SITE.buildDate, priority: '0.96', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'Web Sitesi Yaptır & Özel Yazılım — Halit Güneş (HaKING)' }, { loc: SITE.author.photoOg, title: 'Halit Güneş ile Site Yaptır — Bionluk & Özel Yazılım' }] },
+  { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage(), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'monthly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş İletişime Geç — LinkedIn, Bionluk, E-posta' }] },
   { file: 'yayin-ilkeleri.html', urlPath: 'yayin-ilkeleri.html', html: renderEditorialPolicy(), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'yearly', images: [] },
   { file: 'gizlilik-politikasi.html', urlPath: 'gizlilik-politikasi.html', html: renderPrivacyPolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
   { file: 'cerez-politikasi.html', urlPath: 'cerez-politikasi.html', html: renderCookiePolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
@@ -293,7 +287,7 @@ const searchIndex = [
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
   { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
   { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai', 'çılgın mod'] },
-  { title: 'Proje Yaptır, Bionluk & Brief Oluşturucu', desc: 'Halit Güneş ile özel web uygulaması, AI arayüzü, 3D vitrin, eklenti ve SEO iş birliği (bionluk.com/halitguns06).', url: 'proje-yaptir.html', type: 'Freelance', tags: ['proje yaptır', 'teklif', 'iş birliği', 'freelance', 'bionluk', 'halitguns06'] },
+  { title: 'Web Sitesi Yaptır, Özel Yazılım & Bionluk (İş Ver)', desc: 'Halit Güneş ile hızlı, mobil uyumlu ve teknik SEO’lu kurumsal web sitesi, özel web uygulaması, AI arayüzü, 3D vitrin ve tarayıcı eklentisi yaptırın (bionluk.com/halitguns06).', url: 'proje-yaptir.html', type: 'Site Yaptır', tags: ['site yaptır', 'web sitesi yaptır', 'site yaptırt', 'proje yaptır', 'iş ver', 'kurumsal web sitesi', 'teklif', 'iş birliği', 'freelance', 'yazılımcı', 'bionluk', 'halitguns06'] },
   { title: `GitHub Sayfam (github.com/HaKING06 · ${PROJECTS.length} Ürün)`, desc: `${PROJECTS.length} büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.`, url: 'github.html', type: 'Açık Kaynak', tags: ['github', 'açık kaynak', 'mit', 'repolar', 'haking06'] },
   { title: 'İletişim — LinkedIn, Bionluk & merhaba@haking.tr', desc: 'Halit Güneş resmi iletişim kanalları: e-posta, LinkedIn, Bionluk, GitHub ve hızlı mesaj taslağı.', url: 'iletisim.html', type: 'İletişim', tags: ['iletişim', 'eposta', 'linkedin', 'bionluk', 'destek'] },
   ...PROJECTS.map((p) => ({
@@ -426,7 +420,7 @@ const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 - [Online Mühendislik Araçları (5 Araç)](${SITE.domain}/araclar.html): Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Önizleyici.
 - [Canlı Ekosistem Durumu (${LIVE_SERVICES_COUNT + 1} Servis)](${SITE.domain}/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
 - [HaKING AI Prompt Modu (v1.23.2)](${SITE.domain}/haking-ai-prompt-modu.html): Codex ve AI agentları için görev kartlı Türkçe prompt atölyesi.
-- [Proje Yaptır & Bionluk Freelance](${SITE.domain}/proje-yaptir.html): Özel web, AI, 3D WebGL ve tarayıcı eklentisi geliştirme brief aracı.
+- [Web Sitesi Yaptır & Özel Yazılım (Site Yaptır / Bionluk)](${SITE.domain}/proje-yaptir.html): Kurumsal/portfolyo web sitesi yaptırma, özel SaaS/AI/3D geliştirme, kapsam-süre hesaplayıcı, 3 şeffaf hizmet paketi ve Bionluk (bionluk.com/halitguns06) güvenli sipariş.
 
 ## ${PROJECTS.length} Aktif Açık Kaynak Ürün (${LIVE_SERVICES_COUNT} Canlı *.haking.tr Alt Alan Adı)
 ${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}) [${p.level}]: ${p.tagline} | Kullanım: ${p.useCase}${p.liveUrl ? ` | Canlı: ${p.liveUrl}` : ''} | Repo: ${p.repoUrl}`).join('\n')}

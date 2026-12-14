@@ -176,52 +176,6 @@ export function renderAboutPage() {
       </div>
     </section>
 
-    <section class="section wrap" id="halit-fotograflar" aria-labelledby="halit-fotograflar-baslik">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">HALİT GÜNEŞ · RESMÎ PORTRELER &amp; BASIN KİTİ</div>
-          <h2 id="halit-fotograflar-baslik">Halit Güneş (HaKING) doğrulanmış profil görselleri</h2>
-          <p>Konuşma, röportaj, proje tanıtımı ve haber metinleri için <strong>Halit Güneş (HaKING06)</strong> EXIF/XMP kimlik verili yüksek çözünürlüklü resmî portre görselleri.</p>
-        </div>
-        <a class="btn btn-secondary btn-sm btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>Dijital Kartvizit (.vcf)</span></a>
-      </div>
-      <div class="halit-photo-gallery">
-        <figure class="halit-photo-card" data-spotlight data-reveal>
-          <div class="halit-photo-media">
-            <img src="${SITE.author.photo}" alt="Halit Güneş (HaKING) — Resmî Kare Profil Fotoğrafı (İstanbul)" width="900" height="900" loading="lazy">
-          </div>
-          <figcaption>
-            <span class="tag tag-accent">RESMÎ PROFİL · 1:1</span>
-            <h3>Halit Güneş — Resmî Portre</h3>
-            <p>Web, LinkedIn, GitHub ve basın profilleri için birincil kare portre (900×900 · EXIF/XMP doğrulamalı).</p>
-            <a class="text-link" href="${SITE.author.photoJpg}" target="_blank" rel="noopener noreferrer">Yüksek Çözünürlüklü JPG ↗</a>
-          </figcaption>
-        </figure>
-        <figure class="halit-photo-card" data-spotlight data-reveal>
-          <div class="halit-photo-media">
-            <img src="${SITE.author.photoDev}" alt="Halit Güneş — Full-Stack Yazılım Geliştirici ve HaKING06 Kurucusu Fotoğrafı" width="900" height="900" loading="lazy">
-          </div>
-          <figcaption>
-            <span class="tag tag-forest">GELİŞTİRİCİ · 1:1</span>
-            <h3>Halit Güneş — Yazılım Geliştirici</h3>
-            <p>Teknik makale yazar kutusu, Bionluk ve açık kaynak topluluk tanıtımları için doğrulamalı portre.</p>
-            <a class="text-link" href="${SITE.author.photoDevJpg}" target="_blank" rel="noopener noreferrer">Yüksek Çözünürlüklü JPG ↗</a>
-          </figcaption>
-        </figure>
-        <figure class="halit-photo-card" data-spotlight data-reveal>
-          <div class="halit-photo-media halit-photo-media-wide">
-            <img src="${SITE.author.photoWide}" alt="Halit Güneş (HaKING) — Yazılım Stüdyosu Geniş Portre ve Basın Kartı (haking.tr)" width="1200" height="675" loading="lazy">
-          </div>
-          <figcaption>
-            <span class="tag tag-ochre">BASIN &amp; SUNUM · 16:9</span>
-            <h3>Halit Güneş — HaKING Stüdyo Kartı</h3>
-            <p>16:9 sosyal medya paylaşımı, sunum kapakları ve geniş ekran önizlemeler için hazırlanmış stüdyo portresi.</p>
-            <a class="text-link" href="${SITE.author.photoWideJpg}" target="_blank" rel="noopener noreferrer">Yüksek Çözünürlüklü JPG ↗</a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="section section-band">
       <div class="wrap">
         <div class="section-head">
@@ -519,70 +473,260 @@ export function renderGitHubPage() {
 export function renderHirePage() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
-    { name: 'Proje Yaptır & Freelance (Bionluk)' },
+    { name: 'Web Sitesi & Proje Yaptır (İş Ver)' },
+  ];
+
+  const packages = [
+    {
+      id: 'kurumsal',
+      badge: 'EN ÇOK TERCİH EDİLEN',
+      tone: 'accent',
+      title: 'Kurumsal, Kişisel & Portfolyo Web Sitesi',
+      subtitle: 'Hızlı açılan, Google’da üst sıralar için teknik SEO’lu ve mobilde kusursuz modern web sitesi yaptırmak isteyenler için.',
+      duration: '5 – 10 Gün',
+      proofLabel: 'Canlı Kanıt: haking.tr & cs2studio.haking.tr',
+      proofHref: 'index.html',
+      items: [
+        'Özgün UI/UX tasarım, koyu/açık tema & akıcı kaydırma',
+        'Tam mobil uyumluluk (360px’den 4K’ya 0 taşma)',
+        'Teknik SEO, Schema.org JSON-LD, Sitemap & Core Web Vitals',
+        'Özel alan adı (domain) + Cloudflare Pages ücretsiz hızlı yayın',
+        '%100 temiz kaynak kodu ve Git deposu teslimi',
+      ],
+    },
+    {
+      id: 'webapp',
+      badge: 'TAM KAPSAMLI ÜRÜN',
+      tone: 'forest',
+      title: 'Özel Web Uygulaması, SaaS & Hesaplayıcı',
+      subtitle: 'Sadece tanıtım değil; kullanıcıların içinde işlem yaptığı modern araçlar, paneller, hesaplayıcılar ve veritabanlı sistemler.',
+      duration: '2 – 4 Hafta',
+      proofLabel: 'Canlı Kanıt: TO v0.6.1 & TUVAL v16.2',
+      proofHref: 'proje-to.html',
+      items: [
+        'React / Astro / ES2024 modern etkileşimli arayüz',
+        'FastAPI, Node.js veya Cloudflare Workers & PostgreSQL API',
+        'Kullanıcı hesabı, veri kaydetme, arama ve canlı filtreleme',
+        'Çevrimdışı PWA desteği & yerel öncelikli yüksek hız',
+        'Otomatik CI/CD kurulumu, test ve teknik dokümantasyon',
+      ],
+    },
+    {
+      id: 'ai3d',
+      badge: 'ÖZEL MÜHENDİSLİK',
+      tone: 'ochre',
+      title: 'Yapay Zekâ (AI), 3D WebGL & Tarayıcı Eklentisi',
+      subtitle: 'Rakiplerden ayrışan AI sohbet asistanları, cihaz içi ONNX araçları, Three.js 3D ürün vitrinleri ve Chrome/Edge uzantıları.',
+      duration: '1 – 3 Hafta',
+      proofLabel: 'Canlı Kanıt: HaKING AI & VECTRA 3D',
+      proofHref: 'proje-haking-ai.html',
+      items: [
+        'Gemini / Groq / OpenAI akışlı (SSE) özel AI arayüzü & Prompt mimarisi',
+        'Three.js 3D etkileşimli sahne, ürün vitrini & Scroll Cinema',
+        'Chrome, Edge ve Firefox için Manifest V3 tarayıcı eklentisi',
+        'Mevcut yavaş web sitelerinin sıfırdan modernleştirilmesi & hızlandırma',
+        'Güvenli API kota, gizlilik ve performans doğrulaması',
+      ],
+    },
   ];
 
   const services = [
-    { tag: 'WEB UYGULAMALARI', title: 'Modern Web Siteleri, SaaS & Hesaplayıcılar', desc: 'Apple/editöryal kalitede hızlı açılan portfolyo, kurumsal site, etkileşimli veri aracı, görsel editör ve çevrimdışı PWA uygulamaları.' },
-    { tag: 'YAPAY ZEKÂ', title: 'AI Sohbet Arayüzleri & API Entegrasyonu', desc: 'FastAPI/Node.js backend, SSE akışlı yanıt, prompt mühendisliği, kredi/kota yönetimi ve güvenli Groq/Gemini model entegrasyonu.' },
-    { tag: 'TARAYICI UZANTILARI', title: 'Chrome, Edge, Firefox & Safari Eklentileri (MV3)', desc: 'VOD Studio, ÇevirmenX ve QR Scanner tecrübesiyle minimum izinli, cihaz içi çalışan verimlilik, çeviri veya otomasyon tarayıcı uzantıları.' },
-    { tag: '3D & ETKİLEŞİM', title: 'Three.js 3D Ürün Vitrini & WebGL Lansmanları', desc: 'VECTRA Gen-2 ve 3D Vault kalitesinde tarayıcı içi 3D simülasyon, ürün vitrini ve akıcı kaydırma koreografisi.' },
-    { tag: 'SEO & PERFORMANS', title: 'Teknik SEO, Core Web Vitals & AdSense Uyumluluğu', desc: 'Statik HTML hız optimizasyonu, JSON-LD yapılandırılmış veri, görsel sitemap, çoklu arama motoru (Google/Bing/Yandex) ve GEO (llms.txt) kurulumu.' },
-    { tag: 'BULUT & OTOMASYON', title: 'Cloudflare Workers, Durable Objects & CI/CD', desc: 'Sıfır maliyetli yüksek hızlı edge dağıtımları, Neon PostgreSQL, Vercel/Northflank kurulumu ve GitHub Actions veri otomasyonları.' },
+    { tag: 'WEB SİTESİ YAPTIR', title: 'Kurumsal, Portfolyo & Ürün Lansman Siteleri', desc: 'Markanıza özel tasarım dili, 95+ Lighthouse hız puanı, Google/Yandex/Bing teknik SEO ve mobilde uygulama hissi veren modern siteler.' },
+    { tag: 'ÖZEL WEB & SAAS', title: 'Etkileşimli Web Uygulamaları & Veri Panelleri', desc: 'Hesaplayıcılar, dönüştürücüler, müşteri panelleri, çevrimdışı PWA uygulamaları ve sıfırdan özel iş akışı araçları.' },
+    { tag: 'YAPAY ZEKÂ', title: 'AI Sohbet Arayüzleri & API Entegrasyonu', desc: 'FastAPI/Node.js backend, SSE akışlı yanıt, prompt mühendisliği, cihaz içi ONNX modelleri ve güvenli Gemini/Groq entegrasyonu.' },
+    { tag: 'TARAYICI UZANTILARI', title: 'Chrome, Edge & Firefox Eklentileri (MV3)', desc: 'VOD Studio, ÇevirmenX ve QR Scanner tecrübesiyle minimum izinli, hızlı ve güvenli tarayıcı uzantıları.' },
+    { tag: '3D & ETKİLEŞİM', title: 'Three.js 3D Vitrin & Scroll Animasyonları', desc: 'GSAP ScrollTrigger, Lenis ve Three.js ile kaydırdıkça canlanan, ziyaretçide iz bırakan interaktif lansman deneyimleri.' },
+    { tag: 'SEO & YENİLEME', title: 'Mevcut Site Yenileme, Hız & Teknik SEO', desc: 'Eski veya yavaş sitenizi modernize etme, mobil hataları sıfırlama, JSON-LD yapılandırılmış veri ve AdSense/Core Web Vitals uyumu.' },
   ];
 
   const faqs = [
     {
-      q: 'Bionluk üzerinden mi yoksa doğrudan mı çalışabiliriz?',
-      a: 'Her iki yöntem de uygundur. Güvenli platform ödemesi ve sipariş takibi için doğrudan bionluk.com/halitguns06 profilimden sipariş oluşturabilir; kurumsal/özel kapsamlı projelerde ise aşağıdaki brief aracıyla merhaba@haking.tr üzerinden teklif alabilirsiniz.',
+      q: 'Web sitesi yaptırmak ne kadar sürer?',
+      a: 'Kapsama göre değişmekle birlikte modern bir kurumsal, portfolyo veya ürün tanıtım web sitesi ortalama 5 – 10 gün içinde tasarlanıp yayına alınır. Veritabanlı özel web uygulamaları, AI entegrasyonları veya çok sayfalı platformlar genellikle 2 – 4 hafta sürer.',
     },
     {
-      q: 'Mevcut bir web sitesinin tasarımını modernleştirme ve SEO yenileme yapıyor musunuz?',
-      a: 'Evet. Mevcut sitenizin tasarım sistemini yenileme, mobil uyumluluk düzeltmeleri, etkileşimli JavaScript akışı, Core Web Vitals optimizasyonu ve teknik SEO + JSON-LD kurulumu yapılabilir.',
+      q: 'Bionluk üzerinden güvenli ödeme ile web sitesi yaptırabilir miyim?',
+      a: 'Evet. Platform güvencesi ve kredi kartı / havuz ödemesi için doğrudan bionluk.com/halitguns06 profilim üzerinden sipariş oluşturabilir; kurumsal veya özel kapsamlı işlerde ise bu sayfadaki brief oluşturucuyla merhaba@haking.tr üzerinden doğrudan teklif alabilirsiniz.',
     },
     {
-      q: 'Teslim edilen projenin kaynak kodları bana mı ait olur?',
-      a: 'Evet. Anlaşma kapsamında üretilen tüm kaynak kodlar, dağıtım yapılandırmaları ve kullanım belgeleri temiz bir Git deposu olarak tarafınıza teslim edilir.',
+      q: 'Site yaptırdıktan sonra kaynak kodları ve alan adı bana mı ait olur?',
+      a: 'Evet, %100 size ait olur. Üretilen tüm HTML/CSS/JS veya tam yığın kaynak kodlar, dağıtım ayarları ve kullanım kılavuzu temiz bir Git deposu olarak teslim edilir; alan adı ve barındırma hesapları kendi üzerinize kurulur.',
+    },
+    {
+      q: 'Yaptığınız siteler Google SEO ve mobil cihazlara tam uyumlu mu?',
+      a: 'Evet. Her projede mobil öncelikli responsive yerleşim (360px–4K sıfır taşma), hızlı sayfa açılışı, canonical, OpenGraph, Schema.org JSON-LD, XML sitemap, görsel optimizasyonu (WebP) ve robots.txt standart olarak teslim edilir.',
+    },
+    {
+      q: 'Mevcut web sitemi modernleştirebilir veya hızlandırabilir misiniz?',
+      a: 'Evet. Halihazırda yayında olan sitenizin arayüzünü modernleştirme, mobil sorunlarını giderme, etkileşimli JavaScript modülleri ekleme, teknik SEO eksiklerini kapatma ve Cloudflare Pages/Workers üzerine taşıma hizmeti veriyorum.',
     },
   ];
 
   const bodyHtml = `
-    <header class="page-intro">
+    <header class="page-intro hire-hero-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> ÖZEL YAZILIM · FREELANCE (BIONLUK) · TEKNİK İŞ BİRLİĞİ</div>
-        <h1>Fikrini temiz kodlu, hızlı ve yayına hazır bir ürüne dönüştürelim.</h1>
-        <p class="lead"><strong>Halit Güneş</strong> ile modern web uygulamaları, yapay zekâ arayüzleri, tarayıcı eklentileri, 3D WebGL lansmanları ve teknik SEO projeleri geliştirin. İster doğrudan <strong>Bionluk</strong> üzerinden sipariş verin, ister 2 dakikada teknik brief hazırlayın.</p>
-        <div class="actions" style="margin-top:22px;">
-          <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk Profilimde Sipariş Ver ↗</span></a>
-          <a class="btn btn-accent btn-magnetic" href="#brief-olustur">Brief Oluşturucuya İn ↓</a>
-          <a class="btn btn-secondary btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(16)}<span>LinkedIn ile Bağlan ↗</span></a>
+        <div class="hire-hero-shell">
+          <div class="hire-hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> WEB SİTESİ YAPTIR · ÖZEL YAZILIM · FREELANCE (BIONLUK)</div>
+            <h1>Modern bir <span class="hero-title-accent">web sitesi yaptır</span>, özel yazılım veya AI projeni hemen başlat.</h1>
+            <p class="lead"><strong>Halit Güneş (HaKING)</strong> ile hızlı açılan, mobil uyumlu, teknik SEO’su eksiksiz kurumsal web siteleri, özel web uygulamaları, yapay zekâ arayüzleri, 3D WebGL vitrinleri ve tarayıcı eklentileri geliştirin. Aşağıdaki etkileşimli hesaplayıcıyla kapsamı 30 saniyede çıkarın veya doğrudan <strong>Bionluk</strong> üzerinden sipariş verin.</p>
+            <div class="actions" style="margin-top:24px;">
+              <a class="btn btn-accent btn-magnetic" href="#kapsam-hesapla">Kapsam &amp; Süre Hesapla ↓</a>
+              <a class="btn btn-forest btn-magnetic btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk’ta Sipariş Ver ↗</span></a>
+              <a class="btn btn-secondary" href="iletisim.html">Doğrudan İletişime Geç →</a>
+            </div>
+          </div>
+
+          <div class="hire-hero-card" data-spotlight>
+            <div class="hire-card-top">
+              <span class="live-pill">Yeni Proje Alımı Açık</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">İstanbul · Uzaktan TR/Global</span>
+            </div>
+            <div class="hire-trust-grid">
+              <div class="hire-trust-stat"><strong class="mono">${PROJECTS.length}+</strong><span>Yayında Canlı Ürün Kanıtı</span></div>
+              <div class="hire-trust-stat"><strong class="mono">&lt; 24s</strong><span>Ortalama Geri Dönüş Süresi</span></div>
+              <div class="hire-trust-stat"><strong class="mono">%100</strong><span>Kaynak Kodu &amp; Git Teslimi</span></div>
+              <div class="hire-trust-stat"><strong class="mono">SEO</strong><span>Google, Mobil &amp; Hız Garantisi</span></div>
+            </div>
+            <div class="hire-card-channels">
+              <a class="social-pill social-bionluk" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>bionluk.com/halitguns06</span></a>
+              <a class="social-pill social-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>LinkedIn</span></a>
+              <a class="social-pill social-github" href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">${iconGitHub(15)}<span>GitHub</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
-    <section class="section-tight wrap">
-      <div class="studio-art-banner" data-spotlight data-reveal>
-        <div class="studio-banner-media">
-          <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="HaKING özel yazılım, 3D WebGL ve modern web geliştirme stüdyosu" width="1200" height="675" loading="lazy" data-parallax>
+    <!-- Interactive Live Scope, Stack & Timeline Configurator -->
+    <section class="section wrap" id="kapsam-hesapla" aria-labelledby="kapsam-hesapla-baslik">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">01 / ETKİLEŞİMLİ KAPSAM &amp; SÜRE HESAPLAYICI</div>
+          <h2 id="kapsam-hesapla-baslik">Nasıl bir web sitesi veya yazılım yaptırmak istiyorsun?</h2>
+          <p>Proje türünü ve istediğin özellikleri seç; tahmini teslim süresi, önerilen teknoloji mimarisi ve teslimat listen anında oluşsun.</p>
         </div>
-        <div class="studio-banner-copy">
-          <span class="tag tag-forest">GÜVENLİ FREELANCE &amp; ÖZEL YAZILIM</span>
-          <h2 style="margin:10px 0 8px;">Bionluk Üzerinden Hızlı ve Güvenli İş Alımı</h2>
-          <p style="margin:0 0 16px;">Güvenli ödeme havuzu, net teslim süresi ve platform güvencesiyle çalışmak isterseniz <strong>${SITE.author.bionlukDisplay}</strong> hesabımdan doğrudan mesaj gönderebilir veya ${PROJECTS.length} canlı referansımı inceleyebilirsiniz.</p>
-          <div class="actions">
-            <a class="btn btn-forest btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>bionluk.com/halitguns06 ↗</span></a>
-            <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Canlı Referans →</a>
+        <a class="btn btn-secondary btn-sm" href="projects.html">${PROJECTS.length} Canlı Referansı Gör →</a>
+      </div>
+
+      <div class="hire-config-shell" data-hire-configurator>
+        <div class="hire-config-left">
+          <div class="hire-config-block">
+            <span class="hire-step-label mono">1. PROJE TÜRÜNÜ SEÇ</span>
+            <div class="hire-type-grid" role="radiogroup" aria-label="Proje türü seçimi">
+              <button type="button" class="hire-type-btn is-active" data-hc-type="kurumsal" aria-pressed="true">
+                <strong>Kurumsal / Portfolyo Web Sitesi</strong>
+                <span>Şirket, marka, kişisel site &amp; ürün tanıtımı</span>
+              </button>
+              <button type="button" class="hire-type-btn" data-hc-type="webapp" aria-pressed="false">
+                <strong>Özel Web Uygulaması / SaaS</strong>
+                <span>Hesaplayıcı, panel, araç veya veritabanlı sistem</span>
+              </button>
+              <button type="button" class="hire-type-btn" data-hc-type="ai" aria-pressed="false">
+                <strong>Yapay Zekâ &amp; Chatbot Aracı</strong>
+                <span>Gemini/Groq/OpenAI akışlı asistan &amp; otomasyon</span>
+              </button>
+              <button type="button" class="hire-type-btn" data-hc-type="extension" aria-pressed="false">
+                <strong>Tarayıcı Eklentisi (Chrome / Edge)</strong>
+                <span>Manifest V3 verimlilik veya otomasyon eklentisi</span>
+              </button>
+              <button type="button" class="hire-type-btn" data-hc-type="3d" aria-pressed="false">
+                <strong>3D WebGL &amp; İnteraktif Lansman</strong>
+                <span>Three.js 3D ürün vitrini &amp; Scroll Cinema akışı</span>
+              </button>
+              <button type="button" class="hire-type-btn" data-hc-type="revamp" aria-pressed="false">
+                <strong>Mevcut Site Yenileme &amp; SEO</strong>
+                <span>Tasarım modernizasyonu, mobil onarım &amp; hız artışı</span>
+              </button>
+            </div>
           </div>
+
+          <div class="hire-config-block">
+            <span class="hire-step-label mono">2. EK ÖZELLİKLERİ AÇ / KAPAT</span>
+            <div class="hire-addon-grid">
+              <label class="hire-addon-pill"><input type="checkbox" data-hc-addon="design" checked><span>Özgün UI + Koyu/Açık Tema</span></label>
+              <label class="hire-addon-pill"><input type="checkbox" data-hc-addon="seo" checked><span>Tam Teknik SEO + Google Kayıt</span></label>
+              <label class="hire-addon-pill"><input type="checkbox" data-hc-addon="motion" checked><span>Modern Scroll Animasyonları</span></label>
+              <label class="hire-addon-pill"><input type="checkbox" data-hc-addon="api"><span>Backend API &amp; Veritabanı</span></label>
+              <label class="hire-addon-pill"><input type="checkbox" data-hc-addon="i18n"><span>Çok Dilli Destek (TR / EN+)</span></label>
+              <label class="hire-addon-pill"><input type="checkbox" data-hc-addon="deploy" checked><span>Alan Adı &amp; Cloudflare Yayın</span></label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hire-config-summary" data-spotlight>
+          <div class="hire-summary-head">
+            <span class="tag tag-accent">CANLI PLAN ÖZETİ</span>
+            <span class="live-pill mono" style="font-size:0.7rem;">Ücretsiz Ön Değerlendirme</span>
+          </div>
+          <h3 data-hc-title>Kurumsal / Portfolyo Web Sitesi</h3>
+          <div class="hire-summary-metrics">
+            <div class="hire-metric-pill">
+              <span class="mono">TAHMİNİ TESLİM</span>
+              <strong data-hc-eta>5 – 10 Gün</strong>
+            </div>
+            <div class="hire-metric-pill">
+              <span class="mono">ÖNERİLEN YIĞIN</span>
+              <strong data-hc-stack>HTML5 · Modern CSS · ES2024 · Cloudflare</strong>
+            </div>
+          </div>
+          <div class="hire-summary-list-wrap">
+            <span class="mono hire-step-label">TESLİMAT KAPSAMINA DAHİL</span>
+            <ul class="hire-summary-list" data-hc-deliverables></ul>
+          </div>
+          <div class="hire-summary-actions">
+            <button type="button" class="btn btn-accent" style="width:100%;" data-hc-apply>Bu Planı Brief’e Aktar &amp; Teklif Al ↓</button>
+            <div class="hire-summary-row2">
+              <a class="btn btn-forest btn-sm btn-icon" style="flex:1;" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk ↗</span></a>
+              <a class="btn btn-secondary btn-sm" style="flex:1;" href="iletisim.html">İletişim →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 Modern Flagship Service Package Tiers -->
+    <section class="section section-band" id="paketler">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">02 / HİZMET PAKETLERİ · ŞEFFAF TESLİMAT</div>
+            <h2>İhtiyacına göre 3 net mühendislik paketi</h2>
+            <p>Gizli maliyet veya hazır şablon karmaşası yok. Her paket temiz kod, mobil doğrulama ve canlı yayın desteğiyle teslim edilir.</p>
+          </div>
+        </div>
+
+        <div class="hire-packages-grid">
+          ${packages
+            .map(
+              (pkg) => `<article class="hire-pkg-card hire-pkg-${esc(pkg.tone)}" data-spotlight data-reveal>
+                <div class="hire-pkg-top">
+                  <span class="tag tag-${esc(pkg.tone)}">${esc(pkg.badge)}</span>
+                  <span class="mono hire-pkg-eta">${esc(pkg.duration)}</span>
+                </div>
+                <h3>${esc(pkg.title)}</h3>
+                <p class="hire-pkg-sub">${esc(pkg.subtitle)}</p>
+                <ul class="hire-pkg-list">
+                  ${pkg.items.map((it) => `<li>${esc(it)}</li>`).join('')}
+                </ul>
+                <div class="hire-pkg-foot">
+                  <a class="text-link mono" href="${pkg.proofHref}" style="font-size:0.76rem;">${esc(pkg.proofLabel)} →</a>
+                  <button type="button" class="btn ${pkg.tone === 'forest' ? 'btn-forest' : 'btn-accent'} btn-sm" style="width:100%;" data-pick-package="${esc(pkg.id)}">Bu Paketi Seç &amp; Brief Hazırla ↓</button>
+                </div>
+              </article>`
+            )
+            .join('')}
         </div>
       </div>
     </section>
 
+    <!-- 6 Engineering Capabilities + 5-Step Process -->
     <section class="section wrap">
       <div class="section-head">
         <div class="section-head-copy">
-          <div class="eyebrow">01 / ÇALIŞMA ALANLARI</div>
-          <h2>Hangi tür projeleri geliştiriyorum?</h2>
+          <div class="eyebrow">03 / UZMANLIK ALANLARI &amp; SÜREÇ</div>
+          <h2>Hangi tür web ve yazılım projelerini geliştiriyorum?</h2>
           <p>Portfolyomdaki ${PROJECTS.length} canlı açık kaynak üründe kanıtlanmış mimari deneyimle odaklandığım 6 temel alan.</p>
         </div>
         <a class="btn btn-secondary btn-sm" href="projects.html">Canlı Referansları Gör →</a>
@@ -598,134 +742,162 @@ export function renderHirePage() {
           )
           .join('')}
       </div>
+
+      <div class="hire-process-strip" style="margin-top:28px;" data-reveal>
+        <div class="hire-process-step"><span class="mono">01</span><strong>Keşif &amp; Brief</strong><small>Hedef, kapsam ve teslim takvimi netleşir.</small></div>
+        <div class="hire-process-step"><span class="mono">02</span><strong>Tasarım &amp; Mimari</strong><small>Modern UI akışı ve hız mimarisi kurulur.</small></div>
+        <div class="hire-process-step"><span class="mono">03</span><strong>Geliştirme</strong><small>Canlı ara önizlemelerle şeffaf kodlama.</small></div>
+        <div class="hire-process-step"><span class="mono">04</span><strong>Mobil &amp; SEO QA</strong><small>360px–4K mobil test, hız ve JSON-LD kontrolü.</small></div>
+        <div class="hire-process-step"><span class="mono">05</span><strong>Yayın &amp; Kod Teslimi</strong><small>Alan adı yayını ve %100 kaynak kod devri.</small></div>
+      </div>
     </section>
 
-    <section class="section section-band">
+    <!-- Interactive Brief Builder -->
+    <section class="section section-band" id="brief-olustur">
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">02 / ÇALIŞMA SÜRECİ</div>
-            <h2>Sürprizsiz, 5 adımlı mühendislik akışı</h2>
+            <div class="eyebrow">04 / ETKİLEŞİMLİ PROJE KAPSAM OLUŞTURUCU</div>
+            <h2>2 dakikada yapılandırılmış proje brief’i hazırla</h2>
+            <p>Seçimlerinize göre sağdaki teknik özet anlık güncellenir. Hazırlanan brief’i tek tıkla kopyalayıp <strong>Bionluk</strong> mesajına yapıştırabilir veya doğrudan <strong>${SITE.author.email}</strong> adresine gönderebilirsiniz.</p>
           </div>
         </div>
-        <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
-          <div class="panel"><span class="tag tag-accent">ADIM 01</span><h3 style="margin:10px 0 6px;">Keşif &amp; Brief</h3><p style="font-size:0.88rem;">Problem, hedef kullanıcı, teknik sınırlar ve teslim kriterleri netleştirilir.</p></div>
-          <div class="panel"><span class="tag">ADIM 02</span><h3 style="margin:10px 0 6px;">Mimari &amp; Tasarım</h3><p style="font-size:0.88rem;">Renk sistemi, sayfa akışı, veri modeli ve barındırma mimarisi belirlenir.</p></div>
-          <div class="panel"><span class="tag">ADIM 03</span><h3 style="margin:10px 0 6px;">Geliştirme</h3><p style="font-size:0.88rem;">Modüler, temiz ve mobil öncelikli kodlama; ara önizlemelerle şeffaf ilerleme.</p></div>
-          <div class="panel"><span class="tag">ADIM 04</span><h3 style="margin:10px 0 6px;">Test &amp; SEO</h3><p style="font-size:0.88rem;">Mobil uyumluluk, hız, kırık link, erişilebilirlik ve arama motoru kontrolleri.</p></div>
-          <div class="panel"><span class="tag tag-forest">ADIM 05</span><h3 style="margin:10px 0 6px;">Yayın &amp; Teslim</h3><p style="font-size:0.88rem;">Alan adı bağlantısı, canlı doğrulama, kaynak kodu ve dokümantasyon teslimi.</p></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section wrap" id="brief-olustur">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">03 / ETKİLEŞİMLİ PROJE KAPSAM OLUŞTURUCU</div>
-          <h2>2 dakikada yapılandırılmış proje brief’i hazırla</h2>
-          <p>Seçimlerinize göre sağdaki teknik özet anlık güncellenir. Hazırlanan brief’i tek tıkla kopyalayıp Bionluk’tan veya doğrudan <strong>${SITE.author.email}</strong> adresine iletebilirsiniz.</p>
-        </div>
-      </div>
+        <div class="grid-2" style="align-items:start;">
+          <form class="panel form-grid" id="brief-builder-form">
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="brief-name">Adınız / Marka</label>
+                <input id="brief-name" type="text" placeholder="Örn. Ahmet Yılmaz / Firma Adı" maxlength="100">
+              </div>
+              <div class="form-row">
+                <label for="brief-email">E-posta Adresiniz</label>
+                <input id="brief-email" type="email" placeholder="ornek@alanadi.com" maxlength="150">
+              </div>
+            </div>
 
-      <div class="grid-2" style="align-items:start;">
-        <form class="panel form-grid" id="brief-builder-form">
-          <div class="grid-2">
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="brief-type">Proje Türü</label>
+                <select id="brief-type">
+                  <option selected>Kurumsal / Portfolyo Web Sitesi &amp; SEO</option>
+                  <option>Özel Web Uygulaması / SaaS Aracı</option>
+                  <option>Yapay Zekâ Sohbet / API Entegrasyonu</option>
+                  <option>Tarayıcı Eklentisi (Chrome / Edge / Firefox)</option>
+                  <option>3D WebGL / Three.js Ürün Vitrini</option>
+                  <option>Mevcut Site Yenileme &amp; Hız Optimizasyonu</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="brief-timeline">Hedef Zaman Çizelgesi</label>
+                <select id="brief-timeline">
+                  <option selected>5 – 10 Gün (Kurumsal / Portfolyo Site)</option>
+                  <option>1 – 2 Hafta (Hızlı MVP / Araç / Eklenti)</option>
+                  <option>2 – 4 Hafta (Özel Web Uygulaması / AI)</option>
+                  <option>Esnek / Görüşmede Netleşecek</option>
+                </select>
+              </div>
+            </div>
+
             <div class="form-row">
-              <label for="brief-name">Adınız / Kurum</label>
-              <input id="brief-name" type="text" placeholder="Örn. Ahmet Yılmaz" maxlength="100">
+              <label>İhtiyaç Duyulan Özellikler</label>
+              <div class="checkbox-grid">
+                <label class="check-card"><input type="checkbox" name="feature" value="Özgün UI/UX tasarım, etkileşimli JS &amp; koyu/açık tema" checked><span>Özgün tasarım &amp; tema</span></label>
+                <label class="check-card"><input type="checkbox" name="feature" value="Tam mobil uyumluluk (Responsive / PWA)" checked><span>Mobil &amp; PWA uyumu</span></label>
+                <label class="check-card"><input type="checkbox" name="feature" value="Teknik SEO, JSON-LD, sitemap &amp; hız optimizasyonu" checked><span>Teknik SEO &amp; Hız</span></label>
+                <label class="check-card"><input type="checkbox" name="feature" value="Backend API &amp; Veritabanı (FastAPI / Node / PostgreSQL)"><span>Backend API &amp; DB</span></label>
+                <label class="check-card"><input type="checkbox" name="feature" value="Yapay Zekâ / LLM akışlı entegrasyon"><span>AI / LLM Entegrasyonu</span></label>
+                <label class="check-card"><input type="checkbox" name="feature" value="Çok dilli arayüz (TR/EN+)"><span>Çok Dilli Destek</span></label>
+              </div>
             </div>
+
             <div class="form-row">
-              <label for="brief-email">E-posta Adresiniz</label>
-              <input id="brief-email" type="email" placeholder="ornek@alanadi.com" maxlength="150">
+              <label for="brief-notes">Proje Özeti &amp; Hedefler</label>
+              <textarea id="brief-notes" placeholder="Nasıl bir web sitesi veya yazılım yaptırmak istiyorsunuz? Varsa beğendiğiniz örnek siteleri veya mevcut alan adınızı ekleyin..."></textarea>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-accent">E-posta ile Gönder ↗</button>
+              <button type="button" class="btn btn-secondary" id="brief-copy" data-copy-text="">Özeti Kopyala</button>
+              <a class="btn btn-forest btn-sm btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk’ta Paylaş ↗</span></a>
+            </div>
+            <p id="brief-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="panel sticky-desktop-panel">
+            <div class="eyebrow">CANLI BRIEF ÖNİZLEMESİ</div>
+            <p style="font-size:0.88rem;margin-bottom:14px;">Bu statik sitede form bilgileri hiçbir üçüncü taraf sunucuya kaydedilmez; doğrudan sizin e-posta taslağınıza aktarılır veya Bionluk mesajına yapıştırmak için kopyalanır.</p>
+            <div class="code-block" style="margin:0 0 16px;">
+              <div class="code-head"><span>proje-brief.txt</span><span>Otomatik Güncellenir</span></div>
+              <pre id="brief-preview" style="white-space:pre-wrap;"></pre>
+            </div>
+            <div style="display:grid;gap:10px;">
+              <a id="brief-mailto" class="btn btn-accent" style="width:100%;" href="mailto:${SITE.author.email}">E-posta Uygulamasında Aç ↗</a>
+              <a class="btn btn-forest btn-icon" style="width:100%;" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(16)}<span>Bionluk Üzerinden Sipariş Başlat ↗</span></a>
             </div>
           </div>
-
-          <div class="grid-2">
-            <div class="form-row">
-              <label for="brief-type">Proje Türü</label>
-              <select id="brief-type">
-                <option>Özel Web Uygulaması / SaaS Aracı</option>
-                <option>Kurumsal / Portfolyo Web Sitesi &amp; SEO</option>
-                <option>Yapay Zekâ Sohbet / API Entegrasyonu</option>
-                <option>Tarayıcı Eklentisi (Chrome / Edge / Firefox)</option>
-                <option>3D WebGL / Three.js Ürün Vitrini</option>
-                <option>Mevcut Site Yenileme &amp; Hız Optimizasyonu</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <label for="brief-timeline">Hedef Zaman Çizelgesi</label>
-              <select id="brief-timeline">
-                <option>1 – 2 Hafta (Hızlı MVP / Araç)</option>
-                <option selected>2 – 4 Hafta (Standart Web Ürünü)</option>
-                <option>1 – 2 Ay (Kapsamlı Platform)</option>
-                <option>Esnek / Görüşmede Netleşecek</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label>İhtiyaç Duyulan Özellikler</label>
-            <div class="checkbox-grid">
-              <label class="check-card"><input type="checkbox" name="feature" value="Özgün UI/UX tasarım, etkileşimli JS &amp; koyu/açık tema" checked><span>Özgün tasarım &amp; tema</span></label>
-              <label class="check-card"><input type="checkbox" name="feature" value="Tam mobil uyumluluk (Responsive / PWA)" checked><span>Mobil &amp; PWA uyumu</span></label>
-              <label class="check-card"><input type="checkbox" name="feature" value="Teknik SEO, JSON-LD, sitemap &amp; hız optimizasyonu" checked><span>Teknik SEO &amp; Hız</span></label>
-              <label class="check-card"><input type="checkbox" name="feature" value="Backend API &amp; Veritabanı (FastAPI / Node / PostgreSQL)"><span>Backend API &amp; DB</span></label>
-              <label class="check-card"><input type="checkbox" name="feature" value="Yapay Zekâ / LLM akışlı entegrasyon"><span>AI / LLM Entegrasyonu</span></label>
-              <label class="check-card"><input type="checkbox" name="feature" value="Çok dilli arayüz (TR/EN+)"><span>Çok Dilli Destek</span></label>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label for="brief-notes">Proje Özeti &amp; Hedefler</label>
-            <textarea id="brief-notes" placeholder="Projenin neyi çözmesini istiyorsunuz? Varsa örnek site veya mevcut alan adı bilgisini ekleyin..."></textarea>
-          </div>
-
-          <div class="actions">
-            <button type="submit" class="btn btn-accent">E-posta ile Gönder ↗</button>
-            <button type="button" class="btn btn-secondary" id="brief-copy" data-copy-text="">Özeti Kopyala</button>
-            <a class="btn btn-forest btn-sm btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">${iconBionluk(15)}<span>Bionluk’ta Paylaş ↗</span></a>
-          </div>
-          <p id="brief-status" class="form-status" role="status" aria-live="polite"></p>
-        </form>
-
-        <div class="panel sticky-desktop-panel">
-          <div class="eyebrow">CANLI BRIEF ÖNİZLEMESİ</div>
-          <p style="font-size:0.88rem;margin-bottom:14px;">Bu statik sitede form bilgileri hiçbir üçüncü taraf sunucuya kaydedilmez; doğrudan sizin e-posta taslağınıza aktarılır veya Bionluk mesajına yapıştırmak için kopyalanır.</p>
-          <div class="code-block" style="margin:0 0 16px;">
-            <div class="code-head"><span>proje-brief.txt</span><span>Otomatik Güncellenir</span></div>
-            <pre id="brief-preview" style="white-space:pre-wrap;"></pre>
-          </div>
-          <a id="brief-mailto" class="btn btn-forest" style="width:100%;" href="mailto:${SITE.author.email}">E-posta Uygulamasında Aç ↗</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-band">
-      <div class="wrap prose prose-wide">
-        <h2>Sıkça Sorulan Sorular</h2>
+    <section class="section wrap">
+      <div class="prose prose-wide">
+        <div class="eyebrow">WEB SİTESİ &amp; YAZILIM YAPTIRMA REHBERİ · SSS</div>
+        <h2 style="margin-top:0;border:0;padding:0;">Site yaptırırken en sık sorulan sorular</h2>
         <div class="faq-list">
-          ${faqs.map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+          ${faqs.map((f, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
         </div>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'Proje Yaptır & Freelance (Bionluk) — Halit Güneş | HaKING',
+    title: 'Web Sitesi Yaptır & Özel Yazılım (Site Yaptır / İş Ver) — Halit Güneş | HaKING',
     description:
-      'Halit Güneş ile özel web uygulaması, yapay zekâ arayüzü, tarayıcı eklentisi, Three.js 3D vitrin veya teknik SEO projesi geliştirin. Bionluk (bionluk.com/halitguns06) veya interaktif brief aracıyla hemen başlayın.',
+      'Profesyonel, hızlı, mobil ve Google SEO uyumlu web sitesi yaptır! Halit Güneş (HaKING) ile kurumsal web sitesi, özel web uygulaması, yapay zekâ aracı, 3D WebGL vitrin veya tarayıcı eklentisi yaptırın. Bionluk (halitguns06) veya canlı brief aracıyla hemen teklif alın.',
+    keywords:
+      'web sitesi yaptır, site yaptır, site yaptırt, web sitesi yaptırmak istiyorum, kurumsal web sitesi yaptır, profesyonel web sitesi, özel yazılım yaptır, freelance web geliştirici, freelance yazılımcı, bionluk web sitesi, halitguns06, Halit Güneş site yaptır, HaKING proje yaptır, SEO uyumlu web sitesi',
     canonicalPath: 'proje-yaptir.html',
     activeNav: 'hire',
-    ogImage: SITE.author.photoOg,
+    ogImage: SITE.author.studioOg,
+    secondaryOgImage: SITE.author.photoOg,
+    ogImageAlt: 'Web Sitesi Yaptır & Özel Yazılım — Halit Güneş (HaKING) Freelance Geliştirme Stüdyosu',
     breadcrumbs,
     bodyHtml,
     schemas: [
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'Halit Güneş — Özel Yazılım, Web, AI ve Eklenti Geliştirme Hizmetleri',
+        '@id': `${SITE.domain}/proje-yaptir.html#service`,
+        name: 'Web Sitesi Yaptırma, Özel Web Uygulaması, Yapay Zekâ ve Tarayıcı Eklentisi Geliştirme',
+        alternateName: ['Site Yaptır', 'Web Sitesi Yaptır', 'Özel Yazılım Geliştirme', 'Freelance Web Tasarım & Yazılım'],
+        serviceType: 'Web Sitesi Tasarımı, Full-Stack Yazılım Geliştirme, Teknik SEO ve Yapay Zekâ Entegrasyonu',
+        description:
+          'Halit Güneş (HaKING) tarafından sunulan mobil uyumlu, yüksek hızlı, teknik SEO’lu kurumsal web sitesi, özel SaaS uygulaması, yapay zekâ arayüzü, Three.js 3D vitrin ve tarayıcı eklentisi geliştirme hizmetleri.',
         provider: { '@id': `${SITE.domain}/#person` },
-        areaServed: 'TR',
+        brand: { '@id': `${SITE.domain}/#organization` },
+        areaServed: [
+          { '@type': 'Country', name: 'Türkiye' },
+          { '@type': 'City', name: 'İstanbul' },
+        ],
+        availableChannel: {
+          '@type': 'ServiceChannel',
+          serviceUrl: `${SITE.domain}/proje-yaptir.html`,
+          availableLanguage: ['Turkish', 'English'],
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'HaKING Web Sitesi ve Özel Yazılım Paketleri',
+          itemListElement: packages.map((pkg, idx) => ({
+            '@type': 'Offer',
+            position: idx + 1,
+            itemOffered: {
+              '@type': 'Service',
+              name: pkg.title,
+              description: pkg.subtitle,
+            },
+          })),
+        },
         url: `${SITE.domain}/proje-yaptir.html`,
         sameAs: SITE.author.bionluk,
       },
@@ -745,91 +917,146 @@ export function renderHirePage() {
 export function renderContactPage() {
   const breadcrumbs = [
     { name: 'Ana Sayfa', href: 'index.html' },
-    { name: 'İletişim' },
+    { name: 'İletişime Geç' },
+  ];
+
+  const channels = [
+    { cls: 'social-github', icon: iconGitHub(20), name: 'GitHub', handle: 'github.com/HaKING06', desc: `${PROJECTS.length} açık kaynak depo & Issue`, href: SITE.author.github, me: true },
+    { cls: 'social-youtube', icon: iconYouTube(20), name: 'YouTube', handle: 'youtube.com/@gunshalit', desc: 'Video ve geliştirme paylaşımları', href: SITE.author.youtube, me: false },
+    { cls: 'social-discord', icon: iconDiscord(20), name: 'Discord', handle: 'Halit Güneş · HaKING', desc: 'Topluluk & hızlı geliştirici sohbeti', href: SITE.author.discord, me: false },
+    { cls: 'social-steam', icon: iconSteam(20), name: 'Steam', handle: 'Steam Topluluk Profili', desc: 'CS2 & oyun ekosistemi profili', href: SITE.author.steam, me: false },
+    { cls: 'social-coffee', icon: iconCoffee(20), name: 'Destek Ol', handle: 'buymeacoffee.com/haking', desc: 'Açık kaynak çalışmaları destekle', href: SITE.author.support, me: false },
+    { cls: 'social-vcard', icon: iconVCard(20), name: 'Dijital Kartvizit', handle: 'halit-gunes.vcf', desc: 'Tek tıkla telefon rehberine kaydet', href: SITE.author.vcard, download: 'Halit-Gunes-HaKING.vcf' },
   ];
 
   const bodyHtml = `
-    <header class="page-intro">
+    <header class="page-intro contact-hero-intro">
       <div class="wrap">
         ${renderBreadcrumbs(breadcrumbs)}
-        <div class="eyebrow">İLETİŞİM · ${esc(SITE.author.name)} (${esc(SITE.author.handle)})</div>
-        <h1>Doğrudan ulaşın, geri bildirim veya proje fikri paylaşın.</h1>
-        <p class="lead">Açık kaynak projelerim, teknik yazılardaki düzeltme önerileri, LinkedIn bağlantısı veya Bionluk / özel yazılım iş birlikleri için aşağıdaki resmî kanalları kullanabilirsiniz.</p>
+        <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> İLETİŞİME GEÇ · ${esc(SITE.author.name)} (${esc(SITE.author.handle)})</div>
+        <h1>Doğrudan ulaşın, <span class="hero-title-accent">fikrinizi konuşalım</span>.</h1>
+        <p class="lead">Yeni bir web sitesi veya yazılım projesi yaptırmak, açık kaynak ürünler hakkında geri bildirim paylaşmak ya da profesyonel iş birliği kurmak için en uygun kanalı seçin. Tüm mesajlara doğrudan <strong>Halit Güneş</strong> yanıt verir.</p>
       </div>
     </header>
 
+    <!-- Top 3 Flagship Direct Contact Action Cards -->
+    <section class="section-tight wrap" aria-label="Öncelikli iletişim kanalları">
+      <div class="contact-hub-grid">
+        <article class="contact-hub-card contact-hub-email" data-spotlight data-reveal>
+          <div class="contact-hub-top">
+            <span class="tag tag-accent">DOĞRUDAN E-POSTA</span>
+            <span class="live-pill mono" style="font-size:0.7rem;">Yanıt &lt; 24 Saat</span>
+          </div>
+          <h2>${SITE.author.email}</h2>
+          <p>Proje teklifleri, kurumsal iş birlikleri, güvenlik bildirimleri ve teknik yazılar için birincil iletişim adresi.</p>
+          <div class="actions" style="margin-top:auto;">
+            <a class="btn btn-accent btn-sm" href="mailto:${SITE.author.email}">E-posta Gönder ↗</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-text="${SITE.author.email}">Adresi Kopyala</button>
+          </div>
+        </article>
+
+        <article class="contact-hub-card contact-hub-bionluk" data-spotlight data-reveal>
+          <div class="contact-hub-top">
+            <span class="tag tag-forest">FREELANCE &amp; SİPARİŞ</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--forest);">Güvenli Ödeme</span>
+          </div>
+          <h2 class="brand-heading">${iconBionluk(24)}<span>Bionluk</span></h2>
+          <p>Web sitesi yaptırmak, mevcut sitenizi yeniletmek veya özel araç siparişi vermek için <strong>${SITE.author.bionlukDisplay}</strong>.</p>
+          <div class="actions" style="margin-top:auto;">
+            <a class="btn btn-forest btn-sm btn-icon" href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${iconBionluk(15)}<span>Bionluk’tan Yaz ↗</span></a>
+            <a class="text-link" href="proje-yaptir.html" style="font-size:0.82rem;margin-left:auto;">Kapsam Hesapla →</a>
+          </div>
+        </article>
+
+        <article class="contact-hub-card contact-hub-linkedin" data-spotlight data-reveal>
+          <div class="contact-hub-top">
+            <span class="tag">PROFESYONEL AĞ</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">İstanbul, TR</span>
+          </div>
+          <h2 class="brand-heading social-linkedin">${iconLinkedIn(24)}<span>LinkedIn</span></h2>
+          <p>Kariyer bağlantıları, staj / ekip iş birlikleri ve güncel mühendislik paylaşımları için <strong>${SITE.author.linkedinDisplay}</strong>.</p>
+          <div class="actions" style="margin-top:auto;">
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-linkedin" href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${iconLinkedIn(15)}<span>Bağlantı Kur ↗</span></a>
+            <a class="text-link" href="hakkimda.html" style="font-size:0.82rem;margin-left:auto;">Özgeçmiş →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Smart Interactive Contact Composer + Social Channel Bento -->
     <section class="section wrap">
-      <div class="grid-2" style="align-items:start;">
-        <div style="display:flex;flex-direction:column;gap:20px;">
-          <div class="panel" data-spotlight>
-            <div class="eyebrow">DOĞRUDAN E-POSTA</div>
-            <h2 style="margin-bottom:10px;">${SITE.author.email}</h2>
-            <p>İçerik düzeltmelerinde ilgili sayfanın adresini, proje hata bildirimlerinde kullandığınız tarayıcı ve adımları paylaşmanız çözüm sürecini hızlandırır.</p>
-            <div class="actions" style="margin-top:16px;">
-              <a class="btn btn-accent" href="mailto:${SITE.author.email}">E-posta Gönder ↗</a>
-              <button type="button" class="btn btn-secondary" data-copy-text="${SITE.author.email}">Adresi Kopyala</button>
-              <a class="btn btn-secondary btn-icon" href="${SITE.author.vcard}" download="Halit-Gunes-HaKING.vcf">${iconVCard(15)}<span>Rehbere Ekle (.vcf)</span></a>
+      <div class="contact-main-split">
+        <form class="panel contact-composer" id="contact-form" data-spotlight>
+          <div class="eyebrow">AKILLI MESAJ OLUŞTURUCU · SIFIR İZLEYİCİ</div>
+          <h2>Hızlıca Mesaj Hazırla</h2>
+          <p style="font-size:0.89rem;margin-bottom:4px;">Konunu tek tıkla seç; mesajın cihazındaki e-posta uygulamasına hazır taslak olarak açılsın ya da panoya kopyalansın.</p>
+
+          <div class="contact-topic-pills" role="group" aria-label="Hızlı konu seçimi">
+            <button type="button" class="topic-pill is-active" data-contact-topic="Web Sitesi / Proje Yaptırma" data-contact-subj="Web Sitesi / Özel Yazılım Talebi">Web Sitesi Yaptır</button>
+            <button type="button" class="topic-pill" data-contact-topic="Yapay Zekâ & Özel Yazılım" data-contact-subj="Yapay Zekâ / Özel Yazılım İş Birliği">AI &amp; Özel Yazılım</button>
+            <button type="button" class="topic-pill" data-contact-topic="Açık Kaynak Geri Bildirimi" data-contact-subj="HaKING Açık Kaynak Geri Bildirimi">Açık Kaynak / Hata</button>
+            <button type="button" class="topic-pill" data-contact-topic="Genel İletişim & İş Birliği" data-contact-subj="İletişim & İş Birliği">İş Birliği / Genel</button>
+          </div>
+          <input type="hidden" id="c-topic" name="topic" value="Web Sitesi / Proje Yaptırma">
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="c-name">Ad Soyad</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" placeholder="Adınız Soyadınız" required maxlength="100">
+            </div>
+            <div class="form-row">
+              <label for="c-email">E-posta Adresi</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" placeholder="ornek@alanadi.com" required maxlength="180">
             </div>
           </div>
 
-          <div class="panel" data-spotlight>
-            <div class="eyebrow">PROFESYONEL &amp; SOSYAL KANALLAR</div>
-            <div class="table-scroll" style="margin:0;">
-              <table>
-                <tbody>
-                  <tr><th><span class="brand-row-label social-linkedin">${iconLinkedIn(16)}LinkedIn</span></th><td><a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer me">${SITE.author.linkedinDisplay} ↗</a></td></tr>
-                  <tr><th><span class="brand-row-label social-bionluk">${iconBionluk(16)}Bionluk</span></th><td><a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer me">${SITE.author.bionlukDisplay} ↗</a></td></tr>
-                  <tr><th><span class="brand-row-label social-github">${iconGitHub(16)}GitHub</span></th><td><a href="${SITE.author.github}" target="_blank" rel="noopener noreferrer me">github.com/HaKING06 ↗</a></td></tr>
-                  <tr><th><span class="brand-row-label social-youtube">${iconYouTube(16)}YouTube</span></th><td><a href="${SITE.author.youtube}" target="_blank" rel="noopener noreferrer">youtube.com/@gunshalit ↗</a></td></tr>
-                  <tr><th><span class="brand-row-label social-discord">${iconDiscord(16)}Discord</span></th><td><a href="${SITE.author.discord}" target="_blank" rel="noopener noreferrer">Discord Profili ↗</a></td></tr>
-                  <tr><th><span class="brand-row-label social-steam">${iconSteam(16)}Steam</span></th><td><a href="${SITE.author.steam}" target="_blank" rel="noopener noreferrer">Steam Topluluk Profili ↗</a></td></tr>
-                  <tr><th><span class="brand-row-label social-coffee">${iconCoffee(16)}Destek</span></th><td><a href="${SITE.author.support}" target="_blank" rel="noopener noreferrer">buymeacoffee.com/haking ↗</a></td></tr>
-                  <tr><th>Konum</th><td>${esc(SITE.author.city)}</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="callout callout-forest">
-            <span class="callout-title">Freelance Proje Yaptırmak İstiyorsanız</span>
-            <p>Doğrudan <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk profilimden</a> güvenli sipariş başlatabilir veya kapsamı adım adım hazırlayan <a href="proje-yaptir.html#brief-olustur">Proje Yaptır &amp; Brief Oluşturucu</a> sayfasını kullanabilirsiniz.</p>
-          </div>
-        </div>
-
-        <form class="panel form-grid" id="contact-form">
-          <div class="eyebrow">MESAJ TASLAĞI HAZIRLAYICI</div>
-          <h2>Hızlı Mesaj Oluştur</h2>
-          <p style="font-size:0.88rem;">Bu statik form sunucuya veri kaydetmez; gönder dediğinizde cihazınızdaki e-posta uygulamasında hazır taslak açılır.</p>
-          <div class="form-row">
-            <label for="c-name">Ad Soyad</label>
-            <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="100">
-          </div>
-          <div class="form-row">
-            <label for="c-email">E-posta Adresi</label>
-            <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="180">
-          </div>
-          <div class="form-row">
-            <label for="c-topic">Konu Kategorisi</label>
-            <select id="c-topic" name="topic">
-              <option>Proje Yaptırma / İş Birliği</option>
-              <option>Açık Kaynak Proje Geri Bildirimi</option>
-              <option>Makale / İçerik Düzeltmesi</option>
-              <option>Güvenlik Bildirimi</option>
-              <option>Genel Soru</option>
-            </select>
-          </div>
           <div class="form-row">
             <label for="c-subject">Konu Başlığı</label>
-            <input id="c-subject" name="subject" type="text" required maxlength="140">
+            <input id="c-subject" name="subject" type="text" value="Web Sitesi / Özel Yazılım Talebi" required maxlength="140">
           </div>
+
           <div class="form-row">
             <label for="c-message">Mesajınız</label>
-            <textarea id="c-message" name="message" required minlength="10" maxlength="4000"></textarea>
+            <textarea id="c-message" name="message" placeholder="Kısaca projenizden, hedeflerinizden veya iletmek istediğiniz konudan bahsedin..." required minlength="10" maxlength="4000"></textarea>
           </div>
-          <button type="submit" class="btn btn-accent">E-posta Taslağını Aç ↗</button>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-accent">E-posta Taslağını Aç ↗</button>
+            <button type="button" class="btn btn-secondary" id="contact-copy-btn">Mesajı Kopyala</button>
+          </div>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-          <p style="font-size:0.81rem;color:var(--ink-muted);">Güvenliğiniz için parola, API anahtarı veya ödeme bilgilerini forma yazmayın. Ayrıntılar için <a href="gizlilik-politikasi.html">Gizlilik Politikası</a> sayfasını inceleyin.</p>
+          <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">Bu statik form sunucuya veri kaydetmez. Parola veya hassas anahtar paylaşmayın (<a href="gizlilik-politikasi.html">Gizlilik Politikası</a>).</p>
         </form>
+
+        <div class="contact-side-col">
+          <div class="panel">
+            <div class="eyebrow">DİĞER RESMÎ KANALLAR &amp; KARTVİZİT</div>
+            <h3 style="margin-bottom:14px;">Tüm doğrulanmış HaKING profilleri</h3>
+            <div class="contact-channels-grid">
+              ${channels
+                .map(
+                  (c) => `<a class="channel-card ${esc(c.cls)}" href="${esc(c.href)}"${c.download ? ` download="${esc(c.download)}"` : ` target="_blank" rel="noopener noreferrer${c.me ? ' me' : ''}"`}>
+                    <span class="channel-icon">${c.icon}</span>
+                    <span class="channel-copy">
+                      <strong>${esc(c.name)}</strong>
+                      <small class="mono">${esc(c.handle)}</small>
+                      <span class="channel-desc">${esc(c.desc)}</span>
+                    </span>
+                  </a>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="panel contact-hire-callout" data-spotlight>
+            <div>
+              <span class="tag tag-forest">WEB SİTESİ Mİ YAPTIRACAKSIN?</span>
+              <h3 style="margin:10px 0 6px;font-size:1.2rem;">Önce 30 saniyede kapsam ve süre planla</h3>
+              <p style="font-size:0.88rem;margin:0;color:var(--ink-muted);">Proje türünü ve istediğin özellikleri seçip otomatik brief çıkaran etkileşimli aracı kullan.</p>
+            </div>
+            <a class="btn btn-accent btn-sm" href="proje-yaptir.html#kapsam-hesapla" style="white-space:nowrap;">Kapsam Hesapla →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -837,33 +1064,29 @@ export function renderContactPage() {
       <div class="wrap grid-3">
         <div class="panel">
           <span class="tag tag-accent">HATA &amp; DÜZELTME</span>
-          <h3 style="margin:10px 0 8px;">Teknik Hata Bildirimi</h3>
-          <p style="font-size:0.9rem;">Bir açık kaynak projede beklenmedik bir davranışla karşılaşırsanız ilgili <a href="github.html">GitHub deposunda</a> yeni bir Issue açmanız en hızlı yoldur. Kullandığınız tarayıcıyı, işletim sistemini ve hatayı tekrarlayan kısa adımları eklemeniz çözümü kolaylaştırır.</p>
+          <h3 style="margin:10px 0 8px;">Açık Kaynak Hata Bildirimi</h3>
+          <p style="font-size:0.9rem;">HaKING ürünlerinden birinde beklenmedik bir davranış görürseniz ilgili <a href="github.html">GitHub deposunda</a> Issue açmanız çözümün topluluğa da yansımasını sağlar.</p>
         </div>
         <div class="panel">
           <span class="tag tag-forest">GÜVENLİK</span>
           <h3 style="margin:10px 0 8px;">Sorumlu Güvenlik Bildirimi</h3>
-          <p style="font-size:0.9rem;">Herhangi bir <code>*.haking.tr</code> servisinde veya açık kaynak depoda güvenlik zafiyeti tespit ederseniz lütfen herkese açık mecralar yerine doğrudan <strong>${SITE.author.email}</strong> adresine “Güvenlik Bildirimi” konusuyla yazın.</p>
+          <p style="font-size:0.9rem;">Herhangi bir <code>*.haking.tr</code> servisinde güvenlik açığı bulursanız lütfen doğrudan <strong>${SITE.author.email}</strong> adresine veya <code>/.well-known/security.txt</code> kaydına yazın.</p>
         </div>
         <div class="panel">
           <span class="tag tag-ochre">YANIT &amp; GİZLİLİK</span>
-          <h3 style="margin:10px 0 8px;">Dönüş Süresi ve Veri Akışı</h3>
-          <p style="font-size:0.9rem;">HaKING bireysel olarak sürdürülen bağımsız bir yayın ve stüdyodur. Mesajlara yoğunluğa bağlı olarak en kısa sürede yanıt verilir; iletişim içerikleri yalnızca ilgili talebi yanıtlamak amacıyla işlenir ve üçüncü taraflarla paylaşılmaz.</p>
+          <h3 style="margin:10px 0 8px;">Doğrudan &amp; Şeffaf İletişim</h3>
+          <p style="font-size:0.9rem;">Aracı ajans veya bot yok; tüm iletiler doğrudan Halit Güneş tarafından incelenir, üçüncü taraflarla paylaşılmaz ve genellikle 24 saat içinde yanıtlanır.</p>
         </div>
-      </div>
-
-      <div class="wrap prose prose-wide" style="margin-top:34px;">
-        <h2>Doğru İletişim Kanalını Seçme Rehberi</h2>
-        <p><strong>Açık kaynak proje hataları ve özellik önerileri:</strong> HaKING AI, TUVAL, SPREAD, CS2 Studio, HaKING Forum, VECTRA Gen-2, VOD Studio, Haking Chat, UTRZONE veya diğer ürünlerdeki teknik sorunlarda ilgili <a href="github.html">GitHub deposunda</a> Issue açmanız çözümün topluluğa da yansımasını sağlar.</p>
-        <p><strong>Özel yazılım, web uygulaması ve freelance işler:</strong> <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk</a> üzerinden doğrudan sipariş verebilir, <a href="${SITE.author.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>’den iş ağı kurabilir veya <a href="proje-yaptir.html#brief-olustur">Proje Yaptır &amp; Brief Oluşturucu</a> üzerinden kapsam özetini iletebilirsiniz.</p>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'İletişim — Halit Güneş | LinkedIn, Bionluk & E-posta | HaKING',
+    title: 'İletişime Geç — Halit Güneş | Web Sitesi, Bionluk, LinkedIn & E-posta | HaKING',
     description:
-      'Halit Güneş (merhaba@haking.tr, linkedin.com/in/halitgüneş06, bionluk.com/halitguns06) ile özel yazılım iş birliği, freelance projeler ve açık kaynak geri bildirimleri için iletişime geçin.',
+      'Halit Güneş (merhaba@haking.tr, bionluk.com/halitguns06, linkedin.com/in/halitgüneş06) ile web sitesi yaptırma, özel yazılım iş birliği, freelance projeler ve açık kaynak geri bildirimleri için doğrudan iletişime geçin.',
+    keywords:
+      'Halit Güneş iletişim, HaKING iletişim, merhaba@haking.tr, web sitesi yaptır iletişim, Bionluk halitguns06, LinkedIn halitgüneş06, yazılımcı iletişim',
     canonicalPath: 'iletisim.html',
     activeNav: 'contact',
     breadcrumbs,
@@ -875,6 +1098,7 @@ export function renderContactPage() {
         name: 'Halit Güneş — HaKING İletişim',
         url: `${SITE.domain}/iletisim.html`,
         inLanguage: 'tr-TR',
+        mainEntity: { '@id': `${SITE.domain}/#person` },
       },
     ],
   });

@@ -1427,21 +1427,227 @@
     buildBrief();
   }
 
+  function initHireConfigurator() {
+    const root = $('[data-hire-configurator]');
+    if (!root) return;
+    const typeBtns = $$('[data-hc-type]', root);
+    const addonInputs = $$('[data-hc-addon]', root);
+    const titleEl = $('[data-hc-title]', root);
+    const etaEl = $('[data-hc-eta]', root);
+    const stackEl = $('[data-hc-stack]', root);
+    const listEl = $('[data-hc-deliverables]', root);
+    const applyBtn = $('[data-hc-apply]', root);
+
+    const TYPES = {
+      kurumsal: {
+        title: 'Kurumsal / Portfolyo Web Sitesi',
+        briefType: 'Kurumsal / Portfolyo Web Sitesi & SEO',
+        baseDays: [5, 9],
+        stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
+        baseItems: ['Özgün sayfa mimarisi & tam mobil uyumluluk (360px–4K)', 'Hızlı statik çıktı, %100 kaynak kod ve Git deposu teslimi'],
+      },
+      webapp: {
+        title: 'Özel Web Uygulaması / SaaS',
+        briefType: 'Özel Web Uygulaması / SaaS Aracı',
+        baseDays: [14, 26],
+        stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
+        baseItems: ['Etkileşimli kullanıcı paneli, araç ve veri iş akışı', 'PWA desteği, otomatik test ve temiz dokümantasyon'],
+      },
+      ai: {
+        title: 'Yapay Zekâ & Chatbot Aracı',
+        briefType: 'Yapay Zekâ Sohbet / API Entegrasyonu',
+        baseDays: [10, 18],
+        stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
+        baseItems: ['Akışlı (SSE) sohbet veya cihaz içi ONNX AI entegrasyonu', 'Prompt güvenliği, kota yönetimi ve hata toleranslı yönlendirme'],
+      },
+      extension: {
+        title: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
+        briefType: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
+        baseDays: [7, 14],
+        stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
+        baseItems: ['Minimum izinli Manifest V3 çoklu tarayıcı derlemesi', 'Mağaza paketleme ve gizlilik dostu yerel depolama'],
+      },
+      '3d': {
+        title: '3D WebGL & İnteraktif Lansman',
+        briefType: '3D WebGL / Three.js Ürün Vitrini',
+        baseDays: [12, 21],
+        stack: 'Three.js 0.187 · GSAP ScrollTrigger · Lenis · GLTF/PBR',
+        baseItems: ['Tarayıcı içi 60 FPS etkileşimli 3D sahne & ürün vitrini', 'Mobilde akıcı fallback ve GPU performans optimizasyonu'],
+      },
+      revamp: {
+        title: 'Mevcut Site Yenileme & SEO',
+        briefType: 'Mevcut Site Yenileme & Hız Optimizasyonu',
+        baseDays: [4, 8],
+        stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
+        baseItems: ['Arayüz modernizasyonu, mobil taşma & hız hatalarının giderilmesi', 'Teknik SEO, canonical, JSON-LD ve XML sitemap yapılandırması'],
+      },
+    };
+
+    const ADDONS = {
+      design: { days: [1, 2], label: 'Özgün koyu/açık tema tasarım sistemi', briefMatch: 'Özgün UI/UX' },
+      seo: { days: [1, 2], label: 'Teknik SEO, Schema.org JSON-LD, Sitemap & Google Search Console', briefMatch: 'Teknik SEO' },
+      motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kaydırma animasyonları', briefMatch: 'Özgün UI/UX' },
+      api: { days: [4, 7], label: 'Backend API, veritabanı & yönetim entegrasyonu', briefMatch: 'Backend API' },
+      i18n: { days: [2, 4], label: 'Çok dilli arayüz ve hreflang SEO yapısı (TR/EN+)', briefMatch: 'Çok dilli' },
+      deploy: { days: [0, 1], label: 'Özel alan adı (DNS), SSL & Cloudflare yüksek hızlı yayın', briefMatch: 'Tam mobil' },
+    };
+
+    let currentType = 'kurumsal';
+
+    const formatEta = (minD, maxD) => {
+      if (maxD <= 12) return `${minD} – ${maxD} Gün`;
+      const w1 = Math.max(1, Math.round(minD / 7));
+      const w2 = Math.max(w1 + 1, Math.round(maxD / 7));
+      return `${w1} – ${w2} Hafta`;
+    };
+
+    const render = () => {
+      const cfg = TYPES[currentType] || TYPES.kurumsal;
+      let minD = cfg.baseDays[0];
+      let maxD = cfg.baseDays[1];
+      const items = [...cfg.baseItems];
+      const selectedAddons = addonInputs.filter((i) => i.checked).map((i) => i.dataset.hcAddon);
+
+      selectedAddons.forEach((key) => {
+        const a = ADDONS[key];
+        if (!a) return;
+        minD += a.days[0];
+        maxD += a.days[1];
+        items.push(a.label);
+      });
+
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (etaEl) etaEl.textContent = formatEta(minD, maxD);
+      if (stackEl) stackEl.textContent = cfg.stack;
+      if (listEl) listEl.innerHTML = items.map((it) => `<li>${escHtml(it)}</li>`).join('');
+    };
+
+    const syncToBrief = (scrollAfter = true) => {
+      const cfg = TYPES[currentType] || TYPES.kurumsal;
+      const typeSel = $('#brief-type');
+      const timeSel = $('#brief-timeline');
+      const form = $('#brief-builder-form');
+      if (typeSel) {
+        const opt = [...typeSel.options].find((o) => o.textContent.trim() === cfg.briefType);
+        if (opt) typeSel.value = opt.value;
+      }
+      if (timeSel) {
+        const etaTxt = etaEl?.textContent || '';
+        if (etaTxt.includes('Gün')) timeSel.selectedIndex = 0;
+        else if (etaTxt.startsWith('1')) timeSel.selectedIndex = 1;
+        else timeSel.selectedIndex = 2;
+      }
+      if (form) {
+        const onAddons = new Set(addonInputs.filter((i) => i.checked).map((i) => i.dataset.hcAddon));
+        $$('input[name="feature"]', form).forEach((cb) => {
+          const val = cb.value;
+          if (val.includes('Özgün UI/UX')) cb.checked = onAddons.has('design') || onAddons.has('motion');
+          else if (val.includes('Teknik SEO')) cb.checked = onAddons.has('seo');
+          else if (val.includes('Backend API')) cb.checked = onAddons.has('api') || currentType === 'webapp';
+          else if (val.includes('Yapay Zekâ')) cb.checked = currentType === 'ai';
+          else if (val.includes('Çok dilli')) cb.checked = onAddons.has('i18n');
+          else if (val.includes('Tam mobil')) cb.checked = true;
+        });
+        form.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      playSynthFn('tick');
+      showToast('Seçtiğin plan brief formuna aktarıldı ✓');
+      if (scrollAfter) {
+        const target = $('#brief-olustur');
+        if (target) smoothScrollToTarget(target);
+      }
+    };
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentType = btn.dataset.hcType || 'kurumsal';
+        typeBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        render();
+        playSynthFn('tick');
+      });
+    });
+
+    addonInputs.forEach((inp) => inp.addEventListener('change', render));
+    if (applyBtn) applyBtn.addEventListener('click', () => syncToBrief(true));
+
+    // Package tier quick-select buttons
+    $$('[data-pick-package]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.pickPackage;
+        currentType = p === 'webapp' ? 'webapp' : p === 'ai3d' ? 'ai' : 'kurumsal';
+        typeBtns.forEach((b) => {
+          const on = b.dataset.hcType === currentType;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        addonInputs.forEach((inp) => {
+          const k = inp.dataset.hcAddon;
+          if (k === 'api') inp.checked = currentType === 'webapp';
+          if (k === 'seo' || k === 'design' || k === 'deploy') inp.checked = true;
+        });
+        render();
+        syncToBrief(true);
+      });
+    });
+
+    render();
+  }
+
   function initContactForm() {
     const form = $('#contact-form');
     if (!form) return;
     const status = $('#form-status');
+    const topicInput = $('#c-topic', form);
+    const subjInput = $('#c-subject', form);
+    const copyBtn = $('#contact-copy-btn', form);
+    const topicPills = $$('[data-contact-topic]', form);
+
+    topicPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        topicPills.forEach((x) => x.classList.toggle('is-active', x === pill));
+        if (topicInput) topicInput.value = pill.dataset.contactTopic || 'Genel';
+        if (subjInput && pill.dataset.contactSubj) subjInput.value = pill.dataset.contactSubj;
+        playSynthFn('tick');
+      });
+    });
+
+    const buildText = () => {
+      const fd = new FormData(form);
+      const topic = fd.get('topic') || 'Genel';
+      const subject = fd.get('subject') || 'İletişim';
+      const name = fd.get('name') || '[Ad Soyad]';
+      const email = fd.get('email') || '[E-posta]';
+      const msg = fd.get('message') || '';
+      return {
+        topic,
+        subject,
+        body: `Ad Soyad: ${name}\nE-posta: ${email}\nKategori: ${topic}\nKonu: ${subject}\n\n${msg}`,
+      };
+    };
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const { body } = buildText();
+        try {
+          await navigator.clipboard.writeText(body);
+          showToast('Mesaj panoya kopyalandı ✓');
+          if (status) status.textContent = 'Mesaj kopyalandı. Bionluk, LinkedIn veya e-posta üzerinden yapıştırıp gönderebilirsiniz.';
+        } catch {}
+      });
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const fd = new FormData(form);
-      const topic = fd.get('topic') || 'Genel';
-      const subject = encodeURIComponent(`[HaKING · ${topic}] ${fd.get('subject')}`);
-      const body = encodeURIComponent(
-        `Ad Soyad: ${fd.get('name')}\nE-posta: ${fd.get('email')}\nKategori: ${topic}\n\n${fd.get('message')}`
-      );
+      const { topic, subject, body } = buildText();
+      const mailSubject = encodeURIComponent(`[HaKING · ${topic}] ${subject}`);
+      const mailBody = encodeURIComponent(body);
       if (status) status.textContent = 'E-posta taslağı hazırlanıyor. Gönderimi kendi e-posta uygulamanızda onaylayın.';
-      window.location.href = `mailto:merhaba@haking.tr?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:merhaba@haking.tr?subject=${mailSubject}&body=${mailBody}`;
     });
   }
 
@@ -2094,12 +2300,6 @@
       const toggleFlip = () => {
         const flipped = scene.classList.toggle('is-flipped');
         scene.setAttribute('aria-pressed', String(flipped));
-        const nextLabel = flipped ? 'Ön Yüzü Gör ↻' : 'Kartı Çevir ↻';
-        scene.setAttribute('data-cursor', nextLabel);
-        const curLbl = $('.kinetic-cursor-label');
-        if (curLbl && $('#kinetic-cursor')?.classList.contains('is-labeled')) {
-          curLbl.textContent = nextLabel;
-        }
         playSynthFn('flip');
       };
 
@@ -2293,63 +2493,8 @@
   }
 
   /* -----------------------------------------------------------------------
-     20. v9.0 Custom Tactile Magnetic Cursor Aura & Cipher Text Scramble
+     20. Cipher Text Scramble (Subtle 1-Shot Mechanical Decode on Eyebrows)
      ----------------------------------------------------------------------- */
-  function initKineticCursor() {
-    const cursor = $('#kinetic-cursor');
-    if (!cursor || !hasFinePointer() || prefersReducedMotion()) return;
-    const labelEl = $('.kinetic-cursor-label', cursor);
-
-    let tx = -120;
-    let ty = -120;
-    let cx = -120;
-    let cy = -120;
-    let visible = false;
-    let rafId = 0;
-
-    const render = () => {
-      cx += (tx - cx) * 0.22;
-      cy += (ty - cy) * 0.22;
-      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
-        rafId = requestAnimationFrame(render);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    window.addEventListener('pointermove', (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (!visible) {
-        visible = true;
-        cx = tx;
-        cy = ty;
-        cursor.classList.add('is-visible');
-      }
-      const target = e.target instanceof Element ? e.target.closest('[data-cursor], a, button') : null;
-      const customLabel = target?.getAttribute('data-cursor') || '';
-      if (customLabel) {
-        cursor.classList.add('is-labeled');
-        cursor.classList.remove('is-hover');
-        if (labelEl) labelEl.textContent = customLabel;
-      } else if (target) {
-        cursor.classList.remove('is-labeled');
-        cursor.classList.add('is-hover');
-        if (labelEl) labelEl.textContent = '';
-      } else {
-        cursor.classList.remove('is-labeled', 'is-hover');
-        if (labelEl) labelEl.textContent = '';
-      }
-      if (!rafId) rafId = requestAnimationFrame(render);
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => {
-      visible = false;
-      cursor.classList.remove('is-visible', 'is-hover', 'is-labeled');
-    });
-  }
-
   function initScrambleText() {
     const els = $$('[data-scramble]');
     if (!els.length || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
@@ -2406,7 +2551,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261214-9'),
+          import('./ecosystem-3d.js?v=20261214-10'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -2494,6 +2639,7 @@
     });
     initPromptComparator();
     initProjectBriefBuilder();
+    initHireConfigurator();
     initContactForm();
     initGradeSimulator();
     initGitHubRefresh();
@@ -2503,7 +2649,6 @@
     initHoloCards();
     initXRayMode();
     initMicroSynth();
-    initKineticCursor();
     initScrambleText();
     initEcosystem3D();
     $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
