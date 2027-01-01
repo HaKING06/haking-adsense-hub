@@ -1,0 +1,643 @@
+[
+  {
+    "title": "HaKING (haking.tr) — Halit Gunes Software Studio & 20 Open-Source Products",
+    "desc": "Flagship hub of Halit Gunes (HaKING06): 20 open-source products (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) and 19 live services.",
+    "url": "index.html",
+    "type": "Studio",
+    "tags": [
+      "haking",
+      "haking.tr",
+      "haking06",
+      "halit",
+      "halit gunes",
+      "studio",
+      "home",
+      "ritavo",
+      "to"
+    ]
+  },
+  {
+    "title": "About Halit Gunes (HaKING) — Software Engineer, Google Dev (24 Badges) & CV",
+    "desc": "Full biography, Istanbul Kultur University education, Google Developer Program Premium (24 badges · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & 20 open-source repos.",
+    "url": "hakkimda.html",
+    "type": "About",
+    "tags": [
+      "halit",
+      "halit gunes",
+      "haking",
+      "haking06",
+      "about",
+      "cv",
+      "google developer",
+      "g.dev",
+      "gdg istanbul",
+      "badges",
+      "linkedin",
+      "bionluk"
+    ]
+  },
+  {
+    "title": "Open-Source Projects Catalog (20 Products)",
+    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 langs · 15,496 pages), TUVAL v21.0 (102 blocks), SPREAD v14.3.1 (12 strategies · /cashout), TO v0.6.1, HaKING AI v1.23.2 & more.",
+    "url": "projects.html",
+    "type": "Catalog",
+    "tags": [
+      "projects",
+      "catalog",
+      "open source",
+      "github",
+      "ritavo",
+      "c++20",
+      "to",
+      "spray arena",
+      "map veto"
+    ]
+  },
+  {
+    "title": "Free Online Engineering Tools Studio (5 Tools)",
+    "desc": "AI Prompt Builder, CS2 Valve Cent & Break-Even, OKLCH/WCAG Contrast Studio, Weighted Grade Simulator, and Google SERP Previewer.",
+    "url": "araclar.html",
+    "type": "Tools",
+    "tags": [
+      "tools",
+      "wcag",
+      "oklch",
+      "valve cent",
+      "serp",
+      "prompt builder",
+      "grade calculator"
+    ]
+  },
+  {
+    "title": "Live Ecosystem Status & Architecture Map (20 Services)",
+    "desc": "Live version inventory, infrastructure map, and in-browser RTT reachability checker for every active *.haking.tr service.",
+    "url": "durum.html",
+    "type": "Status",
+    "tags": [
+      "status",
+      "live",
+      "ping",
+      "cloudflare",
+      "uptime"
+    ]
+  },
+  {
+    "title": "Hire Halit Gunes — Custom Web, AI & Software Development",
+    "desc": "Commission fast websites, SaaS/AI web apps, 3D WebGL showcases, and browser extensions with transparent scope estimates and Bionluk escrow.",
+    "url": "proje-yaptir.html",
+    "type": "Hire",
+    "tags": [
+      "hire",
+      "freelance",
+      "custom website",
+      "web app",
+      "saas",
+      "bionluk",
+      "quote"
+    ]
+  },
+  {
+    "title": "GitHub Open-Source Matrix (github.com/HaKING06 · 20 Products)",
+    "desc": "20 public GitHub repositories, live stars/commits telemetry, and license transparency.",
+    "url": "github.html",
+    "type": "GitHub",
+    "tags": [
+      "github",
+      "open source",
+      "mit",
+      "repositories",
+      "haking06"
+    ]
+  },
+  {
+    "title": "Contact Halit Gunes — LinkedIn, Bionluk & merhaba@haking.tr",
+    "desc": "Official channels, instant mail composer, and digital vCard download.",
+    "url": "iletisim.html",
+    "type": "Contact",
+    "tags": [
+      "contact",
+      "email",
+      "linkedin",
+      "bionluk",
+      "support"
+    ]
+  },
+  {
+    "title": "Ritavo (v1.4.0 · Web v1.6.0)",
+    "desc": "473 KB portable C++20 / Win32 Windows auto clicker (1 ms–60 s, 256 points) & F7 mouse macro recorder paired with a 3D mechanical 4-key Cloudflare D1 bilingual website.",
+    "url": "proje-ritavo.html",
+    "type": "Product",
+    "tags": [
+      "Desktop & Systems",
+      "C++20 / Win32 / Cloudflare D1",
+      "Advanced · Native C++20/Win32 & Cloudflare D1",
+      "C++20 & Win32 / GDI+",
+      "473 KB Static-CRT EXE",
+      "Cloudflare Workers + D1",
+      "Per-Response CSP Nonce",
+      "GSAP + View Transitions",
+      "GitHub Provenance & SHA-256",
+      "ritavo"
+    ]
+  },
+  {
+    "title": "TO by HaKING (v0.6.1)",
+    "desc": "74 verified tools across 6 format families (52 browser-local + 22 HTTPS workers), Web Worker MODNet FP16 AI background removal + brush mask editor, and a visual PDF builder.",
+    "url": "proje-to.html",
+    "type": "Product",
+    "tags": [
+      "AI & ML",
+      "TypeScript / Astro 5 / Python",
+      "Advanced · ONNX Web Worker, Astro 5 & Edge",
+      "Astro 5 + TypeScript",
+      "ONNX Web Worker (MODNet FP16)",
+      "U²-Net Lite + Mask Brush",
+      "PDF-Lib & PDF.js",
+      "Cloudflare Workers",
+      "LibreOffice / FFmpeg Worker",
+      "TO"
+    ]
+  },
+  {
+    "title": "HaKING AI (v1.23.2)",
+    "desc": "SSE-streaming coding assistant routing across Gemini 3.8 Flash, Groq GPT-OSS-120B, and Qwen 3.8 with app-aware Prompt Mode and official-docs-grounded Crazy Mode.",
+    "url": "proje-haking-ai.html",
+    "type": "Product",
+    "tags": [
+      "AI & ML",
+      "JavaScript / Python",
+      "Advanced · Full-Stack & Multi-LLM Routing",
+      "FastAPI v1.23",
+      "Gemini 3.8 / 3.6 Flash",
+      "Groq GPT-OSS-120B & Qwen 3.8",
+      "SSE Streaming",
+      "Cloudflare Workers",
+      "Neon PostgreSQL",
+      "Tavily Research",
+      "haking-asistan-frontend"
+    ]
+  },
+  {
+    "title": "TUVAL (Web Studio) (v21.0)",
+    "desc": "102 interactive blocks, 21 bespoke widget inspectors, Framer-grade visual Hover/Parallax/Spotlight studio, inline RTE pill, read-only multi-page /s/ Edge hosting & AES-256-GCM encryption.",
+    "url": "proje-tuval.html",
+    "type": "Product",
+    "tags": [
+      "Design & Web",
+      "JavaScript / Cloudflare Workers",
+      "Advanced · 102 Blocks, 21 Widget Inspectors & Edge SQLite",
+      "102 Blocks & 21 Custom Inspectors",
+      "Hover / Parallax / Spotlight",
+      "VS Code Monaco IDE",
+      "AES-256-GCM Web Crypto",
+      "SQLite Durable Objects",
+      "Figma-to-Code",
+      "WEB"
+    ]
+  },
+  {
+    "title": "SPREAD (v14.3.1)",
+    "desc": "Next-Gen V14 CS2 Arbitrage Intelligence: Joint Two-Leg Integer-Cent Knapsack DP optimizer, 12 strategy profiles, dedicated /cashout page, 10-flag manipulation guard & Cloudflare D1 walk-forward backtests.",
+    "url": "proje-spread.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "JavaScript / Cloudflare Workers + D1",
+      "Advanced · V14 Knapsack DP, D1 Backtesting & Quant",
+      "Cloudflare Workers + KV + D1",
+      "V14 Knapsack DP Optimizer",
+      "12 Strategies & /cashout",
+      "5-Scenario Clearing Price",
+      "Student-t Monte Carlo (500)",
+      "Walk-Forward Backtesting",
+      "SPREAD"
+    ]
+  },
+  {
+    "title": "CS2 Studio (v0.20.0)",
+    "desc": "25-language, 15,496-page static Astro 5 CS2 platform: 3D Spray Arena v3.0, Premier Map Veto 2027, 35 Utility Lineups, Launch Options Myth Buster, 149+ CVars, 30-Weapon Ballistics, Aim Lab, 59 Servers & 25 Majors.",
+    "url": "proje-cs2studio.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "Astro 5 / TypeScript / Three.js",
+      "Advanced · 25 Languages, 15,496 Pages & 3D WebGL v3",
+      "Astro 5 MPA (15,496 Pages · 25 Langs)",
+      "3D Spray Arena v3.0 (Three.js + CC0 Audio)",
+      "Premier Map Veto 2027 & Grenades",
+      "30-Weapon Ballistics + Aim Lab + PSA",
+      "25 Valve Majors & 515 Pro Crosshairs",
+      "2,195 Localized Posters & 29 Sitemaps",
+      "CS2Studio"
+    ]
+  },
+  {
+    "title": "VECTRA Gen-2 (v2.1)",
+    "desc": "Interactive 3D C-V2X autonomous city simulation paired with a Cloudflare Durable Object synced keynote (/sunum) and speaker-notes phone remote (/yonetim).",
+    "url": "proje-vectra.html",
+    "type": "Product",
+    "tags": [
+      "Design & Web",
+      "JavaScript / Three.js / Workers",
+      "Advanced · 3D WebGL, Durable Object Keynote & Remote",
+      "Three.js ES Modules",
+      "Cloudflare Durable Objects",
+      "Synced Mobile Remote",
+      "3D C-V2X City",
+      "Gen-1 vs Gen-2",
+      "20-Slide PPTX",
+      "VECTRA"
+    ]
+  },
+  {
+    "title": "VOD Studio for Kick (v2.0.7)",
+    "desc": "Cross-browser extension for Kick VOD replays: 0.25x–4.00x speed in 0.01 steps, hold-Space temporary 2x boost, and verified timestamp auto-resume.",
+    "url": "proje-vod-studio.html",
+    "type": "Product",
+    "tags": [
+      "Extensions",
+      "JavaScript / WebExtension",
+      "Production · Cross-Browser WebExtension",
+      "Manifest V3",
+      "Chrome / Edge / Brave",
+      "Firefox & Safari",
+      "0.01x Speed Engine",
+      "Local Watch History",
+      "Cloudflare Pages",
+      "VOD"
+    ]
+  },
+  {
+    "title": "HaKING 3D Vault (v2.6.2)",
+    "desc": "Walkable WASD/FPS Three.js 3D Virtual Museum tour, daily automated Steam level/valuation sync, and 20-language (incl. Arabic RTL) gaming archive.",
+    "url": "proje-haking-vault.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "JavaScript / Three.js / Python",
+      "Advanced · Three.js 3D Museum & 20 Languages",
+      "Three.js r128",
+      "WebGL 3D Virtual Museum",
+      "20 Languages (+ Arabic RTL)",
+      "GitHub Actions Steam Sync",
+      "PBR Reflections",
+      "HaKING"
+    ]
+  },
+  {
+    "title": "CSELL (v1.2.1)",
+    "desc": "Offline-first IndexedDB CS2 trade ledger with 12-month & cumulative realized profit charts, ROI + time-to-sell analytics, and 8-day trade-hold timers.",
+    "url": "proje-csell.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "JavaScript / IndexedDB / PWA",
+      "Production · Local Accounting, Charts & IndexedDB",
+      "Local-First IndexedDB",
+      "12-Month & Cumulative Charts",
+      "8-Day Trade Hold Timer",
+      "Automated CS2 Catalog",
+      "CSV / JSON Backup",
+      "CSELL"
+    ]
+  },
+  {
+    "title": "Haking Chat (v2.0.2)",
+    "desc": "Real-time Socket.IO chat, WebRTC voice rooms, and Node.js server-authoritative 3D Okey, 101 Okey, Backgammon, Chess & Blackjack.",
+    "url": "proje-haking-chat.html",
+    "type": "Product",
+    "tags": [
+      "Education & Social",
+      "JavaScript / Node.js 22",
+      "Advanced · Socket.IO, WebRTC & 3D Game Server",
+      "Socket.IO",
+      "Three.js 3D Tabletop",
+      "WebRTC Voice Rooms",
+      "Node.js 22",
+      "Authoritative Server",
+      "chat"
+    ]
+  },
+  {
+    "title": "UTRZONE (v0.11.7)",
+    "desc": "Full-stack Turkish game localization hub built on React 19.2 + Vite 7.2, Cloudflare Edge Worker, Express API, Neon PostgreSQL, and dynamic sitemaps.",
+    "url": "proje-utrzone.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "TypeScript / React 19 / Express",
+      "Advanced · React 19 + Vite 7 + Express/Neon Full-Stack",
+      "React 19 + Vite 7",
+      "Cloudflare Worker",
+      "Express REST API",
+      "Neon PostgreSQL",
+      "Permanent SEO Slugs",
+      "Dynamic Sitemap API",
+      "UnlockTR"
+    ]
+  },
+  {
+    "title": "COSMIC Universe (v12.0)",
+    "desc": "Instant-launch arcade portal featuring 60 playable space games, a shared ship Armory, and the 24-chapter Captain Nova Vex campaign.",
+    "url": "proje-cosmic.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "JavaScript / HTML5 Canvas",
+      "Advanced · 60-Game Modular Canvas Engine",
+      "HTML5 Canvas",
+      "WebGL",
+      "60 Game Modules",
+      "Lazy Loading",
+      "Delta-Time Physics",
+      "24-Chapter Story",
+      "COSMIC"
+    ]
+  },
+  {
+    "title": "CopyHex (v1.0.6)",
+    "desc": "6,000+ curated HEX colors, OKLCH 50–950 theme generator, WCAG contrast checker, on-device Canvas photo palette extraction, and 12-language DTCG/CSS token studio.",
+    "url": "proje-copyhex.html",
+    "type": "Product",
+    "tags": [
+      "Design & Web",
+      "HTML / JavaScript / OKLCH",
+      "Production · OKLCH Color Science & 12-Lang PWA",
+      "OKLCH Color Space",
+      "WCAG AA/AAA",
+      "DTCG & CSS Tokens",
+      "12 Languages",
+      "Canvas Palette Extractor",
+      "PWA",
+      "copyhex"
+    ]
+  },
+  {
+    "title": "NotMatik (v3.0)",
+    "desc": "Offline-first university weighted grade calculator, required final exam score solver, and local Goal Notebook PWA.",
+    "url": "proje-notmatik.html",
+    "type": "Product",
+    "tags": [
+      "Education & Social",
+      "JavaScript / PWA",
+      "Production · Offline PWA & Defensive Math",
+      "JavaScript",
+      "Service Worker PWA",
+      "Goal Notebook",
+      "Integer Contribution",
+      "Dark/Light Theme",
+      "Notmatik"
+    ]
+  },
+  {
+    "title": "QR Scanner (v1.1.4)",
+    "desc": "Privacy-first QR toolbox across 8 languages: 7 QR data types, 2048px PNG/SVG export, on-device camera/image scanning, and Chrome/Edge Manifest V3 extension.",
+    "url": "proje-qr-scanner.html",
+    "type": "Product",
+    "tags": [
+      "Extensions",
+      "JavaScript / Manifest V3",
+      "Production · Shared Core & Manifest V3",
+      "Manifest V3",
+      "Chrome & Edge Store",
+      "2048px PNG / SVG",
+      "On-Device Camera/Image",
+      "8 Languages",
+      "QR"
+    ]
+  },
+  {
+    "title": "ÇevirmenX (v1.4.0)",
+    "desc": "Free, API-key-free Chrome/Edge/Firefox extension for Alt+T inline page translation, in-place replacement, bidirectional personal glossary, TTS, and 18 languages.",
+    "url": "proje-cevirmenx.html",
+    "type": "Product",
+    "tags": [
+      "Extensions",
+      "JavaScript / Manifest V3",
+      "Production · Cross-Browser & Isolated UI",
+      "Manifest V3",
+      "Alt+T Shortcut",
+      "Bidirectional Glossary",
+      "18 Languages",
+      "Text-to-Speech",
+      "Chrome / Edge / Firefox",
+      "CevirmenX"
+    ]
+  },
+  {
+    "title": "HaKING TradeCalc (v1.0)",
+    "desc": "Pre-trade CS2 cost, seller commission, charm value, and discounted leftover platform-balance net margin simulator.",
+    "url": "proje-tradecalc.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "HTML / JavaScript",
+      "Production · Scenario Planner & Strict CSP",
+      "JavaScript",
+      "Cloudflare Pages",
+      "Strict CSP",
+      "JSON Backup",
+      "Local History",
+      "TradeCalc"
+    ]
+  },
+  {
+    "title": "CSNAME (v1.0)",
+    "desc": "Visual millisecond-fast Turkish ↔ English CS2 inventory & market name translator deployed on Cloudflare Workers.",
+    "url": "proje-csname.html",
+    "type": "Product",
+    "tags": [
+      "CS2 & Gaming",
+      "JavaScript / Cloudflare Workers",
+      "Production · Indexed TR↔EN Search & Edge",
+      "Cloudflare Workers",
+      "TR ↔ EN Mapping",
+      "Automated Catalog",
+      "Diacritic-Insensitive Search",
+      "csname"
+    ]
+  },
+  {
+    "title": "HaKING AI Desktop (v0.4.0)",
+    "desc": "100% offline Python 3.13 + Qt desktop traceback inspector with source-line jumping, Markdown/JSON/CSV exports, and BM25 + TF-IDF hybrid retrieval.",
+    "url": "proje-ai-desktop.html",
+    "type": "Product",
+    "tags": [
+      "Desktop & Systems",
+      "Python 3.13 / Qt",
+      "Advanced · Python 3.13 Qt Desktop & Hybrid ML",
+      "Python 3.13",
+      "Qt Desktop UI",
+      "Traceback Line Jump",
+      "BM25 + TF-IDF",
+      "Batch CSV Analysis",
+      "Markdown / JSON",
+      "haking-ai-desktop"
+    ]
+  },
+  {
+    "title": "Ocak 2027 Büyük Ekosistem Sıçraması: Yeni C++20/Win32 Ürünü Ritavo, CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa), TUVAL v21.0 ve SPREAD v14.3.1 (TR)",
+    "desc": "473 KB taşınabilir C++20 Windows otomatik tıklayıcı ve fare makro kaydedici Ritavo lansmanı, 25 dilli 3D Spray Arena v3.0’lı CS2 Studio v0.20.0, 102 bloklu TUVAL v21.0 ve 12 stratejili SPREAD v14.3.1 mimari analizi.",
+    "url": "../haber-ocak-2027-ritavo-cs2studio-v020-tuval-v21-spread-v14.html",
+    "type": "TR Article",
+    "tags": [
+      "Masaüstü & Sistem",
+      "Ritavo C++20",
+      "CS2 Studio v0.20.0",
+      "TUVAL v21.0",
+      "SPREAD v14.3.1",
+      "Cloudflare D1"
+    ]
+  },
+  {
+    "title": "TO by HaKING v0.6.1 & CS2 Studio v0.13.1 Yayında: 74 Araçlı ONNX Dönüştürücü, 25 Valve Major Arşivi (12.054 Sayfa) ve SPREAD v12.4.0 (TR)",
+    "desc": "Yeni amiral gemisi TO by HaKING (MODNet FP16 ONNX), CS2 Studio v0.13.1’in 20 dilli 25 Valve Major arşivi & 6 sütunlu Swiss/Playoffs ağaçları (568 resmî Valve varlığı), SPREAD v12.4.0 ve VECTRA v2.1 incelemesi.",
+    "url": "../haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html",
+    "type": "TR Article",
+    "tags": [
+      "Yapay Zekâ",
+      "TO by HaKING",
+      "MODNet FP16 ONNX",
+      "CS2 Studio v0.13.1",
+      "25 Valve Major",
+      "SPREAD v12.4.0"
+    ]
+  },
+  {
+    "title": "Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, CS2 Studio v0.6.0, SPREAD v12.0.1, VECTRA Gen-2 ve HaKING AI v1.23.2 (TR)",
+    "desc": "Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den Singapore Major Pick’Em motoruna, VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.",
+    "url": "../haber-tuval-sifir-bulut-web-studyosu.html",
+    "type": "TR Article",
+    "tags": [
+      "Tasarım & Web",
+      "TUVAL v16.2",
+      "VECTRA Gen-2",
+      "CS2 Studio v0.6",
+      "SPREAD v12",
+      "HaKING AI v1.23"
+    ]
+  },
+  {
+    "title": "Yapay Zekâ Agentlarıyla Kodlama 2026: Neden İyi Görev Şartnamesi ve Kabul Testi Model Seçiminden Daha Önemlidir? (TR)",
+    "desc": "Otonom kodlama agentları yaygınlaşırken ekiplerin en büyük darboğazı artık kod üretme hızı değil; belirsiz gereksinimler, unutulan kısıtlar ve doğrulanmamış teslimatlar.",
+    "url": "../haber-yapay-zeka-agent-kodlama-2026.html",
+    "type": "TR Article",
+    "tags": [
+      "Yapay Zekâ",
+      "AI Agent",
+      "Prompt Mühendisliği",
+      "Kabul Testi",
+      "HaKING AI"
+    ]
+  },
+  {
+    "title": "Çoklu Arama Motoru ve AI Arama (GEO) İçin Teknik SEO: JSON-LD, Sitemap, RSS ve llms.txt Rehberi (TR)",
+    "desc": "Yalnızca Google’da değil Bing, DuckDuckGo, Yandex ve ChatGPT/Perplexity/Gemini gibi yapay zekâ aramalarında da görünür olmak için modern statik sitelerde uygulanması gereken eksiksiz kontrol listesi.",
+    "url": "../haber-statik-site-uretimi-ve-teknik-seo.html",
+    "type": "TR Article",
+    "tags": [
+      "Tasarım & Web",
+      "Teknik SEO",
+      "GEO",
+      "JSON-LD",
+      "llms.txt",
+      "Sitemap"
+    ]
+  },
+  {
+    "title": "HaKING AI v1.19.2 Mimarisi: FastAPI, SSE Akışı, Prompt Karar Belleği ve Neon Kredi Katmanı (TR)",
+    "desc": "Tarayıcı ön yüzü ile model sağlayıcıları arasında nasıl güvenli bir servis sınırı kurdum? SSE akış gecikmesi, Groq/Gemini yönlendirme, ortak kredi muhasebesi ve Prompt Modu mimarisi.",
+    "url": "../makale-1.html",
+    "type": "TR Article",
+    "tags": [
+      "Yapay Zekâ",
+      "FastAPI",
+      "SSE",
+      "Cloudflare Workers",
+      "Neon PostgreSQL",
+      "Prompt Modu"
+    ]
+  },
+  {
+    "title": "Sunucusuz Kenar (Edge) Dağıtımı: Cloudflare Workers ve Statik Varlıklarla Sıfır Maliyetli Yüksek Hız (TR)",
+    "desc": "HaKING AI, SPREAD, ÇevirmenX ve CSNAME gibi canlı servisleri neden Cloudflare Workers + Static Assets mimarisiyle yayınlıyorum? Avantajlar, limitler ve güvenlik başlıkları.",
+    "url": "../haber-cloudflare-workers-edge-mimarisi.html",
+    "type": "TR Article",
+    "tags": [
+      "Tasarım & Web",
+      "Cloudflare Workers",
+      "Edge Computing",
+      "Wrangler",
+      "Performans"
+    ]
+  },
+  {
+    "title": "CS2 Pazar Ekonomisi 2026: Doppler Fazları, Emir Defteri Derinliği ve Canlı Valve Cent Hesaplayıcı (TR)",
+    "desc": "CS2 eşya ticaretinde yüzeysel indirim oranları neden yanıltır? 354+ Doppler fazının fiyat ayrışması, 7-8 günlük takas kilidi riski ve sayfa içi canlı Valve Cent komisyon hesaplayıcısı.",
+    "url": "../haber-cs2-ekonomi-doppler-likidite-analizi.html",
+    "type": "TR Article",
+    "tags": [
+      "CS2 Ekonomi & Oyun",
+      "CS2 Ekonomi",
+      "Valve Cent",
+      "Doppler",
+      "Likidite",
+      "SPREAD"
+    ]
+  },
+  {
+    "title": "SPREAD V11.1 Mimarisi: Valve Cent Komisyonu, Gerçek Steam Hacmi ve 500 Senaryolu Monte Carlo CVaR (TR)",
+    "desc": "CS2 arbitraj hesaplayıcıları neden sıkça hayali kâr gösterir? Valve’ın cent tabanlı kesinti formülü, 7g/30g satış geçmişi ve Tekli vs. Sepet Meta-Hakem algoritmasının arkasındaki matematik.",
+    "url": "../makale-spread-arbitraj-mimarisi.html",
+    "type": "TR Article",
+    "tags": [
+      "CS2 Ekonomi & Oyun",
+      "SPREAD",
+      "CS2 Ekonomi",
+      "Monte Carlo CVaR",
+      "Valve Cent",
+      "Cloudflare Workers"
+    ]
+  },
+  {
+    "title": "Core Web Vitals 2026 (LCP, INP, CLS): Modern Web Sitelerinde Gerçek Hız Optimizasyonu (TR)",
+    "desc": "Google sıralamalarını ve kullanıcı kalış süresini doğrudan etkileyen LCP, INP ve CLS metrikleri nasıl ölçülür? Görsel WebP sıkıştırması, font yükleme ve sıfır kayma teknikleri.",
+    "url": "../haber-core-web-vitals-inp-lcp-rehberi.html",
+    "type": "TR Article",
+    "tags": [
+      "Tasarım & Web",
+      "Core Web Vitals",
+      "LCP",
+      "INP",
+      "CLS",
+      "Performans"
+    ]
+  },
+  {
+    "title": "Neon PostgreSQL ve Havuzlu Bağlantılar: Sunucusuz Backend’lerde Veritabanı Kilitlenmesini Önleme (TR)",
+    "desc": "FastAPI ve Express tabanlı sunucusuz servislerde DATABASE_URL (pooled) ile DATABASE_URL_UNPOOLED ayrımı, SQL göçleri ve atomik kredi muhasebesi nasıl kurulur?",
+    "url": "../haber-neon-postgresql-serverless-mimari.html",
+    "type": "TR Article",
+    "tags": [
+      "Yapay Zekâ",
+      "Neon PostgreSQL",
+      "Backend",
+      "SQL",
+      "FastAPI",
+      "UTRZONE"
+    ]
+  },
+  {
+    "title": "Chrome, Edge ve Firefox İçin Tek Kod Tabanından Manifest V3 Eklentisi Geliştirme ve Mağaza Yayını (TR)",
+    "desc": "QR Scanner v1.1.4 ve ÇevirmenX v1.4.0 geliştirme sürecinden süzülen Manifest V3 service worker kısıtları, mağaza inceleme kuralları ve çoklu tarayıcı paketleme rehberi.",
+    "url": "../haber-manifest-v3-tarayici-eklentisi-rehberi.html",
+    "type": "TR Article",
+    "tags": [
+      "Tarayıcı Eklentileri",
+      "Manifest V3",
+      "Chrome Web Store",
+      "Edge Add-ons",
+      "Firefox XPI"
+    ]
+  }
+]

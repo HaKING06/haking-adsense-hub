@@ -1,7 +1,7 @@
 {
   "name": "Halit Güneş — HaKING Yazılım Stüdyosu & Yayın",
   "short_name": "HaKING",
-  "description": "Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · Steam Cashout), TO v0.6.1 ve HaKING AI dahil 21 açık kaynak proje, 20 canlı *.haking.tr servisi.",
+  "description": "Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · Steam Cashout), TO v0.6.1 ve HaKING AI dahil 20 açık kaynak proje, 19 canlı *.haking.tr servisi.",
   "lang": "tr-TR",
   "dir": "ltr",
   "id": "/",
@@ -43,19 +43,19 @@
       "url": "/hakkimda.html"
     },
     {
-      "name": "Projeler (21)",
+      "name": "Projeler (20)",
       "short_name": "Projeler",
       "url": "/projects.html"
+    },
+    {
+      "name": "English Version",
+      "short_name": "English",
+      "url": "/en/"
     },
     {
       "name": "Online Araçlar",
       "short_name": "Araçlar",
       "url": "/araclar.html"
-    },
-    {
-      "name": "Canlı Durum",
-      "short_name": "Durum",
-      "url": "/durum.html"
     }
   ]
 }

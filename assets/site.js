@@ -1,7 +1,9 @@
-/* HaKING (haking.tr) — v9.4 GSAP + Lenis + Three.js + Scroll Cinema + Google Dev Badges + Mobile Engine */
+/* HaKING (haking.tr) — v11.0 Bilingual TR/EN + Ultra-Modern Project UI + GSAP/Lenis/Three.js Engine */
 (() => {
   'use strict';
 
+  const IS_EN = document.documentElement.lang === 'en';
+  const LOCALE = IS_EN ? 'en-US' : 'tr-TR';
   const STORAGE_THEME = 'haking_theme_v2';
   const STORAGE_BOOKMARKS = 'haking_bookmarks_v2';
   const STORAGE_COOKIE = 'haking_cookie_pref_v2';
@@ -9,7 +11,7 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const trLower = (s) => String(s || '').toLocaleLowerCase('tr-TR').trim();
+  const trLower = (s) => String(s || '').toLocaleLowerCase(LOCALE).trim();
   const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -101,7 +103,12 @@
     $$('[data-theme-toggle]').forEach((btn) => {
       const isDark = theme === 'dark';
       btn.setAttribute('aria-pressed', String(isDark));
-      btn.setAttribute('aria-label', isDark ? 'Açık kağıt temasına geç' : 'Koyu obsidyen temasına geç');
+      btn.setAttribute(
+        'aria-label',
+        isDark
+          ? IS_EN ? 'Switch to Light Archival Paper theme' : 'Açık kağıt temasına geç'
+          : IS_EN ? 'Switch to Dark Obsidian theme' : 'Koyu obsidyen temasına geç'
+      );
       const lbl = $('[data-theme-icon]', btn);
       if (lbl) lbl.textContent = isDark ? '☀' : '☾';
     });
@@ -111,7 +118,13 @@
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     localStorage.setItem(STORAGE_THEME, next);
     applyTheme(next);
-    if (announce) showToast(next === 'dark' ? 'Koyu Obsidyen tema aktif' : 'Açık Arşiv Kâğıdı tema aktif');
+    if (announce) {
+      showToast(
+        next === 'dark'
+          ? IS_EN ? 'Dark Obsidian theme active' : 'Koyu Obsidyen tema aktif'
+          : IS_EN ? 'Light Archival Paper theme active' : 'Açık Arşiv Kâğıdı tema aktif'
+      );
+    }
   }
 
   function initTheme() {
@@ -501,7 +514,7 @@
       if (descEl) descEl.textContent = btn.dataset.desc || '';
       if (liveBtn) {
         liveBtn.href = btn.dataset.live || 'projects.html';
-        liveBtn.textContent = btn.dataset.liveLabel || 'Canlı Siteye Git ↗';
+        liveBtn.textContent = btn.dataset.liveLabel || (IS_EN ? 'Launch Live ↗' : 'Canlı Siteye Git ↗');
         if (btn.dataset.ext === 'true') {
           liveBtn.target = '_blank';
           liveBtn.rel = 'noopener noreferrer';
@@ -512,7 +525,7 @@
       }
       if (detailBtn) {
         detailBtn.href = btn.dataset.detail || 'projects.html';
-        detailBtn.textContent = btn.dataset.detailLabel || 'İncele →';
+        detailBtn.textContent = btn.dataset.detailLabel || (IS_EN ? 'Inspect →' : 'İncele →');
       }
     };
 
@@ -626,10 +639,14 @@
         ['spread.haking.tr', 'https://spread.haking.tr/'],
         ['to.haking.tr', 'https://to.haking.tr/'],
         ['ai.haking.tr', 'https://ai.haking.tr/'],
-        ['forum.haking.tr', 'https://forum.haking.tr/'],
         ['vod.haking.tr', 'https://vod.haking.tr/'],
       ];
-      appendLine('Tarayıcınızdan 8 amiral *.haking.tr servisine paralel RTT ölçümü başlatılıyor…', 'cli-line-dim');
+      appendLine(
+        IS_EN
+          ? 'Measuring live browser RTT to 7 flagship *.haking.tr services in parallel…'
+          : 'Tarayıcınızdan 7 amiral *.haking.tr servisine paralel RTT ölçümü başlatılıyor…',
+        'cli-line-dim'
+      );
       await Promise.all(
         targets.map(async ([host, url]) => {
           const t0 = performance.now();
@@ -646,7 +663,12 @@
           }
         })
       );
-      appendLine('Tam 21 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>', 'cli-line-dim');
+      appendLine(
+        IS_EN
+          ? 'Full 20-service live dashboard: <a href="durum.html">durum.html →</a>'
+          : 'Tam 20 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>',
+        'cli-line-dim'
+      );
     };
 
     const exec = (raw) => {
@@ -662,28 +684,38 @@
       }
       if (cmd === 'whoami' || cmd === 'halit' || cmd === 'haking') {
         appendLine('Halit Güneş (HaKING / HaKING06 / halitguns06)', 'cli-line-accent');
-        appendLine('Rol       : Full-Stack Web, C++20/Win32 Sistem, AI & 3D Ürün Mimarı');
-        appendLine('Üniversite: İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025–)');
-        appendLine('Lise      : Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)');
-        appendLine('Konum     : İstanbul, Türkiye · 21 Açık Kaynak Proje · 20 Canlı Servis');
-        appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://g.dev/halitgunes" target="_blank" rel="noopener">g.dev/halitgunes (24 Rozet) ↗</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
+        if (IS_EN) {
+          appendLine('Role      : Full-Stack Web, C++20/Win32 Systems, AI & 3D Product Architect');
+          appendLine('University: Istanbul Kultur University — Computer Programming (2025–)');
+          appendLine('HighSchool: S.B. Ismail Erez MTAL — Information Technologies (Grad)');
+          appendLine('Location  : Istanbul, Turkey · 20 Open-Source Products · 19 Live Services');
+          appendLine('Links     : <a href="hakkimda.html">About</a> · <a href="https://g.dev/halitgunes" target="_blank" rel="noopener">g.dev/halitgunes (24 Badges) ↗</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
+        } else {
+          appendLine('Rol       : Full-Stack Web, C++20/Win32 Sistem, AI & 3D Ürün Mimarı');
+          appendLine('Üniversite: İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025–)');
+          appendLine('Lise      : Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)');
+          appendLine('Konum     : İstanbul, Türkiye · 20 Açık Kaynak Proje · 19 Canlı Servis');
+          appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://g.dev/halitgunes" target="_blank" rel="noopener">g.dev/halitgunes (24 Rozet) ↗</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
+        }
         return;
       }
       if (cmd.startsWith('project') || cmd === 'ls' || cmd === 'projeler') {
-        appendLine('Öne çıkan Ocak 2027 canlı sürümleri (21 toplam):', 'cli-line-ok');
+        appendLine(
+          IS_EN ? 'Flagship 2027 live releases (20 active products):' : 'Öne çıkan Ocak 2027 canlı sürümleri (20 aktif ürün):',
+          'cli-line-ok'
+        );
         appendLine('  • Ritavo            v1.4.0  → <a href="proje-ritavo.html">ritavo.haking.tr</a> (473 KB C++20 Win32 + Web v1.6.0 D1)');
-        appendLine('  • CS2 Studio        v0.20.0 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (25 dil, 15.496 sayfa, 3D Spray v3, Map Veto 2027)');
-        appendLine('  • TUVAL Web Studio  v21.0   → <a href="proje-tuval.html">web.haking.tr</a> (102 blok, 21 düzenleyici, Hover/Parallax, /s/)');
-        appendLine('  • SPREAD            v14.3.1 → <a href="proje-spread.html">spread.haking.tr</a> (12 strateji, Knapsack DP, /cashout, D1 backtest)');
-        appendLine('  • TO by HaKING      v0.6.1  → <a href="proje-to.html">to.haking.tr</a> (74 araç, MODNet FP16 ONNX + PDF Stüdyosu)');
-        appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Gemini 3.8 / Groq GPT-OSS-120B + Prompt Modu)');
-        appendLine('  • HaKING Forum      v0.17.2 → <a href="proje-haking-forum.html">forum.haking.tr</a> (NodeBB + Cihaz İçi Çeviri + AI + Yama Testi)');
-        appendLine('Tam katalog: <a href="projects.html">projects.html →</a>', 'cli-line-dim');
+        appendLine('  • CS2 Studio        v0.20.0 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (25 langs, 15,496 pages, 3D Spray v3, Map Veto 2027)');
+        appendLine('  • TUVAL Web Studio  v21.0   → <a href="proje-tuval.html">web.haking.tr</a> (102 blocks, 21 inspectors, Hover/Parallax, /s/)');
+        appendLine('  • SPREAD            v14.3.1 → <a href="proje-spread.html">spread.haking.tr</a> (12 strategies, Knapsack DP, /cashout, D1 backtest)');
+        appendLine('  • TO by HaKING      v0.6.1  → <a href="proje-to.html">to.haking.tr</a> (74 tools, MODNet FP16 ONNX + PDF Studio)');
+        appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Gemini 3.8 / Groq GPT-OSS-120B + Prompt Mode)');
+        appendLine(IS_EN ? 'Full catalog: <a href="projects.html">projects.html →</a>' : 'Tam katalog: <a href="projects.html">projects.html →</a>', 'cli-line-dim');
         return;
       }
       if (cmd === 'stack' || cmd === 'tech') {
-        appendLine('Sistem   : C++20, Win32 API, GDI+, Static-CRT x64, Python 3.13 + Qt, GitHub Provenance', 'cli-line-ok');
-        appendLine('Frontend : ES2024 JS, TypeScript, Astro 5 (25 Dil), React 19 + Vite 7, GSAP 3, View Transitions');
+        appendLine((IS_EN ? 'Systems  : ' : 'Sistem   : ') + 'C++20, Win32 API, GDI+, Static-CRT x64, Python 3.13 + Qt, GitHub Provenance', 'cli-line-ok');
+        appendLine('Frontend : ES2024 JS, TypeScript, Astro 5 (25 Langs), React 19 + Vite 7, GSAP 3, View Transitions');
         appendLine('AI & ML  : ONNX Web Worker (MODNet FP16 / U²-Net), Gemini 3.8 Flash, Groq GPT-OSS-120B & Qwen 3.8');
         appendLine('Edge/3D  : Cloudflare Workers, D1 SQLite, Durable Objects, Knapsack DP, Three.js PBR, FastAPI, Node 22');
         return;
@@ -693,39 +725,63 @@
         return;
       }
       if (cmd === 'hire' || cmd === 'bionluk' || cmd === 'contact' || cmd === 'iletisim' || cmd === 'site-yaptir' || cmd === 'hizmetler') {
-        appendLine('Web Sitesi Yaptır & Özel Yazılım Kanalları:', 'cli-line-ok');
-        appendLine('  • Hesapla  : <a href="proje-yaptir.html#kapsam-hesapla">haking.tr/proje-yaptir.html (Canlı Kapsam & Süre) →</a>');
+        appendLine(IS_EN ? 'Custom Web & Software Engineering Channels:' : 'Web Sitesi Yaptır & Özel Yazılım Kanalları:', 'cli-line-ok');
+        appendLine(
+          IS_EN
+            ? '  • Estimator: <a href="proje-yaptir.html#kapsam-hesapla">haking.tr/en/proje-yaptir.html (Live Scope & ETA) →</a>'
+            : '  • Hesapla  : <a href="proje-yaptir.html#kapsam-hesapla">haking.tr/proje-yaptir.html (Canlı Kapsam & Süre) →</a>'
+        );
         appendLine('  • Bionluk  : <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">bionluk.com/halitguns06 ↗</a>');
         appendLine('  • LinkedIn : <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">linkedin.com/in/halitgüneş06 ↗</a>');
-        appendLine('  • İletişim : <a href="iletisim.html">iletisim.html</a> · <a href="mailto:merhaba@haking.tr">merhaba@haking.tr</a>');
+        appendLine((IS_EN ? '  • Contact  : ' : '  • İletişim : ') + '<a href="iletisim.html">iletisim.html</a> · <a href="mailto:merhaba@haking.tr">merhaba@haking.tr</a>');
         return;
       }
       if (cmd === 'theme' || cmd === 'tema') {
         toggleTheme(true);
-        appendLine('Tema değiştirildi ✓', 'cli-line-ok');
+        appendLine(IS_EN ? 'Theme toggled ✓' : 'Tema değiştirildi ✓', 'cli-line-ok');
         return;
       }
       if (cmd === 'sound' || cmd === 'ses') {
         if (toggleSoundFn) toggleSoundFn();
-        appendLine('Web Audio mikro ses sentezleyici değiştirildi ✓', 'cli-line-ok');
+        appendLine(IS_EN ? 'Web Audio micro-synth toggled ✓' : 'Web Audio mikro ses sentezleyici değiştirildi ✓', 'cli-line-ok');
         return;
       }
       if (cmd === 'help' || cmd === '?') {
-        appendLine('Kullanılabilir komutlar:', 'cli-line-ok');
-        appendLine('  whoami      — Halit Güneş (HaKING) kimlik ve eğitim özeti');
-        appendLine('  projects    — Son sürüm açık kaynak projeleri listele');
-        appendLine('  stack       — Kullanılan diller, altyapı ve 3D teknolojileri');
-        appendLine('  ping        — Canlı *.haking.tr servislerine anlık RTT testi yap');
-        appendLine('  site-yaptir — Web sitesi / özel yazılım teklif & Bionluk bağlantıları');
-        appendLine('  sound       — Web Audio mikro ses efektlerini aç/kapat');
-        appendLine('  theme       — Koyu / Açık tema geçişi · clear — Ekranı temizle');
+        if (IS_EN) {
+          appendLine('Available commands:', 'cli-line-ok');
+          appendLine('  whoami   — Halit Gunes (HaKING) identity & education summary');
+          appendLine('  projects — List flagship 2027 open-source releases');
+          appendLine('  stack    — Languages, edge infrastructure & 3D stack');
+          appendLine('  ping     — Run live RTT check on *.haking.tr services');
+          appendLine('  hire     — Custom website / AI engineering & Bionluk links');
+          appendLine('  sound    — Toggle Web Audio micro-synth · theme — Switch theme · clear');
+        } else {
+          appendLine('Kullanılabilir komutlar:', 'cli-line-ok');
+          appendLine('  whoami      — Halit Güneş (HaKING) kimlik ve eğitim özeti');
+          appendLine('  projects    — Son sürüm açık kaynak projeleri listele');
+          appendLine('  stack       — Kullanılan diller, altyapı ve 3D teknolojileri');
+          appendLine('  ping        — Canlı *.haking.tr servislerine anlık RTT testi yap');
+          appendLine('  site-yaptir — Web sitesi / özel yazılım teklif & Bionluk bağlantıları');
+          appendLine('  sound       — Web Audio mikro ses efektlerini aç/kapat');
+          appendLine('  theme       — Koyu / Açık tema geçişi · clear — Ekranı temizle');
+        }
         return;
       }
-      appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
+      appendLine(
+        IS_EN
+          ? `Unknown command: "${escHtml(raw)}". Type "help" for available commands.`
+          : `Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`,
+        'cli-line-accent'
+      );
     };
 
-    appendLine('HaKING Interactive Console v10.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
-    appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "site-yaptir", "ping" yazın.', 'cli-line-dim');
+    appendLine('HaKING Interactive Console v11.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine(
+      IS_EN
+        ? 'Click a quick command below or type "whoami", "projects", "hire", "ping".'
+        : 'Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "site-yaptir", "ping" yazın.',
+      'cli-line-dim'
+    );
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -776,17 +832,29 @@
     let activeIdx = 0;
     let activeScope = 'all';
 
-    const QUICK_ACTIONS = [
-      { title: 'Web Sitesi Yaptır — Canlı Kapsam & Süre Hesaplayıcı', desc: '30 saniyede proje planı çıkar ve teklif / Bionluk briefi hazırla', type: 'Komut', url: 'proje-yaptir.html#kapsam-hesapla' },
-      { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
-      { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
-      { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
-      { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '21 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
-      { title: 'Google Developer Profilini Aç (g.dev/halitgunes · 24 Rozet)', desc: 'Google Developer Program Premium, GDG Istanbul ve 24 doğrulanmış rozet', type: 'Komut', url: 'https://g.dev/halitgunes', ext: true },
-      { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
-      { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
-      { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 21 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
-    ];
+    const QUICK_ACTIONS = IS_EN
+      ? [
+          { title: 'Hire Me — Interactive Scope & Timeline Estimator', desc: 'Plan your web app or site in 30 seconds and export a ready brief', type: 'Action', url: 'proje-yaptir.html#kapsam-hesapla' },
+          { title: 'Toggle Theme (Dark Obsidian / Light Paper)', desc: 'Instant color scheme switch (Shortcut: T)', type: 'Action', action: 'theme' },
+          { title: 'Web Audio Micro-Synth Sounds', desc: 'Toggle zero-asset procedural UI click sounds', type: 'Action', action: 'sound' },
+          { title: 'Open HaKING CLI Console', desc: 'Switch to the interactive developer terminal on Home', type: 'Action', action: 'cli' },
+          { title: 'Compare Two Products Side by Side', desc: 'Architectural comparison across all 20 open-source products', type: 'Action', url: 'projects.html#karsilastir' },
+          { title: 'Google Developer Profile (g.dev/halitgunes · 24 Badges)', desc: 'Google Developer Program Premium, GDG Istanbul & 24 badges', type: 'Action', url: 'https://g.dev/halitgunes', ext: true },
+          { title: 'Bionluk Freelance Profile (bionluk.com/halitguns06)', desc: 'Order custom web/AI projects via escrow', type: 'Action', url: 'https://bionluk.com/halitguns06', ext: true },
+          { title: 'LinkedIn Profile (linkedin.com/in/halitgüneş06)', desc: 'Professional experience & network', type: 'Action', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
+          { title: 'Live Service Status & RTT Ping Test', desc: 'Measure live browser RTT to all 20 haking.tr endpoints', type: 'Action', url: 'durum.html' },
+        ]
+      : [
+          { title: 'Web Sitesi Yaptır — Canlı Kapsam & Süre Hesaplayıcı', desc: '30 saniyede proje planı çıkar ve teklif / Bionluk briefi hazırla', type: 'Komut', url: 'proje-yaptir.html#kapsam-hesapla' },
+          { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
+          { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
+          { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
+          { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '20 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
+          { title: 'Google Developer Profilini Aç (g.dev/halitgunes · 24 Rozet)', desc: 'Google Developer Program Premium, GDG Istanbul ve 24 doğrulanmış rozet', type: 'Komut', url: 'https://g.dev/halitgunes', ext: true },
+          { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
+          { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
+          { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
+        ];
 
     const close = () => {
       modal.hidden = true;
@@ -796,9 +864,11 @@
     const renderResults = (items) => {
       list.innerHTML = '';
       activeIdx = 0;
-      if (countEl) countEl.textContent = `${items.length} sonuç`;
+      if (countEl) countEl.textContent = IS_EN ? `${items.length} results` : `${items.length} sonuç`;
       if (!items.length) {
-        list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">Eşleşen sayfa, proje veya komut bulunamadı.</div>';
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">${
+          IS_EN ? 'No matching page, product, or action found.' : 'Eşleşen sayfa, proje veya komut bulunamadı.'
+        }</div>`;
         return;
       }
       items.slice(0, 15).forEach((it, idx) => {
@@ -843,9 +913,9 @@
       if (activeScope === 'action') {
         pool = QUICK_ACTIONS;
       } else if (activeScope === 'Proje') {
-        pool = data.filter((x) => x.type === 'Proje');
+        pool = data.filter((x) => x.type === 'Proje' || x.type === 'Product');
       } else if (activeScope === 'yazi') {
-        pool = data.filter((x) => x.type !== 'Proje' && x.type !== 'Katalog' && x.type !== 'Durum');
+        pool = data.filter((x) => !['Proje', 'Product', 'Katalog', 'Catalog', 'Durum', 'Status'].includes(x.type));
       } else {
         pool = [...data, ...QUICK_ACTIONS];
       }
@@ -983,7 +1053,7 @@
 
       const whatsNewHtml = (p.whatsNew || []).length
         ? `<div class="quickview-box-block">
-            <h4>Son Sürüm Yenilikleri (${escHtml(p.version)})</h4>
+            <h4>${IS_EN ? `Latest Release Highlights (${escHtml(p.version)})` : `Son Sürüm Yenilikleri (${escHtml(p.version)})`}</h4>
             <ul>${p.whatsNew.map((w) => `<li>${escHtml(w)}</li>`).join('')}</ul>
           </div>`
         : '';
@@ -1000,11 +1070,11 @@
         </div>
         <div class="grid-2" style="gap:12px;">
           <div class="quickview-box-block">
-            <h4>Hangi İşler İçin Kullanılır?</h4>
+            <h4>${IS_EN ? 'What It Solves' : 'Hangi İşler İçin Kullanılır?'}</h4>
             <p style="font-size:0.88rem;margin:0;">${escHtml(p.useCase)}</p>
           </div>
           <div class="quickview-box-block">
-            <h4>Hedef Kitle &amp; Teknoloji Yığını</h4>
+            <h4>${IS_EN ? 'Audience &amp; Tech Stack' : 'Hedef Kitle &amp; Teknoloji Yığını'}</h4>
             <p style="font-size:0.86rem;margin:0 0 8px;">${escHtml(p.audience)}</p>
             <div class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</div>
           </div>
@@ -1013,17 +1083,17 @@
       `;
 
       const liveBtn = p.liveUrl
-        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || 'Canlı Siteye Git')} ↗</a>`
+        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || (IS_EN ? 'Launch Live App' : 'Canlı Siteye Git'))} ↗</a>`
         : '';
       const secBtn = p.secondaryLiveUrl
-        ? `<a class="btn btn-forest btn-sm" href="${escHtml(p.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.secondaryLiveLabel || 'Özel Sayfa')} ↗</a>`
+        ? `<a class="btn btn-forest btn-sm" href="${escHtml(p.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.secondaryLiveLabel || (IS_EN ? 'Explore' : 'Özel Sayfa'))} ↗</a>`
         : '';
 
       footEl.innerHTML = `
         ${liveBtn}
         ${secBtn}
-        <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">Tam Teknik İnceleme →</a>
-        <a class="text-link" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-size:0.85rem;">GitHub Deposu ↗</a>
+        <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">${IS_EN ? 'Full Technical Breakdown →' : 'Tam Teknik İnceleme →'}</a>
+        <a class="text-link" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-size:0.85rem;">${IS_EN ? 'GitHub Repo ↗' : 'GitHub Deposu ↗'}</a>
       `;
 
       modal.hidden = false;
@@ -1104,30 +1174,40 @@
     $$('[data-bookmark-toggle]').forEach((btn) => {
       const url = btn.dataset.url;
       const saved = list.some((x) => x.url === url);
-      const compact = btn.classList.contains('mini-util-btn');
+      const compact = btn.classList.contains('mini-util-btn') || btn.classList.contains('proj-util-chip');
       btn.setAttribute('aria-pressed', String(saved));
-      btn.textContent = compact
-        ? (saved ? '★ Kayıtlı' : '☆ Kaydet')
-        : (saved ? '★ Okuma listesinde' : '☆ Okuma listesine ekle');
+      if (IS_EN) {
+        btn.textContent = compact
+          ? (saved ? '★ Saved' : '☆ Save')
+          : (saved ? '★ In reading list' : '☆ Save to reading list');
+      } else {
+        btn.textContent = compact
+          ? (saved ? '★ Kayıtlı' : '☆ Kaydet')
+          : (saved ? '★ Okuma listesinde' : '☆ Okuma listesine ekle');
+      }
     });
     const drawerList = $('#bookmarks-list');
     if (drawerList) {
       if (!list.length) {
-        drawerList.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">Henüz kaydettiğiniz yazı veya proje yok. Makale ve proje sayfalarındaki “Okuma listesine ekle” düğmesini kullanabilirsiniz.</div>';
+        drawerList.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">${
+          IS_EN
+            ? 'Your saved list is empty. Use the Save button on any product or guide page.'
+            : 'Henüz kaydettiğiniz yazı veya proje yok. Makale ve proje sayfalarındaki “Okuma listesine ekle” düğmesini kullanabilirsiniz.'
+        }</div>`;
       } else {
         drawerList.innerHTML = list.map((it) => `
           <div class="search-result-item" style="cursor:default;">
             <a href="${escHtml(it.url)}" style="flex:1;text-decoration:none;">
               <strong>${escHtml(it.title)}</strong>
-              <small>${escHtml(it.type || 'İçerik')}</small>
+              <small>${escHtml(it.type || (IS_EN ? 'Saved' : 'İçerik'))}</small>
             </a>
-            <button type="button" class="btn btn-secondary btn-sm" data-remove-bookmark="${escHtml(it.url)}">Kaldır</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-remove-bookmark="${escHtml(it.url)}">${IS_EN ? 'Remove' : 'Kaldır'}</button>
           </div>
         `).join('');
         $$('[data-remove-bookmark]', drawerList).forEach((b) => {
           b.addEventListener('click', () => {
             saveBookmarks(getBookmarks().filter((x) => x.url !== b.dataset.removeBookmark));
-            showToast('Okuma listesinden kaldırıldı');
+            showToast(IS_EN ? 'Removed from saved list' : 'Okuma listesinden kaldırıldı');
           });
         });
       }
@@ -1139,11 +1219,15 @@
       btn.addEventListener('click', () => {
         const url = btn.dataset.url;
         const title = btn.dataset.title || document.title;
-        const type = btn.dataset.type || 'Makale';
+        const type = btn.dataset.type || (IS_EN ? 'Item' : 'Makale');
         const list = getBookmarks();
         const exists = list.some((x) => x.url === url);
         saveBookmarks(exists ? list.filter((x) => x.url !== url) : [{ url, title, type }, ...list]);
-        showToast(exists ? 'Okuma listesinden çıkarıldı' : 'Okuma listesine kaydedildi ★');
+        showToast(
+          exists
+            ? IS_EN ? 'Removed from saved list' : 'Okuma listesinden çıkarıldı'
+            : IS_EN ? 'Saved to reading list ★' : 'Okuma listesine kaydedildi ★'
+        );
       });
     });
     const modal = $('#bookmarks-modal');
@@ -1197,13 +1281,26 @@
     updateScroll();
 
     const tocLinks = $$('.toc-list a[href^="#"]');
-    if (tocLinks.length && 'IntersectionObserver' in window) {
-      const targets = tocLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+    const jumpLinks = $$('.proj-jump-pill[href^="#"]');
+    const jumpInner = $('.proj-jump-inner');
+    const allNavLinks = [...tocLinks, ...jumpLinks];
+    if (allNavLinks.length && 'IntersectionObserver' in window) {
+      const ids = [...new Set(allNavLinks.map((a) => a.getAttribute('href').slice(1)))];
+      const targets = ids.map((id) => document.getElementById(id)).filter(Boolean);
+      const syncActiveId = (id) => {
+        tocLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + id));
+        jumpLinks.forEach((l) => {
+          const on = l.getAttribute('href') === '#' + id;
+          l.classList.toggle('is-active', on);
+          if (on && jumpInner && jumpInner.scrollWidth > jumpInner.clientWidth + 4) {
+            const left = Math.max(0, Math.min(jumpInner.scrollWidth - jumpInner.clientWidth, l.offsetLeft - (jumpInner.clientWidth - l.offsetWidth) / 2));
+            jumpInner.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          }
+        });
+      };
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
-          if (en.isIntersecting) {
-            tocLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
-          }
+          if (en.isIntersecting) syncActiveId(en.target.id);
         });
       }, { rootMargin: '-18% 0px -68% 0px' });
       targets.forEach((t) => obs.observe(t));
@@ -1216,8 +1313,8 @@
         try {
           await navigator.clipboard.writeText(pre.innerText);
           const orig = btn.textContent;
-          btn.textContent = 'Kopyalandı ✓';
-          showToast('Kod panoya kopyalandı ✓');
+          btn.textContent = IS_EN ? 'Copied ✓' : 'Kopyalandı ✓';
+          showToast(IS_EN ? 'Code copied to clipboard ✓' : 'Kod panoya kopyalandı ✓');
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {}
       });
@@ -1228,8 +1325,8 @@
         try {
           await navigator.clipboard.writeText(btn.dataset.copyText);
           const orig = btn.textContent;
-          btn.textContent = 'Kopyalandı ✓';
-          showToast('Panoya kopyalandı ✓');
+          btn.textContent = IS_EN ? 'Copied ✓' : 'Kopyalandı ✓';
+          showToast(IS_EN ? 'Copied to clipboard ✓' : 'Panoya kopyalandı ✓');
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {}
       });
@@ -1311,7 +1408,7 @@
         if (levelSelect) levelSelect.value = 'all';
         if (searchInput) searchInput.value = '';
         update();
-        showToast('Filtreler sıfırlandı');
+        showToast(IS_EN ? 'Filters reset' : 'Filtreler sıfırlandı');
       });
     }
 
@@ -1327,7 +1424,7 @@
         update();
         const projSec = $('#projeler') || $('#project-grid-root');
         if (projSec) smoothScrollToTarget(projSec);
-        showToast(`Teknoloji filtresi: ${tech}`);
+        showToast(IS_EN ? `Tech filter: ${tech}` : `Teknoloji filtresi: ${tech}`);
       });
     }
     update();
@@ -1383,30 +1480,43 @@
     const status = $('#brief-status');
 
     const buildBrief = () => {
-      const type = $('#brief-type')?.value || 'Web Uygulaması';
-      const timeline = $('#brief-timeline')?.value || 'Esnek';
-      const name = $('#brief-name')?.value.trim() || '[Adınız]';
-      const email = $('#brief-email')?.value.trim() || '[E-posta]';
-      const notes = $('#brief-notes')?.value.trim() || 'Ayrıntıları görüşmede netleştirebiliriz.';
+      const type = $('#brief-type')?.value || (IS_EN ? 'Web Application' : 'Web Uygulaması');
+      const timeline = $('#brief-timeline')?.value || (IS_EN ? 'Flexible' : 'Esnek');
+      const name = $('#brief-name')?.value.trim() || (IS_EN ? '[Your Name]' : '[Adınız]');
+      const email = $('#brief-email')?.value.trim() || (IS_EN ? '[Email]' : '[E-posta]');
+      const notes = $('#brief-notes')?.value.trim() || (IS_EN ? 'We can refine the details on a quick discovery message.' : 'Ayrıntıları görüşmede netleştirebiliriz.');
       const features = $$('input[name="feature"]:checked', form).map((c) => `- ${c.value}`);
 
-      const text = [
-        `PROJE TALEBİ — Halit Güneş (haking.tr)`,
-        `────────────────────────`,
-        `Gönderen: ${name} (${email})`,
-        `Proje Türü: ${type}`,
-        `Hedef Zaman Çizelgesi: ${timeline}`,
-        `Öncelikli Kapsam:`,
-        features.length ? features.join('\n') : '- Keşif görüşmesinde belirlenecek',
-        ``,
-        `Proje Özeti & Hedefler:`,
-        notes
-      ].join('\n');
+      const text = IS_EN
+        ? [
+            `PROJECT INQUIRY — Halit Gunes (haking.tr)`,
+            `────────────────────────`,
+            `From: ${name} (${email})`,
+            `Project Type: ${type}`,
+            `Target Timeline: ${timeline}`,
+            `Priority Scope:`,
+            features.length ? features.join('\n') : '- To be finalized during discovery',
+            ``,
+            `Project Summary & Goals:`,
+            notes,
+          ].join('\n')
+        : [
+            `PROJE TALEBİ — Halit Güneş (haking.tr)`,
+            `────────────────────────`,
+            `Gönderen: ${name} (${email})`,
+            `Proje Türü: ${type}`,
+            `Hedef Zaman Çizelgesi: ${timeline}`,
+            `Öncelikli Kapsam:`,
+            features.length ? features.join('\n') : '- Keşif görüşmesinde belirlenecek',
+            ``,
+            `Proje Özeti & Hedefler:`,
+            notes,
+          ].join('\n');
 
       if (preview) preview.textContent = text;
       if (copyBtn) copyBtn.dataset.copyText = text;
       if (mailBtn) {
-        const subj = encodeURIComponent(`Proje Talebi: ${type} — ${name}`);
+        const subj = encodeURIComponent(`${IS_EN ? 'Project Inquiry' : 'Proje Talebi'}: ${type} — ${name}`);
         const body = encodeURIComponent(text);
         mailBtn.href = `mailto:merhaba@haking.tr?subject=${subj}&body=${body}`;
       }
@@ -1418,7 +1528,11 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       buildBrief();
-      if (status) status.textContent = 'Proje özeti hazırlandı. E-posta uygulamanızla gönderebilir veya Bionluk için metni kopyalayabilirsiniz.';
+      if (status) {
+        status.textContent = IS_EN
+          ? 'Project brief is ready. Send via your email client or copy for Bionluk.'
+          : 'Proje özeti hazırlandı. E-posta uygulamanızla gönderebilir veya Bionluk için metni kopyalayabilirsiniz.';
+      }
       if (mailBtn) window.location.href = mailBtn.href;
     });
     buildBrief();
@@ -1435,67 +1549,121 @@
     const listEl = $('[data-hc-deliverables]', root);
     const applyBtn = $('[data-hc-apply]', root);
 
-    const TYPES = {
-      kurumsal: {
-        title: 'Kurumsal / Portfolyo Web Sitesi',
-        briefType: 'Kurumsal / Portfolyo Web Sitesi & SEO',
-        baseDays: [5, 9],
-        stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
-        baseItems: ['Özgün sayfa mimarisi & tam mobil uyumluluk (360px–4K)', 'Hızlı statik çıktı, %100 kaynak kod ve Git deposu teslimi'],
-      },
-      webapp: {
-        title: 'Özel Web Uygulaması / SaaS',
-        briefType: 'Özel Web Uygulaması / SaaS Aracı',
-        baseDays: [14, 26],
-        stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
-        baseItems: ['Etkileşimli kullanıcı paneli, araç ve veri iş akışı', 'PWA desteği, otomatik test ve temiz dokümantasyon'],
-      },
-      ai: {
-        title: 'Yapay Zekâ & Chatbot Aracı',
-        briefType: 'Yapay Zekâ Sohbet / API Entegrasyonu',
-        baseDays: [10, 18],
-        stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
-        baseItems: ['Akışlı (SSE) sohbet veya cihaz içi ONNX AI entegrasyonu', 'Prompt güvenliği, kota yönetimi ve hata toleranslı yönlendirme'],
-      },
-      extension: {
-        title: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
-        briefType: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
-        baseDays: [7, 14],
-        stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
-        baseItems: ['Minimum izinli Manifest V3 çoklu tarayıcı derlemesi', 'Mağaza paketleme ve gizlilik dostu yerel depolama'],
-      },
-      '3d': {
-        title: '3D WebGL & İnteraktif Lansman',
-        briefType: '3D WebGL / Three.js Ürün Vitrini',
-        baseDays: [12, 21],
-        stack: 'Three.js 0.187 · GSAP ScrollTrigger · Lenis · GLTF/PBR',
-        baseItems: ['Tarayıcı içi 60 FPS etkileşimli 3D sahne & ürün vitrini', 'Mobilde akıcı fallback ve GPU performans optimizasyonu'],
-      },
-      revamp: {
-        title: 'Mevcut Site Yenileme & SEO',
-        briefType: 'Mevcut Site Yenileme & Hız Optimizasyonu',
-        baseDays: [4, 8],
-        stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
-        baseItems: ['Arayüz modernizasyonu, mobil taşma & hız hatalarının giderilmesi', 'Teknik SEO, canonical, JSON-LD ve XML sitemap yapılandırması'],
-      },
-    };
+    const TYPES = IS_EN
+      ? {
+          kurumsal: {
+            title: 'Corporate / Portfolio Website',
+            briefType: 'Corporate / Portfolio Website & SEO',
+            baseDays: [5, 9],
+            stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
+            baseItems: ['Bespoke layout architecture & full mobile responsiveness (360px–4K)', 'Fast static output, 100% source code & Git repository handoff'],
+          },
+          webapp: {
+            title: 'Custom Web App / SaaS',
+            briefType: 'Custom Web App / SaaS Platform',
+            baseDays: [14, 26],
+            stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
+            baseItems: ['Interactive dashboard, workflows & real-time state management', 'PWA readiness, automated checks & clean handoff documentation'],
+          },
+          ai: {
+            title: 'AI Assistant & Workflow Tool',
+            briefType: 'AI Chat / LLM API Integration',
+            baseDays: [10, 18],
+            stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
+            baseItems: ['Streaming (SSE) chat or on-device ONNX Web Worker integration', 'Prompt guardrails, quota control & resilient multi-provider routing'],
+          },
+          extension: {
+            title: 'Browser Extension (Chrome / Edge / Firefox)',
+            briefType: 'Browser Extension (Chrome / Edge / Firefox)',
+            baseDays: [7, 14],
+            stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
+            baseItems: ['Least-privilege Manifest V3 cross-browser package', 'Store-ready zip build & privacy-first local storage'],
+          },
+          '3d': {
+            title: '3D WebGL & Interactive Launch',
+            briefType: '3D WebGL / Three.js Showcase',
+            baseDays: [12, 21],
+            stack: 'Three.js · GSAP ScrollTrigger · Lenis · GLTF/PBR',
+            baseItems: ['Smooth 60 FPS interactive 3D showcase inside the browser', 'Mobile fallback tuning & GPU performance optimization'],
+          },
+          revamp: {
+            title: 'Site Redesign & Speed/SEO Audit',
+            briefType: 'Existing Site Redesign & Speed/SEO',
+            baseDays: [4, 8],
+            stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
+            baseItems: ['UI modernization, mobile overflow fixes & performance tuning', 'Technical SEO, canonicals, JSON-LD & XML sitemap setup'],
+          },
+        }
+      : {
+          kurumsal: {
+            title: 'Kurumsal / Portfolyo Web Sitesi',
+            briefType: 'Kurumsal / Portfolyo Web Sitesi & SEO',
+            baseDays: [5, 9],
+            stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
+            baseItems: ['Özgün sayfa mimarisi & tam mobil uyumluluk (360px–4K)', 'Hızlı statik çıktı, %100 kaynak kod ve Git deposu teslimi'],
+          },
+          webapp: {
+            title: 'Özel Web Uygulaması / SaaS',
+            briefType: 'Özel Web Uygulaması / SaaS Aracı',
+            baseDays: [14, 26],
+            stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
+            baseItems: ['Etkileşimli kullanıcı paneli, araç ve veri iş akışı', 'PWA desteği, otomatik test ve temiz dokümantasyon'],
+          },
+          ai: {
+            title: 'Yapay Zekâ & Chatbot Aracı',
+            briefType: 'Yapay Zekâ Sohbet / API Entegrasyonu',
+            baseDays: [10, 18],
+            stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
+            baseItems: ['Akışlı (SSE) sohbet veya cihaz içi ONNX AI entegrasyonu', 'Prompt güvenliği, kota yönetimi ve hata toleranslı yönlendirme'],
+          },
+          extension: {
+            title: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
+            briefType: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
+            baseDays: [7, 14],
+            stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
+            baseItems: ['Minimum izinli Manifest V3 çoklu tarayıcı derlemesi', 'Mağaza paketleme ve gizlilik dostu yerel depolama'],
+          },
+          '3d': {
+            title: '3D WebGL & İnteraktif Lansman',
+            briefType: '3D WebGL / Three.js Ürün Vitrini',
+            baseDays: [12, 21],
+            stack: 'Three.js 0.187 · GSAP ScrollTrigger · Lenis · GLTF/PBR',
+            baseItems: ['Tarayıcı içi 60 FPS etkileşimli 3D sahne & ürün vitrini', 'Mobilde akıcı fallback ve GPU performans optimizasyonu'],
+          },
+          revamp: {
+            title: 'Mevcut Site Yenileme & SEO',
+            briefType: 'Mevcut Site Yenileme & Hız Optimizasyonu',
+            baseDays: [4, 8],
+            stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
+            baseItems: ['Arayüz modernizasyonu, mobil taşma & hız hatalarının giderilmesi', 'Teknik SEO, canonical, JSON-LD ve XML sitemap yapılandırması'],
+          },
+        };
 
-    const ADDONS = {
-      design: { days: [1, 2], label: 'Özgün koyu/açık tema tasarım sistemi', briefMatch: 'Özgün UI/UX' },
-      seo: { days: [1, 2], label: 'Teknik SEO, Schema.org JSON-LD, Sitemap & Google Search Console', briefMatch: 'Teknik SEO' },
-      motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kaydırma animasyonları', briefMatch: 'Özgün UI/UX' },
-      api: { days: [4, 7], label: 'Backend API, veritabanı & yönetim entegrasyonu', briefMatch: 'Backend API' },
-      i18n: { days: [2, 4], label: 'Çok dilli arayüz ve hreflang SEO yapısı (TR/EN+)', briefMatch: 'Çok dilli' },
-      deploy: { days: [0, 1], label: 'Özel alan adı (DNS), SSL & Cloudflare yüksek hızlı yayın', briefMatch: 'Tam mobil' },
-    };
+    const ADDONS = IS_EN
+      ? {
+          design: { days: [1, 2], label: 'Custom Dark & Light theme design system' },
+          seo: { days: [1, 2], label: 'Technical SEO, Schema.org JSON-LD & Sitemap' },
+          motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kinetic choreography' },
+          api: { days: [4, 7], label: 'Backend API, database & admin integration' },
+          i18n: { days: [2, 4], label: 'Bilingual TR/EN architecture with hreflang SEO' },
+          deploy: { days: [0, 1], label: 'Custom domain (DNS), SSL & Cloudflare Edge launch' },
+        }
+      : {
+          design: { days: [1, 2], label: 'Özgün koyu/açık tema tasarım sistemi' },
+          seo: { days: [1, 2], label: 'Teknik SEO, Schema.org JSON-LD, Sitemap & Google Search Console' },
+          motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kaydırma animasyonları' },
+          api: { days: [4, 7], label: 'Backend API, veritabanı & yönetim entegrasyonu' },
+          i18n: { days: [2, 4], label: 'Çok dilli arayüz ve hreflang SEO yapısı (TR/EN+)' },
+          deploy: { days: [0, 1], label: 'Özel alan adı (DNS), SSL & Cloudflare yüksek hızlı yayın' },
+        };
 
     let currentType = 'kurumsal';
 
     const formatEta = (minD, maxD) => {
-      if (maxD <= 12) return `${minD} – ${maxD} Gün`;
+      if (maxD <= 12) return IS_EN ? `${minD} – ${maxD} Days` : `${minD} – ${maxD} Gün`;
       const w1 = Math.max(1, Math.round(minD / 7));
       const w2 = Math.max(w1 + 1, Math.round(maxD / 7));
-      return `${w1} – ${w2} Hafta`;
+      return IS_EN ? `${w1} – ${w2} Weeks` : `${w1} – ${w2} Hafta`;
     };
 
     const render = () => {
@@ -1530,7 +1698,7 @@
       }
       if (timeSel) {
         const etaTxt = etaEl?.textContent || '';
-        if (etaTxt.includes('Gün')) timeSel.selectedIndex = 0;
+        if (etaTxt.includes('Gün') || etaTxt.includes('Day')) timeSel.selectedIndex = 0;
         else if (etaTxt.startsWith('1')) timeSel.selectedIndex = 1;
         else timeSel.selectedIndex = 2;
       }
@@ -1538,17 +1706,17 @@
         const onAddons = new Set(addonInputs.filter((i) => i.checked).map((i) => i.dataset.hcAddon));
         $$('input[name="feature"]', form).forEach((cb) => {
           const val = cb.value;
-          if (val.includes('Özgün UI/UX')) cb.checked = onAddons.has('design') || onAddons.has('motion');
-          else if (val.includes('Teknik SEO')) cb.checked = onAddons.has('seo');
+          if (val.includes('Özgün UI/UX') || val.includes('Custom UI/UX')) cb.checked = onAddons.has('design') || onAddons.has('motion');
+          else if (val.includes('Teknik SEO') || val.includes('Technical SEO')) cb.checked = onAddons.has('seo');
           else if (val.includes('Backend API')) cb.checked = onAddons.has('api') || currentType === 'webapp';
-          else if (val.includes('Yapay Zekâ')) cb.checked = currentType === 'ai';
-          else if (val.includes('Çok dilli')) cb.checked = onAddons.has('i18n');
-          else if (val.includes('Tam mobil')) cb.checked = true;
+          else if (val.includes('Yapay Zekâ') || val.includes('AI / LLM')) cb.checked = currentType === 'ai';
+          else if (val.includes('Çok dilli') || val.includes('Bilingual')) cb.checked = onAddons.has('i18n');
+          else if (val.includes('Tam mobil') || val.includes('Mobile')) cb.checked = true;
         });
         form.dispatchEvent(new Event('input', { bubbles: true }));
       }
       playSynthFn('tick');
-      showToast('Seçtiğin plan brief formuna aktarıldı ✓');
+      showToast(IS_EN ? 'Selected scope synced to your brief ✓' : 'Seçtiğin plan brief formuna aktarıldı ✓');
       if (scrollAfter) {
         const target = $('#brief-olustur');
         if (target) smoothScrollToTarget(target);
@@ -1631,8 +1799,12 @@
         const { body } = buildText();
         try {
           await navigator.clipboard.writeText(body);
-          showToast('Mesaj panoya kopyalandı ✓');
-          if (status) status.textContent = 'Mesaj kopyalandı. Bionluk, LinkedIn veya e-posta üzerinden yapıştırıp gönderebilirsiniz.';
+          showToast(IS_EN ? 'Message copied to clipboard ✓' : 'Mesaj panoya kopyalandı ✓');
+          if (status) {
+            status.textContent = IS_EN
+              ? 'Copied! Paste it into Bionluk, LinkedIn, or your email client.'
+              : 'Mesaj kopyalandı. Bionluk, LinkedIn veya e-posta üzerinden yapıştırıp gönderebilirsiniz.';
+          }
         } catch {}
       });
     }
@@ -1643,7 +1815,11 @@
       const { topic, subject, body } = buildText();
       const mailSubject = encodeURIComponent(`[HaKING · ${topic}] ${subject}`);
       const mailBody = encodeURIComponent(body);
-      if (status) status.textContent = 'E-posta taslağı hazırlanıyor. Gönderimi kendi e-posta uygulamanızda onaylayın.';
+      if (status) {
+        status.textContent = IS_EN
+          ? 'Preparing your email draft. Confirm delivery in your email app.'
+          : 'E-posta taslağı hazırlanıyor. Gönderimi kendi e-posta uygulamanızda onaylayın.';
+      }
       window.location.href = `mailto:merhaba@haking.tr?subject=${mailSubject}&body=${mailBody}`;
     });
   }
@@ -1667,17 +1843,25 @@
       const finalW = 100 - vw - ow;
 
       if (finalW <= 0) {
-        outEl.innerHTML = '<strong style="color:var(--accent);">Hata:</strong> Vize ve ödev ağırlıkları toplamı 100\'den küçük olmalıdır.';
+        outEl.innerHTML = IS_EN
+          ? '<strong style="color:var(--accent);">Error:</strong> Midterm and homework weights must sum to less than 100%.'
+          : '<strong style="color:var(--accent);">Hata:</strong> Vize ve ödev ağırlıkları toplamı 100\'den küçük olmalıdır.';
         return;
       }
       const current = (v * vw + o * ow) / 100;
       const needed = (target - current) / (finalW / 100);
       if (needed <= 0) {
-        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong>; hedef (${target}) şimdiden karşılandı.`;
+        outEl.innerHTML = IS_EN
+          ? `Current contribution: <strong>${current.toFixed(1)}</strong> pts. Final weight <strong>${finalW}%</strong> — target (${target}) is already secured.`
+          : `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong>; hedef (${target}) şimdiden karşılandı.`;
       } else if (needed > 100) {
-        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong> iken <strong>${target}</strong> için gereken final <strong>${needed.toFixed(1)}</strong> (100 üstü).`;
+        outEl.innerHTML = IS_EN
+          ? `Current contribution: <strong>${current.toFixed(1)}</strong> pts. With <strong>${finalW}%</strong> final weight, reaching <strong>${target}</strong> requires <strong>${needed.toFixed(1)}</strong> (>100).`
+          : `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan. Final ağırlığı <strong>%${finalW}</strong> iken <strong>${target}</strong> için gereken final <strong>${needed.toFixed(1)}</strong> (100 üstü).`;
       } else {
-        outEl.innerHTML = `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan · Final ağırlığı: <strong>%${finalW}</strong> · Gereken minimum final: <strong style="color:var(--forest);font-size:1.15em;">${Math.ceil(needed)}</strong> (${needed.toFixed(2)}).`;
+        outEl.innerHTML = IS_EN
+          ? `Current contribution: <strong>${current.toFixed(1)}</strong> pts · Final weight: <strong>${finalW}%</strong> · Minimum final needed: <strong style="color:var(--forest);font-size:1.15em;">${Math.ceil(needed)}</strong> (${needed.toFixed(2)}).`
+          : `Mevcut katkı: <strong>${current.toFixed(1)}</strong> puan · Final ağırlığı: <strong>%${finalW}</strong> · Gereken minimum final: <strong style="color:var(--forest);font-size:1.15em;">${Math.ceil(needed)}</strong> (${needed.toFixed(2)}).`;
       }
     };
 
@@ -1721,13 +1905,17 @@
       const roi = totalCost > 0 ? (profit / totalCost) * 100 : 0;
       const color = profit >= 0 ? 'var(--forest)' : 'var(--accent)';
 
-      outEl.innerHTML = `Adet başı Valve kesintisi: <strong>$${feePerUnit.toFixed(2)}</strong> (%${effFeePct.toFixed(2)}) · Steam cüzdanına geçen net: <strong>$${netPerUnit.toFixed(2)}</strong> (${qty} adet toplam <strong>$${totalNet.toFixed(2)}</strong>)<br>Net sonuç: <strong style="color:${color};font-size:1.12em;">${profit >= 0 ? '+' : ''}$${profit.toFixed(2)} (${roi >= 0 ? '+' : ''}%${roi.toFixed(2)})</strong> · Çarpan: <strong>${(totalNet / totalCost).toFixed(4)}x</strong>`;
+      outEl.innerHTML = IS_EN
+        ? `Valve fee per unit: <strong>$${feePerUnit.toFixed(2)}</strong> (${effFeePct.toFixed(2)}%) · Net Steam wallet payout: <strong>$${netPerUnit.toFixed(2)}</strong> (${qty}x total <strong>$${totalNet.toFixed(2)}</strong>)<br>Net result: <strong style="color:${color};font-size:1.12em;">${profit >= 0 ? '+' : ''}$${profit.toFixed(2)} (${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%)</strong> · Multiplier: <strong>${(totalNet / totalCost).toFixed(4)}x</strong>`
+        : `Adet başı Valve kesintisi: <strong>$${feePerUnit.toFixed(2)}</strong> (%${effFeePct.toFixed(2)}) · Steam cüzdanına geçen net: <strong>$${netPerUnit.toFixed(2)}</strong> (${qty} adet toplam <strong>$${totalNet.toFixed(2)}</strong>)<br>Net sonuç: <strong style="color:${color};font-size:1.12em;">${profit >= 0 ? '+' : ''}$${profit.toFixed(2)} (${roi >= 0 ? '+' : ''}%${roi.toFixed(2)})</strong> · Çarpan: <strong>${(totalNet / totalCost).toFixed(4)}x</strong>`;
 
       const beEl = $('#vc-breakeven', box);
       if (beEl) {
         const t = Math.round(buy * 100);
         const breakEvenBuyer = (t + Math.max(1, Math.floor(t * 0.05)) + Math.max(1, Math.floor(t * 0.10))) / 100;
-        beEl.innerHTML = `Başa baş (0% zarar) minimum Steam alıcı satış fiyatı: <strong>$${breakEvenBuyer.toFixed(2)}</strong>.`;
+        beEl.innerHTML = IS_EN
+          ? `Break-even (0% loss) minimum Steam buyer listing price: <strong>$${breakEvenBuyer.toFixed(2)}</strong>.`
+          : `Başa baş (0% zarar) minimum Steam alıcı satış fiyatı: <strong>$${breakEvenBuyer.toFixed(2)}</strong>.`;
       }
     };
 
@@ -1746,23 +1934,38 @@
 
     const build = () => {
       const agent = agentEl?.value || 'AI Agent';
-      const type = typeEl?.value || 'Özellik';
-      const goal = (goalEl?.value || '').trim() || 'Görev tanımı girilmedi.';
+      const type = typeEl?.value || (IS_EN ? 'Feature' : 'Özellik');
+      const goal = (goalEl?.value || '').trim() || (IS_EN ? 'No goal entered yet.' : 'Görev tanımı girilmedi.');
       const rules = $$('input[name="pb-rule"]:checked', root).map((c) => `- ${c.value}`);
-      const text = [
-        `HEDEF AGENT: ${agent}`,
-        `GÖREV TÜRÜ: ${type}`,
-        ``,
-        `1. AMAÇ`,
-        goal,
-        ``,
-        `2. ZORUNLU KORUMA VE SINIRLAR`,
-        ...(rules.length ? rules : ['- Mevcut çalışan kodu bozmadan ilerle.']),
-        ``,
-        `3. ÇIKTI VE KABUL ÖLÇÜTÜ`,
-        `- Çözümü parça parça değil, uçtan uca doğrulanmış biçimde tamamla.`,
-        `- Bilinmeyen veya doğrulanmamış varsayımları uydurma; net belirt.`
-      ].join('\n');
+      const text = IS_EN
+        ? [
+            `TARGET AGENT: ${agent}`,
+            `TASK TYPE: ${type}`,
+            ``,
+            `1. OBJECTIVE`,
+            goal,
+            ``,
+            `2. MANDATORY GUARDRAILS`,
+            ...(rules.length ? rules : ['- Preserve existing working behavior without breaking anything.']),
+            ``,
+            `3. ACCEPTANCE CRITERIA`,
+            `- Deliver an end-to-end verified implementation rather than partial stubs.`,
+            `- State any unknown or unverified constraints explicitly without guessing.`,
+          ].join('\n')
+        : [
+            `HEDEF AGENT: ${agent}`,
+            `GÖREV TÜRÜ: ${type}`,
+            ``,
+            `1. AMAÇ`,
+            goal,
+            ``,
+            `2. ZORUNLU KORUMA VE SINIRLAR`,
+            ...(rules.length ? rules : ['- Mevcut çalışan kodu bozmadan ilerle.']),
+            ``,
+            `3. ÇIKTI VE KABUL ÖLÇÜTÜ`,
+            `- Çözümü parça parça değil, uçtan uca doğrulanmış biçimde tamamla.`,
+            `- Bilinmeyen veya doğrulanmamış varsayımları uydurma; net belirt.`,
+          ].join('\n');
       if (outEl) outEl.textContent = text;
       if (copyBtn) copyBtn.dataset.copyText = text;
     };
@@ -1826,8 +2029,12 @@
       if (preview) { preview.style.color = fg; preview.style.backgroundColor = bg; }
       if (ratioEl) ratioEl.textContent = `${ratio.toFixed(2)} : 1`;
       if (badgesEl) {
-        const badge = (lbl, ok) => `<span class="tag ${ok ? 'tag-forest' : 'tag-accent'}">${lbl}: ${ok ? 'GEÇTİ ✓' : 'KALDI ✕'}</span>`;
-        badgesEl.innerHTML = badge('AA Normal (4.5)', ratio >= 4.5) + badge('AAA (7.0)', ratio >= 7) + badge('AA Büyük (3.0)', ratio >= 3);
+        const badge = (lbl, ok) =>
+          `<span class="tag ${ok ? 'tag-forest' : 'tag-accent'}">${lbl}: ${ok ? (IS_EN ? 'PASS ✓' : 'GEÇTİ ✓') : (IS_EN ? 'FAIL ✕' : 'KALDI ✕')}</span>`;
+        badgesEl.innerHTML =
+          badge('AA Normal (4.5)', ratio >= 4.5) +
+          badge('AAA (7.0)', ratio >= 7) +
+          badge(IS_EN ? 'AA Large (3.0)' : 'AA Büyük (3.0)', ratio >= 3);
       }
       const fOklch = rgbToOklch(fRgb), bOklch = rgbToOklch(bRgb);
       const set = (id, v) => { const el = $(id, root); if (el) el.textContent = v; };
@@ -1874,12 +2081,22 @@
       const readMin = Math.max(1, Math.ceil(words / 210));
       const tOk = title.length >= 30 && title.length <= 60;
       const dOk = desc.length >= 110 && desc.length <= 160;
-      if (tStat) { tStat.textContent = `${title.length} / 60 ${tOk ? '✓' : title.length > 60 ? '(kesilebilir)' : '(kısa)'}`; tStat.style.color = tOk ? 'var(--forest)' : 'var(--accent)'; }
-      if (dStat) { dStat.textContent = `${desc.length} / 155 ${dOk ? '✓' : desc.length > 160 ? '(kesilebilir)' : '(kısa)'}`; dStat.style.color = dOk ? 'var(--forest)' : 'var(--accent)'; }
-      if (tOut) tOut.textContent = title.length > 62 ? `${title.slice(0, 60)}…` : title || 'Sayfa Başlığı';
+      if (tStat) {
+        tStat.textContent = `${title.length} / 60 ${tOk ? '✓' : title.length > 60 ? (IS_EN ? '(may truncate)' : '(kesilebilir)') : (IS_EN ? '(short)' : '(kısa)')}`;
+        tStat.style.color = tOk ? 'var(--forest)' : 'var(--accent)';
+      }
+      if (dStat) {
+        dStat.textContent = `${desc.length} / 155 ${dOk ? '✓' : desc.length > 160 ? (IS_EN ? '(may truncate)' : '(kesilebilir)') : (IS_EN ? '(short)' : '(kısa)')}`;
+        dStat.style.color = dOk ? 'var(--forest)' : 'var(--accent)';
+      }
+      if (tOut) tOut.textContent = title.length > 62 ? `${title.slice(0, 60)}…` : title || (IS_EN ? 'Page Title' : 'Sayfa Başlığı');
       if (uOut) uOut.textContent = url;
-      if (dOut) dOut.textContent = desc.length > 160 ? `${desc.slice(0, 158)}…` : desc || 'Meta açıklama önizlemesi...';
-      if (metOut) metOut.innerHTML = `<span class="callout-title">İçerik &amp; SEO Özeti</span><p style="margin:0;font-size:0.9rem;">Kelime: <strong>${words}</strong> · Karakter: <strong>${bIn.value.length}</strong> · Okuma süresi: <strong>${readMin} dk</strong> · Başlık: <strong>${tOk ? 'İdeal' : 'İyileştirilebilir'}</strong> · Meta: <strong>${dOk ? 'İdeal' : 'İyileştirilebilir'}</strong>.</p>`;
+      if (dOut) dOut.textContent = desc.length > 160 ? `${desc.slice(0, 158)}…` : desc || (IS_EN ? 'Meta description preview...' : 'Meta açıklama önizlemesi...');
+      if (metOut) {
+        metOut.innerHTML = IS_EN
+          ? `<span class="callout-title">Copy &amp; SEO Summary</span><p style="margin:0;font-size:0.9rem;">Words: <strong>${words}</strong> · Characters: <strong>${bIn.value.length}</strong> · Reading time: <strong>${readMin} min</strong> · Title: <strong>${tOk ? 'Ideal' : 'Needs tuning'}</strong> · Meta: <strong>${dOk ? 'Ideal' : 'Needs tuning'}</strong>.</p>`
+          : `<span class="callout-title">İçerik &amp; SEO Özeti</span><p style="margin:0;font-size:0.9rem;">Kelime: <strong>${words}</strong> · Karakter: <strong>${bIn.value.length}</strong> · Okuma süresi: <strong>${readMin} dk</strong> · Başlık: <strong>${tOk ? 'İdeal' : 'İyileştirilebilir'}</strong> · Meta: <strong>${dOk ? 'İdeal' : 'İyileştirilebilir'}</strong>.</p>`;
+      }
     };
     [tIn, uIn, dIn, bIn].forEach((el) => el?.addEventListener('input', update));
     update();
@@ -1891,7 +2108,7 @@
     const status = $('#gh-live-status');
     btn.addEventListener('click', async () => {
       btn.disabled = true;
-      if (status) status.textContent = 'GitHub API üzerinden güncel depo verileri çekiliyor…';
+      if (status) status.textContent = IS_EN ? 'Fetching live repository data from GitHub API…' : 'GitHub API üzerinden güncel depo verileri çekiliyor…';
       try {
         const res = await fetch('https://api.github.com/users/HaKING06/repos?per_page=100&sort=updated');
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1907,10 +2124,10 @@
           if (upd) upd.textContent = r.updated_at.slice(0, 10);
           if (stars) stars.textContent = String(r.stargazers_count);
         });
-        if (status) status.textContent = `${updatedCount} açık kaynak depo GitHub API ile canlı doğrulandı.`;
-        showToast(`${updatedCount} depo GitHub API ile doğrulandı ✓`);
+        if (status) status.textContent = IS_EN ? `${updatedCount} open-source repositories verified live via GitHub API.` : `${updatedCount} açık kaynak depo GitHub API ile canlı doğrulandı.`;
+        showToast(IS_EN ? `${updatedCount} repos verified via GitHub API ✓` : `${updatedCount} depo GitHub API ile doğrulandı ✓`);
       } catch {
-        if (status) status.textContent = 'GitHub API oran sınırına ulaşıldı; sayfadaki gömülü güncel veriler gösteriliyor.';
+        if (status) status.textContent = IS_EN ? 'GitHub API rate limit reached; showing verified embedded metadata.' : 'GitHub API oran sınırına ulaşıldı; sayfadaki gömülü güncel veriler gösteriliyor.';
       } finally {
         btn.disabled = false;
       }
@@ -1926,13 +2143,13 @@
     btn.addEventListener('click', async () => {
       btn.disabled = true;
       let okCount = 0;
-      if (summary) summary.textContent = `${rows.length} servis tarayıcınızdan paralel olarak test ediliyor…`;
+      if (summary) summary.textContent = IS_EN ? `Testing ${rows.length} services in parallel from your browser…` : `${rows.length} servis tarayıcınızdan paralel olarak test ediliyor…`;
 
       await Promise.all(
         rows.map(async (row) => {
           const url = row.dataset.pingUrl;
           const cell = $('[data-ping-cell]', row);
-          if (cell) { cell.textContent = 'Ölçülüyor…'; cell.style.color = 'var(--ochre)'; }
+          if (cell) { cell.textContent = IS_EN ? 'Measuring…' : 'Ölçülüyor…'; cell.style.color = 'var(--ochre)'; }
           const t0 = performance.now();
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 7000);
@@ -1940,17 +2157,17 @@
             await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
             const ms = Math.max(1, Math.round(performance.now() - t0));
             okCount += 1;
-            if (cell) { cell.textContent = `● Erişilebilir · ${ms} ms`; cell.style.color = 'var(--forest)'; }
+            if (cell) { cell.textContent = IS_EN ? `● Reachable · ${ms} ms` : `● Erişilebilir · ${ms} ms`; cell.style.color = 'var(--forest)'; }
           } catch {
-            if (cell) { cell.textContent = '✕ Zaman aşımı / Engel'; cell.style.color = 'var(--accent)'; }
+            if (cell) { cell.textContent = IS_EN ? '✕ Timeout / Blocked' : '✕ Zaman aşımı / Engel'; cell.style.color = 'var(--accent)'; }
           } finally {
             clearTimeout(timer);
           }
         })
       );
 
-      if (summary) summary.textContent = `Test tamamlandı: ${okCount}/${rows.length} servis tarayıcınızdan erişilebilir yanıt verdi.`;
-      showToast(`${okCount}/${rows.length} servis aktif yanıt verdi`);
+      if (summary) summary.textContent = IS_EN ? `Completed: ${okCount}/${rows.length} endpoints responded from your browser.` : `Test tamamlandı: ${okCount}/${rows.length} servis tarayıcınızdan erişilebilir yanıt verdi.`;
+      showToast(IS_EN ? `${okCount}/${rows.length} services reachable` : `${okCount}/${rows.length} servis aktif yanıt verdi`);
       btn.disabled = false;
     });
   }
@@ -1961,38 +2178,71 @@
     const pills = $$('[data-finder]', root);
     const out = $('[data-finder-out]', root);
 
-    const RECS = {
-      sistem: [
-        { slug: 'ritavo', name: 'Ritavo (v1.4.0 · C++20)', desc: '473 KB tek dosya Windows otomatik tıklayıcı (1 ms–60 sn, 256 nokta) ve F7 fare makro kaydedici.', live: 'https://ritavo.haking.tr/tr/', page: 'proje-ritavo.html' },
-        { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Python 3.13 + Qt tabanlı %100 çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' },
-        { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 araçlı evrensel dönüştürücü (52 %100 cihaz içi + 22 HTTPS) ve sıfırdan görsel PDF stüdyosu.', live: 'https://to.haking.tr/tr/', page: 'proje-to.html' }
-      ],
-      ai: [
-        { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: 'Cihaz içi Web Worker MODNet FP16 ONNX arka plan kaldırma, fırça maske editörü ve 74 dönüştürücü.', live: 'https://to.haking.tr/tr/arka-plan-kaldir/', page: 'proje-to.html' },
-        { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'Gemini 3.8 Flash & Groq GPT-OSS-120B yönlendirmesi, Prompt Modu ve resmî kaynaklı Çılgın Mod.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
-        { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt tabanlı çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' }
-      ],
-      web: [
-        { slug: 'tuval-web', name: 'TUVAL Web Studio (v21.0)', desc: '102 blok, 21 bileşene özel düzenleyici, Hover/Parallax stüdyosu, çok sayfalı /s/ ve AES-256-GCM.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
-        { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
-        { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: '6.000+ HEX renk, OKLCH 50–950 tema üretici, WCAG AA/AAA denetimi ve 12 dil PWA.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
-      ],
-      cs2: [
-        { slug: 'cs2studio', name: 'CS2 Studio (v0.20.0)', desc: '25 dil, 15.496 sayfa, 3D Spray Arena v3.0, Map Veto 2027, 35 Utility Lineup, 149+ CVar ve 25 Major.', live: 'https://cs2studio.haking.tr/tr/spray-arena/', page: 'proje-cs2studio.html' },
-        { slug: 'spread', name: 'SPREAD (v14.3.1)', desc: '12 strateji, Knapsack DP optimizatör, ayrılmış /cashout sayfası, Aktif Döngü Editörü ve D1 backtest.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
-        { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12 aylık kümülatif kâr grafiği, ROI, satış süresi ve 8 günlük takas kilidi günlüğü.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
-      ],
-      topluluk: [
-        { slug: 'haking-forum', name: 'HaKING Forum (v0.17.2)', desc: 'NodeBB topluluğu, cihaz içi haber çevirisi, Gündem Masası ve Türkçe yama uyumluluk testi.', live: 'https://forum.haking.tr/', page: 'proje-haking-forum.html' },
-        { slug: 'haking-chat', name: 'Haking Chat (v2.0.2)', desc: 'Socket.IO gerçek zamanlı sohbet, WebRTC sesli oda ve sunucu doğrulamalı 3D Okey/Tavla.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
-        { slug: 'cosmic', name: 'COSMIC Universe (v12.0)', desc: 'Kurulumsuz 60 oynanabilir uzay tarayıcı oyunu ve 24 bölümlük hikâye modu.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' }
-      ],
-      arac: [
-        { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.7)', desc: 'Kick yayın tekrarları için 0,01x hız ayarı, basılı Boşluk 2x ve doğrulamalı kaldığın yerden devam.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
-        { slug: 'notmatik', name: 'NotMatik (v3.0)', desc: 'Üniversite vize/final ağırlıklı ortalama, hedef final hesabı ve çevrimdışı PWA.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
-        { slug: 'qr-scanner', name: 'QR Scanner & ÇevirmenX', desc: 'Cihaz içi 2048px QR tarayıcı/üretici ve Alt+T sayfa içi 18 dilli çeviri uzantıları.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
-      ]
-    };
+    const RECS = IS_EN
+      ? {
+          sistem: [
+            { slug: 'ritavo', name: 'Ritavo (v1.4.0 · C++20)', desc: '473 KB single-file native Windows auto clicker (1 ms–60 s, 256 points) & F7 mouse macro recorder.', live: 'https://ritavo.haking.tr/', page: 'proje-ritavo.html' },
+            { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Python 3.13 + Qt 100% offline error log / traceback analyzer with BM25 + TF-IDF search.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'Download ↗' },
+            { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 universal file converters (52 100% on-device + 22 HTTPS) and visual PDF studio.', live: 'https://to.haking.tr/', page: 'proje-to.html' }
+          ],
+          ai: [
+            { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: 'On-device Web Worker MODNet FP16 ONNX background remover, brush mask editor & 74 tools.', live: 'https://to.haking.tr/remove-background/', page: 'proje-to.html' },
+            { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'Gemini 3.8 Flash & Groq GPT-OSS-120B routing, Prompt Mode & grounded documentation search.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
+            { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt offline error log / traceback debugger with local BM25 + TF-IDF indexing.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'Download ↗' }
+          ],
+          web: [
+            { slug: 'tuval-web', name: 'TUVAL Web Studio (v21.0)', desc: '102 blocks, 21 widget inspectors, Hover/Parallax studio, multi-page /s/ hosting & AES-256-GCM.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
+            { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X city simulation paired with Cloudflare Durable Object mobile remote.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
+            { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: '6,000+ HEX colors, OKLCH 50–950 scale generator, WCAG AA/AAA audit & 12-lang PWA.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
+          ],
+          cs2: [
+            { slug: 'cs2studio', name: 'CS2 Studio (v0.20.0)', desc: '25 langs, 15,496 pages, 3D Spray Arena v3.0, Map Veto 2027, 35 Utility Lineups & 25 Majors.', live: 'https://cs2studio.haking.tr/spray-arena/', page: 'proje-cs2studio.html' },
+            { slug: 'spread', name: 'SPREAD (v14.3.1)', desc: '12 strategies, Knapsack DP optimizer, dedicated /cashout planner & D1 walk-forward backtests.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
+            { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12-month cumulative profit chart, ROI tracking, hold time & 8-day trade-hold ledger.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
+          ],
+          topluluk: [
+            { slug: 'haking-chat', name: 'Haking Chat (v2.0.2)', desc: 'Socket.IO real-time messaging, WebRTC voice rooms & server-verified 3D Okey/Backgammon.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
+            { slug: 'cosmic', name: 'COSMIC Universe (v12.0)', desc: '60 zero-install playable browser space games with a 24-chapter story campaign.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' },
+            { slug: 'haking-3d', name: 'HaKING 3D Vault (v2.6.2)', desc: 'Interactive Three.js WebGL 3D gallery, live lighting rig & zero-cloud GLB model inspector.', live: 'https://3d.haking.tr/', page: 'proje-haking-3d.html' }
+          ],
+          arac: [
+            { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.7)', desc: '0.01x precision speed, hold Spacebar for 2x & verified resume playback for Kick VODs.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
+            { slug: 'notmatik', name: 'NotMatik (v3.0)', desc: 'University weighted GPA calculator, target final exam estimator & offline PWA.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
+            { slug: 'qr-scanner', name: 'QR Scanner & CevirmenX', desc: 'On-device 2048px QR studio and Alt+T in-page 18-language browser translation extensions.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
+          ]
+        }
+      : {
+          sistem: [
+            { slug: 'ritavo', name: 'Ritavo (v1.4.0 · C++20)', desc: '473 KB tek dosya Windows otomatik tıklayıcı (1 ms–60 sn, 256 nokta) ve F7 fare makro kaydedici.', live: 'https://ritavo.haking.tr/tr/', page: 'proje-ritavo.html' },
+            { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Python 3.13 + Qt tabanlı %100 çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' },
+            { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 araçlı evrensel dönüştürücü (52 %100 cihaz içi + 22 HTTPS) ve sıfırdan görsel PDF stüdyosu.', live: 'https://to.haking.tr/tr/', page: 'proje-to.html' }
+          ],
+          ai: [
+            { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: 'Cihaz içi Web Worker MODNet FP16 ONNX arka plan kaldırma, fırça maske editörü ve 74 dönüştürücü.', live: 'https://to.haking.tr/tr/arka-plan-kaldir/', page: 'proje-to.html' },
+            { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'Gemini 3.8 Flash & Groq GPT-OSS-120B yönlendirmesi, Prompt Modu ve resmî kaynaklı Çılgın Mod.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
+            { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt tabanlı çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' }
+          ],
+          web: [
+            { slug: 'tuval-web', name: 'TUVAL Web Studio (v21.0)', desc: '102 blok, 21 bileşene özel düzenleyici, Hover/Parallax stüdyosu, çok sayfalı /s/ ve AES-256-GCM.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
+            { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
+            { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: '6.000+ HEX renk, OKLCH 50–950 tema üretici, WCAG AA/AAA denetimi ve 12 dil PWA.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
+          ],
+          cs2: [
+            { slug: 'cs2studio', name: 'CS2 Studio (v0.20.0)', desc: '25 dil, 15.496 sayfa, 3D Spray Arena v3.0, Map Veto 2027, 35 Utility Lineup, 149+ CVar ve 25 Major.', live: 'https://cs2studio.haking.tr/tr/spray-arena/', page: 'proje-cs2studio.html' },
+            { slug: 'spread', name: 'SPREAD (v14.3.1)', desc: '12 strateji, Knapsack DP optimizatör, ayrılmış /cashout sayfası, Aktif Döngü Editörü ve D1 backtest.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
+            { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12 aylık kümülatif kâr grafiği, ROI, satış süresi ve 8 günlük takas kilidi günlüğü.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
+          ],
+          topluluk: [
+            { slug: 'haking-chat', name: 'Haking Chat (v2.0.2)', desc: 'Socket.IO gerçek zamanlı sohbet, WebRTC sesli oda ve sunucu doğrulamalı 3D Okey/Tavla.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
+            { slug: 'cosmic', name: 'COSMIC Universe (v12.0)', desc: 'Kurulumsuz 60 oynanabilir uzay tarayıcı oyunu ve 24 bölümlük hikâye modu.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' },
+            { slug: 'haking-3d', name: 'HaKING 3D Vault (v2.6.2)', desc: 'Tarayıcı içi Three.js WebGL 3D vitrin, canlı stüdyo aydınlatması ve GLB model inceleyici.', live: 'https://3d.haking.tr/', page: 'proje-haking-3d.html' }
+          ],
+          arac: [
+            { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.7)', desc: 'Kick yayın tekrarları için 0,01x hız ayarı, basılı Boşluk 2x ve doğrulamalı kaldığın yerden devam.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
+            { slug: 'notmatik', name: 'NotMatik (v3.0)', desc: 'Üniversite vize/final ağırlıklı ortalama, hedef final hesabı ve çevrimdışı PWA.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
+            { slug: 'qr-scanner', name: 'QR Scanner & ÇevirmenX', desc: 'Cihaz içi 2048px QR tarayıcı/üretici ve Alt+T sayfa içi 18 dilli çeviri uzantıları.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
+          ]
+        };
 
     const show = (key) => {
       pills.forEach((p) => p.classList.toggle('is-active', p.dataset.finder === key));
@@ -2002,9 +2252,9 @@
           <strong>${escHtml(it.name)}</strong>
           <p>${escHtml(it.desc)}</p>
           <div class="finder-card-foot">
-            <a class="btn btn-accent btn-sm" href="${escHtml(it.live)}" target="_blank" rel="noopener noreferrer">${escHtml(it.liveLabel || 'Canlı Site ↗')}</a>
-            <button type="button" class="btn btn-secondary btn-sm" data-quickview="${escHtml(it.slug)}">Önizle</button>
-            <a class="text-link" href="${escHtml(it.page)}" style="font-size:0.8rem;margin-left:auto;">Detay →</a>
+            <a class="btn btn-accent btn-sm" href="${escHtml(it.live)}" target="_blank" rel="noopener noreferrer">${escHtml(it.liveLabel || (IS_EN ? 'Open Live ↗' : 'Canlı Site ↗'))}</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-quickview="${escHtml(it.slug)}">${IS_EN ? 'Preview' : 'Önizle'}</button>
+            <a class="text-link" href="${escHtml(it.page)}" style="font-size:0.8rem;margin-left:auto;">${IS_EN ? 'Details →' : 'Detay →'}</a>
           </div>
         </div>
       `).join('');
@@ -2221,12 +2471,19 @@
     const spineFill = $('[data-cinema-spine]', cinema);
     const hudEngine = $('[data-cinema-hud-engine]', cinema);
     const hudScale = $('[data-cinema-hud-scale]', cinema);
-    const hudMeta = [
-      ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRİ'],
-      ['ASTRO 5 · 25 DİL', '29 ALT SİTEMAP'],
-      ['LOCAL-FIRST + ONNX', '102 BLOK · 74 ARAÇ'],
-      ['QUANT V14 + AI', '20 CANLI SERVİS'],
-    ];
+    const hudMeta = IS_EN
+      ? [
+          ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRY'],
+          ['ASTRO 5 · 25 LANGS', '29 SUB-SITEMAPS'],
+          ['LOCAL-FIRST + ONNX', '102 BLOCKS · 74 TOOLS'],
+          ['QUANT V14 + AI', '19 LIVE SERVICES'],
+        ]
+      : [
+          ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRİ'],
+          ['ASTRO 5 · 25 DİL', '29 ALT SİTEMAP'],
+          ['LOCAL-FIRST + ONNX', '102 BLOK · 74 ARAÇ'],
+          ['QUANT V14 + AI', '19 CANLI SERVİS'],
+        ];
 
     let activeIndex = 0;
     const activate = (idx, fromUser = false) => {
@@ -2380,8 +2637,8 @@
         imgEl.src = btn.dataset.lbSrc || '';
         imgEl.alt = btn.dataset.lbAlt || btn.dataset.lbTitle || 'Görsel';
       }
-      if (badgeEl) badgeEl.textContent = btn.dataset.lbBadge || 'VİTRİN';
-      if (titleEl) titleEl.textContent = btn.dataset.lbTitle || 'Görsel Önizleme';
+      if (badgeEl) badgeEl.textContent = btn.dataset.lbBadge || (IS_EN ? 'SHOWCASE' : 'VİTRİN');
+      if (titleEl) titleEl.textContent = btn.dataset.lbTitle || (IS_EN ? 'Preview' : 'Görsel Önizleme');
       if (descEl) descEl.textContent = btn.dataset.lbDesc || '';
       if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${activeList.length}`;
       const multi = activeList.length > 1;
@@ -2392,8 +2649,8 @@
         const live = btn.dataset.lbLive;
         const href = btn.dataset.lbHref;
         actionsEl.innerHTML =
-          (live ? `<a class="btn btn-accent btn-sm" href="${escHtml(live)}" target="_blank" rel="noopener noreferrer">Canlı Aç ↗</a>` : '') +
-          (href ? `<a class="btn btn-secondary btn-sm" href="${escHtml(href)}">Teknik İnceleme →</a>` : '');
+          (live ? `<a class="btn btn-accent btn-sm" href="${escHtml(live)}" target="_blank" rel="noopener noreferrer">${IS_EN ? 'Open Live ↗' : 'Canlı Aç ↗'}</a>` : '') +
+          (href ? `<a class="btn btn-secondary btn-sm" href="${escHtml(href)}">${IS_EN ? 'Technical Breakdown →' : 'Teknik İnceleme →'}</a>` : '');
       }
     };
 
@@ -2461,7 +2718,7 @@
     const renderCard = (p, label) => {
       if (!p) return '';
       const liveBtn = p.liveUrl
-        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || 'Canlı Site ↗')}</a>`
+        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || (IS_EN ? 'Open Live ↗' : 'Canlı Site ↗'))}</a>`
         : `<a class="btn btn-accent btn-sm" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`;
       return `<article class="compare-card">
         <div class="compare-card-top">
@@ -2475,14 +2732,14 @@
         <div class="project-level-line mono">${escHtml(p.level)}</div>
         <p class="compare-tagline">${escHtml(p.tagline)}</p>
         <dl class="compare-specs">
-          <div><dt class="mono">KULLANIM AMACI</dt><dd>${escHtml(p.useCase)}</dd></div>
-          <div><dt class="mono">HEDEF KİTLE</dt><dd>${escHtml(p.audience)}</dd></div>
-          <div><dt class="mono">ÖLÇEK / METRİK</dt><dd>${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join(' ') || escHtml(p.language)}</dd></div>
-          <div><dt class="mono">TEKNOLOJİ YIĞINI</dt><dd class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</dd></div>
+          <div><dt class="mono">${IS_EN ? 'PRIMARY USE CASE' : 'KULLANIM AMACI'}</dt><dd>${escHtml(p.useCase)}</dd></div>
+          <div><dt class="mono">${IS_EN ? 'TARGET AUDIENCE' : 'HEDEF KİTLE'}</dt><dd>${escHtml(p.audience)}</dd></div>
+          <div><dt class="mono">${IS_EN ? 'SCALE / METRICS' : 'ÖLÇEK / METRİK'}</dt><dd>${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join(' ') || escHtml(p.language)}</dd></div>
+          <div><dt class="mono">${IS_EN ? 'TECH STACK' : 'TEKNOLOJİ YIĞINI'}</dt><dd class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</dd></div>
         </dl>
         <div class="actions" style="margin-top:auto;padding-top:12px;">
           ${liveBtn}
-          <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">Teknik İnceleme →</a>
+          <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">${IS_EN ? 'Technical Breakdown →' : 'Teknik İnceleme →'}</a>
         </div>
       </article>`;
     };
@@ -2491,7 +2748,7 @@
       const map = await loadQuickViewData();
       const a = map.get(selA.value);
       const b = map.get(selB.value);
-      out.innerHTML = renderCard(a, 'ÜRÜN A') + renderCard(b, 'ÜRÜN B');
+      out.innerHTML = renderCard(a, IS_EN ? 'PRODUCT A' : 'ÜRÜN A') + renderCard(b, IS_EN ? 'PRODUCT B' : 'ÜRÜN B');
     };
 
     selA.addEventListener('change', () => { update(); playSynthFn('tick'); });
@@ -2532,9 +2789,12 @@
         p.classList.toggle('is-active', on);
         p.setAttribute('aria-selected', String(on));
       });
-      if (countEl) countEl.textContent = `${shown} / ${total} rozet gösteriliyor`;
+      if (countEl) countEl.textContent = IS_EN ? `Showing ${shown} / ${total} badges` : `${shown} / ${total} rozet gösteriliyor`;
       if (toggleAllBtn) {
-        toggleAllBtn.textContent = filter === 'all' ? 'Yalnızca Öne Çıkanları Göster ↑' : `Tüm ${total} Rozeti Göster ↓`;
+        toggleAllBtn.textContent =
+          filter === 'all'
+            ? IS_EN ? 'Show Featured Only ↑' : 'Yalnızca Öne Çıkanları Göster ↑'
+            : IS_EN ? `Show All ${total} Badges ↓` : `Tüm ${total} Rozeti Göster ↓`;
       }
       if (play) playSynthFn('tick');
       if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
@@ -2630,7 +2890,11 @@
       localStorage.setItem(STORAGE_SOUND, enabled ? 'on' : 'off');
       syncUI();
       if (enabled) play('flip');
-      showToast(enabled ? 'Web Audio mikro ses efektleri açık' : 'Mikro ses efektleri kapatıldı');
+      showToast(
+        enabled
+          ? IS_EN ? 'Web Audio micro-synth enabled' : 'Web Audio mikro ses efektleri açık'
+          : IS_EN ? 'Micro-synth sounds muted' : 'Mikro ses efektleri kapatıldı'
+      );
     };
 
     btns.forEach((b) => b.addEventListener('click', toggleSoundFn));
@@ -2705,7 +2969,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20270101-1'),
+          import('./ecosystem-3d.js?v=20270101-2'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -2714,7 +2978,11 @@
         });
       } catch {
         const statusEl = $('[data-eco3d-status]', root);
-        if (statusEl) statusEl.textContent = '3D harita yüklenemedi — tüm 21 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
+        if (statusEl) {
+          statusEl.textContent = IS_EN
+            ? '3D map unavailable — explore all 20 products in the interactive catalog below.'
+            : '3D harita yüklenemedi — tüm 20 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
+        }
       }
     };
 
@@ -2781,7 +3049,7 @@
       countSelector: '#project-count',
       emptySelector: '#project-empty',
       enableChipFilters: true,
-      unit: 'proje'
+      unit: IS_EN ? 'projects' : 'proje'
     });
     initFilterableGrid({
       cardSelector: '[data-reading-card]',
@@ -2789,7 +3057,7 @@
       searchSelector: '#reading-search',
       countSelector: '#reading-count',
       emptySelector: '#reading-empty',
-      unit: 'yazı'
+      unit: IS_EN ? 'articles' : 'yazı'
     });
     initPromptComparator();
     initProjectBriefBuilder();

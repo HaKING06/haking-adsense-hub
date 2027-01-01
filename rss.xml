@@ -3,7 +3,7 @@
   <channel>
     <title>Halit Güneş (HaKING) | Yazılım Geliştirici, Açık Kaynak Projeler &amp; haking.tr</title>
     <link>https://haking.tr/</link>
-    <description>Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · Steam Cashout), TO v0.6.1 ve HaKING AI dahil 21 açık kaynak proje, 20 canlı *.haking.tr servisi.</description>
+    <description>Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · Steam Cashout), TO v0.6.1 ve HaKING AI dahil 20 açık kaynak proje, 19 canlı *.haking.tr servisi.</description>
     <language>tr-tr</language>
     <lastBuildDate>Fri, 01 Jan 2027 11:00:00 GMT</lastBuildDate>
     <atom:link href="https://haking.tr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -32,12 +32,12 @@
       <description>Yeni amiral gemisi TO by HaKING (MODNet FP16 ONNX), CS2 Studio v0.13.1’in 20 dilli 25 Valve Major arşivi &amp; 6 sütunlu Swiss/Playoffs ağaçları (568 resmî Valve varlığı), SPREAD v12.4.0 ve VECTRA v2.1 incelemesi.</description>
     </item>
     <item>
-      <title>Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2</title>
+      <title>Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, CS2 Studio v0.6.0, SPREAD v12.0.1, VECTRA Gen-2 ve HaKING AI v1.23.2</title>
       <link>https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</link>
       <guid isPermaLink="true">https://haking.tr/haber-tuval-sifir-bulut-web-studyosu.html</guid>
       <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
       <category>Tasarım &amp; Web</category>
-      <description>Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den NodeBB tabanlı HaKING Forum’a, Singapore Major Pick’Em motorundan VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.</description>
+      <description>Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den Singapore Major Pick’Em motoruna, VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.</description>
     </item>
     <item>
       <title>Yapay Zekâ Agentlarıyla Kodlama 2026: Neden İyi Görev Şartnamesi ve Kabul Testi Model Seçiminden Daha Önemlidir?</title>

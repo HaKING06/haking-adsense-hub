@@ -1,22 +1,36 @@
 /* HaKING (haking.tr) — Interactive 3D WebGL Ecosystem Topology (Three.js r170, Lazy-Loaded) */
 import * as THREE from './vendor/three.module.min.js';
 
+const IS_EN = document.documentElement.lang === 'en';
+
 const CAT_COLORS = {
   'Masaüstü & Sistem': 0x2dd4bf,
+  'Desktop & Systems': 0x2dd4bf,
   'Yapay Zekâ': 0xef6f48,
+  'AI & ML': 0xef6f48,
   'Tasarım & Web': 0x3dd19b,
+  'Design & Web': 0x3dd19b,
   'CS2 Ekonomi & Oyun': 0xf2b94b,
+  'CS2 Economy & Gaming': 0xf2b94b,
   'Tarayıcı Eklentileri': 0x5eb8e5,
+  'Browser Extensions': 0x5eb8e5,
   'Eğitim & Topluluk': 0xe2a878,
+  'Education & Community': 0xe2a878,
 };
 
 const CAT_HEX = {
   'Masaüstü & Sistem': '#2dd4bf',
+  'Desktop & Systems': '#2dd4bf',
   'Yapay Zekâ': '#ef6f48',
+  'AI & ML': '#ef6f48',
   'Tasarım & Web': '#3dd19b',
+  'Design & Web': '#3dd19b',
   'CS2 Ekonomi & Oyun': '#f2b94b',
+  'CS2 Economy & Gaming': '#f2b94b',
   'Tarayıcı Eklentileri': '#5eb8e5',
+  'Browser Extensions': '#5eb8e5',
   'Eğitim & Topluluk': '#e2a878',
+  'Education & Community': '#e2a878',
 };
 
 function catColor(cat) {
@@ -219,7 +233,7 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
   const applyFilterVisuals = () => {
     let matched = 0;
     for (const n of nodeEntries) {
-      const ok = activeFilter === 'all' || n.project.category === activeFilter;
+      const ok = activeFilter === 'all' || n.project.category === activeFilter || n.project.categoryId === activeFilter;
       if (ok) matched += 1;
       const isHov = hoveredEntry === n;
       const targetScale = isHov ? 1.55 : ok ? 1.05 : 0.56;
@@ -232,8 +246,12 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
     if (statusEl) {
       statusEl.textContent =
         activeFilter === 'all'
-          ? `${projects.length} ürün yörüngede · Sürükle & döndür, bir düğüme tıkla`
-          : `${matched} proje vurgulandı (${activeFilter}) · İncelemek için tıkla`;
+          ? IS_EN
+            ? `${projects.length} products in orbit · Drag to rotate, click any node`
+            : `${projects.length} ürün yörüngede · Sürükle & döndür, bir düğüme tıkla`
+          : IS_EN
+            ? `${matched} projects highlighted · Click any node to inspect`
+            : `${matched} proje vurgulandı (${activeFilter}) · İncelemek için tıkla`;
     }
   };
 
@@ -247,7 +265,9 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
 
   if (pauseBtn) {
     const syncPause = () => {
-      pauseBtn.textContent = paused ? '▶ Başlat' : '❚❚ Duraklat';
+      pauseBtn.textContent = paused
+        ? IS_EN ? '▶ Resume' : '▶ Başlat'
+        : IS_EN ? '❚❚ Pause' : '❚❚ Duraklat';
     };
     pauseBtn.addEventListener('click', () => {
       paused = !paused;
@@ -307,7 +327,7 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
       </div>
       <strong>${p.name}</strong>
       <small class="mono">${host}</small>
-      <span class="eco3d-tip-cta">Tıkla: Hızlı İnceleme →</span>
+      <span class="eco3d-tip-cta">${IS_EN ? 'Click: Quick View →' : 'Tıkla: Hızlı İnceleme →'}</span>
     `;
     tooltip.hidden = false;
     const clampedX = Math.min(rect.width - 230, Math.max(12, localX + 16));
@@ -437,7 +457,7 @@ function mountCanvasFallback(stage, tooltip, statusEl, filterBtns, projects, onS
   const wrap = document.createElement('div');
   wrap.className = 'eco3d-fallback-grid';
   const render = (cat) => {
-    const list = cat === 'all' ? projects : projects.filter((p) => p.category === cat);
+    const list = cat === 'all' ? projects : projects.filter((p) => p.category === cat || p.categoryId === cat);
     wrap.innerHTML = list
       .map(
         (p) => `<button type="button" class="eco3d-fallback-pill" data-slug="${p.slug}">
@@ -450,7 +470,11 @@ function mountCanvasFallback(stage, tooltip, statusEl, filterBtns, projects, onS
     wrap.querySelectorAll('[data-slug]').forEach((b) => {
       b.addEventListener('click', () => onSelectSlug?.(b.dataset.slug));
     });
-    if (statusEl) statusEl.textContent = `${list.length} ürün listelendi · Hızlı inceleme için tıklayın`;
+    if (statusEl) {
+      statusEl.textContent = IS_EN
+        ? `${list.length} products listed · Click any item for Quick View`
+        : `${list.length} ürün listelendi · Hızlı inceleme için tıklayın`;
+    }
   };
   stage.innerHTML = '';
   stage.appendChild(wrap);

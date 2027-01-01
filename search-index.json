@@ -1,7 +1,7 @@
 [
   {
-    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 21 Açık Kaynak Proje",
-    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 21 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve 20 canlı servis.",
+    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 20 Açık Kaynak Proje",
+    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 20 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve 19 canlı servis.",
     "url": "index.html",
     "type": "HaKING",
     "tags": [
@@ -20,7 +20,7 @@
   },
   {
     "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş",
-    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (24 rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & 21 açık kaynak proje.",
+    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (24 rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & 20 açık kaynak proje.",
     "url": "hakkimda.html",
     "type": "Halit Güneş",
     "tags": [
@@ -45,8 +45,8 @@
     ]
   },
   {
-    "title": "Açık Kaynak Projeler Kataloğu (21 Ürün)",
-    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2, HaKING Forum v0.17.2 ve daha fazlası.",
+    "title": "Açık Kaynak Projeler Kataloğu (20 Ürün)",
+    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2 ve daha fazlası.",
     "url": "projects.html",
     "type": "Katalog",
     "tags": [
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "title": "Canlı Ekosistem Durumu & Mimari Harita (21 Servis)",
+    "title": "Canlı Ekosistem Durumu & Mimari Harita (20 Servis)",
     "desc": "Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.",
     "url": "durum.html",
     "type": "Durum",
@@ -124,8 +124,8 @@
     ]
   },
   {
-    "title": "GitHub Sayfam (github.com/HaKING06 · 21 Ürün)",
-    "desc": "21 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
+    "title": "GitHub Sayfam (github.com/HaKING06 · 20 Ürün)",
+    "desc": "20 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
     "url": "github.html",
     "type": "Açık Kaynak",
     "tags": [
@@ -256,24 +256,6 @@
       "25 Valve Major & 515 Pro Crosshair",
       "2.195 Yerel Poster & 29 Sitemap",
       "CS2Studio"
-    ]
-  },
-  {
-    "title": "HaKING Forum (v0.17.2)",
-    "desc": "Cihaz içi haber çevirisi, 15 dakikalık planlı konu motoru, kaynaklı HaKING AI ilk yanıtı, Gündem Masası ve Steam/Deck/Game Pass Türkçe Yama Uyumluluk Karnesi sunan NodeBB topluluğu.",
-    "url": "proje-haking-forum.html",
-    "type": "Proje",
-    "tags": [
-      "Eğitim & Topluluk",
-      "JavaScript / Node.js (NodeBB)",
-      "İleri Seviye · NodeBB, Socket.IO & AI Topluluk",
-      "NodeBB 4.16.9",
-      "Cihaz İçi Haber Çevirisi",
-      "Socket.IO CSRF",
-      "Gemini AI Kaynaklı Yanıt",
-      "Yama Uyumluluk Testi",
-      "Northflank",
-      "forum"
     ]
   },
   {
@@ -549,14 +531,14 @@
     ]
   },
   {
-    "title": "Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2",
-    "desc": "Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den NodeBB tabanlı HaKING Forum’a, Singapore Major Pick’Em motorundan VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.",
+    "title": "Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, CS2 Studio v0.6.0, SPREAD v12.0.1, VECTRA Gen-2 ve HaKING AI v1.23.2",
+    "desc": "Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den Singapore Major Pick’Em motoruna, VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.",
     "url": "haber-tuval-sifir-bulut-web-studyosu.html",
     "type": "Sürüm & Mimari Dosyası",
     "tags": [
       "Tasarım & Web",
       "TUVAL v16.2",
-      "HaKING Forum",
+      "VECTRA Gen-2",
       "CS2 Studio v0.6",
       "SPREAD v12",
       "HaKING AI v1.23"

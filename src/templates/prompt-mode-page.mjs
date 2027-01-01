@@ -214,6 +214,9 @@ export function renderPromptModePage() {
     description:
       'HaKING AI Prompt Modu nasıl çalışır? Görev kartı (prompt_state), ücretsiz keşif soruları, 7 görev türü, gerçek sohbet değerlendirmesi ve canlı öncesi/sonrası prompt karşılaştırıcısı.',
     canonicalPath: 'haking-ai-prompt-modu.html',
+    trPath: false,
+    enPath: false,
+    altLangHref: 'en/proje-haking-ai.html',
     activeNav: 'news',
     ogImage: 'assets/images/projects/prompt-mode.webp',
     ogType: 'article',

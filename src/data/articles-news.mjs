@@ -17,9 +17,9 @@ export const NEWS_ARTICLES = [
     sections: [
       {
         id: 'ocak-2027-ozet',
-        heading: 'HaKING ekosistemi 2027’ye 21 açık kaynak ürün ve 20 canlı *.haking.tr servisiyle giriyor',
+        heading: 'HaKING ekosistemi 2027’ye 20 açık kaynak ürün ve 19 canlı *.haking.tr servisiyle giriyor',
         html: `
-          <p><strong>Halit Güneş (HaKING)</strong> bağımsız yazılım stüdyosu, 2026 Aralık sonu ve 1 Ocak 2027 dalgasıyla yalnızca web ve yapay zekâ katmanını değil, doğrudan <strong>yerel C++20 / Win32 Windows masaüstü mühendisliğini</strong> de açık kaynak ürün ailesine kattı. Yepyeni amiral gemisi <a href="proje-ritavo.html"><strong>Ritavo (ritavo.haking.tr)</strong></a> ile birlikte <a href="proje-cs2studio.html">CS2 Studio v0.20.0</a>, <a href="proje-tuval.html">TUVAL v21.0</a>, <a href="proje-spread.html">SPREAD v14.3.1</a>, <a href="proje-haking-forum.html">HaKING Forum v0.17.2</a>, <a href="proje-vod-studio.html">VOD Studio v2.0.7</a> ve <a href="proje-haking-vault.html">HaKING 3D Vault v2.6.2</a> üretim ortamında güncellendi.</p>
+          <p><strong>Halit Güneş (HaKING)</strong> bağımsız yazılım stüdyosu, 2026 Aralık sonu ve 1 Ocak 2027 dalgasıyla yalnızca web ve yapay zekâ katmanını değil, doğrudan <strong>yerel C++20 / Win32 Windows masaüstü mühendisliğini</strong> de açık kaynak ürün ailesine kattı. Yepyeni amiral gemisi <a href="proje-ritavo.html"><strong>Ritavo (ritavo.haking.tr)</strong></a> ile birlikte <a href="proje-cs2studio.html">CS2 Studio v0.20.0</a>, <a href="proje-tuval.html">TUVAL v21.0</a>, <a href="proje-spread.html">SPREAD v14.3.1</a>, <a href="proje-vod-studio.html">VOD Studio v2.0.7</a> ve <a href="proje-haking-vault.html">HaKING 3D Vault v2.6.2</a> üretim ortamında güncellendi.</p>
           <div class="table-scroll">
             <table>
               <thead>
@@ -30,8 +30,8 @@ export const NEWS_ARTICLES = [
                 <tr><td><strong><a href="proje-cs2studio.html">CS2 Studio</a></strong></td><td class="mono">v0.20.0</td><td>25 dilde 15.496 statik sayfa, 2.195 yerel poster, 3D Spray Arena v3.0 (Pro Poligon &amp; 28 CC0 ses), Premier Map Veto 2027, 35 Utility Lineup &amp; 149+ CVar</td><td><code>cs2studio.haking.tr</code></td></tr>
                 <tr><td><strong><a href="proje-tuval.html">TUVAL (Web Studio)</a></strong></td><td class="mono">v21.0</td><td>102 pro blok, 21 bileşene özel akıllı düzenleyici, Framer düzeyinde Hover/Parallax/Spotlight stüdyosu, satır içi RTE ve salt-okunur çok sayfalı <code>/s/</code></td><td><code>web.haking.tr</code></td></tr>
                 <tr><td><strong><a href="proje-spread.html">SPREAD</a></strong></td><td class="mono">v14.3.1</td><td>İki bacaklı Knapsack DP optimizatör, 12 strateji profili, özel <code>/cashout</code> sayfası, Aktif Döngü Editörü ve Cloudflare D1 yalıtılmış 6s backtest</td><td><code>spread.haking.tr</code></td></tr>
-                <tr><td><strong><a href="proje-haking-forum.html">HaKING Forum</a></strong></td><td class="mono">v0.17.2</td><td>Tarayıcı diliyle otomatik cihaz içi haber çevirisi, çok dilli yayımlanan haberler ve 15 dk planlı konu kontrolü</td><td><code>forum.haking.tr</code></td></tr>
                 <tr><td><strong><a href="proje-vod-studio.html">VOD Studio</a></strong></td><td class="mono">v2.0.7</td><td>Kick izleme geçmişinden kayıtlı saniyeye doğrulamalı otomatik dönüş ve yeniden deneme koruması</td><td><code>vod.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-haking-vault.html">HaKING 3D Vault</a></strong></td><td class="mono">v2.6.2</td><td>Günlük zamanlanmış Steam senkronizasyonu, Three.js 3D Sanal Müze ve 20 dil (+ RTL) poster galerisi</td><td><code>steam.haking.tr</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -145,17 +145,17 @@ export const NEWS_ARTICLES = [
     dateDisplay: '6 Aralık 2026',
     readTime: '10 dk okuma',
     featured: true,
-    title: 'Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, HaKING Forum v0.16.1, CS2 Studio v0.6.0, SPREAD v12.0.1 ve HaKING AI v1.23.2',
+    title: 'Aralık 2026 Büyük Ekosistem Güncellemesi: TUVAL v16.2, CS2 Studio v0.6.0, SPREAD v12.0.1, VECTRA Gen-2 ve HaKING AI v1.23.2',
     shortDesc:
-      'Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den NodeBB tabanlı HaKING Forum’a, Singapore Major Pick’Em motorundan VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.',
+      'Sıfır bulut kodsuz web tasarım stüdyosu TUVAL v16.2’den Singapore Major Pick’Em motoruna, VECTRA Gen-2 ve VOD Studio v2.0.6’ya kadar tüm yeni sürümlerin teknik özeti.',
     image: 'assets/images/projects/tuval-web.webp',
-    tags: ['TUVAL v16.2', 'HaKING Forum', 'CS2 Studio v0.6', 'SPREAD v12', 'HaKING AI v1.23'],
+    tags: ['TUVAL v16.2', 'VECTRA Gen-2', 'CS2 Studio v0.6', 'SPREAD v12', 'HaKING AI v1.23'],
     sections: [
       {
         id: 'aralik-dalgasi',
-        heading: 'Tek çatı altında 19 açık kaynak ürün ve 18 canlı *.haking.tr servisi',
+        heading: 'Sıfır bulut, kenar hızı ve kaynak doğrulamalı yapay zekâ dalgası',
         html: `
-          <p>Kasım sonunda 15 açık kaynak ürünle yenilenen <strong>haking.tr</strong> ekosistemi, Aralık 2026’nın ilk haftasında dört yeni canlı servisin eklenmesi ve çekirdek ürünlerin büyük sürüm atlamalarıyla <strong>19 büyük açık kaynak projeye</strong> ulaştı. Yeni dalganın ortak mühendislik omurgasını üç yaklaşım belirliyor: <strong>yerel öncelikli gizlilik (Local-First)</strong>, <strong>Cloudflare Workers + Durable Objects kenar hızı</strong> ve <strong>kaynak doğrulamalı yapay zekâ entegrasyonu</strong>.</p>
+          <p>Kasım sonunda 15 açık kaynak ürünle yenilenen <strong>haking.tr</strong> ekosistemi, Aralık 2026’nın ilk haftasında çekirdek ürünlerin büyük sürüm atlamalarıyla yeni mimari standardına geçti. Yeni dalganın ortak mühendislik omurgasını üç yaklaşım belirliyor: <strong>yerel öncelikli gizlilik (Local-First)</strong>, <strong>Cloudflare Workers + Durable Objects kenar hızı</strong> ve <strong>kaynak doğrulamalı yapay zekâ entegrasyonu</strong>.</p>
           <div class="table-scroll">
             <table>
               <thead>
@@ -163,7 +163,6 @@ export const NEWS_ARTICLES = [
               </thead>
               <tbody>
                 <tr><td><strong><a href="proje-tuval.html">TUVAL (Web Studio)</a></strong></td><td class="mono">v16.2</td><td>74 blok, 36 şablon, AES-256-GCM şifreli paylaşım, kendi SQLite Durable Object Mini QR kısaltıcısı ve 1:1 hizalama</td><td><code>web.haking.tr</code></td></tr>
-                <tr><td><strong><a href="proje-haking-forum.html">HaKING Forum</a></strong></td><td class="mono">v0.16.1</td><td>NodeBB 4.16.9, kaynaklı HaKING AI ilk yanıtı, Gündem Masası ve Steam/Deck/Game Pass Türkçe yama testi</td><td><code>forum.haking.tr</code></td></tr>
                 <tr><td><strong><a href="proje-cs2studio.html">CS2 Studio</a></strong></td><td class="mono">v0.6.0</td><td>PGL Major Singapore 2026 Pick’Em, 11 görevli Viewer Pass coin sistemi, 20 dilde 252 makale &amp; 462 URL sitemap</td><td><code>cs2studio.haking.tr</code></td></tr>
                 <tr><td><strong><a href="proje-spread.html">SPREAD</a></strong></td><td class="mono">v12.0.1</td><td>Kanıt tabanlı yürütme fiyatlandırması, tam USD/wear Steam geçmişi eşleşmesi ve iki bacaklı stres testi</td><td><code>spread.haking.tr</code></td></tr>
                 <tr><td><strong><a href="proje-haking-ai.html">HaKING AI</a></strong></td><td class="mono">v1.23.2</td><td>AI uygulama tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve Qt Desktop v0.4.0 dağıtımı</td><td><code>ai.haking.tr</code></td></tr>
@@ -183,10 +182,10 @@ export const NEWS_ARTICLES = [
         `,
       },
       {
-        id: 'forum-ve-cs2-dalga',
-        heading: 'Topluluk, 3D ve nicel yazılımda üretim disiplini',
+        id: 'cs2-ve-3d-dalga',
+        heading: '3D WebGL, eklenti ve nicel yazılımda üretim disiplini',
         html: `
-          <p><a href="proje-haking-forum.html">HaKING Forum v0.16.1</a> ile sadece statik araçlar değil, canlı Socket.IO bağlantılı ve CSRF doğrulamalı bir Türkçe geliştirici/oyuncu topluluğu da yayına alındı. Konu açarken kullanıcı isterse HaKING AI resmî sürüm notlarına dayanan kaynaklı bir ilk yanıt sunabiliyor; Türkçe Yama Uyumluluk Panosu ise Steam, Steam Deck ve PC Game Pass sürümlerinin test sonuçlarını CSV olarak dışa aktarabiliyor.</p>
+          <p><a href="proje-vectra.html">VECTRA Gen-2</a> ile Three.js 3D C-V2X şehir simülasyonu ve 20 slaytlık teknik sunum yayına alınırken, <a href="proje-vod-studio.html">VOD Studio</a> Kick yayın tekrarlarına 0,01x hız hassasiyeti ve basılı Boşluk 2x kontrolü kazandırdı.</p>
           <p>Aynı hafta içinde <a href="proje-cs2studio.html">CS2 Studio v0.6.0</a> 462 URL’lik 20 dilli dev bir statik SEO ağına ve canlı Singapore Major 2026 Pick’Em motoruna kavuştu; <a href="proje-csell.html">CSELL v1.2.1</a> kümülatif kâr ve ROI analizi kazandı; <a href="proje-haking-vault.html">HaKING 3D Vault v2.6.0</a> ise zamanlanmış Steam seviye ve değerleme senkronizasyonunu tamamladı.</p>
         `,
       },
@@ -194,7 +193,7 @@ export const NEWS_ARTICLES = [
     faqs: [
       {
         q: 'Yeni eklenen tüm *.haking.tr servisleri ücretsiz mi?',
-        a: 'Evet. TUVAL, HaKING Forum, VECTRA Gen-2, VOD Studio, CS2 Studio ve SPREAD dahil tüm yeni servisler ücretsiz ve açık kaynak olarak yayımlanmaktadır.',
+        a: 'Evet. TUVAL, VECTRA Gen-2, VOD Studio, CS2 Studio ve SPREAD dahil tüm yeni servisler ücretsiz ve açık kaynak olarak yayımlanmaktadır.',
       },
     ],
   },

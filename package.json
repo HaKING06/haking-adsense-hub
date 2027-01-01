@@ -1,9 +1,9 @@
 {
   "name": "haking-adsense-hub",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "private": true,
   "type": "module",
-  "description": "HaKING (haking.tr) — Halit Güneş bağımsız yazılım stüdyosu, 21 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0 25 Dil/15.496 Sayfa, TUVAL v21.0 102 Blok, SPREAD v14.3.1, TO v0.6.1, HaKING AI), 20 canlı *.haking.tr servisi.",
+  "description": "HaKING (haking.tr) — Halit Güneş bağımsız yazılım stüdyosu, TR/EN iki dilli portfolyo, 20 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI), 19 canlı *.haking.tr servisi.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../src/data/site.mjs';
 import { PROJECTS, LIVE_SERVICES_COUNT } from '../src/data/projects.mjs';
+import { getSite, getProjects } from '../src/data/en.mjs';
 import { CORE_ARTICLES } from '../src/data/articles-core.mjs';
 import { NEWS_ARTICLES } from '../src/data/articles-news.mjs';
 import { GUIDES_A } from '../src/data/articles-guides-a.mjs';
@@ -27,6 +28,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const ALL_ARTICLES = [...NEWS_ARTICLES, ...CORE_ARTICLES, ...GUIDES_A, ...GUIDES_B].sort((a, b) => b.date.localeCompare(a.date));
+const PROJECTS_EN = getProjects('en');
+const SITE_EN = getSite('en');
 
 function writeOut(relPath, content) {
   const full = path.join(ROOT, relPath);
@@ -38,12 +41,37 @@ function xmlEsc(s = '') {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// 1. Render all HTML pages
+function getExtraProjectImages(slug, isEn = false) {
+  if (slug === 'ritavo') {
+    return [
+      { loc: 'assets/images/posters/ritavo-clicker.webp', title: isEn ? 'Ritavo v1.4.0 — Windows Auto Clicker 1 ms–60 s & 256 Fixed Points UI' : 'Ritavo v1.4.0 — Windows Otomatik Tıklayıcı 1 ms–60 sn & 256 Nokta Arayüzü' },
+      { loc: 'assets/images/posters/ritavo-macro.webp', title: isEn ? 'Ritavo v1.4.0 — F7 Mouse Macro Recorder & 0.25x–4x Replay UI' : 'Ritavo v1.4.0 — F7 Fare Makro Kaydedici & 0,25×–4× Oynatma Arayüzü' },
+      { loc: 'assets/images/posters/ritavo-settings.webp', title: isEn ? 'Ritavo v1.4.0 — Global Hotkeys, Timers & Portable .ritavo Profiles' : 'Ritavo v1.4.0 — Kısayollar, Zamanlayıcılar & Taşınabilir .ritavo Profilleri' },
+    ];
+  }
+  if (slug === 'to-converter') {
+    return [
+      { loc: 'assets/images/posters/to-remove-bg.webp', title: isEn ? 'TO by HaKING — MODNet FP16 ONNX Photo Background Removal' : 'TO by HaKING — MODNet FP16 ONNX Fotoğraf Arka Plan Kaldırma Afişi' },
+      { loc: 'assets/images/posters/to-pdf-studio.webp', title: isEn ? 'TO by HaKING — Visual PDF Builder From Scratch' : 'TO by HaKING — Sıfırdan Görsel PDF Oluşturucu Afişi' },
+      { loc: 'assets/images/posters/to-media-data.webp', title: isEn ? 'TO by HaKING — Media, Spreadsheet & Archive Converter' : 'TO by HaKING — Medya, Tablo ve Arşiv Dönüştürücü Afişi' },
+    ];
+  }
+  if (slug === 'cs2studio') {
+    return [
+      { loc: 'assets/images/posters/cs2-spray-arena-v3.webp', title: isEn ? 'CS2 Studio v0.20.0 — 3D Spray Arena v3.0 Pro Tactical Range & Dust2' : 'CS2 Studio v0.20.0 — 3D Spray Arena v3.0 Pro Taktik Poligon & Dust2 Kapağı' },
+      { loc: 'assets/images/posters/cs2-map-veto-2027.webp', title: isEn ? 'CS2 Studio v0.20.0 — Premier Map Veto 2027 Active Duty Simulator' : 'CS2 Studio v0.20.0 — Premier Map Veto 2027 Active Duty Simülatörü Kapağı' },
+      { loc: 'assets/images/posters/cs2-grenades-2027.webp', title: isEn ? 'CS2 Studio v0.20.0 — 35 Active Duty 2027 Smoke/Utility Lineups' : 'CS2 Studio v0.20.0 — 35 Active Duty 2027 Smoke/Utility Lineup Kapağı' },
+    ];
+  }
+  return [];
+}
+
+// 1. Render all Turkish (TR) HTML pages
 const pages = [
   {
     file: 'index.html',
     urlPath: '',
-    html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES),
+    html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES, 'tr'),
     lastmod: SITE.buildDate,
     priority: '1.0',
     changefreq: 'weekly',
@@ -61,7 +89,7 @@ const pages = [
   {
     file: 'hakkimda.html',
     urlPath: 'hakkimda.html',
-    html: renderAboutPage(),
+    html: renderAboutPage('tr'),
     lastmod: SITE.buildDate,
     priority: '0.98',
     changefreq: 'weekly',
@@ -74,52 +102,32 @@ const pages = [
       { loc: 'assets/images/posters/cs2-spray-arena-v3.webp', title: 'CS2 Studio v0.20.0 — 25 Dil 3D Spray Arena v3.0 Kapağı (Halit Güneş)' },
     ],
   },
-  { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Güneş — ${PROJECTS.length} Açık Kaynak Proje` }, { loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo v1.4.0 — C++20 Win32 Windows Otomatik Tıklayıcı & Fare Makro' }] },
-  { file: 'araclar.html', urlPath: 'araclar.html', html: renderToolsStudioPage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Online Mühendislik Araçları Stüdyosu' }] },
-  { file: 'durum.html', urlPath: 'durum.html', html: renderStatusPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Canlı Ekosistem Durumu' }] },
+  { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog('tr'), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Güneş — ${PROJECTS.length} Açık Kaynak Proje` }, { loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo v1.4.0 — C++20 Win32 Windows Otomatik Tıklayıcı & Fare Makro' }] },
+  { file: 'araclar.html', urlPath: 'araclar.html', html: renderToolsStudioPage('tr'), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Online Mühendislik Araçları Stüdyosu' }] },
+  { file: 'durum.html', urlPath: 'durum.html', html: renderStatusPage('tr'), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Canlı Ekosistem Durumu' }] },
   { file: 'haking-ai-prompt-modu.html', urlPath: 'haking-ai-prompt-modu.html', html: renderPromptModePage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/prompt-mode.webp', title: 'HaKING AI Prompt Modu v1.23.2' }, { loc: 'assets/images/brand/ai-routing-prism.webp', title: 'HaKING AI Gemini 3.8 Flash & Groq Prompt Mimarisi' }] },
-  { file: 'blog.html', urlPath: 'blog.html', html: renderBlogArchive(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Mühendislik Yazıları' }] },
-  { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo, CS2 Studio v0.20.0 ve HaKING Teknoloji Haberleri' }] },
-  { file: 'github.html', urlPath: 'github.html', html: renderGitHubPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş (HaKING06) GitHub Açık Kaynak Profili' }] },
-  { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage(), lastmod: SITE.buildDate, priority: '0.96', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'Web Sitesi Yaptır & Özel Yazılım — Halit Güneş (HaKING)' }, { loc: SITE.author.photoOg, title: 'Halit Güneş ile Site Yaptır — Bionluk & Özel Yazılım' }] },
-  { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage(), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'monthly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş İletişime Geç — LinkedIn, Bionluk, E-posta' }] },
-  { file: 'yayin-ilkeleri.html', urlPath: 'yayin-ilkeleri.html', html: renderEditorialPolicy(), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'yearly', images: [] },
-  { file: 'gizlilik-politikasi.html', urlPath: 'gizlilik-politikasi.html', html: renderPrivacyPolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
-  { file: 'cerez-politikasi.html', urlPath: 'cerez-politikasi.html', html: renderCookiePolicy(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
-  { file: 'terms.html', urlPath: 'terms.html', html: renderTermsPage(), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
-  { file: 'site-haritasi.html', urlPath: 'site-haritasi.html', html: renderHtmlSitemap(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'weekly', images: [] },
+  { file: 'blog.html', urlPath: 'blog.html', html: renderBlogArchive(ALL_ARTICLES, 'tr'), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Mühendislik Yazıları' }] },
+  { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES, 'tr'), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo, CS2 Studio v0.20.0 ve HaKING Teknoloji Haberleri' }] },
+  { file: 'github.html', urlPath: 'github.html', html: renderGitHubPage('tr'), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş (HaKING06) GitHub Açık Kaynak Profili' }] },
+  { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage('tr'), lastmod: SITE.buildDate, priority: '0.96', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'Web Sitesi Yaptır & Özel Yazılım — Halit Güneş (HaKING)' }, { loc: SITE.author.photoOg, title: 'Halit Güneş ile Site Yaptır — Bionluk & Özel Yazılım' }] },
+  { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage('tr'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'monthly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş İletişime Geç — LinkedIn, Bionluk, E-posta' }] },
+  { file: 'yayin-ilkeleri.html', urlPath: 'yayin-ilkeleri.html', html: renderEditorialPolicy('tr'), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'yearly', images: [] },
+  { file: 'gizlilik-politikasi.html', urlPath: 'gizlilik-politikasi.html', html: renderPrivacyPolicy('tr'), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
+  { file: 'cerez-politikasi.html', urlPath: 'cerez-politikasi.html', html: renderCookiePolicy('tr'), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
+  { file: 'terms.html', urlPath: 'terms.html', html: renderTermsPage('tr'), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'yearly', images: [] },
+  { file: 'site-haritasi.html', urlPath: 'site-haritasi.html', html: renderHtmlSitemap(ALL_ARTICLES, 'tr'), lastmod: SITE.buildDate, priority: '0.65', changefreq: 'weekly', images: [] },
   { file: '404.html', urlPath: '404.html', html: render404Page(), lastmod: SITE.buildDate, priority: null, changefreq: null, images: [], excludeSitemap: true },
 ];
 
 for (const p of PROJECTS) {
-  const extraImages =
-    p.slug === 'ritavo'
-      ? [
-          { loc: 'assets/images/posters/ritavo-clicker.webp', title: 'Ritavo v1.4.0 — Windows Otomatik Tıklayıcı 1 ms–60 sn & 256 Nokta Arayüzü' },
-          { loc: 'assets/images/posters/ritavo-macro.webp', title: 'Ritavo v1.4.0 — F7 Fare Makro Kaydedici & 0,25×–4× Oynatma Arayüzü' },
-          { loc: 'assets/images/posters/ritavo-settings.webp', title: 'Ritavo v1.4.0 — Kısayollar, Zamanlayıcılar & Taşınabilir .ritavo Profilleri' },
-        ]
-      : p.slug === 'to-converter'
-      ? [
-          { loc: 'assets/images/posters/to-remove-bg.webp', title: 'TO by HaKING — MODNet FP16 ONNX Fotoğraf Arka Plan Kaldırma Afişi' },
-          { loc: 'assets/images/posters/to-pdf-studio.webp', title: 'TO by HaKING — Sıfırdan Görsel PDF Oluşturucu Afişi' },
-          { loc: 'assets/images/posters/to-media-data.webp', title: 'TO by HaKING — Medya, Tablo ve Arşiv Dönüştürücü Afişi' },
-        ]
-      : p.slug === 'cs2studio'
-        ? [
-            { loc: 'assets/images/posters/cs2-spray-arena-v3.webp', title: 'CS2 Studio v0.20.0 — 3D Spray Arena v3.0 Pro Taktik Poligon & Dust2 Kapağı' },
-            { loc: 'assets/images/posters/cs2-map-veto-2027.webp', title: 'CS2 Studio v0.20.0 — Premier Map Veto 2027 Active Duty Simülatörü Kapağı' },
-            { loc: 'assets/images/posters/cs2-grenades-2027.webp', title: 'CS2 Studio v0.20.0 — 35 Active Duty 2027 Smoke/Utility Lineup Kapağı' },
-          ]
-        : [];
   pages.push({
     file: p.page,
     urlPath: p.page,
-    html: renderProjectDetail(p, ALL_ARTICLES),
+    html: renderProjectDetail(p, ALL_ARTICLES, 'tr'),
     lastmod: p.updated,
     priority: p.featured ? '0.92' : '0.86',
     changefreq: 'weekly',
-    images: [{ loc: p.image, title: `${p.name} (${p.version}) — Halit Güneş`, caption: p.imageAlt }, ...extraImages],
+    images: [{ loc: p.image, title: `${p.name} (${p.version}) — Halit Güneş`, caption: p.imageAlt }, ...getExtraProjectImages(p.slug, false)],
   });
 }
 
@@ -132,6 +140,61 @@ for (const a of ALL_ARTICLES) {
     priority: a.featured ? '0.90' : '0.80',
     changefreq: 'monthly',
     images: a.image ? [{ loc: a.image, title: a.title }] : [],
+  });
+}
+
+// 1b. Render all English (EN) static pages under /en/
+const enCorePages = [
+  {
+    file: 'en/index.html',
+    urlPath: 'en/',
+    html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES, 'en'),
+    lastmod: SITE.buildDate,
+    priority: '0.98',
+    changefreq: 'weekly',
+    images: [
+      { loc: SITE.author.photo, title: 'Halit Gunes (HaKING) — Software Engineer & Founder of haking.tr', caption: SITE_EN.author.photoAlt },
+      { loc: SITE.author.studioOg, title: 'Halit Gunes — HaKING Software Studio (English)', caption: `${PROJECTS_EN.length} open-source products and ${LIVE_SERVICES_COUNT} live *.haking.tr services` },
+    ],
+  },
+  {
+    file: 'en/hakkimda.html',
+    urlPath: 'en/hakkimda.html',
+    html: renderAboutPage('en'),
+    lastmod: SITE.buildDate,
+    priority: '0.95',
+    changefreq: 'weekly',
+    images: [
+      { loc: SITE.author.photo, title: 'Halit Gunes — Full-Stack & Systems Software Engineer', caption: SITE_EN.author.photoAlt },
+      { loc: SITE.author.photoOg, title: 'Halit Gunes (HaKING06) — Official Developer Card' },
+    ],
+  },
+  { file: 'en/projects.html', urlPath: 'en/projects.html', html: renderProjectsCatalog('en'), lastmod: SITE.buildDate, priority: '0.94', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Gunes — ${PROJECTS_EN.length} Open-Source Projects` }] },
+  { file: 'en/araclar.html', urlPath: 'en/araclar.html', html: renderToolsStudioPage('en'), lastmod: SITE.buildDate, priority: '0.92', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Free Online Engineering Tools Studio' }] },
+  { file: 'en/durum.html', urlPath: 'en/durum.html', html: renderStatusPage('en'), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'weekly', images: [] },
+  { file: 'en/blog.html', urlPath: 'en/blog.html', html: renderBlogArchive(ALL_ARTICLES, 'en'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
+  { file: 'en/haberler.html', urlPath: 'en/haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES, 'en'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
+  { file: 'en/github.html', urlPath: 'en/github.html', html: renderGitHubPage('en'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
+  { file: 'en/proje-yaptir.html', urlPath: 'en/proje-yaptir.html', html: renderHirePage('en'), lastmod: SITE.buildDate, priority: '0.94', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'Hire Halit Gunes — Custom Web & AI Engineering' }] },
+  { file: 'en/iletisim.html', urlPath: 'en/iletisim.html', html: renderContactPage('en'), lastmod: SITE.buildDate, priority: '0.84', changefreq: 'monthly', images: [] },
+  { file: 'en/yayin-ilkeleri.html', urlPath: 'en/yayin-ilkeleri.html', html: renderEditorialPolicy('en'), lastmod: SITE.buildDate, priority: '0.58', changefreq: 'yearly', images: [] },
+  { file: 'en/gizlilik-politikasi.html', urlPath: 'en/gizlilik-politikasi.html', html: renderPrivacyPolicy('en'), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
+  { file: 'en/cerez-politikasi.html', urlPath: 'en/cerez-politikasi.html', html: renderCookiePolicy('en'), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
+  { file: 'en/terms.html', urlPath: 'en/terms.html', html: renderTermsPage('en'), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
+  { file: 'en/site-haritasi.html', urlPath: 'en/site-haritasi.html', html: renderHtmlSitemap(ALL_ARTICLES, 'en'), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'weekly', images: [] },
+];
+
+pages.push(...enCorePages);
+
+for (const pEn of PROJECTS_EN) {
+  pages.push({
+    file: `en/${pEn.page}`,
+    urlPath: `en/${pEn.page}`,
+    html: renderProjectDetail(pEn, ALL_ARTICLES, 'en'),
+    lastmod: pEn.updated,
+    priority: pEn.featured ? '0.90' : '0.84',
+    changefreq: 'weekly',
+    images: [{ loc: pEn.image, title: `${pEn.name} (${pEn.version}) — Halit Gunes`, caption: pEn.imageAlt }, ...getExtraProjectImages(pEn.slug, true)],
   });
 }
 
@@ -287,11 +350,11 @@ ${rssItems
 `
 );
 
-// 4. Generate search-index.json (powers instant Ctrl+K command palette)
+// 4. Generate search-index.json (TR) + en/search-index.json (EN)
 const searchIndex = [
   { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'ritavo', 'to', 'afişler'] },
   { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (${SITE.googleDevBadges.length} rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'google developer', 'g.dev', 'gdg istanbul', 'rozet', 'rozetler', 'c++20', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
-  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2, HaKING Forum v0.17.2 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'ritavo', 'c++20', 'to', 'modnet', 'spray arena', 'map veto'] },
+  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'ritavo', 'c++20', 'to', 'modnet', 'spray arena', 'map veto'] },
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
   { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
   { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai', 'çılgın mod'] },
@@ -315,35 +378,65 @@ const searchIndex = [
 ];
 writeOut('search-index.json', JSON.stringify(searchIndex, null, 2));
 
-// 5. Generate lightweight project quick-inspect JSON payload (for instant JS QuickView Drawer!)
-const quickViewPayload = PROJECTS.map((p) => ({
-  slug: p.slug,
-  page: p.page,
-  name: p.name,
-  version: p.version,
-  updated: p.updated,
-  status: p.status,
-  category: p.category,
-  level: p.level,
-  levelCode: p.levelCode,
-  language: p.language,
-  license: p.license,
-  image: p.image,
-  imageAlt: p.imageAlt,
-  liveUrl: p.liveUrl,
-  secondaryLiveUrl: p.secondaryLiveUrl || '',
-  secondaryLiveLabel: p.secondaryLiveLabel || '',
-  repoUrl: p.repoUrl,
-  backendRepoUrl: p.backendRepoUrl || '',
-  downloadLabel: p.downloadLabel || '',
-  tagline: p.tagline,
-  useCase: p.useCase,
-  audience: p.audience,
-  metrics: p.metrics || [],
-  stack: p.stack || [],
-  whatsNew: p.whatsNew || [],
-}));
-writeOut('projects-quickview.json', JSON.stringify(quickViewPayload));
+const searchIndexEn = [
+  { title: `HaKING (haking.tr) — Halit Gunes Software Studio & ${PROJECTS_EN.length} Open-Source Products`, desc: `Flagship hub of Halit Gunes (HaKING06): ${PROJECTS_EN.length} open-source products (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) and ${LIVE_SERVICES_COUNT} live services.`, url: 'index.html', type: 'Studio', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit gunes', 'studio', 'home', 'ritavo', 'to'] },
+  { title: 'About Halit Gunes (HaKING) — Software Engineer, Google Dev (24 Badges) & CV', desc: `Full biography, Istanbul Kultur University education, Google Developer Program Premium (${SITE.googleDevBadges.length} badges · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & ${PROJECTS_EN.length} open-source repos.`, url: 'hakkimda.html', type: 'About', tags: ['halit', 'halit gunes', 'haking', 'haking06', 'about', 'cv', 'google developer', 'g.dev', 'gdg istanbul', 'badges', 'linkedin', 'bionluk'] },
+  { title: `Open-Source Projects Catalog (${PROJECTS_EN.length} Products)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 langs · 15,496 pages), TUVAL v21.0 (102 blocks), SPREAD v14.3.1 (12 strategies · /cashout), TO v0.6.1, HaKING AI v1.23.2 & more.', url: 'projects.html', type: 'Catalog', tags: ['projects', 'catalog', 'open source', 'github', 'ritavo', 'c++20', 'to', 'spray arena', 'map veto'] },
+  { title: 'Free Online Engineering Tools Studio (5 Tools)', desc: 'AI Prompt Builder, CS2 Valve Cent & Break-Even, OKLCH/WCAG Contrast Studio, Weighted Grade Simulator, and Google SERP Previewer.', url: 'araclar.html', type: 'Tools', tags: ['tools', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt builder', 'grade calculator'] },
+  { title: `Live Ecosystem Status & Architecture Map (${LIVE_SERVICES_COUNT + 1} Services)`, desc: 'Live version inventory, infrastructure map, and in-browser RTT reachability checker for every active *.haking.tr service.', url: 'durum.html', type: 'Status', tags: ['status', 'live', 'ping', 'cloudflare', 'uptime'] },
+  { title: 'Hire Halit Gunes — Custom Web, AI & Software Development', desc: 'Commission fast websites, SaaS/AI web apps, 3D WebGL showcases, and browser extensions with transparent scope estimates and Bionluk escrow.', url: 'proje-yaptir.html', type: 'Hire', tags: ['hire', 'freelance', 'custom website', 'web app', 'saas', 'bionluk', 'quote'] },
+  { title: `GitHub Open-Source Matrix (github.com/HaKING06 · ${PROJECTS_EN.length} Products)`, desc: `${PROJECTS_EN.length} public GitHub repositories, live stars/commits telemetry, and license transparency.`, url: 'github.html', type: 'GitHub', tags: ['github', 'open source', 'mit', 'repositories', 'haking06'] },
+  { title: 'Contact Halit Gunes — LinkedIn, Bionluk & merhaba@haking.tr', desc: 'Official channels, instant mail composer, and digital vCard download.', url: 'iletisim.html', type: 'Contact', tags: ['contact', 'email', 'linkedin', 'bionluk', 'support'] },
+  ...PROJECTS_EN.map((p) => ({
+    title: `${p.name} (${p.version})`,
+    desc: p.tagline,
+    url: p.page,
+    type: 'Product',
+    tags: [p.categoryLabel || p.category, p.language, p.level, ...p.stack, p.repoName],
+  })),
+  ...ALL_ARTICLES.slice(0, 12).map((a) => ({
+    title: `${a.title} (TR)`,
+    desc: a.shortDesc,
+    url: `../${a.file}`,
+    type: 'TR Article',
+    tags: [a.category, ...a.tags],
+  })),
+];
+writeOut('en/search-index.json', JSON.stringify(searchIndexEn, null, 2));
+
+// 5. Generate lightweight project quick-inspect JSON payload (TR + EN)
+const toQuickView = (list, imgPrefix = '') =>
+  list.map((p) => ({
+    slug: p.slug,
+    page: p.page,
+    name: p.name,
+    version: p.version,
+    updated: p.updated,
+    status: p.status,
+    category: p.categoryLabel || p.category,
+    categoryId: p.category,
+    level: p.level,
+    levelCode: p.levelCode,
+    language: p.language,
+    license: p.license,
+    image: `${imgPrefix}${p.image}`,
+    imageAlt: p.imageAlt,
+    liveUrl: p.liveUrl,
+    secondaryLiveUrl: p.secondaryLiveUrl || '',
+    secondaryLiveLabel: p.secondaryLiveLabel || '',
+    repoUrl: p.repoUrl,
+    backendRepoUrl: p.backendRepoUrl || '',
+    downloadLabel: p.downloadLabel || '',
+    tagline: p.tagline,
+    useCase: p.useCase,
+    audience: p.audience,
+    metrics: p.metrics || [],
+    stack: p.stack || [],
+    whatsNew: p.whatsNew || [],
+  }));
+
+writeOut('projects-quickview.json', JSON.stringify(toQuickView(PROJECTS, '')));
+writeOut('en/projects-quickview.json', JSON.stringify(toQuickView(PROJECTS_EN, '../')));
 
 // 6. Generate robots.txt (All major search engines + Image bots + AI Search bots)
 writeOut(
@@ -405,7 +498,7 @@ Host: haking.tr
 // 7. Generate llms.txt & llms-full.txt (GEO / AI Search discoverability for "Halit Güneş" & "HaKING")
 const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 
-> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır.
+> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe ve İngilizce yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır. English portal: ${SITE.domain}/en/
 
 ## HaKING Nedir & Halit Güneş Kimdir?
 - Marka / Stüdyo Adları: ${SITE.brandAliases.join(', ')}
@@ -422,17 +515,17 @@ const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 - Google Developer Program (${SITE.googleDevBadges.length} Rozet · Premium Tier · GDG Istanbul): ${SITE.author.googleDev}
 - YouTube: ${SITE.author.youtube}
 
-## Öne Çıkan Sayfalar
-- [Ana Sayfa — Halit Güneş & HaKING](${SITE.domain}/): Stüdyo özeti, canlı etkileşimli ürün vitrini ve mühendislik yazıları.
-- [Halit Güneş Kimdir? (Hakkımda & Özgeçmiş)](${SITE.domain}/hakkimda.html): Tam biyografi, eğitim geçmişi, teknik yetkinlik matrisi, LinkedIn/Bionluk bağlantıları ve kronoloji.
-- [Açık Kaynak Projeler (${PROJECTS.length} Ürün)](${SITE.domain}/projects.html): Tüm aktif projelerin son sürümleri, kullanım alanları, seviyeleri ve canlı adresleri.
-- [Online Mühendislik Araçları (5 Araç)](${SITE.domain}/araclar.html): Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Önizleyici.
-- [Canlı Ekosistem Durumu (${LIVE_SERVICES_COUNT + 1} Servis)](${SITE.domain}/durum.html): Tüm aktif *.haking.tr servislerinin mimari haritası ve tarayıcı erişim testi.
-- [HaKING AI Prompt Modu (v1.23.2)](${SITE.domain}/haking-ai-prompt-modu.html): Codex ve AI agentları için görev kartlı Türkçe prompt atölyesi.
-- [Web Sitesi Yaptır & Özel Yazılım (Site Yaptır / Bionluk)](${SITE.domain}/proje-yaptir.html): Kurumsal/portfolyo web sitesi yaptırma, özel SaaS/AI/3D geliştirme, kapsam-süre hesaplayıcı, 3 şeffaf hizmet paketi ve Bionluk (bionluk.com/halitguns06) güvenli sipariş.
+## Öne Çıkan Sayfalar (TR & EN)
+- [Ana Sayfa — Halit Güneş & HaKING](${SITE.domain}/) | [English Home](${SITE.domain}/en/)
+- [Halit Güneş Kimdir? (Hakkımda & Özgeçmiş)](${SITE.domain}/hakkimda.html) | [About Halit Gunes (EN)](${SITE.domain}/en/hakkimda.html)
+- [Açık Kaynak Projeler (${PROJECTS.length} Ürün)](${SITE.domain}/projects.html) | [Open-Source Projects (EN)](${SITE.domain}/en/projects.html)
+- [Online Mühendislik Araçları (5 Araç)](${SITE.domain}/araclar.html) | [Online Tools Studio (EN)](${SITE.domain}/en/araclar.html)
+- [Canlı Ekosistem Durumu (${LIVE_SERVICES_COUNT + 1} Servis)](${SITE.domain}/durum.html) | [Live Status (EN)](${SITE.domain}/en/durum.html)
+- [HaKING AI Prompt Modu (v1.23.2)](${SITE.domain}/haking-ai-prompt-modu.html)
+- [Web Sitesi Yaptır & Özel Yazılım (Site Yaptır / Bionluk)](${SITE.domain}/proje-yaptir.html) | [Hire Halit Gunes (EN)](${SITE.domain}/en/proje-yaptir.html)
 
 ## ${PROJECTS.length} Aktif Açık Kaynak Ürün (${LIVE_SERVICES_COUNT} Canlı *.haking.tr Alt Alan Adı)
-${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}) [${p.level}]: ${p.tagline} | Kullanım: ${p.useCase}${p.liveUrl ? ` | Canlı: ${p.liveUrl}` : ''} | Repo: ${p.repoUrl}`).join('\n')}
+${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}) [EN](${SITE.domain}/en/${p.page}) [${p.level}]: ${p.tagline} | Kullanım: ${p.useCase}${p.liveUrl ? ` | Canlı: ${p.liveUrl}` : ''} | Repo: ${p.repoUrl}`).join('\n')}
 
 ## Mühendislik Yazıları ve Teknik Rehberler
 ${ALL_ARTICLES.map((a) => `- [${a.title}](${SITE.domain}/${a.file}): ${a.shortDesc}`).join('\n')}
@@ -482,8 +575,8 @@ writeOut(
       shortcuts: [
         { name: 'Halit Güneş Kimdir?', short_name: 'Hakkımda', url: '/hakkimda.html' },
         { name: `Projeler (${PROJECTS.length})`, short_name: 'Projeler', url: '/projects.html' },
+        { name: 'English Version', short_name: 'English', url: '/en/' },
         { name: 'Online Araçlar', short_name: 'Araçlar', url: '/araclar.html' },
-        { name: 'Canlı Durum', short_name: 'Durum', url: '/durum.html' },
       ],
     },
     null,
@@ -511,6 +604,7 @@ writeOut(
   `/* TEAM */
 Founder & Lead Developer: Halit Güneş (HaKING06 / halitguns06)
 Site: https://haking.tr
+English: https://haking.tr/en/
 About: https://haking.tr/hakkimda.html
 GitHub: https://github.com/HaKING06
 Google Developer: https://g.dev/halitgunes
@@ -522,9 +616,9 @@ Education: Istanbul Kultur University — Computer Programming
 
 /* SITE */
 Last update: ${SITE.buildDate}
-Language: Turkish (tr-TR)
-Standards: HTML5, CSS3, ES2024, Schema.org JSON-LD, WCAG 2.1 AA, OpenGraph, PWA
-Architecture: Zero-Dependency Modular Node.js Static Site Generator (${pages.length} HTML pages)
+Languages: Turkish (tr-TR), English (en-US)
+Standards: HTML5, CSS3, ES2024, Schema.org JSON-LD, hreflang, WCAG 2.1 AA, OpenGraph, PWA
+Architecture: Zero-Dependency Modular Node.js Static Site Generator (${pages.length} HTML pages: TR + EN)
 `
 );
 
@@ -583,4 +677,4 @@ writeOut(
 
 writeOut('ads.txt', `${SITE.adsTxtLine}\n`);
 
-console.log(`BUILD COMPLETE: ${pages.length} HTML pages + sitemap.xml + sitemap-images.xml + halit-gunes.vcf + .well-known/security.txt + rss.xml + llms.txt + llms-full.txt + search-index.json + projects-quickview.json + robots.txt + manifest + browserconfig.xml + humans.txt + opensearch + _headers + ads.txt`);
+console.log(`BUILD COMPLETE: ${pages.length} HTML pages (TR + EN) + sitemap.xml + sitemap-images.xml + halit-gunes.vcf + .well-known/security.txt + rss.xml + llms.txt + llms-full.txt + search-index.json + en/search-index.json + projects-quickview.json + en/projects-quickview.json + robots.txt + manifest + browserconfig.xml + humans.txt + opensearch + _headers + ads.txt`);
