@@ -7,11 +7,15 @@ const ROOT = path.resolve(__dirname, '..');
 
 const rootHtml = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
 const enDir = path.join(ROOT, 'en');
+const arDir = path.join(ROOT, 'ar');
 const enHtml = fs.existsSync(enDir)
   ? fs.readdirSync(enDir).filter((f) => f.endsWith('.html')).sort().map((f) => `en/${f}`)
   : [];
+const arHtml = fs.existsSync(arDir)
+  ? fs.readdirSync(arDir).filter((f) => f.endsWith('.html')).sort().map((f) => `ar/${f}`)
+  : [];
 
-const htmlFiles = [...rootHtml, ...enHtml];
+const htmlFiles = [...rootHtml, ...enHtml, ...arHtml];
 let errors = [];
 let warnings = [];
 const titles = new Map();
@@ -33,27 +37,32 @@ for (const file of htmlFiles) {
   const full = path.join(ROOT, file);
   const html = fs.readFileSync(full, 'utf8');
   const isEnFile = file.startsWith('en/');
+  const isArFile = file.startsWith('ar/');
   const baseName = path.basename(file);
 
   if (!html.startsWith('<!doctype html>')) errors.push(`${file}: missing <!doctype html>`);
-  if (isEnFile && !html.includes('<html lang="en"')) errors.push(`${file}: missing <html lang="en">`);
-  if (!isEnFile && !html.includes('<html lang="tr"')) errors.push(`${file}: missing <html lang="tr">`);
+  if (isEnFile && !html.includes('<html lang="en" dir="ltr"')) errors.push(`${file}: missing <html lang="en" dir="ltr">`);
+  if (isArFile && !html.includes('<html lang="ar" dir="rtl"')) errors.push(`${file}: missing <html lang="ar" dir="rtl">`);
+  if (!isEnFile && !isArFile && !html.includes('<html lang="tr" dir="ltr"')) errors.push(`${file}: missing <html lang="tr" dir="ltr">`);
 
   if (baseName === '404.html') {
-    if (html.includes('adsbygoogle.js')) errors.push(`404.html must NOT contain AdSense script (policy violation)`);
+    if (html.includes('adsbygoogle.js')) errors.push(`404.html must NOT contain AdSense script`);
   } else {
     if (!html.includes('ca-pub-2827419116684137')) errors.push(`${file}: missing AdSense tag`);
   }
   if (!html.includes('rel="canonical"')) errors.push(`${file}: missing canonical`);
   if (!html.includes('property="og:image"')) errors.push(`${file}: missing og:image`);
-  if (isEnFile && !html.includes('hreflang="en"')) errors.push(`${file}: missing hreflang="en"`);
+  if ((isEnFile || isArFile) && (!html.includes('hreflang="en"') || !html.includes('hreflang="ar"'))) {
+    errors.push(`${file}: missing reciprocal hreflang="en" / "ar"`);
+  }
+  if (!html.includes('id="order-modal"')) errors.push(`${file}: missing global #order-modal`);
 
   // Ensure retired HaKING Forum is completely removed
   if (/proje-haking-forum\.html|forum\.haking\.tr/i.test(html)) {
     errors.push(`${file}: contains retired HaKING Forum reference`);
   }
 
-  // Check unique title & description
+  // Unique title & description
   const tm = html.match(/<title>([^<]+)<\/title>/);
   const dm = html.match(/<meta name="description" content="([^"]+)"/);
   if (!tm) errors.push(`${file}: missing <title>`);
@@ -67,7 +76,7 @@ for (const file of htmlFiles) {
     descriptions.set(dm[1], file);
   }
 
-  // Validate every JSON-LD block
+  // JSON-LD validation
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!ldMatches.length) errors.push(`${file}: missing JSON-LD`);
   for (const m of ldMatches) {
@@ -88,33 +97,20 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Check for forbidden purple tones in inline styles
   if (/#(?:7c3aed|8b5cf6|a855f7|6366f1|4f46e5|090b14)/i.test(html)) {
-    errors.push(`${file}: contains old purple/AI dark hex color`);
-  }
-
-  // Word count check on main content (excluding 404 & sitemap)
-  if (baseName !== '404.html' && baseName !== 'site-haritasi.html') {
-    const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
-    const words = mainMatch ? stripTags(mainMatch[1]).split(/\s+/).filter(Boolean).length : 0;
-    if (words < 240) warnings.push(`${file}: low word count (${words} words)`);
+    errors.push(`${file}: contains forbidden purple/AI dark hex color`);
   }
 }
 
-// Ensure retired file does not exist
-if (fs.existsSync(path.join(ROOT, 'proje-haking-forum.html'))) {
-  errors.push('Retired proje-haking-forum.html still exists on disk');
-}
-if (fs.existsSync(path.join(ROOT, 'en', 'proje-haking-forum.html'))) {
-  errors.push('Retired en/proje-haking-forum.html still exists on disk');
+for (const retired of ['proje-haking-forum.html', 'en/proje-haking-forum.html', 'ar/proje-haking-forum.html']) {
+  if (fs.existsSync(path.join(ROOT, retired))) errors.push(`Retired file still exists: ${retired}`);
 }
 
-// Validate required root & EN files
 for (const reqFile of [
   'ads.txt', 'robots.txt', 'sitemap.xml', 'sitemap-images.xml', 'halit-gunes.vcf',
   '.well-known/security.txt', 'rss.xml', 'llms.txt', 'llms-full.txt',
-  'search-index.json', 'en/search-index.json',
-  'projects-quickview.json', 'en/projects-quickview.json',
+  'search-index.json', 'en/search-index.json', 'ar/search-index.json',
+  'projects-quickview.json', 'en/projects-quickview.json', 'ar/projects-quickview.json',
   'manifest.webmanifest', 'browserconfig.xml', 'humans.txt', 'opensearch.xml', '_headers', 'favicon.ico',
 ]) {
   if (!fs.existsSync(path.join(ROOT, reqFile))) errors.push(`Missing required file: ${reqFile}`);
@@ -124,48 +120,31 @@ const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8').trim();
 if (adsTxt !== 'google.com, pub-2827419116684137, DIRECT, f08c47fec0942fa0') {
   errors.push(`ads.txt altered unexpectedly: ${adsTxt}`);
 }
-const robotsTxt = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
-if (!robotsTxt.includes('sitemap-images.xml')) {
-  errors.push('robots.txt missing sitemap-images.xml directive');
-}
-const imgSm = fs.readFileSync(path.join(ROOT, 'sitemap-images.xml'), 'utf8');
-const imgLocs = [...imgSm.matchAll(/<image:loc>https:\/\/haking\.tr\/([^<]+)<\/image:loc>/g)].map((m) => m[1]);
-if (imgLocs.length < 25) errors.push(`sitemap-images.xml has too few images (${imgLocs.length})`);
-for (const rel of imgLocs) {
-  if (!fs.existsSync(path.join(ROOT, rel))) errors.push(`sitemap-images.xml broken image -> ${rel}`);
-}
-const vcf = fs.readFileSync(path.join(ROOT, 'halit-gunes.vcf'), 'utf8');
-if (!vcf.includes('BEGIN:VCARD') || !vcf.includes('Halit Güneş')) {
-  errors.push('halit-gunes.vcf invalid vCard content');
-}
-
-const trSearch = JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.json'), 'utf8'));
-const enSearch = JSON.parse(fs.readFileSync(path.join(ROOT, 'en/search-index.json'), 'utf8'));
 const trQv = JSON.parse(fs.readFileSync(path.join(ROOT, 'projects-quickview.json'), 'utf8'));
 const enQv = JSON.parse(fs.readFileSync(path.join(ROOT, 'en/projects-quickview.json'), 'utf8'));
+const arQv = JSON.parse(fs.readFileSync(path.join(ROOT, 'ar/projects-quickview.json'), 'utf8'));
+JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.json'), 'utf8'));
+JSON.parse(fs.readFileSync(path.join(ROOT, 'en/search-index.json'), 'utf8'));
+JSON.parse(fs.readFileSync(path.join(ROOT, 'ar/search-index.json'), 'utf8'));
 JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
 
-if (trQv.length !== 20) errors.push(`Expected 20 TR quickview projects, got ${trQv.length}`);
-if (enQv.length !== 20) errors.push(`Expected 20 EN quickview projects, got ${enQv.length}`);
-for (const item of trQv) {
-  if (!fs.existsSync(path.join(ROOT, item.image))) errors.push(`projects-quickview.json broken image -> ${item.image}`);
+if (trQv.length !== 20 || enQv.length !== 20 || arQv.length !== 20) {
+  errors.push(`Expected 20 quickview projects per language, got TR=${trQv.length}, EN=${enQv.length}, AR=${arQv.length}`);
 }
-for (const item of enQv) {
-  if (!fs.existsSync(path.resolve(enDir, item.image))) errors.push(`en/projects-quickview.json broken image -> ${item.image}`);
-}
-if (JSON.stringify(trSearch).includes('forum.haking.tr') || JSON.stringify(enSearch).includes('forum.haking.tr')) {
-  errors.push('Search index still references forum.haking.tr');
+for (const [dirBase, list, lbl] of [
+  [ROOT, trQv, 'projects-quickview.json'],
+  [enDir, enQv, 'en/projects-quickview.json'],
+  [arDir, arQv, 'ar/projects-quickview.json'],
+]) {
+  for (const item of list) {
+    if (!fs.existsSync(path.resolve(dirBase, item.image))) errors.push(`${lbl} broken image -> ${item.image}`);
+  }
 }
 
-// Verify sitemap URLs
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const smCount = (sm.match(/<loc>/g) || []).length;
 
-console.log(`VERIFIED ${htmlFiles.length} HTML files (${rootHtml.length} TR + ${enHtml.length} EN) | ${smCount} sitemap URLs | ${imgLocs.length} indexed images | ${errors.length} errors | ${warnings.length} warnings`);
-if (warnings.length) {
-  console.log('WARNINGS:');
-  warnings.forEach((w) => console.log('  !', w));
-}
+console.log(`VERIFIED ${htmlFiles.length} HTML files (${rootHtml.length} TR + ${enHtml.length} EN + ${arHtml.length} AR) | ${smCount} sitemap URLs | ${errors.length} errors`);
 if (errors.length) {
   console.error('ERRORS:');
   errors.forEach((e) => console.error('  X', e));

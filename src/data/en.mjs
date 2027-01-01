@@ -1,5 +1,12 @@
 import { SITE } from './site.mjs';
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_LEVELS } from './projects.mjs';
+import { SITE_AR, PROJECTS_AR, PROJECT_CATEGORIES_AR, PROJECT_LEVELS_AR } from './ar.mjs';
+
+export function t3(lang, tr, en, ar) {
+  if (lang === 'ar') return ar ?? en ?? tr;
+  if (lang === 'en') return en ?? tr;
+  return tr;
+}
 
 export const PROJECT_CATEGORIES_EN = [
   { id: 'all', label: 'All' },
@@ -692,17 +699,25 @@ export const PROJECTS_EN = PROJECTS.map((p) => {
 });
 
 export function getSite(lang = 'tr') {
-  return lang === 'en' ? SITE_EN : SITE;
+  if (lang === 'ar') return SITE_AR;
+  if (lang === 'en') return SITE_EN;
+  return SITE;
 }
 
 export function getProjects(lang = 'tr') {
-  return lang === 'en' ? PROJECTS_EN : PROJECTS.map((p) => ({ ...p, categoryLabel: p.category }));
+  if (lang === 'ar') return PROJECTS_AR;
+  if (lang === 'en') return PROJECTS_EN;
+  return PROJECTS.map((p) => ({ ...p, categoryLabel: p.category }));
 }
 
 export function getCategories(lang = 'tr') {
-  return lang === 'en' ? PROJECT_CATEGORIES_EN : PROJECT_CATEGORIES;
+  if (lang === 'ar') return PROJECT_CATEGORIES_AR;
+  if (lang === 'en') return PROJECT_CATEGORIES_EN;
+  return PROJECT_CATEGORIES;
 }
 
 export function getLevels(lang = 'tr') {
-  return lang === 'en' ? PROJECT_LEVELS_EN : PROJECT_LEVELS;
+  if (lang === 'ar') return PROJECT_LEVELS_AR;
+  if (lang === 'en') return PROJECT_LEVELS_EN;
+  return PROJECT_LEVELS;
 }

@@ -1,7 +1,7 @@
 [
   {
     "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 20 Açık Kaynak Proje",
-    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 20 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve 19 canlı servis.",
+    "desc": "HaKING / haking.tr ana merkezi: 20 açık kaynak proje ve 19 canlı servis.",
     "url": "index.html",
     "type": "HaKING",
     "tags": [
@@ -10,56 +10,37 @@
       "haking06",
       "halit",
       "halit güneş",
-      "halit gunes",
-      "stüdyo",
-      "ana sayfa",
       "ritavo",
-      "to",
-      "afişler"
+      "sipariş"
     ]
   },
   {
     "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş",
-    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (24 rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & 20 açık kaynak proje.",
+    "desc": "İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (24 rozet), LinkedIn, Bionluk & GitHub.",
     "url": "hakkimda.html",
     "type": "Halit Güneş",
     "tags": [
       "halit",
       "halit güneş",
-      "halit gunes",
-      "haking",
-      "haking06",
       "kimdir",
-      "hakkımda",
       "google developer",
-      "g.dev",
-      "gdg istanbul",
       "rozet",
-      "rozetler",
-      "c++20",
       "linkedin",
-      "bionluk",
-      "halitguns06",
-      "özgeçmiş",
-      "eğitim"
+      "bionluk"
     ]
   },
   {
     "title": "Açık Kaynak Projeler Kataloğu (20 Ürün)",
-    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2 ve daha fazlası.",
+    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI v1.23.2 ve daha fazlası.",
     "url": "projects.html",
     "type": "Katalog",
     "tags": [
       "projeler",
-      "tüm projeler",
       "açık kaynak",
       "github",
       "ritavo",
       "c++20",
-      "to",
-      "modnet",
-      "spray arena",
-      "map veto"
+      "to"
     ]
   },
   {
@@ -72,81 +53,69 @@
       "wcag",
       "oklch",
       "valve cent",
-      "serp",
-      "prompt kurucu",
-      "not hesaplama"
+      "serp"
     ]
   },
   {
     "title": "Canlı Ekosistem Durumu & Mimari Harita (20 Servis)",
-    "desc": "Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.",
+    "desc": "Tüm aktif *.haking.tr servislerinin sürüm, altyapı ve canlı ping panosu.",
     "url": "durum.html",
     "type": "Durum",
     "tags": [
       "durum",
       "status",
-      "canlı servis",
       "ping",
       "cloudflare"
     ]
   },
   {
     "title": "HaKING AI Prompt Modu (v1.23.2)",
-    "desc": "AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.",
+    "desc": "AI agentları için görev kartlı Türkçe prompt atölyesi ve canlı karşılaştırıcı.",
     "url": "haking-ai-prompt-modu.html",
     "type": "Yeni Özellik",
     "tags": [
       "prompt modu",
       "codex",
       "agent",
-      "haking ai",
-      "çılgın mod"
+      "haking ai"
     ]
   },
   {
-    "title": "Web Sitesi Yaptır, Özel Yazılım & Bionluk (İş Ver)",
-    "desc": "Halit Güneş ile hızlı, mobil uyumlu ve teknik SEO’lu kurumsal web sitesi, özel web uygulaması, AI arayüzü, 3D vitrin ve tarayıcı eklentisi yaptırın (bionluk.com/halitguns06).",
+    "title": "Web Sitesi Yaptır, Özel Yazılım & Hızlı Sipariş (Bionluk)",
+    "desc": "Halit Güneş ile web sitesi, SaaS, AI aracı, 3D vitrin veya tarayıcı eklentisi siparişi verin.",
     "url": "proje-yaptir.html",
-    "type": "Site Yaptır",
+    "type": "Sipariş",
     "tags": [
       "site yaptır",
-      "web sitesi yaptır",
-      "site yaptırt",
-      "proje yaptır",
-      "iş ver",
-      "kurumsal web sitesi",
+      "sipariş",
       "teklif",
-      "iş birliği",
       "freelance",
-      "yazılımcı",
       "bionluk",
-      "halitguns06"
+      "iş ver"
     ]
   },
   {
     "title": "GitHub Sayfam (github.com/HaKING06 · 20 Ürün)",
-    "desc": "20 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
+    "desc": "20 büyük public GitHub deposu ve canlı API doğrulaması.",
     "url": "github.html",
     "type": "Açık Kaynak",
     "tags": [
       "github",
       "açık kaynak",
       "mit",
-      "repolar",
       "haking06"
     ]
   },
   {
     "title": "İletişim — LinkedIn, Bionluk & merhaba@haking.tr",
-    "desc": "Halit Güneş resmi iletişim kanalları: e-posta, LinkedIn, Bionluk, GitHub ve hızlı mesaj taslağı.",
+    "desc": "Halit Güneş resmi iletişim kanalları ve hızlı mesaj oluşturucu.",
     "url": "iletisim.html",
     "type": "İletişim",
     "tags": [
       "iletişim",
       "eposta",
       "linkedin",
-      "bionluk",
-      "destek"
+      "bionluk"
     ]
   },
   {

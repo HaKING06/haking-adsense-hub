@@ -38,9 +38,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Halit Güneş Kimdir?",
-      "short_name": "Hakkımda",
-      "url": "/hakkimda.html"
+      "name": "Sipariş & Proje Yaptır",
+      "short_name": "Sipariş",
+      "url": "/proje-yaptir.html"
     },
     {
       "name": "Projeler (20)",
@@ -53,9 +53,9 @@
       "url": "/en/"
     },
     {
-      "name": "Online Araçlar",
-      "short_name": "Araçlar",
-      "url": "/araclar.html"
+      "name": "النسخة العربية",
+      "short_name": "العربية",
+      "url": "/ar/"
     }
   ]
 }

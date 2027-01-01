@@ -1,36 +1,49 @@
 /* HaKING (haking.tr) — Interactive 3D WebGL Ecosystem Topology (Three.js r170, Lazy-Loaded) */
 import * as THREE from './vendor/three.module.min.js';
 
-const IS_EN = document.documentElement.lang === 'en';
+const LANG = document.documentElement.lang === 'en' ? 'en' : document.documentElement.lang === 'ar' ? 'ar' : 'tr';
+const tr3 = (tr, en, ar) => (LANG === 'ar' ? ar : LANG === 'en' ? en : tr);
 
 const CAT_COLORS = {
   'Masaüstü & Sistem': 0x2dd4bf,
   'Desktop & Systems': 0x2dd4bf,
+  'الأنظمة وسطح المكتب': 0x2dd4bf,
   'Yapay Zekâ': 0xef6f48,
   'AI & ML': 0xef6f48,
+  'الذكاء الاصطناعي': 0xef6f48,
   'Tasarım & Web': 0x3dd19b,
   'Design & Web': 0x3dd19b,
+  'التصميم والويب': 0x3dd19b,
   'CS2 Ekonomi & Oyun': 0xf2b94b,
   'CS2 Economy & Gaming': 0xf2b94b,
+  'CS2 والألعاب': 0xf2b94b,
   'Tarayıcı Eklentileri': 0x5eb8e5,
   'Browser Extensions': 0x5eb8e5,
+  'إضافات المتصفح': 0x5eb8e5,
   'Eğitim & Topluluk': 0xe2a878,
   'Education & Community': 0xe2a878,
+  'التعليم والمجتمع': 0xe2a878,
 };
 
 const CAT_HEX = {
   'Masaüstü & Sistem': '#2dd4bf',
   'Desktop & Systems': '#2dd4bf',
+  'الأنظمة وسطح المكتب': '#2dd4bf',
   'Yapay Zekâ': '#ef6f48',
   'AI & ML': '#ef6f48',
+  'الذكاء الاصطناعي': '#ef6f48',
   'Tasarım & Web': '#3dd19b',
   'Design & Web': '#3dd19b',
+  'التصميم والويب': '#3dd19b',
   'CS2 Ekonomi & Oyun': '#f2b94b',
   'CS2 Economy & Gaming': '#f2b94b',
+  'CS2 والألعاب': '#f2b94b',
   'Tarayıcı Eklentileri': '#5eb8e5',
   'Browser Extensions': '#5eb8e5',
+  'إضافات المتصفح': '#5eb8e5',
   'Eğitim & Topluluk': '#e2a878',
   'Education & Community': '#e2a878',
+  'التعليم والمجتمع': '#e2a878',
 };
 
 function catColor(cat) {
@@ -246,12 +259,16 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
     if (statusEl) {
       statusEl.textContent =
         activeFilter === 'all'
-          ? IS_EN
-            ? `${projects.length} products in orbit · Drag to rotate, click any node`
-            : `${projects.length} ürün yörüngede · Sürükle & döndür, bir düğüme tıkla`
-          : IS_EN
-            ? `${matched} projects highlighted · Click any node to inspect`
-            : `${matched} proje vurgulandı (${activeFilter}) · İncelemek için tıkla`;
+          ? tr3(
+              `${projects.length} ürün yörüngede · Sürükle & döndür, bir düğüme tıkla`,
+              `${projects.length} products in orbit · Drag to rotate, click any node`,
+              `${projects.length} منتجاً في المدار · اسحب للتدوير وانقر أي عقدة للمعاينة`
+            )
+          : tr3(
+              `${matched} proje vurgulandı (${activeFilter}) · İncelemek için tıkla`,
+              `${matched} projects highlighted · Click any node to inspect`,
+              `تم تمييز ${matched} مشاريع · انقر أي عقدة للمعاينة`
+            );
     }
   };
 
@@ -266,8 +283,8 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
   if (pauseBtn) {
     const syncPause = () => {
       pauseBtn.textContent = paused
-        ? IS_EN ? '▶ Resume' : '▶ Başlat'
-        : IS_EN ? '❚❚ Pause' : '❚❚ Duraklat';
+        ? tr3('▶ Başlat', '▶ Resume', '▶ استئناف')
+        : tr3('❚❚ Duraklat', '❚❚ Pause', '❚❚ إيقاف');
     };
     pauseBtn.addEventListener('click', () => {
       paused = !paused;
@@ -327,7 +344,7 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
       </div>
       <strong>${p.name}</strong>
       <small class="mono">${host}</small>
-      <span class="eco3d-tip-cta">${IS_EN ? 'Click: Quick View →' : 'Tıkla: Hızlı İnceleme →'}</span>
+      <span class="eco3d-tip-cta">${tr3('Tıkla: Hızlı İnceleme →', 'Click: Quick View →', 'انقر للمعاينة السريعة ←')}</span>
     `;
     tooltip.hidden = false;
     const clampedX = Math.min(rect.width - 230, Math.max(12, localX + 16));
@@ -471,9 +488,11 @@ function mountCanvasFallback(stage, tooltip, statusEl, filterBtns, projects, onS
       b.addEventListener('click', () => onSelectSlug?.(b.dataset.slug));
     });
     if (statusEl) {
-      statusEl.textContent = IS_EN
-        ? `${list.length} products listed · Click any item for Quick View`
-        : `${list.length} ürün listelendi · Hızlı inceleme için tıklayın`;
+      statusEl.textContent = tr3(
+        `${list.length} ürün listelendi · Hızlı inceleme için tıklayın`,
+        `${list.length} products listed · Click any item for Quick View`,
+        `تم عرض ${list.length} منتجاً · انقر أي عنصر للمعاينة`
+      );
     }
   };
   stage.innerHTML = '';

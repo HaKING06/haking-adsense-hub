@@ -1,0 +1,436 @@
+[
+  {
+    "title": "HaKING (haking.tr) — استوديو خالط غونيش و20 منتجاً مفتوح المصدر",
+    "desc": "20 منتجاً مفتوح المصدر و19 خدمة حية وتطوير مواقع وتطبيقات مخصصة.",
+    "url": "index.html",
+    "type": "الاستوديو",
+    "tags": [
+      "haking",
+      "خالط غونيش",
+      "halit",
+      "ritavo",
+      "طلب"
+    ]
+  },
+  {
+    "title": "عن خالط غونيش (Halit Güneş) — مهندس برمجيات و24 شارة Google Dev",
+    "desc": "السيرة الذاتية والمهارات وعضوية Google Developer Premium وLinkedIn وBionluk.",
+    "url": "hakkimda.html",
+    "type": "عنّي",
+    "tags": [
+      "خالط",
+      "سيرة",
+      "google",
+      "شارات",
+      "linkedin"
+    ]
+  },
+  {
+    "title": "كتالوج المشاريع المفتوحة (20 منتجاً)",
+    "desc": "Ritavo وCS2 Studio v0.20.0 وTUVAL v21.0 وSPREAD v14.3.1 وTO وHaKING AI.",
+    "url": "projects.html",
+    "type": "كتالوج",
+    "tags": [
+      "مشاريع",
+      "مفتوح المصدر",
+      "github",
+      "ritavo"
+    ]
+  },
+  {
+    "title": "استوديو الأدوات الهندسية المجانية (5 أدوات)",
+    "desc": "منشئ برومبت AI، حاسبة Valve Cent، تباين WCAG/OKLCH، حاسبة الدرجات ومعاينة SERP.",
+    "url": "araclar.html",
+    "type": "أدوات",
+    "tags": [
+      "أدوات",
+      "wcag",
+      "oklch",
+      "serp"
+    ]
+  },
+  {
+    "title": "الحالة الحية للمنظومة (20 خدمة)",
+    "desc": "فحص حي لزمن الاستجابة RTT لجميع خدمات *.haking.tr.",
+    "url": "durum.html",
+    "type": "الحالة",
+    "tags": [
+      "حالة",
+      "ping",
+      "cloudflare"
+    ]
+  },
+  {
+    "title": "اطلب مشروعك أو موقعك المخصص — خالط غونيش (Bionluk & طلب مباشر)",
+    "desc": "حاسبة نطاق تفاعلية، 3 باقات شفافة وطلب مباشر عبر الموقع أو Bionluk.",
+    "url": "proje-yaptir.html",
+    "type": "اطلب مشروعك",
+    "tags": [
+      "طلب",
+      "موقع",
+      "تطبيق",
+      "bionluk",
+      "توظيف"
+    ]
+  },
+  {
+    "title": "صفحة GitHub المفتوحة (20 مستودعاً)",
+    "desc": "جدول المستودعات المفتوحة والتحقق المباشر عبر GitHub API.",
+    "url": "github.html",
+    "type": "GitHub",
+    "tags": [
+      "github",
+      "مصدر مفتوح",
+      "mit"
+    ]
+  },
+  {
+    "title": "تواصل مع خالط غونيش — البريد الإلكتروني وBionluk وLinkedIn",
+    "desc": "قنوات التواصل المباشر ومنشئ الرسائل السريع.",
+    "url": "iletisim.html",
+    "type": "تواصل",
+    "tags": [
+      "تواصل",
+      "بريد",
+      "linkedin",
+      "bionluk"
+    ]
+  },
+  {
+    "title": "Ritavo (v1.4.0 · Web v1.6.0)",
+    "desc": "ناقر تلقائي محمول لويندوز بحجم 473 كيلوبايت بلغة C++20/Win32 (1 ms–60 s و256 نقطة) ومسجل ماكرو F7 + منصة ويب تفاعلية على Cloudflare D1.",
+    "url": "proje-ritavo.html",
+    "type": "Product",
+    "tags": [
+      "سطح المكتب والأنظمة",
+      "C++20 / Win32 / Cloudflare D1",
+      "متقدم · C++20/Win32 أصلي وCloudflare D1",
+      "C++20 وWin32 / GDI+",
+      "ملف EXE محمول 473 KB",
+      "Cloudflare Workers + D1",
+      "Per-Response CSP Nonce",
+      "View Transitions API",
+      "إثبات البناء SHA-256",
+      "ritavo"
+    ]
+  },
+  {
+    "title": "TO by HaKING (v0.6.1)",
+    "desc": "محوّل ملفات شامل يضم 74 أداة (52 محلية بالكامل داخل جهازك + 22 عبر HTTPS)، إزالة خلفية الصور بنموذج MODNet FP16 ONNX واستوديو إنشاء PDF مرئي.",
+    "url": "proje-to.html",
+    "type": "Product",
+    "tags": [
+      "الذكاء الاصطناعي",
+      "TypeScript / Astro 5 / Python",
+      "متقدم · MODNet FP16 ONNX Web Worker + PDF",
+      "74 أداة (52 محلية + 22 HTTPS)",
+      "MODNet FP16 ONNX Web Worker",
+      "محرر قناع الفرشاة",
+      "استوديو PDF المرئي",
+      "FFmpeg / Sharp / LibreOffice",
+      "TO"
+    ]
+  },
+  {
+    "title": "HaKING AI (v1.23.2)",
+    "desc": "مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات.",
+    "url": "proje-haking-ai.html",
+    "type": "Product",
+    "tags": [
+      "الذكاء الاصطناعي",
+      "JavaScript / Python",
+      "متقدم · Full-Stack FastAPI + Multi-LLM Routing",
+      "FastAPI SSE Streaming",
+      "Gemini 3.8 Flash & Groq",
+      "بطاقة مهام Prompt Mode",
+      "بحث التوثيق الرسمي",
+      "Neon PostgreSQL",
+      "haking-asistan-frontend"
+    ]
+  },
+  {
+    "title": "TUVAL (Web Studio) (v21.0)",
+    "desc": "استوديو تصميم ويب محلي بمستوى Framer: 102 كتلة، 21 محرراً مخصصاً للمكونات، استوديو Hover/Parallax/Spotlight، نشر /s/ متعدد الصفحات وتشفير AES-256-GCM.",
+    "url": "proje-tuval.html",
+    "type": "Product",
+    "tags": [
+      "التصميم والويب",
+      "JavaScript / Cloudflare Workers",
+      "متقدم · 102 كتلة و21 محرراً واستضافة /s/",
+      "HTML5 / CSS3 / ES2024",
+      "102 كتلة · 21 محرراً مخصصاً",
+      "استوديو Hover وParallax",
+      "استضافة /s/ متعددة الصفحات",
+      "تشفير AES-256-GCM",
+      "Cloudflare Workers + KV",
+      "WEB"
+    ]
+  },
+  {
+    "title": "SPREAD (v14.3.1)",
+    "desc": "منصة التحليل الكمي لأسواق CS2 بـ 12 استراتيجية، مُحسّن سلال Knapsack DP، صفحة /cashout مستقلة، حماية ضد التلاعب واختبارات تاريخية على Cloudflare D1.",
+    "url": "proje-spread.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "JavaScript / Cloudflare Workers + D1",
+      "متقدم · 12 استراتيجية وKnapsack DP وD1 Backtest",
+      "12 استراتيجية + Knapsack DP",
+      "صفحة /cashout مستقلة",
+      "اختبارات D1 كل 6 ساعات",
+      "محاكاة Monte Carlo",
+      "محرر الدورة النشطة",
+      "Cloudflare Workers + D1",
+      "SPREAD"
+    ]
+  },
+  {
+    "title": "CS2 Studio (v0.20.0)",
+    "desc": "منصة Astro 5 ضخمة تضم 15,496 صفحة ثابتة بـ 25 لغة: ساحة رماية 3D v3.0، محاكي Map Veto 2027، 35 خط قنابل، 507 إعدادات محترفين وأرشيف 25 بطولة Major.",
+    "url": "proje-cs2studio.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "Astro 5 / TypeScript / Three.js",
+      "متقدم · 15,496 صفحة MPA و25 لغة وWebGL 3D v3.0",
+      "Astro 5 Static MPA (15,496 صفحة)",
+      "25 لغة + 29 خريطة موقع",
+      "Three.js 3D Spray Arena v3.0",
+      "Premier Map Veto 2027",
+      "35 خط قنابل + prac.cfg",
+      "149+ متغير CVar و25 Major",
+      "CS2Studio"
+    ]
+  },
+  {
+    "title": "VECTRA Gen-2 (v2.1)",
+    "desc": "محاكاة مدينة ذكية ثلاثية الأبعاد لنظام C-V2X بـ Three.js مع جهاز تحكم عن بُعد للهاتف يعمل عبر Cloudflare Durable Objects.",
+    "url": "proje-vectra.html",
+    "type": "Product",
+    "tags": [
+      "التصميم والويب",
+      "JavaScript / Three.js / Workers",
+      "متقدم · Three.js 3D C-V2X وDurable Objects",
+      "Three.js WebGL 3D",
+      "Cloudflare Durable Objects",
+      "تحكم جوال لحظي WebSocket",
+      "محاكاة C-V2X / V2I",
+      "VECTRA"
+    ]
+  },
+  {
+    "title": "VOD Studio for Kick (v2.0.7)",
+    "desc": "إضافة متصفح مفتوحة المصدر لتسجيلات Kick VOD: تحكم سرعة بدقة 0.01x، تسريع 2x بزر المسافة، واستئناف ذكي لموضع المشاهدة.",
+    "url": "proje-vod-studio.html",
+    "type": "Product",
+    "tags": [
+      "إضافات المتصفح",
+      "JavaScript / WebExtension",
+      "إنتاجي · Manifest V3 + Shadow DOM",
+      "Manifest V3",
+      "Shadow DOM UI",
+      "دقة سرعة 0.01x",
+      "Chrome · Edge · Firefox · Safari",
+      "VOD"
+    ]
+  },
+  {
+    "title": "HaKING 3D Vault (v2.6.2)",
+    "desc": "متحف افتراضي ثلاثي الأبعاد قابل للتجول (WASD / FPS) بـ Three.js مع مزامنة يومية لبيانات Steam ودعم 20 لغة بينها العربية.",
+    "url": "proje-haking-vault.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "JavaScript / Three.js / Python",
+      "متقدم · متحف 3D بـ Three.js و20 لغة",
+      "Three.js r128",
+      "متحف 3D افتراضي",
+      "20 لغة (بما فيها العربية RTL)",
+      "مزامنة GitHub Actions اليومية",
+      "HaKING"
+    ]
+  },
+  {
+    "title": "CSELL (v1.2.1)",
+    "desc": "دفتر حسابات CS2 محلي بالكامل عبر IndexedDB مع مخططات الربح التراكمي، حساب ROI ومدة البيع، ومؤقتات حظر 8 أيام.",
+    "url": "proje-csell.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "JavaScript / IndexedDB / PWA",
+      "إنتاجي · محاسبة محلية IndexedDB ومخططات",
+      "Local-First IndexedDB",
+      "مخططات 12 شهراً وتراكمية",
+      "مؤقت حظر 8 أيام",
+      "نسخ احتياطي CSV / JSON",
+      "CSELL"
+    ]
+  },
+  {
+    "title": "Haking Chat (v2.0.2)",
+    "desc": "دردشة لحظية بـ Socket.IO، غرف صوتية WebRTC، وألعاب طاولة ثلاثية الأبعاد (أوكي و101 وطاولة وشطرنج) محمية بالكامل على خادم Node.js.",
+    "url": "proje-haking-chat.html",
+    "type": "Product",
+    "tags": [
+      "التعليم والمجتمع",
+      "JavaScript / Node.js 22",
+      "متقدم · Socket.IO وWebRTC وخادم ألعاب 3D",
+      "Socket.IO",
+      "ألعاب طاولة Three.js 3D",
+      "غرف صوتية WebRTC",
+      "Node.js 22",
+      "تحقق خادمي مانع للغش",
+      "chat"
+    ]
+  },
+  {
+    "title": "UTRZONE (v0.11.7)",
+    "desc": "منصة ترجمة ألعاب متكاملة مبنية على React 19.2 وVite 7.2 وCloudflare Edge Worker وExpress API وNeon PostgreSQL.",
+    "url": "proje-utrzone.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "TypeScript / React 19 / Express",
+      "متقدم · React 19 + Vite 7 + Express/Neon",
+      "React 19 + Vite 7",
+      "Cloudflare Worker",
+      "Express REST API",
+      "Neon PostgreSQL",
+      "روابط SEO دائمة",
+      "UnlockTR"
+    ]
+  },
+  {
+    "title": "COSMIC Universe (v12.0)",
+    "desc": "بوابة ألعاب فضاء فورية تضم 60 لعبة متصفح كاملة، وترسانة ترقيات مشتركة وحملة Captain Nova Vex من 24 فصلاً.",
+    "url": "proje-cosmic.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "JavaScript / HTML5 Canvas",
+      "متقدم · محرك Canvas معياري من 60 لعبة",
+      "HTML5 Canvas",
+      "WebGL",
+      "60 وحدة لعبة",
+      "تحميل كسول Lazy Loading",
+      "قصة من 24 فصلاً",
+      "COSMIC"
+    ]
+  },
+  {
+    "title": "CopyHex (v1.0.6)",
+    "desc": "دليل 6,000+ لون HEX، مولّد ثيمات OKLCH 50–950، فاحص تباين WCAG، واستخراج ألوان الصور محلياً بـ 12 لغة.",
+    "url": "proje-copyhex.html",
+    "type": "Product",
+    "tags": [
+      "التصميم والويب",
+      "HTML / JavaScript / OKLCH",
+      "إنتاجي · علم ألوان OKLCH وWCAG",
+      "فضاء الألوان OKLCH",
+      "تدقيق WCAG AA/AAA",
+      "تصدير CSS وDTCG",
+      "12 لغة PWA",
+      "استخراج ألوان الصور محلياً",
+      "copyhex"
+    ]
+  },
+  {
+    "title": "NotMatik (v3.0)",
+    "desc": "حاسبة الدرجات الجامعية الموزونة وحاسبة درجة النهائي المطلوبة مع دفتر أهداف يعمل دون إنترنت (PWA).",
+    "url": "proje-notmatik.html",
+    "type": "Product",
+    "tags": [
+      "التعليم والمجتمع",
+      "JavaScript / PWA",
+      "إنتاجي · تطبيق PWA وحساب درجات جامعي",
+      "JavaScript",
+      "Service Worker PWA",
+      "دفتر الأهداف المحلي",
+      "الوضع الليلي والنهاري",
+      "Notmatik"
+    ]
+  },
+  {
+    "title": "QR Scanner (v1.1.4)",
+    "desc": "أداة QR تحترم الخصوصية بـ 8 لغات: 7 أنواع بيانات، تصدير 2048px PNG/SVG، مسح محلي بالكاميرا والصور وإضافة Chrome/Edge.",
+    "url": "proje-qr-scanner.html",
+    "type": "Product",
+    "tags": [
+      "إضافات المتصفح",
+      "JavaScript / Manifest V3",
+      "إنتاجي · نواة مشتركة وManifest V3",
+      "Manifest V3",
+      "تصدير 2048px PNG / SVG",
+      "7 أنواع بيانات QR",
+      "مسح محلي بالكاميرا والصورة",
+      "8 لغات",
+      "QR"
+    ]
+  },
+  {
+    "title": "ÇevirmenX (v1.4.0)",
+    "desc": "إضافة مجانية بدون مفتاح API لترجمة النصوص داخل الصفحة بـ Alt+T، معجم شخصي ثنائي الاتجاه، نطق صوتي ودعم 18 لغة.",
+    "url": "proje-cevirmenx.html",
+    "type": "Product",
+    "tags": [
+      "إضافات المتصفح",
+      "JavaScript / Manifest V3",
+      "إنتاجي · ترجمة فورية ومعجم شخصي",
+      "Manifest V3",
+      "اختصار Alt+T",
+      "معجم شخصي ثنائي الاتجاه",
+      "18 لغة + نطق صوتي TTS",
+      "Chrome / Edge / Firefox",
+      "CevirmenX"
+    ]
+  },
+  {
+    "title": "HaKING TradeCalc (v1.0)",
+    "desc": "محاكي تكلفة وعمولة صفقات CS2 وفصل القيمة النقدية الحقيقية للرصيد المتبقي على المنصات.",
+    "url": "proje-tradecalc.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "HTML / JavaScript",
+      "إنتاجي · مخطط سيناريوهات وحماية CSP",
+      "JavaScript",
+      "Cloudflare Pages",
+      "رؤوس Strict CSP",
+      "نسخ احتياطي JSON",
+      "TradeCalc"
+    ]
+  },
+  {
+    "title": "CSNAME (v1.0)",
+    "desc": "قاموس فوري وسريع عبر Cloudflare Workers لتحويل أسماء عناصر CS2 بين التركية والإنجليزية بنقرة نسخ واحدة.",
+    "url": "proje-csname.html",
+    "type": "Product",
+    "tags": [
+      "اقتصاد CS2 والألعاب",
+      "JavaScript / Cloudflare Workers",
+      "إنتاجي · بحث فوري TR↔EN على Edge",
+      "Cloudflare Workers",
+      "مطابقة TR ↔ EN",
+      "تحديث كتالوج يومي",
+      "بحث فوري",
+      "csname"
+    ]
+  },
+  {
+    "title": "HaKING AI Desktop (v0.4.0)",
+    "desc": "تطبيق سطح مكتب بـ Python 3.13 + Qt يعمل 100% بدون إنترنت لفحص سجلات الأخطاء والقفز لسطر الكود والبحث الهجين BM25 + TF-IDF.",
+    "url": "proje-ai-desktop.html",
+    "type": "Product",
+    "tags": [
+      "سطح المكتب والأنظمة",
+      "Python 3.13 / Qt",
+      "متقدم · Python 3.13 Qt وبحث هجين ML",
+      "Python 3.13",
+      "واجهة Qt الأصلية",
+      "الانتقال المباشر لسطر الخطأ",
+      "بحث هجين BM25 + TF-IDF",
+      "تقارير Markdown/JSON/CSV",
+      "haking-ai-desktop"
+    ]
+  }
+]

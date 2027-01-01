@@ -527,30 +527,27 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>Halit Gunes (HaKING) — Software Engineer &amp; Founder of haking.tr</image:title><image:caption>Halit Gunes (Halit · HaKING · HaKING06) — Software Engineer, Istanbul Kultur University &amp; Founder of haking.tr</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Gunes — HaKING Software Studio (English)</image:title><image:caption>20 open-source products and 19 live *.haking.tr services</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>Halit Gunes (HaKING) | Software Engineer, Open-Source Products &amp; haking.tr</image:title><image:caption>Halit Gunes (Halit · HaKING · HaKING06) — Software Engineer, Istanbul Kultur University &amp; Founder of haking.tr</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Gunes (HaKING) | Software Engineer, Open-Source Products &amp; haking.tr</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/hakkimda.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>Halit Gunes — Full-Stack &amp; Systems Software Engineer</image:title><image:caption>Halit Gunes (Halit · HaKING · HaKING06) — Software Engineer, Istanbul Kultur University &amp; Founder of haking.tr</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/halit-gunes-og.jpg</image:loc><image:title>Halit Gunes (HaKING06) — Official Developer Card</image:title></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>Halit Gunes</image:title><image:caption>Halit Gunes (Halit · HaKING · HaKING06) — Software Engineer, Istanbul Kultur University &amp; Founder of haking.tr</image:caption></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/projects.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Halit Gunes — 20 Open-Source Projects</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/araclar.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>HaKING Free Online Engineering Tools Studio</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/durum.html</loc>
@@ -581,7 +578,6 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
-    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>Hire Halit Gunes — Custom Web &amp; AI Engineering</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/iletisim.html</loc>
@@ -625,9 +621,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/ritavo.webp</image:loc><image:title>Ritavo (v1.4.0 · Web v1.6.0) — Halit Gunes</image:title><image:caption>Ritavo v1.4.0 473 KB portable C++20 Win32 Windows auto clicker and mouse macro recorder</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/ritavo-clicker.webp</image:loc><image:title>Ritavo v1.4.0 — Windows Auto Clicker 1 ms–60 s &amp; 256 Fixed Points UI</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/ritavo-macro.webp</image:loc><image:title>Ritavo v1.4.0 — F7 Mouse Macro Recorder &amp; 0.25x–4x Replay UI</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/ritavo-settings.webp</image:loc><image:title>Ritavo v1.4.0 — Global Hotkeys, Timers &amp; Portable .ritavo Profiles</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/proje-to.html</loc>
@@ -635,9 +628,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING (v0.6.1) — Halit Gunes</image:title><image:caption>TO by HaKING v0.6.1 universal file converter, MODNet FP16 ONNX AI background remover and browser PDF studio</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/to-remove-bg.webp</image:loc><image:title>TO by HaKING — MODNet FP16 ONNX Photo Background Removal</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/to-pdf-studio.webp</image:loc><image:title>TO by HaKING — Visual PDF Builder From Scratch</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/to-media-data.webp</image:loc><image:title>TO by HaKING — Media, Spreadsheet &amp; Archive Converter</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/proje-haking-ai.html</loc>
@@ -666,9 +656,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.20.0) — Halit Gunes</image:title><image:caption>CS2 Studio v0.20.0 25-language 15,496-page Counter-Strike 2 suite with 3D Spray Arena v3.0, Map Veto 2027, and 25 Valve Majors</image:caption></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-spray-arena-v3.webp</image:loc><image:title>CS2 Studio v0.20.0 — 3D Spray Arena v3.0 Pro Tactical Range &amp; Dust2</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-map-veto-2027.webp</image:loc><image:title>CS2 Studio v0.20.0 — Premier Map Veto 2027 Active Duty Simulator</image:title></image:image>
-    <image:image><image:loc>https://haking.tr/assets/images/posters/cs2-grenades-2027.webp</image:loc><image:title>CS2 Studio v0.20.0 — 35 Active Duty 2027 Smoke/Utility Lineups</image:title></image:image>
   </url>
   <url>
     <loc>https://haking.tr/en/proje-vectra.html</loc>
@@ -767,5 +754,238 @@
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc><image:title>HaKING AI Desktop (v0.4.0) — Halit Gunes</image:title><image:caption>HaKING AI Desktop v0.4.0 offline Python Qt error log analyzer, traceback viewer, and hybrid search</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>خالط غونيش (Halit Güneş · HaKING) | مهندس برمجيات ومشاريع مفتوحة المصدر · haking.tr</image:title><image:caption>خالط غونيش (Halit Güneş · HaKING · HaKING06) — مهندس برمجيات ومؤسس استوديو haking.tr</image:caption></image:image>
+    <image:image><image:loc>https://haking.tr/assets/images/brand/haking-studio-og.jpg</image:loc><image:title>خالط غونيش (Halit Güneş · HaKING) | مهندس برمجيات ومشاريع مفتوحة المصدر · haking.tr</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/hakkimda.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/halit-gunes/halit-gunes.webp</image:loc><image:title>خالط غونيش (Halit Güneş)</image:title><image:caption>خالط غونيش (Halit Güneş · HaKING · HaKING06) — مهندس برمجيات ومؤسس استوديو haking.tr</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/projects.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/araclar.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/durum.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/blog.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/haberler.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/github.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-yaptir.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/iletisim.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/yayin-ilkeleri.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.58</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/gizlilik-politikasi.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/cerez-politikasi.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/terms.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/site-haritasi.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-ritavo.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/ritavo.webp</image:loc><image:title>Ritavo (v1.4.0 · Web v1.6.0) — Halit Gunes</image:title><image:caption>تطبيق Ritavo v1.4.0 بحجم 473 كيلوبايت بلغة C++20/Win32 للنقرات التلقائية وتسجيل الماكرو</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-to.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/to-universal.webp</image:loc><image:title>TO by HaKING (v0.6.1) — Halit Gunes</image:title><image:caption>محوّل TO by HaKING v0.6.1 بـ 74 أداة وإزالة خلفية ONNX محلياً</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-haking-ai.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-ai.webp</image:loc><image:title>HaKING AI (v1.23.2) — Halit Gunes</image:title><image:caption>مساعد HaKING AI v1.23.2 ببث SSE وتوجيه Gemini 3.8 وGroq</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-tuval.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tuval-web.webp</image:loc><image:title>TUVAL (Web Studio) (v21.0) — Halit Gunes</image:title><image:caption>استوديو TUVAL Web Studio v21.0 بـ 102 كتلة و21 محرراً مخصصاً</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-spread.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/spread.webp</image:loc><image:title>SPREAD (v14.3.1) — Halit Gunes</image:title><image:caption>منصة SPREAD v14.3.1 لتحليل مراجحة CS2 وصفحة Steam Cashout</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-cs2studio.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cs2studio.webp</image:loc><image:title>CS2 Studio (v0.20.0) — Halit Gunes</image:title><image:caption>منصة CS2 Studio v0.20.0 بـ 25 لغة و15,496 صفحة وساحة رماية ثلاثية الأبعاد</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-vectra.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/vectra.webp</image:loc><image:title>VECTRA Gen-2 (v2.1) — Halit Gunes</image:title><image:caption>محاكي VECTRA Gen-2 v2.1 ثلاثي الأبعاد لمركبات C-V2X الذكية</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-vod-studio.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/vod-studio.webp</image:loc><image:title>VOD Studio for Kick (v2.0.7) — Halit Gunes</image:title><image:caption>إضافة VOD Studio for Kick v2.0.7 للتحكم الدقيق في سرعة التشغيل</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-haking-vault.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-vault.webp</image:loc><image:title>HaKING 3D Vault (v2.6.2) — Halit Gunes</image:title><image:caption>متحف HaKING 3D Vault v2.6.2 الافتراضي بـ Three.js و20 لغة</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-csell.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/csell.webp</image:loc><image:title>CSELL (v1.2.1) — Halit Gunes</image:title><image:caption>دفتر تداول CSELL v1.2.1 المحلي مع مخططات الربح التراكمي</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-haking-chat.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/haking-chat.webp</image:loc><image:title>Haking Chat (v2.0.2) — Halit Gunes</image:title><image:caption>منصة Haking Chat v2.0.2 للدردشة الحية والغرف الصوتية وألعاب الطاولة 3D</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-utrzone.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/utrzone.webp</image:loc><image:title>UTRZONE (v0.11.7) — Halit Gunes</image:title><image:caption>منصة UTRZONE v0.11.7 لترجمات الألعاب بـ React 19 وVite 7</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-cosmic.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cosmic.webp</image:loc><image:title>COSMIC Universe (v12.0) — Halit Gunes</image:title><image:caption>بوابة COSMIC Universe v12.0 التي تضم 60 لعبة فضاء متصفحية</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-copyhex.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/copyhex.webp</image:loc><image:title>CopyHex (v1.0.6) — Halit Gunes</image:title><image:caption>استوديو الألوان CopyHex v1.0.6 بـ 6,000 لون HEX وتدقيق WCAG</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-notmatik.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/notmatik.webp</image:loc><image:title>NotMatik (v3.0) — Halit Gunes</image:title><image:caption>حاسبة الدرجات الجامعية NotMatik v3.0</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-qr-scanner.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/qr-scanner.webp</image:loc><image:title>QR Scanner (v1.1.4) — Halit Gunes</image:title><image:caption>أداة QR Scanner v1.1.4 لتوليد ومسح رموز QR محلياً</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-cevirmenx.html</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/cevirmenx.webp</image:loc><image:title>ÇevirmenX (v1.4.0) — Halit Gunes</image:title><image:caption>إضافة الترجمة الفورية CevirmenX v1.4.0 للمتصفح</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-tradecalc.html</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/tradecalc.webp</image:loc><image:title>HaKING TradeCalc (v1.0) — Halit Gunes</image:title><image:caption>حاسبة صفقات HaKING TradeCalc</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-csname.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/csname.webp</image:loc><image:title>CSNAME (v1.0) — Halit Gunes</image:title><image:caption>قاموس عناصر CSNAME للترجمة بين التركية والإنجليزية</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://haking.tr/ar/proje-ai-desktop.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image><image:loc>https://haking.tr/assets/images/projects/ai-desktop.webp</image:loc><image:title>HaKING AI Desktop (v0.4.0) — Halit Gunes</image:title><image:caption>تطبيق HaKING AI Desktop v0.4.0 لتحليل الأخطاء بدون إنترنت</image:caption></image:image>
   </url>
 </urlset>

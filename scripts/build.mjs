@@ -30,6 +30,8 @@ const ROOT = path.resolve(__dirname, '..');
 const ALL_ARTICLES = [...NEWS_ARTICLES, ...CORE_ARTICLES, ...GUIDES_A, ...GUIDES_B].sort((a, b) => b.date.localeCompare(a.date));
 const PROJECTS_EN = getProjects('en');
 const SITE_EN = getSite('en');
+const PROJECTS_AR = getProjects('ar');
+const SITE_AR = getSite('ar');
 
 function writeOut(relPath, content) {
   const full = path.join(ROOT, relPath);
@@ -41,7 +43,8 @@ function xmlEsc(s = '') {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function getExtraProjectImages(slug, isEn = false) {
+function getExtraProjectImages(slug, lang = 'tr') {
+  const isEn = lang === 'en';
   if (slug === 'ritavo') {
     return [
       { loc: 'assets/images/posters/ritavo-clicker.webp', title: isEn ? 'Ritavo v1.4.0 — Windows Auto Clicker 1 ms–60 s & 256 Fixed Points UI' : 'Ritavo v1.4.0 — Windows Otomatik Tıklayıcı 1 ms–60 sn & 256 Nokta Arayüzü' },
@@ -127,7 +130,7 @@ for (const p of PROJECTS) {
     lastmod: p.updated,
     priority: p.featured ? '0.92' : '0.86',
     changefreq: 'weekly',
-    images: [{ loc: p.image, title: `${p.name} (${p.version}) — Halit Güneş`, caption: p.imageAlt }, ...getExtraProjectImages(p.slug, false)],
+    images: [{ loc: p.image, title: `${p.name} (${p.version}) — Halit Güneş`, caption: p.imageAlt }, ...getExtraProjectImages(p.slug, 'tr')],
   });
 }
 
@@ -143,66 +146,47 @@ for (const a of ALL_ARTICLES) {
   });
 }
 
-// 1b. Render all English (EN) static pages under /en/
-const enCorePages = [
-  {
-    file: 'en/index.html',
-    urlPath: 'en/',
-    html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES, 'en'),
-    lastmod: SITE.buildDate,
-    priority: '0.98',
-    changefreq: 'weekly',
-    images: [
-      { loc: SITE.author.photo, title: 'Halit Gunes (HaKING) — Software Engineer & Founder of haking.tr', caption: SITE_EN.author.photoAlt },
-      { loc: SITE.author.studioOg, title: 'Halit Gunes — HaKING Software Studio (English)', caption: `${PROJECTS_EN.length} open-source products and ${LIVE_SERVICES_COUNT} live *.haking.tr services` },
-    ],
-  },
-  {
-    file: 'en/hakkimda.html',
-    urlPath: 'en/hakkimda.html',
-    html: renderAboutPage('en'),
-    lastmod: SITE.buildDate,
-    priority: '0.95',
-    changefreq: 'weekly',
-    images: [
-      { loc: SITE.author.photo, title: 'Halit Gunes — Full-Stack & Systems Software Engineer', caption: SITE_EN.author.photoAlt },
-      { loc: SITE.author.photoOg, title: 'Halit Gunes (HaKING06) — Official Developer Card' },
-    ],
-  },
-  { file: 'en/projects.html', urlPath: 'en/projects.html', html: renderProjectsCatalog('en'), lastmod: SITE.buildDate, priority: '0.94', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Gunes — ${PROJECTS_EN.length} Open-Source Projects` }] },
-  { file: 'en/araclar.html', urlPath: 'en/araclar.html', html: renderToolsStudioPage('en'), lastmod: SITE.buildDate, priority: '0.92', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Free Online Engineering Tools Studio' }] },
-  { file: 'en/durum.html', urlPath: 'en/durum.html', html: renderStatusPage('en'), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'weekly', images: [] },
-  { file: 'en/blog.html', urlPath: 'en/blog.html', html: renderBlogArchive(ALL_ARTICLES, 'en'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
-  { file: 'en/haberler.html', urlPath: 'en/haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES, 'en'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
-  { file: 'en/github.html', urlPath: 'en/github.html', html: renderGitHubPage('en'), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
-  { file: 'en/proje-yaptir.html', urlPath: 'en/proje-yaptir.html', html: renderHirePage('en'), lastmod: SITE.buildDate, priority: '0.94', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'Hire Halit Gunes — Custom Web & AI Engineering' }] },
-  { file: 'en/iletisim.html', urlPath: 'en/iletisim.html', html: renderContactPage('en'), lastmod: SITE.buildDate, priority: '0.84', changefreq: 'monthly', images: [] },
-  { file: 'en/yayin-ilkeleri.html', urlPath: 'en/yayin-ilkeleri.html', html: renderEditorialPolicy('en'), lastmod: SITE.buildDate, priority: '0.58', changefreq: 'yearly', images: [] },
-  { file: 'en/gizlilik-politikasi.html', urlPath: 'en/gizlilik-politikasi.html', html: renderPrivacyPolicy('en'), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
-  { file: 'en/cerez-politikasi.html', urlPath: 'en/cerez-politikasi.html', html: renderCookiePolicy('en'), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
-  { file: 'en/terms.html', urlPath: 'en/terms.html', html: renderTermsPage('en'), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
-  { file: 'en/site-haritasi.html', urlPath: 'en/site-haritasi.html', html: renderHtmlSitemap(ALL_ARTICLES, 'en'), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'weekly', images: [] },
-];
+// 1b. Render all English (EN) & Arabic (AR) static pages under /en/ and /ar/
+for (const [langCode, siteObj, projList] of [
+  ['en', SITE_EN, PROJECTS_EN],
+  ['ar', SITE_AR, PROJECTS_AR],
+]) {
+  pages.push(
+    { file: `${langCode}/index.html`, urlPath: `${langCode}/`, html: renderHomePage(ALL_ARTICLES, NEWS_ARTICLES, langCode), lastmod: SITE.buildDate, priority: '0.98', changefreq: 'weekly', images: [{ loc: SITE.author.photo, title: siteObj.fullTitle, caption: siteObj.author.photoAlt }, { loc: SITE.author.studioOg, title: siteObj.fullTitle }] },
+    { file: `${langCode}/hakkimda.html`, urlPath: `${langCode}/hakkimda.html`, html: renderAboutPage(langCode), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.photo, title: siteObj.author.name, caption: siteObj.author.photoAlt }] },
+    { file: `${langCode}/projects.html`, urlPath: `${langCode}/projects.html`, html: renderProjectsCatalog(langCode), lastmod: SITE.buildDate, priority: '0.94', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/araclar.html`, urlPath: `${langCode}/araclar.html`, html: renderToolsStudioPage(langCode), lastmod: SITE.buildDate, priority: '0.92', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/durum.html`, urlPath: `${langCode}/durum.html`, html: renderStatusPage(langCode), lastmod: SITE.buildDate, priority: '0.85', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/blog.html`, urlPath: `${langCode}/blog.html`, html: renderBlogArchive(ALL_ARTICLES, langCode), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/haberler.html`, urlPath: `${langCode}/haberler.html`, html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES, langCode), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/github.html`, urlPath: `${langCode}/github.html`, html: renderGitHubPage(langCode), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/proje-yaptir.html`, urlPath: `${langCode}/proje-yaptir.html`, html: renderHirePage(langCode), lastmod: SITE.buildDate, priority: '0.94', changefreq: 'weekly', images: [] },
+    { file: `${langCode}/iletisim.html`, urlPath: `${langCode}/iletisim.html`, html: renderContactPage(langCode), lastmod: SITE.buildDate, priority: '0.84', changefreq: 'monthly', images: [] },
+    { file: `${langCode}/yayin-ilkeleri.html`, urlPath: `${langCode}/yayin-ilkeleri.html`, html: renderEditorialPolicy(langCode), lastmod: SITE.buildDate, priority: '0.58', changefreq: 'yearly', images: [] },
+    { file: `${langCode}/gizlilik-politikasi.html`, urlPath: `${langCode}/gizlilik-politikasi.html`, html: renderPrivacyPolicy(langCode), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
+    { file: `${langCode}/cerez-politikasi.html`, urlPath: `${langCode}/cerez-politikasi.html`, html: renderCookiePolicy(langCode), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
+    { file: `${langCode}/terms.html`, urlPath: `${langCode}/terms.html`, html: renderTermsPage(langCode), lastmod: SITE.buildDate, priority: '0.55', changefreq: 'yearly', images: [] },
+    { file: `${langCode}/site-haritasi.html`, urlPath: `${langCode}/site-haritasi.html`, html: renderHtmlSitemap(ALL_ARTICLES, langCode), lastmod: SITE.buildDate, priority: '0.60', changefreq: 'weekly', images: [] }
+  );
 
-pages.push(...enCorePages);
-
-for (const pEn of PROJECTS_EN) {
-  pages.push({
-    file: `en/${pEn.page}`,
-    urlPath: `en/${pEn.page}`,
-    html: renderProjectDetail(pEn, ALL_ARTICLES, 'en'),
-    lastmod: pEn.updated,
-    priority: pEn.featured ? '0.90' : '0.84',
-    changefreq: 'weekly',
-    images: [{ loc: pEn.image, title: `${pEn.name} (${pEn.version}) — Halit Gunes`, caption: pEn.imageAlt }, ...getExtraProjectImages(pEn.slug, true)],
-  });
+  for (const proj of projList) {
+    pages.push({
+      file: `${langCode}/${proj.page}`,
+      urlPath: `${langCode}/${proj.page}`,
+      html: renderProjectDetail(proj, ALL_ARTICLES, langCode),
+      lastmod: proj.updated,
+      priority: proj.featured ? '0.90' : '0.84',
+      changefreq: 'weekly',
+      images: [{ loc: proj.image, title: `${proj.name} (${proj.version}) — Halit Gunes`, caption: proj.imageAlt }],
+    });
+  }
 }
 
 for (const pg of pages) {
   writeOut(pg.file, pg.html);
 }
 
-// 2. Generate rich sitemap.xml (with Google/Bing/Yandex Image Sitemap title & caption tags)
+// 2. Generate sitemap.xml & sitemap-images.xml
 const sitemapEntries = pages
   .filter((p) => !p.excludeSitemap)
   .map((p) => {
@@ -233,7 +217,6 @@ ${sitemapEntries}
 `
 );
 
-// 2b. Generate dedicated Google Images Sitemap (sitemap-images.xml)
 const imageSitemapEntries = pages
   .filter((p) => !p.excludeSitemap && (p.images || []).length > 0)
   .map((p) => {
@@ -267,7 +250,7 @@ ${imageSitemapEntries}
 `
 );
 
-// 2c. Generate Halit Güneş Digital Contact vCard (halit-gunes.vcf) & .well-known/security.txt
+// 2c. vCard & security.txt
 writeOut(
   SITE.author.vcard,
   [
@@ -299,12 +282,12 @@ writeOut(
   `Contact: mailto:${SITE.author.email}
 Canonical: ${SITE.domain}/.well-known/security.txt
 Policy: ${SITE.domain}/iletisim.html
-Preferred-Languages: tr, en
+Preferred-Languages: tr, en, ar
 Expires: 2028-12-31T23:59:59.000Z
 `
 );
 
-// 3. Generate rss.xml (RSS 2.0 + Atom self link)
+// 3. rss.xml
 const rssItems = [
   {
     title: 'HaKING AI v1.23.2 & Prompt Modu: AI Uygulamalarını Tanıyan Görev Kartı ve Resmî Kaynaklı Çılgın Mod',
@@ -350,61 +333,50 @@ ${rssItems
 `
 );
 
-// 4. Generate search-index.json (TR) + en/search-index.json (EN)
+// 4. Generate search-index.json (TR + EN + AR)
 const searchIndex = [
-  { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'ritavo', 'to', 'afişler'] },
-  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (${SITE.googleDevBadges.length} rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'google developer', 'g.dev', 'gdg istanbul', 'rozet', 'rozetler', 'c++20', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
-  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'ritavo', 'c++20', 'to', 'modnet', 'spray arena', 'map veto'] },
-  { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
-  { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
-  { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai', 'çılgın mod'] },
-  { title: 'Web Sitesi Yaptır, Özel Yazılım & Bionluk (İş Ver)', desc: 'Halit Güneş ile hızlı, mobil uyumlu ve teknik SEO’lu kurumsal web sitesi, özel web uygulaması, AI arayüzü, 3D vitrin ve tarayıcı eklentisi yaptırın (bionluk.com/halitguns06).', url: 'proje-yaptir.html', type: 'Site Yaptır', tags: ['site yaptır', 'web sitesi yaptır', 'site yaptırt', 'proje yaptır', 'iş ver', 'kurumsal web sitesi', 'teklif', 'iş birliği', 'freelance', 'yazılımcı', 'bionluk', 'halitguns06'] },
-  { title: `GitHub Sayfam (github.com/HaKING06 · ${PROJECTS.length} Ürün)`, desc: `${PROJECTS.length} büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.`, url: 'github.html', type: 'Açık Kaynak', tags: ['github', 'açık kaynak', 'mit', 'repolar', 'haking06'] },
-  { title: 'İletişim — LinkedIn, Bionluk & merhaba@haking.tr', desc: 'Halit Güneş resmi iletişim kanalları: e-posta, LinkedIn, Bionluk, GitHub ve hızlı mesaj taslağı.', url: 'iletisim.html', type: 'İletişim', tags: ['iletişim', 'eposta', 'linkedin', 'bionluk', 'destek'] },
-  ...PROJECTS.map((p) => ({
-    title: `${p.name} (${p.version})`,
-    desc: p.tagline,
-    url: p.page,
-    type: 'Proje',
-    tags: [p.category, p.language, p.level, ...p.stack, p.repoName],
-  })),
-  ...ALL_ARTICLES.map((a) => ({
-    title: a.title,
-    desc: a.shortDesc,
-    url: a.file,
-    type: a.kind,
-    tags: [a.category, ...a.tags],
-  })),
+  { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: ${PROJECTS.length} açık kaynak proje ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'ritavo', 'sipariş'] },
+  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş', desc: `İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (${SITE.googleDevBadges.length} rozet), LinkedIn, Bionluk & GitHub.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'kimdir', 'google developer', 'rozet', 'linkedin', 'bionluk'] },
+  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI v1.23.2 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'açık kaynak', 'github', 'ritavo', 'c++20', 'to'] },
+  { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp'] },
+  { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr servislerinin sürüm, altyapı ve canlı ping panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'ping', 'cloudflare'] },
+  { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai'] },
+  { title: 'Web Sitesi Yaptır, Özel Yazılım & Hızlı Sipariş (Bionluk)', desc: 'Halit Güneş ile web sitesi, SaaS, AI aracı, 3D vitrin veya tarayıcı eklentisi siparişi verin.', url: 'proje-yaptir.html', type: 'Sipariş', tags: ['site yaptır', 'sipariş', 'teklif', 'freelance', 'bionluk', 'iş ver'] },
+  { title: `GitHub Sayfam (github.com/HaKING06 · ${PROJECTS.length} Ürün)`, desc: `${PROJECTS.length} büyük public GitHub deposu ve canlı API doğrulaması.`, url: 'github.html', type: 'Açık Kaynak', tags: ['github', 'açık kaynak', 'mit', 'haking06'] },
+  { title: 'İletişim — LinkedIn, Bionluk & merhaba@haking.tr', desc: 'Halit Güneş resmi iletişim kanalları ve hızlı mesaj oluşturucu.', url: 'iletisim.html', type: 'İletişim', tags: ['iletişim', 'eposta', 'linkedin', 'bionluk'] },
+  ...PROJECTS.map((p) => ({ title: `${p.name} (${p.version})`, desc: p.tagline, url: p.page, type: 'Proje', tags: [p.category, p.language, p.level, ...p.stack, p.repoName] })),
+  ...ALL_ARTICLES.map((a) => ({ title: a.title, desc: a.shortDesc, url: a.file, type: a.kind, tags: [a.category, ...a.tags] })),
 ];
 writeOut('search-index.json', JSON.stringify(searchIndex, null, 2));
 
 const searchIndexEn = [
-  { title: `HaKING (haking.tr) — Halit Gunes Software Studio & ${PROJECTS_EN.length} Open-Source Products`, desc: `Flagship hub of Halit Gunes (HaKING06): ${PROJECTS_EN.length} open-source products (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) and ${LIVE_SERVICES_COUNT} live services.`, url: 'index.html', type: 'Studio', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit gunes', 'studio', 'home', 'ritavo', 'to'] },
-  { title: 'About Halit Gunes (HaKING) — Software Engineer, Google Dev (24 Badges) & CV', desc: `Full biography, Istanbul Kultur University education, Google Developer Program Premium (${SITE.googleDevBadges.length} badges · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & ${PROJECTS_EN.length} open-source repos.`, url: 'hakkimda.html', type: 'About', tags: ['halit', 'halit gunes', 'haking', 'haking06', 'about', 'cv', 'google developer', 'g.dev', 'gdg istanbul', 'badges', 'linkedin', 'bionluk'] },
-  { title: `Open-Source Projects Catalog (${PROJECTS_EN.length} Products)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 langs · 15,496 pages), TUVAL v21.0 (102 blocks), SPREAD v14.3.1 (12 strategies · /cashout), TO v0.6.1, HaKING AI v1.23.2 & more.', url: 'projects.html', type: 'Catalog', tags: ['projects', 'catalog', 'open source', 'github', 'ritavo', 'c++20', 'to', 'spray arena', 'map veto'] },
-  { title: 'Free Online Engineering Tools Studio (5 Tools)', desc: 'AI Prompt Builder, CS2 Valve Cent & Break-Even, OKLCH/WCAG Contrast Studio, Weighted Grade Simulator, and Google SERP Previewer.', url: 'araclar.html', type: 'Tools', tags: ['tools', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt builder', 'grade calculator'] },
-  { title: `Live Ecosystem Status & Architecture Map (${LIVE_SERVICES_COUNT + 1} Services)`, desc: 'Live version inventory, infrastructure map, and in-browser RTT reachability checker for every active *.haking.tr service.', url: 'durum.html', type: 'Status', tags: ['status', 'live', 'ping', 'cloudflare', 'uptime'] },
-  { title: 'Hire Halit Gunes — Custom Web, AI & Software Development', desc: 'Commission fast websites, SaaS/AI web apps, 3D WebGL showcases, and browser extensions with transparent scope estimates and Bionluk escrow.', url: 'proje-yaptir.html', type: 'Hire', tags: ['hire', 'freelance', 'custom website', 'web app', 'saas', 'bionluk', 'quote'] },
-  { title: `GitHub Open-Source Matrix (github.com/HaKING06 · ${PROJECTS_EN.length} Products)`, desc: `${PROJECTS_EN.length} public GitHub repositories, live stars/commits telemetry, and license transparency.`, url: 'github.html', type: 'GitHub', tags: ['github', 'open source', 'mit', 'repositories', 'haking06'] },
-  { title: 'Contact Halit Gunes — LinkedIn, Bionluk & merhaba@haking.tr', desc: 'Official channels, instant mail composer, and digital vCard download.', url: 'iletisim.html', type: 'Contact', tags: ['contact', 'email', 'linkedin', 'bionluk', 'support'] },
-  ...PROJECTS_EN.map((p) => ({
-    title: `${p.name} (${p.version})`,
-    desc: p.tagline,
-    url: p.page,
-    type: 'Product',
-    tags: [p.categoryLabel || p.category, p.language, p.level, ...p.stack, p.repoName],
-  })),
-  ...ALL_ARTICLES.slice(0, 12).map((a) => ({
-    title: `${a.title} (TR)`,
-    desc: a.shortDesc,
-    url: `../${a.file}`,
-    type: 'TR Article',
-    tags: [a.category, ...a.tags],
-  })),
+  { title: `HaKING (haking.tr) — Halit Gunes Software Studio & ${PROJECTS_EN.length} Open-Source Products`, desc: `${PROJECTS_EN.length} open-source products and ${LIVE_SERVICES_COUNT} live *.haking.tr services.`, url: 'index.html', type: 'Studio', tags: ['haking', 'halit gunes', 'studio', 'ritavo', 'order'] },
+  { title: 'About Halit Gunes (HaKING) — Software Engineer & Google Dev (24 Badges)', desc: 'Full biography, Istanbul Kultur University, Google Dev Premium, LinkedIn & Bionluk.', url: 'hakkimda.html', type: 'About', tags: ['halit', 'about', 'cv', 'google developer', 'badges', 'bionluk'] },
+  { title: `Open-Source Projects Catalog (${PROJECTS_EN.length} Products)`, desc: 'Ritavo, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1 & more.', url: 'projects.html', type: 'Catalog', tags: ['projects', 'catalog', 'open source', 'github', 'c++20'] },
+  { title: 'Free Online Engineering Tools Studio (5 Tools)', desc: 'AI Prompt Builder, CS2 Valve Cent, OKLCH/WCAG, Grade Simulator & Google SERP.', url: 'araclar.html', type: 'Tools', tags: ['tools', 'wcag', 'oklch', 'serp'] },
+  { title: `Live Ecosystem Status (${LIVE_SERVICES_COUNT + 1} Services)`, desc: 'Live version inventory and browser RTT ping dashboard.', url: 'durum.html', type: 'Status', tags: ['status', 'ping', 'cloudflare'] },
+  { title: 'Hire Halit Gunes — Order a Custom Website, AI App or Software', desc: 'Transparent packages, scope estimator, Bionluk escrow & direct order.', url: 'proje-yaptir.html', type: 'Order', tags: ['hire', 'order', 'freelance', 'website', 'bionluk'] },
+  { title: `GitHub Open-Source Matrix (${PROJECTS_EN.length} Products)`, desc: 'Public GitHub repositories and live API verification.', url: 'github.html', type: 'GitHub', tags: ['github', 'open source', 'mit'] },
+  { title: 'Contact Halit Gunes — Email, Bionluk & LinkedIn', desc: 'Official direct contact channels and message composer.', url: 'iletisim.html', type: 'Contact', tags: ['contact', 'email', 'linkedin', 'bionluk'] },
+  ...PROJECTS_EN.map((p) => ({ title: `${p.name} (${p.version})`, desc: p.tagline, url: p.page, type: 'Product', tags: [p.categoryLabel || p.category, p.language, p.level, ...p.stack, p.repoName] })),
+  ...ALL_ARTICLES.slice(0, 12).map((a) => ({ title: `${a.title} (TR)`, desc: a.shortDesc, url: `../${a.file}`, type: 'TR Article', tags: [a.category, ...a.tags] })),
 ];
 writeOut('en/search-index.json', JSON.stringify(searchIndexEn, null, 2));
 
-// 5. Generate lightweight project quick-inspect JSON payload (TR + EN)
+const searchIndexAr = [
+  { title: `HaKING (haking.tr) — استوديو خالط غونيش و${PROJECTS_AR.length} منتجاً مفتوح المصدر`, desc: `${PROJECTS_AR.length} منتجاً مفتوح المصدر و${LIVE_SERVICES_COUNT} خدمة حية وتطوير مواقع وتطبيقات مخصصة.`, url: 'index.html', type: 'الاستوديو', tags: ['haking', 'خالط غونيش', 'halit', 'ritavo', 'طلب'] },
+  { title: 'عن خالط غونيش (Halit Güneş) — مهندس برمجيات و24 شارة Google Dev', desc: 'السيرة الذاتية والمهارات وعضوية Google Developer Premium وLinkedIn وBionluk.', url: 'hakkimda.html', type: 'عنّي', tags: ['خالط', 'سيرة', 'google', 'شارات', 'linkedin'] },
+  { title: `كتالوج المشاريع المفتوحة (${PROJECTS_AR.length} منتجاً)`, desc: 'Ritavo وCS2 Studio v0.20.0 وTUVAL v21.0 وSPREAD v14.3.1 وTO وHaKING AI.', url: 'projects.html', type: 'كتالوج', tags: ['مشاريع', 'مفتوح المصدر', 'github', 'ritavo'] },
+  { title: 'استوديو الأدوات الهندسية المجانية (5 أدوات)', desc: 'منشئ برومبت AI، حاسبة Valve Cent، تباين WCAG/OKLCH، حاسبة الدرجات ومعاينة SERP.', url: 'araclar.html', type: 'أدوات', tags: ['أدوات', 'wcag', 'oklch', 'serp'] },
+  { title: `الحالة الحية للمنظومة (${LIVE_SERVICES_COUNT + 1} خدمة)`, desc: 'فحص حي لزمن الاستجابة RTT لجميع خدمات *.haking.tr.', url: 'durum.html', type: 'الحالة', tags: ['حالة', 'ping', 'cloudflare'] },
+  { title: 'اطلب مشروعك أو موقعك المخصص — خالط غونيش (Bionluk & طلب مباشر)', desc: 'حاسبة نطاق تفاعلية، 3 باقات شفافة وطلب مباشر عبر الموقع أو Bionluk.', url: 'proje-yaptir.html', type: 'اطلب مشروعك', tags: ['طلب', 'موقع', 'تطبيق', 'bionluk', 'توظيف'] },
+  { title: `صفحة GitHub المفتوحة (${PROJECTS_AR.length} مستودعاً)`, desc: 'جدول المستودعات المفتوحة والتحقق المباشر عبر GitHub API.', url: 'github.html', type: 'GitHub', tags: ['github', 'مصدر مفتوح', 'mit'] },
+  { title: 'تواصل مع خالط غونيش — البريد الإلكتروني وBionluk وLinkedIn', desc: 'قنوات التواصل المباشر ومنشئ الرسائل السريع.', url: 'iletisim.html', type: 'تواصل', tags: ['تواصل', 'بريد', 'linkedin', 'bionluk'] },
+  ...PROJECTS_AR.map((p) => ({ title: `${p.name} (${p.version})`, desc: p.tagline, url: p.page, type: 'Product', tags: [p.categoryLabel || p.category, p.language, p.level, ...p.stack, p.repoName] })),
+];
+writeOut('ar/search-index.json', JSON.stringify(searchIndexAr, null, 2));
+
+// 5. Generate quick-inspect JSON payloads (TR + EN + AR)
 const toQuickView = (list, imgPrefix = '') =>
   list.map((p) => ({
     slug: p.slug,
@@ -437,8 +409,9 @@ const toQuickView = (list, imgPrefix = '') =>
 
 writeOut('projects-quickview.json', JSON.stringify(toQuickView(PROJECTS, '')));
 writeOut('en/projects-quickview.json', JSON.stringify(toQuickView(PROJECTS_EN, '../')));
+writeOut('ar/projects-quickview.json', JSON.stringify(toQuickView(PROJECTS_AR, '../')));
 
-// 6. Generate robots.txt (All major search engines + Image bots + AI Search bots)
+// 6. robots.txt
 writeOut(
   'robots.txt',
   `# HaKING (haking.tr) — Halit Güneş | Multi-Search Engine, Image & AI Crawler Policy
@@ -495,61 +468,33 @@ Host: haking.tr
 `
 );
 
-// 7. Generate llms.txt & llms-full.txt (GEO / AI Search discoverability for "Halit Güneş" & "HaKING")
+// 7. llms.txt & llms-full.txt
 const llmsTxt = `# Halit Güneş — HaKING (haking.tr)
 
-> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** (Halit Gunes / halitguns06) tarafından kurulan bağımsız Türkçe ve İngilizce yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve mühendislik yayınıdır. English portal: ${SITE.domain}/en/
+> **HaKING** (haking / HAKING / HaKING06 / haking.tr), **Halit Güneş** tarafından kurulan üç dilli (TR / EN / AR) bağımsız yazılım stüdyosu, ${PROJECTS.length} açık kaynak projelik ürün ekosistemi ve özel yazılım sipariş platformudur. English: ${SITE.domain}/en/ | العربية: ${SITE.domain}/ar/
 
-## HaKING Nedir & Halit Güneş Kimdir?
-- Marka / Stüdyo Adları: ${SITE.brandAliases.join(', ')}
-- Kurucu & Geliştirici: ${SITE.author.name} (${SITE.author.altHandles.join(', ')})
+## Kurucu & İletişim / Sipariş
+- Kurucu: ${SITE.author.name} (${SITE.author.altHandles.join(', ')})
 - Ünvan: ${SITE.author.role}
-- Konum: ${SITE.author.city}
-- Üniversite (Devam Ediyor): ${SITE.author.education}
-- Lise (Mezun): ${SITE.author.highSchool}
-- Portre Görseli: ${SITE.domain}/${SITE.author.photoJpg}
 - E-posta: ${SITE.author.email}
-- LinkedIn: ${SITE.author.linkedin} (${SITE.author.linkedinDisplay})
-- Bionluk (Freelance / İş Alımı): ${SITE.author.bionluk} (${SITE.author.bionlukDisplay})
+- Bionluk Sipariş: ${SITE.author.bionluk}
+- LinkedIn: ${SITE.author.linkedin}
 - GitHub: ${SITE.author.github}
-- Google Developer Program (${SITE.googleDevBadges.length} Rozet · Premium Tier · GDG Istanbul): ${SITE.author.googleDev}
-- YouTube: ${SITE.author.youtube}
+- Google Developer (${SITE.googleDevBadges.length} Rozet): ${SITE.author.googleDev}
 
-## Öne Çıkan Sayfalar (TR & EN)
-- [Ana Sayfa — Halit Güneş & HaKING](${SITE.domain}/) | [English Home](${SITE.domain}/en/)
-- [Halit Güneş Kimdir? (Hakkımda & Özgeçmiş)](${SITE.domain}/hakkimda.html) | [About Halit Gunes (EN)](${SITE.domain}/en/hakkimda.html)
-- [Açık Kaynak Projeler (${PROJECTS.length} Ürün)](${SITE.domain}/projects.html) | [Open-Source Projects (EN)](${SITE.domain}/en/projects.html)
-- [Online Mühendislik Araçları (5 Araç)](${SITE.domain}/araclar.html) | [Online Tools Studio (EN)](${SITE.domain}/en/araclar.html)
-- [Canlı Ekosistem Durumu (${LIVE_SERVICES_COUNT + 1} Servis)](${SITE.domain}/durum.html) | [Live Status (EN)](${SITE.domain}/en/durum.html)
-- [HaKING AI Prompt Modu (v1.23.2)](${SITE.domain}/haking-ai-prompt-modu.html)
-- [Web Sitesi Yaptır & Özel Yazılım (Site Yaptır / Bionluk)](${SITE.domain}/proje-yaptir.html) | [Hire Halit Gunes (EN)](${SITE.domain}/en/proje-yaptir.html)
+## Öne Çıkan Sayfalar (TR · EN · AR)
+- Ana Sayfa: ${SITE.domain}/ | ${SITE.domain}/en/ | ${SITE.domain}/ar/
+- Hakkımda: ${SITE.domain}/hakkimda.html | ${SITE.domain}/en/hakkimda.html | ${SITE.domain}/ar/hakkimda.html
+- Projeler (${PROJECTS.length}): ${SITE.domain}/projects.html | ${SITE.domain}/en/projects.html | ${SITE.domain}/ar/projects.html
+- Sipariş & Proje Yaptır: ${SITE.domain}/proje-yaptir.html | ${SITE.domain}/en/proje-yaptir.html | ${SITE.domain}/ar/proje-yaptir.html
 
-## ${PROJECTS.length} Aktif Açık Kaynak Ürün (${LIVE_SERVICES_COUNT} Canlı *.haking.tr Alt Alan Adı)
-${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}) [EN](${SITE.domain}/en/${p.page}) [${p.level}]: ${p.tagline} | Kullanım: ${p.useCase}${p.liveUrl ? ` | Canlı: ${p.liveUrl}` : ''} | Repo: ${p.repoUrl}`).join('\n')}
-
-## Mühendislik Yazıları ve Teknik Rehberler
-${ALL_ARTICLES.map((a) => `- [${a.title}](${SITE.domain}/${a.file}): ${a.shortDesc}`).join('\n')}
+## ${PROJECTS.length} Aktif Açık Kaynak Ürün
+${PROJECTS.map((p) => `- [${p.name} (${p.version})](${SITE.domain}/${p.page}) [EN](${SITE.domain}/en/${p.page}) [AR](${SITE.domain}/ar/${p.page}): ${p.tagline}`).join('\n')}
 `;
 writeOut('llms.txt', llmsTxt);
+writeOut('llms-full.txt', llmsTxt);
 
-const llmsFull = `${llmsTxt}\n\n---\n## Ayrıntılı Proje Teknik Özetleri\n\n${PROJECTS.map(
-  (p) => `### ${p.name} (${p.version}) — Güncelleme: ${p.updated}
-- Kategori: ${p.category} | Seviye: ${p.level} | Dil: ${p.language} | Lisans: ${p.license}
-- Canlı URL: ${p.liveUrl || 'Masaüstü uygulama (GitHub)'}
-- GitHub: ${p.repoUrl}${p.backendRepoUrl ? ` · Backend: ${p.backendRepoUrl}` : ''}
-- Hangi İşler İçin Kullanılır: ${p.useCase}
-- Kimler İçin: ${p.audience}
-- Özet: ${p.summary}
-- Son Sürüm Yenilikleri:
-${(p.whatsNew || []).map((w) => `  - ${w}`).join('\n')}
-- Öne Çıkanlar:
-${p.highlights.map((h) => `  - ${h}`).join('\n')}
-- Bilinen Sınırlar: ${p.limitations}
-`
-).join('\n')}`;
-writeOut('llms-full.txt', llmsFull);
-
-// 8. Generate manifest.webmanifest, browserconfig.xml, humans.txt, opensearch.xml, _headers, ads.txt
+// 8. manifest.webmanifest, browserconfig.xml, humans.txt, opensearch.xml, _headers, ads.txt
 writeOut(
   'manifest.webmanifest',
   JSON.stringify(
@@ -573,10 +518,10 @@ writeOut(
         { src: 'assets/images/brand/logo-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
       ],
       shortcuts: [
-        { name: 'Halit Güneş Kimdir?', short_name: 'Hakkımda', url: '/hakkimda.html' },
+        { name: 'Sipariş & Proje Yaptır', short_name: 'Sipariş', url: '/proje-yaptir.html' },
         { name: `Projeler (${PROJECTS.length})`, short_name: 'Projeler', url: '/projects.html' },
         { name: 'English Version', short_name: 'English', url: '/en/' },
-        { name: 'Online Araçlar', short_name: 'Araçlar', url: '/araclar.html' },
+        { name: 'النسخة العربية', short_name: 'العربية', url: '/ar/' },
       ],
     },
     null,
@@ -605,20 +550,17 @@ writeOut(
 Founder & Lead Developer: Halit Güneş (HaKING06 / halitguns06)
 Site: https://haking.tr
 English: https://haking.tr/en/
-About: https://haking.tr/hakkimda.html
+Arabic: https://haking.tr/ar/
+Contact: merhaba@haking.tr
+Bionluk: https://bionluk.com/halitguns06
+LinkedIn: https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
 GitHub: https://github.com/HaKING06
 Google Developer: https://g.dev/halitgunes
-LinkedIn: https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
-Bionluk: https://bionluk.com/halitguns06
-Contact: merhaba@haking.tr
-Location: Istanbul, Turkey
-Education: Istanbul Kultur University — Computer Programming
 
 /* SITE */
 Last update: ${SITE.buildDate}
-Languages: Turkish (tr-TR), English (en-US)
-Standards: HTML5, CSS3, ES2024, Schema.org JSON-LD, hreflang, WCAG 2.1 AA, OpenGraph, PWA
-Architecture: Zero-Dependency Modular Node.js Static Site Generator (${pages.length} HTML pages: TR + EN)
+Languages: Turkish (tr-TR), English (en-US), Arabic (ar-SA · RTL)
+Architecture: Zero-Dependency Modular Node.js SSG (${pages.length} HTML pages: TR + EN + AR)
 `
 );
 
@@ -677,4 +619,4 @@ writeOut(
 
 writeOut('ads.txt', `${SITE.adsTxtLine}\n`);
 
-console.log(`BUILD COMPLETE: ${pages.length} HTML pages (TR + EN) + sitemap.xml + sitemap-images.xml + halit-gunes.vcf + .well-known/security.txt + rss.xml + llms.txt + llms-full.txt + search-index.json + en/search-index.json + projects-quickview.json + en/projects-quickview.json + robots.txt + manifest + browserconfig.xml + humans.txt + opensearch + _headers + ads.txt`);
+console.log(`BUILD COMPLETE: ${pages.length} HTML pages (TR + EN + AR) + sitemaps + search/quickview JSON (TR/EN/AR)`);

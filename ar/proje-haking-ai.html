@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page-key="proje-haking-ai.html">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HaKING AI (v1.23.2) — المعمارية والميزات والتجربة الحية | خالط غونيش</title>
+  <meta name="description" content="HaKING AI v1.23.2: مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات. المعمارية والتقنيات والمستودع المفتوح على GitHub.">
+  <meta name="keywords" content="HaKING AI, v1.23.2, Halit Gunes, Halit Güneş, HaKING, FastAPI SSE Streaming, Gemini 3.8 Flash &amp; Groq, بطاقة مهام Prompt Mode, بحث التوثيق الرسمي, Neon PostgreSQL, الذكاء الاصطناعي">
+  <meta name="author" content="Halit Güneş (HaKING / HaKING06)">
+  <meta name="creator" content="Halit Güneş (HaKING06)">
+  <meta name="publisher" content="HaKING — Halit Güneş">
+  <meta name="copyright" content="Halit Güneş (HaKING / haking.tr)">
+  <meta name="owner" content="Halit Güneş">
+  <meta name="designer" content="Halit Güneş (HaKING06)">
+  <meta name="reply-to" content="merhaba@haking.tr">
+  <meta name="application-name" content="HaKING">
+  <meta name="msapplication-tooltip" content="Halit Güneş (HaKING) — 20 منتجاً مفتوح المصدر">
+  <meta name="subject" content="خالط غونيش (HaKING) — هندسة البرمجيات والمشاريع المفتوحة وتطوير المواقع">
+  <meta name="classification" content="Software Engineering, Portfolio, Open Source, C++20, AI, Web Development, ONNX, 3D WebGL">
+  <meta name="coverage" content="Worldwide">
+  <meta name="distribution" content="Global">
+  <meta name="revisit-after" content="3 days">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="rating" content="general">
+  <meta name="pinterest-rich-pin" content="true">
+  <meta name="DC.title" content="HaKING AI (v1.23.2) — المعمارية والميزات والتجربة الحية | خالط غونيش">
+  <meta name="DC.creator" content="Halit Güneş (HaKING06)">
+  <meta name="DC.subject" content="Halit Güneş, HaKING, Ritavo C++20, CS2 Studio, TUVAL, SPREAD, TO by HaKING, AI">
+  <meta name="DC.description" content="HaKING AI v1.23.2: مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات. المعمارية والتقنيات والمستودع المفتوح على GitHub.">
+  <meta name="DC.publisher" content="HaKING (haking.tr)">
+  <meta name="DC.language" content="ar-SA">
+  <meta name="DC.identifier" content="https://haking.tr/ar/proje-haking-ai.html">
+  <meta name="DC.rights" content="© 2027 Halit Güneş (haking.tr)">
+  <meta name="geo.region" content="TR-34">
+  <meta name="geo.placename" content="İstanbul">
+  <meta name="geo.position" content="41.0082;28.9784">
+  <meta name="ICBM" content="41.0082, 28.9784">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="yandex" content="index, follow">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0d0f11" id="meta-theme-color">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HaKING">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="msapplication-TileColor" content="#0d0f11">
+  <meta name="msapplication-config" content="../browserconfig.xml">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://haking.tr/ar/proje-haking-ai.html">
+  <link rel="alternate" hreflang="tr-TR" href="https://haking.tr/proje-haking-ai.html">
+  <link rel="alternate" hreflang="tr" href="https://haking.tr/proje-haking-ai.html">
+  <link rel="alternate" hreflang="en" href="https://haking.tr/en/proje-haking-ai.html">
+  <link rel="alternate" hreflang="ar" href="https://haking.tr/ar/proje-haking-ai.html">
+  <link rel="alternate" hreflang="x-default" href="https://haking.tr/proje-haking-ai.html">
+  <link rel="alternate" type="application/rss+xml" title="HaKING — Halit Güneş RSS Feed" href="https://haking.tr/rss.xml">
+  <link rel="search" type="application/opensearchdescription+xml" title="HaKING Search" href="https://haking.tr/opensearch.xml">
+  <link rel="author" href="https://haking.tr/ar/hakkimda.html">
+  <link rel="me" href="https://github.com/HaKING06">
+  <link rel="me" href="https://g.dev/halitgunes">
+  <link rel="me" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/">
+  <link rel="me" href="https://bionluk.com/halitguns06">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../favicon.ico?v=20270101-3" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/images/brand/logo-64.png?v=20270101-3" sizes="64x64">
+  <link rel="icon" type="image/png" href="../assets/images/brand/logo-192.png?v=20270101-3" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/brand/apple-touch-icon.png?v=20270101-3">
+  <meta property="og:site_name" content="HaKING — خالط غونيش (haking.tr)">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haking.tr/ar/proje-haking-ai.html">
+  <meta property="og:title" content="HaKING AI (v1.23.2) — المعمارية والميزات والتجربة الحية | خالط غونيش">
+  <meta property="og:description" content="HaKING AI v1.23.2: مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات. المعمارية والتقنيات والمستودع المفتوح على GitHub.">
+  <meta property="og:image" content="https://haking.tr/assets/images/projects/haking-ai.webp">
+  <meta property="og:image:secure_url" content="https://haking.tr/assets/images/projects/haking-ai.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="مساعد HaKING AI v1.23.2 ببث SSE وتوجيه Gemini 3.8 وGroq">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@HaKING06">
+  <meta name="twitter:creator" content="@HaKING06">
+  <meta name="twitter:domain" content="haking.tr">
+  <meta name="twitter:url" content="https://haking.tr/ar/proje-haking-ai.html">
+  <meta name="twitter:title" content="HaKING AI (v1.23.2) — المعمارية والميزات والتجربة الحية | خالط غونيش">
+  <meta name="twitter:description" content="HaKING AI v1.23.2: مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات. المعمارية والتقنيات والمستودع المفتوح على GitHub.">
+  <meta name="twitter:image" content="https://haking.tr/assets/images/projects/haking-ai.webp">
+  <meta name="twitter:image:alt" content="مساعد HaKING AI v1.23.2 ببث SSE وتوجيه Gemini 3.8 وGroq">
+  <meta name="twitter:label1" content="المطوّر">
+  <meta name="twitter:data1" content="خالط غونيش (HaKING06)">
+  <meta name="twitter:label2" content="المنظومة">
+  <meta name="twitter:data2" content="20 مشروع مفتوح · 19 خدمة حية">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('haking_theme_v2');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var fs=localStorage.getItem('haking_font_scale');if(fs)document.documentElement.style.setProperty('--prose-scale',fs);var ls=sessionStorage.getItem('haking_lang_scroll_v1');if(ls){var d=JSON.parse(ls);if(d&&Date.now()-d.ts<8000&&d.pageKey===document.documentElement.dataset.pageKey){if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('lang-restoring');}}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/style.css?v=20270101-3">
+  <script defer src="../assets/vendor/gsap.min.js?v=20270101-3"></script>
+  <script defer src="../assets/vendor/ScrollTrigger.min.js?v=20270101-3"></script>
+  <script defer src="../assets/vendor/lenis.min.js?v=20270101-3"></script>
+  <script defer src="../assets/site.js?v=20270101-3"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2827419116684137" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://haking.tr/#website","name":"HaKING (haking.tr)","alternateName":["haking.tr","HaKING"],"url":"https://haking.tr/ar/","inLanguage":"ar-SA","description":"استوديو برمجيات مستقل بقيادة خالط غونيش (Halit Güneş / HaKING06): تطبيق Ritavo بلغة C++20/Win32، منصة CS2 Studio v0.20.0 (25 لغة · 15,496 صفحة)، استوديو الويب TUVAL v21.0 (102 كتلة)، منصة SPREAD v14.3.1، أداة TO v0.6.1 وHaKING AI — 20 منتجاً مفتوح المصدر و19 خدمة حية على *.haking.tr.","publisher":{"@id":"https://haking.tr/#organization"},"author":{"@id":"https://haking.tr/#person"},"potentialAction":{"@type":"SearchAction","target":"https://haking.tr/ar/haberler.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://haking.tr/#organization","name":"HaKING","legalName":"استوديو HaKING للبرمجيات — خالط غونيش","alternateName":["HaKING","haking","HAKING","HaKING06","haking06","haking.tr","HaKING Stüdyo","HaKING Yazılım","Ritavo","TO by HaKING"],"url":"https://haking.tr/","description":"استوديو برمجيات مستقل بقيادة خالط غونيش (Halit Güneş / HaKING06): تطبيق Ritavo بلغة C++20/Win32، منصة CS2 Studio v0.20.0 (25 لغة · 15,496 صفحة)، استوديو الويب TUVAL v21.0 (102 كتلة)، منصة SPREAD v14.3.1، أداة TO v0.6.1 وHaKING AI — 20 منتجاً مفتوح المصدر و19 خدمة حية على *.haking.tr.","logo":{"@type":"ImageObject","url":"https://haking.tr/assets/images/brand/logo-512.png","width":512,"height":512},"brand":{"@type":"Brand","name":"HaKING","alternateName":["haking","HAKING","HaKING06","haking.tr"],"logo":"https://haking.tr/assets/images/brand/logo-512.png","url":"https://haking.tr/"},"founder":{"@id":"https://haking.tr/#person"},"contactPoint":{"@type":"ContactPoint","email":"merhaba@haking.tr","contactType":"sales and technical support","availableLanguage":["Turkish","English","Arabic"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://haking.tr/#person","name":"خالط غونيش (Halit Güneş)","givenName":"Halit","familyName":"Güneş","alternateName":["Halit Gunes","Halit","HaKING","haking","HaKING06","halitguns06","Halit Güneş Yazılımcı"],"identifier":"HaKING06","disambiguatingDescription":"خالط غونيش (Halit Güneş / HaKING06) مهندس برمجيات Full-Stack والأنظمة في إسطنبول ومؤسس استوديو haking.tr ومطوّر 20 منتجاً مفتوح المصدر.","url":"https://haking.tr/ar/hakkimda.html","mainEntityOfPage":{"@id":"https://haking.tr/ar/hakkimda.html#profile"},"image":[{"@type":"ImageObject","@id":"https://haking.tr/#halit-gunes-photo","url":"https://haking.tr/assets/images/halit-gunes/halit-gunes.webp","contentUrl":"https://haking.tr/assets/images/halit-gunes/halit-gunes.webp","encodingFormat":"image/webp","width":900,"height":900,"representativeOfPage":true,"caption":"خالط غونيش (Halit Güneş · HaKING · HaKING06) — مهندس برمجيات ومؤسس استوديو haking.tr","creditText":"Halit Güneş (HaKING)","copyrightNotice":"© 2027 Halit Güneş (haking.tr)","creator":{"@id":"https://haking.tr/#person"},"acquireLicensePage":"https://haking.tr/hakkimda.html"},{"@type":"ImageObject","url":"https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg","contentUrl":"https://haking.tr/assets/images/halit-gunes/halit-gunes.jpg","encodingFormat":"image/jpeg","width":900,"height":900,"caption":"Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu Portresi","creditText":"Halit Güneş (HaKING)","copyrightNotice":"© 2027 Halit Güneş (haking.tr)","creator":{"@id":"https://haking.tr/#person"},"acquireLicensePage":"https://haking.tr/hakkimda.html"},{"@type":"ImageObject","url":"https://haking.tr/assets/images/brand/halit-gunes-og.jpg","contentUrl":"https://haking.tr/assets/images/brand/halit-gunes-og.jpg","encodingFormat":"image/jpeg","width":1200,"height":630,"caption":"Halit Güneş (HaKING / HaKING06) — Official Profile Card","creditText":"Halit Güneş (HaKING)","copyrightNotice":"© 2027 Halit Güneş (haking.tr)","creator":{"@id":"https://haking.tr/#person"}},{"@type":"ImageObject","url":"https://haking.tr/assets/images/brand/haking-studio-og.jpg","contentUrl":"https://haking.tr/assets/images/brand/haking-studio-og.jpg","encodingFormat":"image/jpeg","width":1200,"height":630,"caption":"Halit Güneş — HaKING Software Studio (haking.tr)","creditText":"Halit Güneş (HaKING)","copyrightNotice":"© 2027 Halit Güneş (haking.tr)","creator":{"@id":"https://haking.tr/#person"}}],"jobTitle":"مهندس برمجيات Full-Stack والأنظمة والذكاء الاصطناعي · مؤسس HaKING","hasOccupation":{"@type":"Occupation","name":"مهندس برمجيات Full-Stack والأنظمة والذكاء الاصطناعي","occupationLocation":{"@type":"City","name":"İstanbul"},"skills":"C++20 وWin32 API وGDI+ (تطبيقات Windows x64 الأصلية), JavaScript (ES2024+) وTypeScript, HTML5 وCSS الحديث (OKLCH وView Transitions API وRTL), React 19 وVite 7, Astro 5 Static MPA (25 لغة · 15,496 صفحة), الذكاء الاصطناعي على الجهاز ONNX WebAssembly (MODNet FP16), Python وFastAPI, توجيه نماذج Gemini 3.8 Flash وGroq LLM, Node.js 22 وExpress, Socket.IO وWebRTC للغرف الصوتية واللعب الحي"},"description":"خالط غونيش (Halit Güneş / HaKING06) مهندس برمجيات مستقل في إسطنبول، طالب برمجة حاسوب بجامعة إسطنبول كولتور وعضو Google Developer Program Premium (24 شارة موثّقة). مطوّر Ritavo (تطبيق ويندوز أصلي بحجم 473 كيلوبايت بـ C++20/Win32)، وCS2 Studio v0.20.0 (25 لغة · 15,496 صفحة)، وTUVAL v21.0، وSPREAD v14.3.1، وTO by HaKING، وHaKING AI، ومتاح لتنفيذ المواقع والتطبيقات المخصصة والذكاء الاصطناعي.","email":"mailto:merhaba@haking.tr","nationality":{"@type":"Country","name":"Türkiye"},"address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressRegion":"İstanbul","addressCountry":"TR"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"جامعة إسطنبول كولتور","sameAs":"https://www.iku.edu.tr/"},{"@type":"HighSchool","name":"Şehit Büyükelçi İsmail Erez Mesleki ve Teknik Anadolu Lisesi","sameAs":"https://ismailerez.meb.k12.tr/"}],"worksFor":{"@id":"https://haking.tr/#organization"},"memberOf":[{"@type":"Organization","name":"Google Developer Program (Premium Tier)","url":"https://g.dev/halitgunes"},{"@type":"Organization","name":"GDG Istanbul (Google Developer Group Istanbul)","url":"https://gdg.community.dev/gdg-istanbul/"},{"@type":"Organization","name":"Google Cloud & NVIDIA Community"}],"makesOffer":{"@type":"Offer","name":"تطوير مواقع مخصصة، تطبيقات ويب، ذكاء اصطناعي، WebGL 3D وإضافات متصفح","url":"https://haking.tr/ar/proje-yaptir.html","seller":{"@id":"https://haking.tr/#person"}},"knowsAbout":["C++20 وWin32 API وGDI+ (تطبيقات Windows x64 الأصلية)","JavaScript (ES2024+) وTypeScript","HTML5 وCSS الحديث (OKLCH وView Transitions API وRTL)","React 19 وVite 7","Astro 5 Static MPA (25 لغة · 15,496 صفحة)","الذكاء الاصطناعي على الجهاز ONNX WebAssembly (MODNet FP16)","Python وFastAPI","توجيه نماذج Gemini 3.8 Flash وGroq LLM","Node.js 22 وExpress","Socket.IO وWebRTC للغرف الصوتية واللعب الحي","Cloudflare Workers وD1 SQLite وDurable Objects","PostgreSQL (Neon) وIndexedDB","التحليل الكمي والخوارزميات (Knapsack DP وMonte Carlo)","Three.js وWebGL 3D (إضاءة PBR وGLB)","GSAP 3 وScrollTrigger وLenis","إضافات المتصفح Manifest V3 (Chrome / Edge / Firefox / Safari)","محركات التصميم المرئي (102 كتلة و21 محرراً مخصصاً)","الأمان والتوثيق (AES-256-GCM وCSP Nonce وSHA-256)","C# وLaravel (PHP)","السيو التقني Schema.org وCore Web Vitals"],"knowsLanguage":["tr","en","ar"],"sameAs":["https://github.com/HaKING06","https://g.dev/halitgunes","https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/","https://bionluk.com/halitguns06","https://www.youtube.com/@gunshalit","https://steamcommunity.com/profiles/76561199760755154/","https://buymeacoffee.com/haking"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://haking.tr/ar/index.html"},{"@type":"ListItem","position":2,"name":"المشاريع","item":"https://haking.tr/ar/projects.html"},{"@type":"ListItem","position":3,"name":"HaKING AI","item":"https://haking.tr/ar/proje-haking-ai.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HaKING AI","softwareVersion":"v1.23.2","dateModified":"2026-12-02","applicationCategory":"الذكاء الاصطناعي","operatingSystem":"Web","url":"https://ai.haking.tr/","downloadUrl":"https://ai.haking.tr/","image":"https://haking.tr/assets/images/projects/haking-ai.webp","description":"تجمع منصة HaKING AI (v1.23.2) بين بث SSE منخفض التأخير، وورشة Prompt Mode التي تحاورك مجاناً لضبط المتطلبات ثم تدقّق البرومبت النهائي، مع رصيد شهري مجاني واسترداد تلقائي عند أخطاء المزودين.","featureList":["بث SSE فوري مع تبديل ذكي بين المزودين عند ازدحام الشبكة.","ورشة Prompt Mode بأسئلة استكشاف مجانية (0 رصيد) وتدقيق نهائي للمتطلبات.","توافق مع تطبيق سطح المكتب HaKING AI Desktop v0.4.0 لتحليل السجلات محلياً."],"author":{"@id":"https://haking.tr/#person"},"publisher":{"@id":"https://haking.tr/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"HaKING AI الكود المصدري","codeRepository":"https://github.com/HaKING06/haking-asistan-frontend","programmingLanguage":"JavaScript / Python","version":"v1.23.2","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://haking.tr/#person"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كم يكلّف وضع Prompt Mode؟","acceptedAnswer":{"@type":"Answer","text":"الاستكشاف والأسئلة التوضيحية مجانية (0 رصيد)، وتوليد البرومبت المدقّق النهائي يستهلك 5 أرصدة فقط من رصيدك الشهري المجاني."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">انتقل إلى المحتوى الرئيسي</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header" data-site-header>
+    <nav class="nav wrap" aria-label="التنقل الرئيسي">
+      <a class="brand" href="index.html" aria-label="HaKING — الصفحة الرئيسية">
+        <img class="brand-mark" src="../assets/images/brand/logo-64.png?v=20270101-3" alt="HaKING HK emblem" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name" dir="ltr">HaKING<span class="brand-dot">.tr</span></span>
+          <span class="brand-sub">خالط غونيش · استوديو</span>
+        </span>
+      </a>
+      <div class="nav-links" id="nav-links" data-lenis-prevent>
+        <a href="index.html">الرئيسية</a><a href="projects.html" aria-current="page">المشاريع</a><a href="araclar.html">الأدوات</a><a href="haberler.html">الإصدارات</a><a href="blog.html">المقالات</a><a href="hakkimda.html">عنّي</a><a href="github.html" class="nav-brand-link"><svg class="brand-ic brand-ic-github" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a><a href="proje-yaptir.html" class="nav-cta">اطلب مشروعك</a>
+        <div class="mobile-drawer-extras">
+          <button type="button" class="btn btn-accent" style="width:100%;" data-open-order>⚡ اطلب مشروعك وتواصل فوراً</button>
+          <div class="mobile-drawer-divider mono">اللغة · يحفظ موضع القراءة</div>
+          <div class="drawer-lang-row">
+            <a class="drawer-lang-btn" href="../proje-haking-ai.html" data-lang-choice="tr" data-target-key="proje-haking-ai.html">TR · Türkçe</a>
+            <a class="drawer-lang-btn" href="../en/proje-haking-ai.html" data-lang-choice="en" data-target-key="proje-haking-ai.html">EN · English</a>
+            <a class="drawer-lang-btn is-active" href="proje-haking-ai.html" data-lang-choice="ar" data-target-key="proje-haking-ai.html" dir="rtl">AR · العربية</a>
+          </div>
+          <div class="mobile-drawer-divider mono">القنوات المباشرة</div>
+          <div class="social-pills">
+            <a class="social-pill social-bionluk" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-bionluk" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 6.7h4.35c2.05 0 3.35 1.05 3.35 2.72 0 1.15-.65 2.02-1.72 2.36v.06c1.32.3 2.17 1.24 2.17 2.66 0 1.92-1.48 3.05-3.75 3.05H8.1V6.7zm3.88 4.45c1.04 0 1.66-.48 1.66-1.33 0-.82-.62-1.26-1.66-1.26h-1.62v2.59h1.62zm.3 4.54c1.14 0 1.8-.52 1.8-1.43 0-.93-.68-1.41-1.84-1.41h-1.88v2.84h1.92z" fill="currentColor"/></svg><span>Bionluk</span></a>
+            <a class="social-pill social-linkedin" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-linkedin" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2zM8.09 18.74H5.16V9.53h2.93v9.21zM6.63 8.27a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.11 10.47h-2.92v-4.48c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.56H9.69V9.53h2.8v1.26h.04c.39-.74 1.34-1.52 2.76-1.52 2.95 0 3.45 1.94 3.45 4.47v5z"/></svg><span>LinkedIn</span></a>
+            <a class="social-pill social-github" href="https://github.com/HaKING06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-github" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
+            <a class="social-pill social-gdev" href="https://g.dev/halitgunes" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-gdev" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 6.2 3 12l5.6 5.8 1.9-1.9L6.8 12l3.7-3.9-1.9-1.9z" fill="#4285F4"/><path d="M15.4 6.2 21 12l-5.6 5.8-1.9-1.9L17.2 12l-3.7-3.9 1.9-1.9z" fill="#34A853"/><path d="M9.6 18.8 12.6 5.2h2l-3 13.6h-2z" fill="#FBBC04"/></svg><span>g.dev</span></a>
+            <a class="social-pill" href="iletisim.html"><span>تواصل معنا →</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="icon-btn lang-trigger" data-lang-trigger aria-haspopup="menu" aria-expanded="false" aria-label="تغيير اللغة (العربية، الإنجليزية، التركية)" title="اللغة">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 12h18.4"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"/></svg>
+            <span class="lang-code mono">AR</span>
+            <svg class="lang-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-popover" data-lang-popover role="menu" hidden>
+            <div class="lang-popover-head mono">اللغة</div>
+            <a role="menuitem" class="lang-choice" href="../proje-haking-ai.html" hreflang="tr" data-lang-choice="tr" data-target-key="proje-haking-ai.html">
+              <span class="lang-choice-tag mono">TR</span>
+              <span class="lang-choice-name">Türkçe</span>
+              
+            </a>
+            <a role="menuitem" class="lang-choice" href="../en/proje-haking-ai.html" hreflang="en" data-lang-choice="en" data-target-key="proje-haking-ai.html">
+              <span class="lang-choice-tag mono">EN</span>
+              <span class="lang-choice-name">English</span>
+              
+            </a>
+            <a role="menuitem" class="lang-choice is-active" href="proje-haking-ai.html" hreflang="ar" data-lang-choice="ar" data-target-key="proje-haking-ai.html">
+              <span class="lang-choice-tag mono">AR</span>
+              <span class="lang-choice-name" dir="rtl">العربية</span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-open-search aria-label="بحث في الموقع (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-btn-label">بحث</span>
+          <kbd dir="ltr">Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn nav-sound-btn" data-sound-toggle aria-label="تبديل المؤثرات الصوتية الخفيفة" aria-pressed="false" title="مؤثرات صوتية خفيفة">
+          <svg class="brand-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-open-bookmarks aria-label="قائمة القراءة">
+          <span aria-hidden="true">★</span>
+          <span class="bookmark-count" data-bookmark-count hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="تبديل المظهر" aria-pressed="false">
+          <span data-theme-icon aria-hidden="true">☾</span>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">القائمة</button>
+      </div>
+    </nav>
+  </header>
+
+  
+
+  <main id="icerik">
+
+    <!-- Ultra-Modern Split Flagship Project Hero -->
+    <header class="proj-hero-v2" style="--proj-tone:#ef6f48;">
+      <div class="proj-hero-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><a href="projects.html">المشاريع</a><span aria-hidden="true">/</span><span aria-current="page">HaKING AI</span>
+  </nav>
+
+        <div class="proj-hero-split">
+          <div class="proj-hero-left">
+            <div class="proj-badge-row">
+              <span class="tag tag-accent">الذكاء الاصطناعي</span>
+              <span class="tag tag-forest" dir="ltr">v1.23.2</span>
+              <span class="live-pill mono" style="font-size:0.7rem;">نشط · SSE + Prompt Mode</span>
+              <span class="proj-lic mono" dir="ltr">MIT</span>
+            </div>
+
+            <h1 class="proj-hero-title">HaKING AI</h1>
+            <div class="proj-level-sub mono">متقدم · Full-Stack FastAPI + Multi-LLM Routing</div>
+            <p class="lead proj-hero-lead">مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات.</p>
+
+            <div class="proj-cta-cluster">
+              <a class="btn btn-accent btn-magnetic" href="https://ai.haking.tr/" target="_blank" rel="noopener noreferrer">فتح التطبيق الحي ↗</a>
+              <a class="btn btn-forest btn-magnetic" href="https://ai.haking.tr/?mode=prompt" target="_blank" rel="noopener noreferrer">وضع البرومبت Prompt Mode ↗</a>
+              <a class="btn btn-secondary btn-icon social-btn-github" href="https://github.com/HaKING06/haking-asistan-frontend" target="_blank" rel="noopener noreferrer"><svg class="brand-ic brand-ic-github" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>الكود على GitHub ↗</span></a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/HaKING06/haking-asistan-backend" target="_blank" rel="noopener noreferrer">مستودع الخادم ↗</a>
+            </div>
+
+            <div class="proj-hero-meta">
+              <a class="author-inline" href="hakkimda.html"><img class="author-avatar-sm" src="../assets/images/halit-gunes/halit-gunes.webp?v=20270101-3" alt="خالط غونيش (Halit Güneş)" width="28" height="28">خالط غونيش (Halit Güneş)</a>
+              <span class="mono">آخر تحديث: <time datetime="2026-12-02" dir="ltr">2026-12-02</time></span>
+              <button type="button" class="proj-util-chip" data-bookmark-toggle data-url="proje-haking-ai.html" data-title="HaKING AI" data-type="مشروع">☆ حفظ</button>
+              <button type="button" class="proj-util-chip" data-copy-text="https://haking.tr/ar/proje-haking-ai.html">نسخ الرابط</button>
+            </div>
+          </div>
+
+          <div class="proj-hero-right">
+            <figure class="proj-stage-card" data-tilt data-lightbox-group="project-media">
+              <div class="proj-stage-chrome" dir="ltr">
+                <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="proj-stage-host mono">ai.haking.tr</span>
+                <button type="button" class="proj-stage-zoom" data-lightbox
+                  data-lb-src="../assets/images/projects/haking-ai.webp?v=20270101-3"
+                  data-lb-alt="مساعد HaKING AI v1.23.2 ببث SSE وتوجيه Gemini 3.8 وGroq"
+                  data-lb-badge="الذكاء الاصطناعي · v1.23.2"
+                  data-lb-title="HaKING AI"
+                  data-lb-desc="مساعد برمجة حي ببث SSE وتوجيه ذكي بين Gemini 3.8 Flash وGroq GPT-OSS-120B مع ورشة Prompt Mode ببطاقة المهام والتحقق من التناقضات."
+                  data-lb-live="https://ai.haking.tr/"
+                  aria-label="HaKING AI"
+                  title="معاينة بملء الشاشة"><svg class="brand-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+              </div>
+              <div class="proj-stage-viewport">
+                <img src="../assets/images/projects/haking-ai.webp?v=20270101-3" alt="مساعد HaKING AI v1.23.2 ببث SSE وتوجيه Gemini 3.8 وGroq" width="1200" height="675" fetchpriority="high">
+              </div>
+              <div class="proj-stage-foot">
+                <div class="chips"><a class="chip" href="projects.html?q=FastAPI%20SSE%20Streaming">FastAPI SSE Streaming</a><a class="chip" href="projects.html?q=Gemini%203.8%20Flash%20%26%20Groq">Gemini 3.8 Flash &amp; Groq</a><a class="chip" href="projects.html?q=%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%20%D9%85%D9%87%D8%A7%D9%85%20Prompt%20Mode">بطاقة مهام Prompt Mode</a><a class="chip" href="projects.html?q=%D8%A8%D8%AD%D8%AB%20%D8%A7%D9%84%D8%AA%D9%88%D8%AB%D9%8A%D9%82%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A">بحث التوثيق الرسمي</a></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="proj-kpi-strip" aria-label="ملخص المواصفات">
+          <div class="proj-kpi-tile" data-spotlight>
+            <span class="mono proj-kpi-lbl">الإصدار والتاريخ</span>
+            <strong dir="ltr">v1.23.2</strong>
+            <small class="mono" dir="ltr">2026-12-02</small>
+          </div>
+          <div class="proj-kpi-tile" data-spotlight>
+            <span class="mono proj-kpi-lbl">التقنية الأساسية</span>
+            <strong>JavaScript / Python</strong>
+            <small>MIT مفتوح المصدر</small>
+          </div>
+          <div class="proj-kpi-tile" data-spotlight>
+            <span class="mono proj-kpi-lbl">النطاق والمقياس</span>
+            <strong>v1.23.2 · بث SSE مباشر</strong>
+            <small>100 رصيد مجاني شهرياً</small>
+          </div>
+          <div class="proj-kpi-tile" data-spotlight>
+            <span class="mono proj-kpi-lbl">المستودع</span>
+            <strong class="mono" dir="ltr">HaKING06/haking-asistan-frontend</strong>
+            <small><a class="text-link" href="https://github.com/HaKING06/haking-asistan-frontend" target="_blank" rel="noopener noreferrer">عرض الكود ↗</a></small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="proj-jump-bar" aria-label="أقسام المشروع">
+      <div class="wrap proj-jump-inner mobile-pill-scroll">
+        <a class="proj-jump-pill is-active" href="#genel-bakis">نظرة عامة</a><a class="proj-jump-pill" href="#son-surum">الجديد</a><a class="proj-jump-pill" href="#ozellikler">الميزات</a><a class="proj-jump-pill" href="#mimari">المعمارية</a><a class="proj-jump-pill" href="#teknik-kimlik">المواصفات</a><a class="proj-jump-pill" href="#sinirlar">الحدود</a><a class="proj-jump-pill" href="#sss">الأسئلة</a>
+      </div>
+    </nav>
+
+    <div class="wrap article-shell proj-shell-v2" style="--proj-tone:#ef6f48;">
+      <aside class="article-aside">
+        <div class="toc-card sticky-launch-card">
+          <div class="sticky-launch-head">
+            <div>
+              <span class="live-pill" style="font-size:0.7rem;">نشط · SSE + Prompt Mode</span>
+              <strong class="sticky-launch-title">HaKING AI <span class="mono" dir="ltr" style="font-size:0.75rem;color:var(--ink-muted);">v1.23.2</span></strong>
+            </div>
+          </div>
+          <div class="sticky-launch-btns">
+            <a class="btn btn-accent btn-sm" style="width:100%;" href="https://ai.haking.tr/" target="_blank" rel="noopener noreferrer">فتح التطبيق الحي ↗</a>
+            <a class="btn btn-forest btn-sm" style="width:100%;" href="https://ai.haking.tr/?mode=prompt" target="_blank" rel="noopener noreferrer">وضع البرومبت Prompt Mode ↗</a>
+            <a class="btn btn-secondary btn-sm btn-icon social-btn-github" style="width:100%;" href="https://github.com/HaKING06/haking-asistan-frontend" target="_blank" rel="noopener noreferrer"><svg class="brand-ic brand-ic-github" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>كود GitHub ↗</span></a>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;border-color:var(--forest);color:var(--forest);" data-open-order data-order-ref="HaKING AI">⚡ اطلب مشروعاً مشابهاً</button>
+          </div>
+          <div class="sticky-launch-mini">
+            <button type="button" class="mini-util-btn" data-bookmark-toggle data-url="proje-haking-ai.html" data-title="HaKING AI" data-type="مشروع">☆ حفظ</button>
+            <button type="button" class="mini-util-btn" data-copy-text="https://haking.tr/ar/proje-haking-ai.html">نسخ الرابط</button>
+          </div>
+        </div>
+
+        <nav class="toc-card" aria-label="في هذه الصفحة">
+          <div class="toc-title">أقسام الصفحة</div>
+          <ul class="toc-list">
+            <li><a href="#genel-bakis">نظرة عامة</a></li><li><a href="#son-surum">الجديد</a></li><li><a href="#ozellikler">الميزات</a></li><li><a href="#mimari">المعمارية</a></li><li><a href="#teknik-kimlik">المواصفات</a></li><li><a href="#sinirlar">الحدود</a></li><li><a href="#sss">الأسئلة</a></li>
+          </ul>
+        </nav>
+
+        <div class="toc-card">
+          <div class="toc-title">التقنيات المستخدمة</div>
+          <div class="chips"><a class="chip chip-interactive" href="projects.html?q=FastAPI%20SSE%20Streaming">FastAPI SSE Streaming</a><a class="chip chip-interactive" href="projects.html?q=Gemini%203.8%20Flash%20%26%20Groq">Gemini 3.8 Flash &amp; Groq</a><a class="chip chip-interactive" href="projects.html?q=%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%20%D9%85%D9%87%D8%A7%D9%85%20Prompt%20Mode">بطاقة مهام Prompt Mode</a><a class="chip chip-interactive" href="projects.html?q=%D8%A8%D8%AD%D8%AB%20%D8%A7%D9%84%D8%AA%D9%88%D8%AB%D9%8A%D9%82%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A">بحث التوثيق الرسمي</a><a class="chip chip-interactive" href="projects.html?q=Neon%20PostgreSQL">Neon PostgreSQL</a></div>
+        </div>
+
+        <div class="toc-card reading-controls-card">
+    <div class="toc-title">راحة القراءة</div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-font-dec aria-label="تصغير الخط">A−</button>
+      <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-font-reset aria-label="الحجم الافتراضي">100%</button>
+      <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-font-inc aria-label="تكبير الخط">A+</button>
+    </div>
+  </div>
+      </aside>
+
+      <article class="prose prose-wide">
+        <h2 id="genel-bakis" style="margin-top:0;">نظرة عامة والغرض الهندسي</h2>
+        <p>تجمع منصة HaKING AI (v1.23.2) بين بث SSE منخفض التأخير، وورشة Prompt Mode التي تحاورك مجاناً لضبط المتطلبات ثم تدقّق البرومبت النهائي، مع رصيد شهري مجاني واسترداد تلقائي عند أخطاء المزودين.</p>
+
+        <div class="proj-purpose-grid">
+          <div class="proj-purpose-card" data-spotlight>
+            <span class="tag tag-accent">ما المشكلة التي يحلها؟</span>
+            <p>توليد وتصحيح الشيفرة البرمجية، تحويل الأفكار المبعثرة إلى برومبتات هندسية مدققة عبر Prompt Mode، والبحث الموثّق في المستندات الرسمية.</p>
+          </div>
+          <div class="proj-purpose-card" data-spotlight>
+            <span class="tag tag-forest">الفئة المستهدفة والمستوى</span>
+            <p><strong>المستوى:</strong> متقدم · Full-Stack FastAPI + Multi-LLM Routing</p>
+            <p style="margin-top:6px;"><strong>الجمهور:</strong> المطورون والطلاب وفرق البرمجة المستخدمة لوكلاء الذكاء الاصطناعي (Codex وClaude وCursor).</p>
+          </div>
+        </div>
+
+        
+
+        
+
+        <h2 id="son-surum">أبرز تحديثات الإصدار (v1.23.2)</h2>
+              <div class="proj-release-cards">
+                <div class="proj-release-item" data-spotlight>
+                      <span class="proj-release-dot" aria-hidden="true"></span>
+                      <div>
+                        <div class="proj-release-head mono">v1.23.2 <span class="tag tag-forest">الأحدث</span></div>
+                        <p>ترقية Prompt Mode لتمييز تطبيقات الذكاء الاصطناعي، تدقيق التناقضات تلقائياً، وبث موحّد عبر Gemini 3.8 Flash وGroq.</p>
+                      </div>
+                    </div>
+              </div>
+
+        <h2 id="ozellikler">الميزات والقدرات الأساسية</h2>
+        <div class="proj-feature-bento">
+          <div class="proj-feature-card" data-spotlight>
+                <span class="proj-feature-num mono" dir="ltr">01</span>
+                <p>بث SSE فوري مع تبديل ذكي بين المزودين عند ازدحام الشبكة.</p>
+              </div><div class="proj-feature-card" data-spotlight>
+                <span class="proj-feature-num mono" dir="ltr">02</span>
+                <p>ورشة Prompt Mode بأسئلة استكشاف مجانية (0 رصيد) وتدقيق نهائي للمتطلبات.</p>
+              </div><div class="proj-feature-card" data-spotlight>
+                <span class="proj-feature-num mono" dir="ltr">03</span>
+                <p>توافق مع تطبيق سطح المكتب HaKING AI Desktop v0.4.0 لتحليل السجلات محلياً.</p>
+              </div>
+        </div>
+
+        <h2 id="mimari">المعمارية والقرارات التقنية</h2>
+        <div class="proj-arch-grid">
+          <div class="proj-arch-card" data-spotlight>
+                <span class="mono proj-arch-layer">طبقة معمارية 01</span>
+                <h3>خلفية FastAPI غير متزامنة + Neon PostgreSQL</h3>
+                <p>فصل كامل بين الواجهة الساكنة وطبقة API مع سجل أرصدة ذري في Neon واسترداد فوري عند الإخفاق.</p>
+              </div>
+        </div>
+
+        <h2 id="teknik-kimlik">الهوية التقنية والمواصفات</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>المعيار</th><th>القيمة</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>الإصدار والتاريخ</strong></td><td class="mono" dir="ltr">v1.23.2 (2026-12-02)</td></tr>
+              <tr><td><strong>الحالة</strong></td><td><strong style="color:var(--forest);">نشط · SSE + Prompt Mode</strong></td></tr>
+              <tr><td><strong>المستوى الهندسي</strong></td><td>متقدم · Full-Stack FastAPI + Multi-LLM Routing</td></tr>
+              <tr><td><strong>اللغة الأساسية</strong></td><td>JavaScript / Python</td></tr>
+              <tr><td><strong>حزمة التقنيات</strong></td><td>FastAPI SSE Streaming · Gemini 3.8 Flash &amp; Groq · بطاقة مهام Prompt Mode · بحث التوثيق الرسمي · Neon PostgreSQL</td></tr>
+              <tr><td><strong>الترخيص</strong></td><td>MIT</td></tr>
+              <tr><td><strong>مستودع GitHub</strong></td><td dir="ltr"><a href="https://github.com/HaKING06/haking-asistan-frontend" target="_blank" rel="noopener noreferrer">https://github.com/HaKING06/haking-asistan-frontend</a></td></tr>
+              <tr><td><strong>مستودع الخادم</strong></td><td dir="ltr"><a href="https://github.com/HaKING06/haking-asistan-backend" target="_blank" rel="noopener noreferrer">https://github.com/HaKING06/haking-asistan-backend</a></td></tr>
+              <tr><td><strong>الرابط الحي</strong></td><td dir="ltr"><a href="https://ai.haking.tr/" target="_blank" rel="noopener noreferrer">https://ai.haking.tr/</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sinirlar">الحدود المعروفة وملاحظات الشفافية</h2>
+        <div class="callout callout-ochre">
+          <span class="callout-title">نطاق الاستخدام والحدود</span>
+          <p>استخدام النماذج السحابية يخضع للرصيد الشهري المجاني (100 رصيد) ومعدلات المزودين.</p>
+        </div>
+
+        <h2 id="sss">الأسئلة الشائعة</h2>
+          <div class="faq-list">
+            <details class="faq-item" open><summary>كم يكلّف وضع Prompt Mode؟</summary><p>الاستكشاف والأسئلة التوضيحية مجانية (0 رصيد)، وتوليد البرومبت المدقّق النهائي يستهلك 5 أرصدة فقط من رصيدك الشهري المجاني.</p></details>
+          </div>
+
+        
+
+        <!-- Direct Commission / Similar Project Order Banner -->
+        <section class="proj-order-callout" data-spotlight>
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;"><span class="eyebrow-dot is-pulse"></span> اطلب مشروعاً مشابهاً · تواصل مباشر</div>
+            <h3>هل تريد بناء منتج خاص بك بجودة HaKING AI؟</h3>
+            <p>اطلب موقعاً فائق السرعة، تطبيق SaaS، أو أداة ذكاء اصطناعي — أنشئ بطاقة طلبك في 20 ثانية وسأرد عليك بخطة واضحة خلال 24 ساعة.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-accent btn-magnetic" data-open-order data-order-ref="HaKING AI">⚡ ابدأ طلبك الآن</button>
+            <a class="btn btn-forest btn-icon" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-bionluk" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 6.7h4.35c2.05 0 3.35 1.05 3.35 2.72 0 1.15-.65 2.02-1.72 2.36v.06c1.32.3 2.17 1.24 2.17 2.66 0 1.92-1.48 3.05-3.75 3.05H8.1V6.7zm3.88 4.45c1.04 0 1.66-.48 1.66-1.33 0-.82-.62-1.26-1.66-1.26h-1.62v2.59h1.62zm.3 4.54c1.14 0 1.8-.52 1.8-1.43 0-.93-.68-1.41-1.84-1.41h-1.88v2.84h1.92z" fill="currentColor"/></svg><span>اطلب عبر Bionluk ↗</span></a>
+            <a class="btn btn-secondary" href="iletisim.html">تواصل →</a>
+          </div>
+        </section>
+
+        <!-- Cinematic Prev / Next Project Navigation Deck -->
+        <nav class="proj-pager" aria-label="تصفح المشاريع المجاورة">
+          <a class="proj-pager-card" href="proje-to.html" data-spotlight>
+            <span class="mono proj-pager-dir">← المنتج السابق</span>
+            <strong>TO by HaKING <small class="mono" dir="ltr">v0.6.1</small></strong>
+            <span>الذكاء الاصطناعي</span>
+          </a>
+          <a class="proj-pager-card is-next" href="proje-tuval.html" data-spotlight>
+            <span class="mono proj-pager-dir">المنتج التالي →</span>
+            <strong>TUVAL (Web Studio) <small class="mono" dir="ltr">v21.0</small></strong>
+            <span>التصميم والويب</span>
+          </a>
+        </nav>
+
+        <section style="margin-top:34px;">
+                <h2 style="margin-top:0;">المزيد في نفس المجال</h2>
+                <div class="grid-3" style="margin-top:16px;">
+                  <article class="article-card" style="padding:16px;" data-spotlight>
+                        <span class="tag" dir="ltr">v0.6.1</span>
+                        <h3 style="font-size:1.02rem;"><a href="proje-to.html">TO by HaKING</a></h3>
+                        <p style="font-size:0.84rem;">محوّل ملفات شامل يضم 74 أداة (52 محلية بالكامل داخل جهازك + 22 عبر HTTPS)، إزالة خلفية الصور بنموذج MODNet FP16 ONNX واستوديو إنشاء PDF مرئي.</p>
+                        <a class="text-link" href="proje-to.html" style="margin-top:auto;">استكشف المنتج →</a>
+                      </article>
+                </div>
+              </section>
+
+        <section class="author-card" aria-label="عن المطوّر خالط غونيش (HaKING)">
+    <img src="../assets/images/halit-gunes/halit-gunes.webp" alt="خالط غونيش (Halit Güneş · HaKING · HaKING06) — مهندس برمجيات ومؤسس استوديو haking.tr" width="84" height="84" loading="lazy">
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">المطوّر والمؤسس · HAKING</div>
+      <h3>خالط غونيش (Halit Güneş) (HaKING06)</h3>
+      <p>خالط غونيش (Halit Güneş / HaKING06) مهندس برمجيات مستقل في إسطنبول، طالب برمجة حاسوب بجامعة إسطنبول كولتور وعضو Google Developer Program Premium (24 شارة موثّقة). مطوّر Ritavo (تطبيق ويندوز أصلي بحجم 473 كيلوبايت بـ C++20/Win32)، وCS2 Studio v0.20.0 (25 لغة · 15,496 صفحة)، وTUVAL v21.0، وSPREAD v14.3.1، وTO by HaKING، وHaKING AI، ومتاح لتنفيذ المواقع والتطبيقات المخصصة والذكاء الاصطناعي.</p>
+      <div class="social-pills" style="margin-top:12px;">
+        <button type="button" class="social-pill social-order-pill" data-open-order><span>⚡ اطلب مشروعك</span></button>
+        <a class="social-pill" href="hakkimda.html"><span>عن خالط غونيش →</span></a>
+        <a class="social-pill social-gdev" href="https://g.dev/halitgunes" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-gdev" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 6.2 3 12l5.6 5.8 1.9-1.9L6.8 12l3.7-3.9-1.9-1.9z" fill="#4285F4"/><path d="M15.4 6.2 21 12l-5.6 5.8-1.9-1.9L17.2 12l-3.7-3.9 1.9-1.9z" fill="#34A853"/><path d="M9.6 18.8 12.6 5.2h2l-3 13.6h-2z" fill="#FBBC04"/></svg><span>g.dev (24)</span></a>
+        <a class="social-pill social-linkedin" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-linkedin" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2zM8.09 18.74H5.16V9.53h2.93v9.21zM6.63 8.27a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.11 10.47h-2.92v-4.48c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.56H9.69V9.53h2.8v1.26h.04c.39-.74 1.34-1.52 2.76-1.52 2.95 0 3.45 1.94 3.45 4.47v5z"/></svg><span>LinkedIn</span></a>
+        <a class="social-pill social-bionluk" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-bionluk" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 6.7h4.35c2.05 0 3.35 1.05 3.35 2.72 0 1.15-.65 2.02-1.72 2.36v.06c1.32.3 2.17 1.24 2.17 2.66 0 1.92-1.48 3.05-3.75 3.05H8.1V6.7zm3.88 4.45c1.04 0 1.66-.48 1.66-1.33 0-.82-.62-1.26-1.66-1.26h-1.62v2.59h1.62zm.3 4.54c1.14 0 1.8-.52 1.8-1.43 0-.93-.68-1.41-1.84-1.41h-1.88v2.84h1.92z" fill="currentColor"/></svg><span>Bionluk</span></a>
+        <a class="social-pill social-github" href="https://github.com/HaKING06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-github" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
+      </div>
+    </div>
+  </section>
+      </article>
+    </div>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <!-- Prominent Studio Direct Order / Contact Ribbon above Footer Columns -->
+      <div class="footer-order-banner" data-spotlight>
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px;"><span class="eyebrow-dot is-pulse"></span> متاح للمشاريع الجديدة · رد خلال 24 ساعة</div>
+          <h3>هل ترغب في طلب موقع ويب سريع، تطبيق مخصص أو أداة ذكاء اصطناعي؟</h3>
+          <p>أنشئ بطاقة طلبك هنا خلال 20 ثانية، أو احجز بأمان عبر Bionluk أو تواصل مباشرة عبر البريد الإلكتروني أو LinkedIn.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-accent btn-magnetic" data-open-order>⚡ ابدأ طلبك الآن</button>
+          <a class="btn btn-forest btn-icon" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-bionluk" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 6.7h4.35c2.05 0 3.35 1.05 3.35 2.72 0 1.15-.65 2.02-1.72 2.36v.06c1.32.3 2.17 1.24 2.17 2.66 0 1.92-1.48 3.05-3.75 3.05H8.1V6.7zm3.88 4.45c1.04 0 1.66-.48 1.66-1.33 0-.82-.62-1.26-1.66-1.26h-1.62v2.59h1.62zm.3 4.54c1.14 0 1.8-.52 1.8-1.43 0-.93-.68-1.41-1.84-1.41h-1.88v2.84h1.92z" fill="currentColor"/></svg><span>اطلب عبر Bionluk ↗</span></a>
+          <a class="btn btn-secondary" href="iletisim.html">تواصل →</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-mark" src="../assets/images/brand/logo-64.png?v=20270101-3" alt="HaKING HK emblem" width="38" height="38" loading="lazy">
+            <span class="brand-text">
+              <span class="brand-name" dir="ltr">HaKING<span class="brand-dot">.tr</span></span>
+              <span class="brand-sub">خالط غونيش · HaKING06</span>
+            </span>
+          </a>
+          <p>استوديو البرمجيات المستقل لـ <strong>خالط غونيش (HaKING)</strong>. 20 مشروعاً مفتوح المصدر، 19 خدمة حية على <code>*.haking.tr</code> وتطوير مواقع وتطبيقات مخصصة.</p>
+          <div class="social-pills" style="margin-top:16px;">
+            <a class="social-pill social-linkedin" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-linkedin" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2zM8.09 18.74H5.16V9.53h2.93v9.21zM6.63 8.27a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.11 10.47h-2.92v-4.48c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.56H9.69V9.53h2.8v1.26h.04c.39-.74 1.34-1.52 2.76-1.52 2.95 0 3.45 1.94 3.45 4.47v5z"/></svg><span>LinkedIn</span></a>
+            <a class="social-pill social-bionluk" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-bionluk" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 6.7h4.35c2.05 0 3.35 1.05 3.35 2.72 0 1.15-.65 2.02-1.72 2.36v.06c1.32.3 2.17 1.24 2.17 2.66 0 1.92-1.48 3.05-3.75 3.05H8.1V6.7zm3.88 4.45c1.04 0 1.66-.48 1.66-1.33 0-.82-.62-1.26-1.66-1.26h-1.62v2.59h1.62zm.3 4.54c1.14 0 1.8-.52 1.8-1.43 0-.93-.68-1.41-1.84-1.41h-1.88v2.84h1.92z" fill="currentColor"/></svg><span>Bionluk</span></a>
+            <a class="social-pill social-github" href="https://github.com/HaKING06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-github" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
+            <a class="social-pill social-gdev" href="https://g.dev/halitgunes" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-gdev" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 6.2 3 12l5.6 5.8 1.9-1.9L6.8 12l3.7-3.9-1.9-1.9z" fill="#4285F4"/><path d="M15.4 6.2 21 12l-5.6 5.8-1.9-1.9L17.2 12l-3.7-3.9 1.9-1.9z" fill="#34A853"/><path d="M9.6 18.8 12.6 5.2h2l-3 13.6h-2z" fill="#FBBC04"/></svg><span>g.dev</span></a>
+            <a class="social-pill social-youtube" href="https://www.youtube.com/@gunshalit" target="_blank" rel="noopener noreferrer"><svg class="brand-ic brand-ic-youtube" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.02 7.2a2.96 2.96 0 0 0-2.08-2.1C19.1 4.6 12 4.6 12 4.6s-7.1 0-8.94.5A2.96 2.96 0 0 0 .98 7.2C.5 9.05.5 12 .5 12s0 2.95.48 4.8a2.96 2.96 0 0 0 2.08 2.1c1.84.5 8.94.5 8.94.5s7.1 0 8.94-.5a2.96 2.96 0 0 0 2.08-2.1c.48-1.85.48-4.8.48-4.8s0-2.95-.48-4.8zM9.75 15.22V8.78L15.4 12l-5.65 3.22z"/></svg><span>YouTube</span></a>
+            <a class="social-pill social-steam" href="https://steamcommunity.com/profiles/76561199760755154/" target="_blank" rel="noopener noreferrer"><svg class="brand-ic brand-ic-steam" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5A10.5 10.5 0 0 0 1.98 15.1l4.42 1.82a2.95 2.95 0 0 1 1.68-.52l2.14-3.1v-.04a3.95 3.95 0 1 1 3.95 3.95h-.09l-3.05 2.18a2.96 2.96 0 0 1-5.84.53L2.6 18.85A10.5 10.5 0 1 0 12 1.5zm-3.9 16.4a1.95 1.95 0 0 1-1.95-1.95c0-.16.02-.32.06-.47l1.22.5a1.45 1.45 0 0 0 1.93-.76 1.45 1.45 0 0 0-.77-1.92l-1.26-.52a1.95 1.95 0 1 1 .77 3.74v1.38zm6.07-5.69a2.45 2.45 0 1 0 0-4.9 2.45 2.45 0 0 0 0 4.9zm0-1.2a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Steam</span></a>
+            <a class="social-pill social-coffee" href="https://buymeacoffee.com/haking" target="_blank" rel="noopener noreferrer"><svg class="brand-ic brand-ic-coffee" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>دعم</span></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>المنتجات الرائدة</h4>
+          <ul>
+            <li><a href="proje-ritavo.html">Ritavo (C++20 · v1.4.0)</a></li>
+            <li><a href="proje-cs2studio.html">CS2 Studio (v0.20.0)</a></li>
+            <li><a href="proje-tuval.html">TUVAL Web Studio (v21.0)</a></li>
+            <li><a href="proje-spread.html">SPREAD (v14.3.1)</a></li>
+            <li><a href="proje-to.html">TO by HaKING (v0.6.1)</a></li>
+            <li><a href="projects.html">جميع المشاريع (20) →</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الأدوات والمقالات</h4>
+          <ul>
+            <li><a href="araclar.html">أدوات مجانية (5 أدوات)</a></li>
+            <li><a href="durum.html">الحالة الحية (20 خدمة)</a></li>
+            <li><a href="haberler.html">الأخبار والإصدارات</a></li>
+            <li><a href="blog.html">المقالات الهندسية</a></li>
+            <li><a href="../haking-ai-prompt-modu.html">وضع البرومبت Prompt Mode</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>خالط غونيش والطلبات</h4>
+          <ul>
+            <li><a href="hakkimda.html">عن خالط غونيش</a></li>
+            <li><a href="hakkimda.html#google-developer">مطورو Google (24 شارة)</a></li>
+            <li><a href="github.html">GitHub (20)</a></li>
+            <li><a href="proje-yaptir.html">اطلب موقعاً أو تطبيقاً</a></li>
+            <li><a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer">اطلب عبر Bionluk ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer">حساب LinkedIn ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الثقة والتواصل</h4>
+          <ul>
+            <li><a href="iletisim.html">اتصل بنا</a></li>
+            <li><a href="yayin-ilkeleri.html">سياسة النشر</a></li>
+            <li><a href="gizlilik-politikasi.html">سياسة الخصوصية</a></li>
+            <li><a href="cerez-politikasi.html">سياسة ملفات الارتباط</a></li>
+            <li><a href="terms.html">شروط الاستخدام</a></li>
+            <li><a href="site-haritasi.html">خريطة الموقع</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2027</span> HaKING (haking.tr) · خالط غونيش (Halit Güneş) (HaKING06) · إسطنبول، تركيا</span>
+        <div class="footer-bottom-links">
+          <a href="../proje-haking-ai.html" data-lang-choice="tr" data-target-key="proje-haking-ai.html">Türkçe</a>
+          <a href="../en/proje-haking-ai.html" data-lang-choice="en" data-target-key="proje-haking-ai.html">English</a>
+          <a href="proje-haking-ai.html" data-lang-choice="ar" data-target-key="proje-haking-ai.html" aria-current="true">العربية</a>
+          <button type="button" data-open-cookie-settings class="footer-link-btn">إعدادات الكوكيز</button>
+          <a href="#icerik">للأعلى ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="وصول سريع للمشروع" hidden>
+    <div class="mobile-sticky-info">
+      <strong>HaKING AI</strong>
+      <span class="mono" dir="ltr">v1.23.2</span>
+    </div>
+    <div class="mobile-sticky-actions">
+      <a class="btn btn-accent btn-sm" href="https://ai.haking.tr/" target="_blank" rel="noopener noreferrer">فتح التطبيق الحي ↗</a>
+      <button type="button" class="btn btn-forest btn-sm" data-open-order data-order-ref="HaKING AI">اطلب</button>
+    </div>
+  </div>
+
+  <!-- Floating Desktop Quick-Order & Direct Contact Availability Pill -->
+  <button type="button" class="quick-order-fab" id="quick-order-fab" data-open-order aria-label="ابدأ طلب مشروعك أو تواصل معنا">
+    <span class="qof-dot" aria-hidden="true"></span>
+    <span class="qof-label">اطلب مشروعك · تواصل</span>
+  </button>
+
+  <!-- Dedicated Native-Style Mobile Bottom Navigation Dock (<= 880px) -->
+  <nav class="mobile-app-dock" aria-label="التنقل السريع للجوال">
+    <a class="dock-item" href="index.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>الرئيسية</span>
+    </a>
+    <a class="dock-item is-active" href="projects.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>المشاريع</span>
+    </a>
+    <button type="button" class="dock-item dock-search-pill" data-open-search aria-label="بحث">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+      <span>بحث</span>
+    </button>
+    <a class="dock-item" href="hakkimda.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+      <span>عنّي</span>
+    </a>
+    <button type="button" class="dock-item dock-order-item" data-open-order aria-label="اطلب مشروعك">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      <span>اطلب</span>
+    </button>
+  </nav>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="العودة للأعلى" hidden>↑</button>
+
+  <!-- Live Toast Feedback Stack -->
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Quick Order & Direct Contact Modal (Available on Every Page in TR / EN / AR!) -->
+  <div class="modal-backdrop quickview-backdrop sheet-backdrop" id="order-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>
+    <div class="modal-box quickview-box order-modal-box sheet-box" data-lenis-prevent>
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="quickview-head order-modal-head">
+        <div class="quickview-badges">
+          <span class="live-pill mono" style="font-size:0.7rem;">متاح · رد خلال 24 ساعة</span>
+          <strong id="order-modal-title">طلب مشروع سريع والتواصل المباشر</strong>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-order aria-label="إغلاق">إغلاق ✕</button>
+      </div>
+
+      <form class="quickview-body order-modal-body" id="quick-order-form" data-lenis-prevent>
+        <p class="order-intro-note">اختر تفاصيل مشروعك في 20 ثانية لتوليد بطاقة طلب منظمة فوراً، ثم أرسلها بنقرة واحدة عبر <strong>Bionluk</strong> أو <strong>البريد الإلكتروني</strong> أو <strong>LinkedIn</strong>.</p>
+
+        <div class="order-step-block">
+          <span class="order-step-label mono">01 · ما المشروع الذي تريد تنفيذه؟</span>
+          <div class="order-pill-grid" role="radiogroup" aria-label="نوع الخدمة">
+            <button type="button" class="order-choice-btn is-active" data-order-service="kurumsal" data-order-label="موقع تعريفي / شركة" data-order-eta="5–9 أيام" aria-pressed="true">
+                  <strong>موقع تعريفي / شركة</strong>
+                  <small class="mono">5–9 أيام</small>
+                </button><button type="button" class="order-choice-btn" data-order-service="webapp" data-order-label="تطبيق ويب مخصص / SaaS" data-order-eta="2–4 أسابيع" aria-pressed="false">
+                  <strong>تطبيق ويب مخصص / SaaS</strong>
+                  <small class="mono">2–4 أسابيع</small>
+                </button><button type="button" class="order-choice-btn" data-order-service="ai" data-order-label="ذكاء اصطناعي / بوت محادثة" data-order-eta="1–3 أسابيع" aria-pressed="false">
+                  <strong>ذكاء اصطناعي / بوت محادثة</strong>
+                  <small class="mono">1–3 أسابيع</small>
+                </button><button type="button" class="order-choice-btn" data-order-service="3d" data-order-label="موقع ثلاثي الأبعاد WebGL" data-order-eta="2–3 أسابيع" aria-pressed="false">
+                  <strong>موقع ثلاثي الأبعاد WebGL</strong>
+                  <small class="mono">2–3 أسابيع</small>
+                </button><button type="button" class="order-choice-btn" data-order-service="extension" data-order-label="إضافة متصفح Chrome/Edge" data-order-eta="1–2 أسبوع" aria-pressed="false">
+                  <strong>إضافة متصفح Chrome/Edge</strong>
+                  <small class="mono">1–2 أسبوع</small>
+                </button><button type="button" class="order-choice-btn" data-order-service="revamp" data-order-label="تحديث موقع وتحسين SEO" data-order-eta="4–8 أيام" aria-pressed="false">
+                  <strong>تحديث موقع وتحسين SEO</strong>
+                  <small class="mono">4–8 أيام</small>
+                </button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-row">
+            <label for="qo-budget">02 · الباقة / مستوى الميزانية</label>
+            <select id="qo-budget" name="budget">
+              <option value="باقة البداية (تسليم سريع)">باقة البداية (تسليم سريع)</option><option value="مشروع احترافي متكامل">مشروع احترافي متكامل</option><option value="عرض مخصص / متقدم">عرض مخصص / متقدم</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="qo-timeline">03 · مدة التسليم المطلوبة</label>
+            <select id="qo-timeline" name="timeline">
+              <option value="عاجل (أسبوع)">عاجل (أسبوع)</option><option value="قياسي (2–3 أسابيع)" selected>قياسي (2–3 أسابيع)</option><option value="جدول مرن">جدول مرن</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-row">
+            <label for="qo-name">الاسم أو العلامة التجارية</label>
+            <input id="qo-name" name="name" type="text" placeholder="مثال: أحمد علي / شركة">
+          </div>
+          <div class="form-row">
+            <label for="qo-contact">البريد الإلكتروني أو وسيلة التواصل</label>
+            <input id="qo-contact" name="contact" type="text" placeholder="name@domain.com أو حسابك">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="qo-notes">ملخص المشروع والأهداف (اختياري)</label>
+          <textarea id="qo-notes" name="notes" style="min-height:76px;" placeholder="مثال: أرغب في تصميم موقع سريع متعدد اللغات أو تطبيق ويب مخصص..."></textarea>
+        </div>
+
+        <div class="order-ticket-preview">
+          <div class="order-ticket-top">
+            <span class="mono" id="qo-ticket-id">TICKET #HK-2027</span>
+            <button type="button" class="mini-util-btn" id="qo-copy-btn">نسخ ملخص الطلب</button>
+          </div>
+          <pre id="qo-preview" class="mono"></pre>
+        </div>
+
+        <p id="qo-status" class="mono" style="margin:0;font-size:0.78rem;color:var(--forest);" aria-live="polite"></p>
+      </form>
+
+      <div class="quickview-foot order-modal-foot">
+        <a class="btn btn-forest btn-sm btn-icon" id="qo-bionluk-btn" href="https://bionluk.com/halitguns06" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-bionluk" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 6.7h4.35c2.05 0 3.35 1.05 3.35 2.72 0 1.15-.65 2.02-1.72 2.36v.06c1.32.3 2.17 1.24 2.17 2.66 0 1.92-1.48 3.05-3.75 3.05H8.1V6.7zm3.88 4.45c1.04 0 1.66-.48 1.66-1.33 0-.82-.62-1.26-1.66-1.26h-1.62v2.59h1.62zm.3 4.54c1.14 0 1.8-.52 1.8-1.43 0-.93-.68-1.41-1.84-1.41h-1.88v2.84h1.92z" fill="currentColor"/></svg><span>نسخ والطلب عبر Bionluk ↗</span></a>
+        <a class="btn btn-accent btn-sm" id="qo-mailto-btn" href="mailto:merhaba@haking.tr">إرسال عبر البريد ↗</a>
+        <a class="btn btn-secondary btn-sm btn-icon" id="qo-linkedin-btn" href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener noreferrer me"><svg class="brand-ic brand-ic-linkedin" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2zM8.09 18.74H5.16V9.53h2.93v9.21zM6.63 8.27a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.11 10.47h-2.92v-4.48c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.56H9.69V9.53h2.8v1.26h.04c.39-.74 1.34-1.52 2.76-1.52 2.95 0 3.45 1.94 3.45 4.47v5z"/></svg><span>رسالة LinkedIn ↗</span></a>
+        <a class="text-link" href="proje-yaptir.html" style="margin-inline-start:auto;font-size:0.82rem;">الباقات والحاسبة الكاملة →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple-Style Glassmorphism Artwork & Poster Lightbox Viewer -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <div class="lightbox-meta">
+          <span class="tag tag-accent" id="lightbox-badge">معرض</span>
+          <strong id="lightbox-title">معاينة مرئية</strong>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev" aria-label="الصورة السابقة">←</button>
+          <span class="mono lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next" aria-label="الصورة التالية">→</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-close-lightbox aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <figure class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1200" height="675" loading="lazy">
+      </figure>
+      <div class="lightbox-foot">
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-actions" id="lightbox-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Search Command Modal (Desktop Palette / Mobile Bottom Sheet) -->
+  <div class="modal-backdrop sheet-backdrop" id="search-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="modal-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="modal-search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label for="global-search-input" id="search-modal-title" class="sr-only">بحث في الموقع</label>
+        <input id="global-search-input" type="search" placeholder="ابحث عن مشروع، أداة، Ritavo، CS2 Studio، TUVAL أو اطلب موقعاً..." autocomplete="off">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-search>إغلاق</button>
+      </div>
+      <div class="cmd-scope-bar" role="tablist" aria-label="نطاق البحث">
+        <button type="button" class="cmd-scope is-active" data-cmd-scope="all">الكل</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="Proje">المشاريع</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="yazi">المقالات</button>
+        <button type="button" class="cmd-scope" data-cmd-scope="action">أوامر سريعة</button>
+      </div>
+      <div class="modal-results" id="global-search-results"></div>
+      <div class="modal-foot">
+        <span id="global-search-count">جاهز</span>
+        <span>↑↓ تنقّل · Enter فتح · T مظهر · Esc إغلاق</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reading List / Bookmarks Modal -->
+  <div class="modal-backdrop sheet-backdrop" id="bookmarks-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title" hidden>
+    <div class="modal-box sheet-box">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="modal-search-bar">
+        <strong id="bookmarks-modal-title" style="flex:1;">قائمة المحفوظات (محلياً)</strong>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-bookmarks>إغلاق</button>
+      </div>
+      <div class="modal-results" id="bookmarks-list"></div>
+      <div class="modal-foot">
+        <span>تبقى محفوظاتك داخل متصفحك فقط.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Project Quick-Inspect Drawer / Mobile Bottom Sheet -->
+  <div class="modal-backdrop quickview-backdrop sheet-backdrop" id="project-quickview-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-box quickview-box sheet-box" data-lenis-prevent>
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="quickview-head">
+        <div class="quickview-badges" id="qv-badges"></div>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-quickview aria-label="إغلاق المعاينة السريعة">إغلاق ✕</button>
+      </div>
+      <div class="quickview-body" id="qv-body" data-lenis-prevent></div>
+      <div class="quickview-foot" id="qv-foot"></div>
+    </div>
+  </div>
+
+  <!-- Cookie & Storage Notice -->
+  <aside class="cookie-bar" id="cookie-bar" aria-label="إشعار ملفات الارتباط والتخزين" hidden>
+    <h4>ملفات الارتباط والتخزين المحلي</h4>
+    <p>يستخدم haking.tr التخزين المحلي لحفظ المظهر وقائمة المحفوظات. عند تفعيل Google AdSense قد تُستخدم ملفات ارتباط إعلانية. <a href="cerez-politikasi.html">سياسة الكوكيز</a> · <a href="gizlilik-politikasi.html">الخصوصية</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-sm" data-cookie-choice="accepted">حسناً</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-cookie-choice="essential">الأساسي فقط</button>
+      <a class="text-link" href="cerez-politikasi.html" style="font-size:0.82rem;margin-inline-start:auto;">التفاصيل →</a>
+    </div>
+  </aside>
+</body>
+</html>

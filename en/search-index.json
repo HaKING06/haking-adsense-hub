@@ -1,44 +1,34 @@
 [
   {
     "title": "HaKING (haking.tr) — Halit Gunes Software Studio & 20 Open-Source Products",
-    "desc": "Flagship hub of Halit Gunes (HaKING06): 20 open-source products (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) and 19 live services.",
+    "desc": "20 open-source products and 19 live *.haking.tr services.",
     "url": "index.html",
     "type": "Studio",
     "tags": [
       "haking",
-      "haking.tr",
-      "haking06",
-      "halit",
       "halit gunes",
       "studio",
-      "home",
       "ritavo",
-      "to"
+      "order"
     ]
   },
   {
-    "title": "About Halit Gunes (HaKING) — Software Engineer, Google Dev (24 Badges) & CV",
-    "desc": "Full biography, Istanbul Kultur University education, Google Developer Program Premium (24 badges · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & 20 open-source repos.",
+    "title": "About Halit Gunes (HaKING) — Software Engineer & Google Dev (24 Badges)",
+    "desc": "Full biography, Istanbul Kultur University, Google Dev Premium, LinkedIn & Bionluk.",
     "url": "hakkimda.html",
     "type": "About",
     "tags": [
       "halit",
-      "halit gunes",
-      "haking",
-      "haking06",
       "about",
       "cv",
       "google developer",
-      "g.dev",
-      "gdg istanbul",
       "badges",
-      "linkedin",
       "bionluk"
     ]
   },
   {
     "title": "Open-Source Projects Catalog (20 Products)",
-    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 langs · 15,496 pages), TUVAL v21.0 (102 blocks), SPREAD v14.3.1 (12 strategies · /cashout), TO v0.6.1, HaKING AI v1.23.2 & more.",
+    "desc": "Ritavo, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1 & more.",
     "url": "projects.html",
     "type": "Catalog",
     "tags": [
@@ -46,80 +36,66 @@
       "catalog",
       "open source",
       "github",
-      "ritavo",
-      "c++20",
-      "to",
-      "spray arena",
-      "map veto"
+      "c++20"
     ]
   },
   {
     "title": "Free Online Engineering Tools Studio (5 Tools)",
-    "desc": "AI Prompt Builder, CS2 Valve Cent & Break-Even, OKLCH/WCAG Contrast Studio, Weighted Grade Simulator, and Google SERP Previewer.",
+    "desc": "AI Prompt Builder, CS2 Valve Cent, OKLCH/WCAG, Grade Simulator & Google SERP.",
     "url": "araclar.html",
     "type": "Tools",
     "tags": [
       "tools",
       "wcag",
       "oklch",
-      "valve cent",
-      "serp",
-      "prompt builder",
-      "grade calculator"
+      "serp"
     ]
   },
   {
-    "title": "Live Ecosystem Status & Architecture Map (20 Services)",
-    "desc": "Live version inventory, infrastructure map, and in-browser RTT reachability checker for every active *.haking.tr service.",
+    "title": "Live Ecosystem Status (20 Services)",
+    "desc": "Live version inventory and browser RTT ping dashboard.",
     "url": "durum.html",
     "type": "Status",
     "tags": [
       "status",
-      "live",
       "ping",
-      "cloudflare",
-      "uptime"
+      "cloudflare"
     ]
   },
   {
-    "title": "Hire Halit Gunes — Custom Web, AI & Software Development",
-    "desc": "Commission fast websites, SaaS/AI web apps, 3D WebGL showcases, and browser extensions with transparent scope estimates and Bionluk escrow.",
+    "title": "Hire Halit Gunes — Order a Custom Website, AI App or Software",
+    "desc": "Transparent packages, scope estimator, Bionluk escrow & direct order.",
     "url": "proje-yaptir.html",
-    "type": "Hire",
+    "type": "Order",
     "tags": [
       "hire",
+      "order",
       "freelance",
-      "custom website",
-      "web app",
-      "saas",
-      "bionluk",
-      "quote"
+      "website",
+      "bionluk"
     ]
   },
   {
-    "title": "GitHub Open-Source Matrix (github.com/HaKING06 · 20 Products)",
-    "desc": "20 public GitHub repositories, live stars/commits telemetry, and license transparency.",
+    "title": "GitHub Open-Source Matrix (20 Products)",
+    "desc": "Public GitHub repositories and live API verification.",
     "url": "github.html",
     "type": "GitHub",
     "tags": [
       "github",
       "open source",
-      "mit",
-      "repositories",
-      "haking06"
+      "mit"
     ]
   },
   {
-    "title": "Contact Halit Gunes — LinkedIn, Bionluk & merhaba@haking.tr",
-    "desc": "Official channels, instant mail composer, and digital vCard download.",
+    "title": "Contact Halit Gunes — Email, Bionluk & LinkedIn",
+    "desc": "Official direct contact channels and message composer.",
     "url": "iletisim.html",
     "type": "Contact",
     "tags": [
       "contact",
       "email",
       "linkedin",
-      "bionluk",
-      "support"
+      "bionluk"
     ]
   },
   {

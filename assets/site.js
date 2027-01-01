@@ -1,13 +1,17 @@
-/* HaKING (haking.tr) — v11.0 Bilingual TR/EN + Ultra-Modern Project UI + GSAP/Lenis/Three.js Engine */
+/* HaKING (haking.tr) — v12.0 Trilingual TR/EN/AR + Scroll-Sync + Quick Order Hub + GSAP/Lenis/Three.js */
 (() => {
   'use strict';
 
-  const IS_EN = document.documentElement.lang === 'en';
-  const LOCALE = IS_EN ? 'en-US' : 'tr-TR';
+  const LANG = document.documentElement.lang === 'en' ? 'en' : document.documentElement.lang === 'ar' ? 'ar' : 'tr';
+  const IS_EN = LANG === 'en';
+  const IS_AR = LANG === 'ar';
+  const LOCALE = IS_EN ? 'en-US' : IS_AR ? 'ar-SA' : 'tr-TR';
+  const tr3 = (tr, en, ar) => (IS_AR ? (ar ?? en) : IS_EN ? en : tr);
   const STORAGE_THEME = 'haking_theme_v2';
   const STORAGE_BOOKMARKS = 'haking_bookmarks_v2';
   const STORAGE_COOKIE = 'haking_cookie_pref_v2';
   const STORAGE_SOUND = 'haking_sound_v1';
+  const STORAGE_LANG_SCROLL = 'haking_lang_scroll_v1';
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -17,14 +21,17 @@
 
   let lenisInstance = null;
   let openQuickViewSlugFn = null;
+  let openOrderModalFn = null;
   let toggleSoundFn = null;
   let playSynthFn = () => {};
+  let pendingLangScrollData = null;
 
   function isAnyModalOpen() {
     return Boolean(
       ($('#search-modal') && !$('#search-modal').hidden) ||
       ($('#bookmarks-modal') && !$('#bookmarks-modal').hidden) ||
       ($('#project-quickview-modal') && !$('#project-quickview-modal').hidden) ||
+      ($('#order-modal') && !$('#order-modal').hidden) ||
       ($('#lightbox-modal') && !$('#lightbox-modal').hidden)
     );
   }
@@ -106,8 +113,8 @@
       btn.setAttribute(
         'aria-label',
         isDark
-          ? IS_EN ? 'Switch to Light Archival Paper theme' : 'Açık kağıt temasına geç'
-          : IS_EN ? 'Switch to Dark Obsidian theme' : 'Koyu obsidyen temasına geç'
+          ? tr3('Açık kağıt temasına geç', 'Switch to Light Archival Paper theme', 'التبديل إلى المظهر النهاري')
+          : tr3('Koyu obsidyen temasına geç', 'Switch to Dark Obsidian theme', 'التبديل إلى المظهر الليلي')
       );
       const lbl = $('[data-theme-icon]', btn);
       if (lbl) lbl.textContent = isDark ? '☀' : '☾';
@@ -121,8 +128,8 @@
     if (announce) {
       showToast(
         next === 'dark'
-          ? IS_EN ? 'Dark Obsidian theme active' : 'Koyu Obsidyen tema aktif'
-          : IS_EN ? 'Light Archival Paper theme active' : 'Açık Arşiv Kâğıdı tema aktif'
+          ? tr3('Koyu Obsidyen tema aktif', 'Dark Obsidian theme active', 'تم تفعيل المظهر الليلي')
+          : tr3('Açık Arşiv Kâğıdı tema aktif', 'Light Archival Paper theme active', 'تم تفعيل المظهر النهاري')
       );
     }
   }
@@ -514,7 +521,7 @@
       if (descEl) descEl.textContent = btn.dataset.desc || '';
       if (liveBtn) {
         liveBtn.href = btn.dataset.live || 'projects.html';
-        liveBtn.textContent = btn.dataset.liveLabel || (IS_EN ? 'Launch Live ↗' : 'Canlı Siteye Git ↗');
+        liveBtn.textContent = btn.dataset.liveLabel || tr3('Canlı Siteye Git ↗', 'Launch Live ↗', 'افتح الموقع الحي ↗');
         if (btn.dataset.ext === 'true') {
           liveBtn.target = '_blank';
           liveBtn.rel = 'noopener noreferrer';
@@ -525,7 +532,7 @@
       }
       if (detailBtn) {
         detailBtn.href = btn.dataset.detail || 'projects.html';
-        detailBtn.textContent = btn.dataset.detailLabel || (IS_EN ? 'Inspect →' : 'İncele →');
+        detailBtn.textContent = btn.dataset.detailLabel || tr3('İncele →', 'Inspect →', 'معاينة ←');
       }
     };
 
@@ -832,29 +839,43 @@
     let activeIdx = 0;
     let activeScope = 'all';
 
-    const QUICK_ACTIONS = IS_EN
+    const QUICK_ACTIONS = IS_AR
       ? [
-          { title: 'Hire Me — Interactive Scope & Timeline Estimator', desc: 'Plan your web app or site in 30 seconds and export a ready brief', type: 'Action', url: 'proje-yaptir.html#kapsam-hesapla' },
-          { title: 'Toggle Theme (Dark Obsidian / Light Paper)', desc: 'Instant color scheme switch (Shortcut: T)', type: 'Action', action: 'theme' },
-          { title: 'Web Audio Micro-Synth Sounds', desc: 'Toggle zero-asset procedural UI click sounds', type: 'Action', action: 'sound' },
-          { title: 'Open HaKING CLI Console', desc: 'Switch to the interactive developer terminal on Home', type: 'Action', action: 'cli' },
-          { title: 'Compare Two Products Side by Side', desc: 'Architectural comparison across all 20 open-source products', type: 'Action', url: 'projects.html#karsilastir' },
-          { title: 'Google Developer Profile (g.dev/halitgunes · 24 Badges)', desc: 'Google Developer Program Premium, GDG Istanbul & 24 badges', type: 'Action', url: 'https://g.dev/halitgunes', ext: true },
-          { title: 'Bionluk Freelance Profile (bionluk.com/halitguns06)', desc: 'Order custom web/AI projects via escrow', type: 'Action', url: 'https://bionluk.com/halitguns06', ext: true },
-          { title: 'LinkedIn Profile (linkedin.com/in/halitgüneş06)', desc: 'Professional experience & network', type: 'Action', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
-          { title: 'Live Service Status & RTT Ping Test', desc: 'Measure live browser RTT to all 20 haking.tr endpoints', type: 'Action', url: 'durum.html' },
+          { title: '⚡ اطلب مشروعك الآن — بطاقة طلب فورية (20 ثانية)', desc: 'اختر نوع الموقع أو التطبيق وأرسل الطلب عبر Bionluk أو البريد', type: 'طلب', action: 'order' },
+          { title: 'حاسبة نطاق المشروع والمدة التقديرية', desc: 'خطّط موقعك أو تطبيقك خلال 30 ثانية واحصل على ملخص جاهز', type: 'أمر', url: 'proje-yaptir.html#kapsam-hesapla' },
+          { title: 'تبديل المظهر (ليلي / نهاري)', desc: 'تبديل فوري للمظهر (الاختصار: T)', type: 'أمر', action: 'theme' },
+          { title: 'المؤثرات الصوتية الخفيفة (Web Audio)', desc: 'تفعيل أو إيقاف النقرات الصوتية التفاعلية', type: 'أمر', action: 'sound' },
+          { title: 'فتح طرفية HaKING CLI', desc: 'الانتقال إلى وحدة التحكم التفاعلية في الصفحة الرئيسية', type: 'أمر', action: 'cli' },
+          { title: 'مقارنة مشروعين جنباً إلى جنب', desc: 'مقارنة معمارية وتقنية بين جميع المنتجات الـ 20', type: 'أمر', url: 'projects.html#karsilastir' },
+          { title: 'ملف Google Developer (24 شارة موثّقة)', desc: 'عضوية Google Developer Premium وGDG Istanbul', type: 'أمر', url: 'https://g.dev/halitgunes', ext: true },
+          { title: 'ملف Bionluk للعمل الحر (bionluk.com/halitguns06)', desc: 'اطلب مشروعك بأمان عبر Bionluk', type: 'أمر', url: 'https://bionluk.com/halitguns06', ext: true },
+          { title: 'الحالة الحية للخدمات واختبار RTT', desc: 'قياس سرعة الاستجابة لجميع خدمات *.haking.tr الـ 20', type: 'أمر', url: 'durum.html' },
         ]
-      : [
-          { title: 'Web Sitesi Yaptır — Canlı Kapsam & Süre Hesaplayıcı', desc: '30 saniyede proje planı çıkar ve teklif / Bionluk briefi hazırla', type: 'Komut', url: 'proje-yaptir.html#kapsam-hesapla' },
-          { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
-          { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
-          { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
-          { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '20 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
-          { title: 'Google Developer Profilini Aç (g.dev/halitgunes · 24 Rozet)', desc: 'Google Developer Program Premium, GDG Istanbul ve 24 doğrulanmış rozet', type: 'Komut', url: 'https://g.dev/halitgunes', ext: true },
-          { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
-          { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
-          { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
-        ];
+      : IS_EN
+        ? [
+            { title: '⚡ Quick Project Order & Direct Contact (20s)', desc: 'Build a structured order ticket for Bionluk, Email, or LinkedIn right here', type: 'Order', action: 'order' },
+            { title: 'Hire Me — Interactive Scope & Timeline Estimator', desc: 'Plan your web app or site in 30 seconds and export a ready brief', type: 'Action', url: 'proje-yaptir.html#kapsam-hesapla' },
+            { title: 'Toggle Theme (Dark Obsidian / Light Paper)', desc: 'Instant color scheme switch (Shortcut: T)', type: 'Action', action: 'theme' },
+            { title: 'Web Audio Micro-Synth Sounds', desc: 'Toggle zero-asset procedural UI click sounds', type: 'Action', action: 'sound' },
+            { title: 'Open HaKING CLI Console', desc: 'Switch to the interactive developer terminal on Home', type: 'Action', action: 'cli' },
+            { title: 'Compare Two Products Side by Side', desc: 'Architectural comparison across all 20 open-source products', type: 'Action', url: 'projects.html#karsilastir' },
+            { title: 'Google Developer Profile (g.dev/halitgunes · 24 Badges)', desc: 'Google Developer Program Premium, GDG Istanbul & 24 badges', type: 'Action', url: 'https://g.dev/halitgunes', ext: true },
+            { title: 'Bionluk Freelance Profile (bionluk.com/halitguns06)', desc: 'Order custom web/AI projects via escrow', type: 'Action', url: 'https://bionluk.com/halitguns06', ext: true },
+            { title: 'LinkedIn Profile (linkedin.com/in/halitgüneş06)', desc: 'Professional experience & network', type: 'Action', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
+            { title: 'Live Service Status & RTT Ping Test', desc: 'Measure live browser RTT to all 20 haking.tr endpoints', type: 'Action', url: 'durum.html' },
+          ]
+        : [
+            { title: '⚡ Hızlı Proje Siparişi & Doğrudan İletişim (20 sn)', desc: 'Siteden çıkmadan sipariş kartı oluştur; Bionluk, E-posta veya LinkedIn’e aktar', type: 'Sipariş', action: 'order' },
+            { title: 'Web Sitesi Yaptır — Canlı Kapsam & Süre Hesaplayıcı', desc: '30 saniyede proje planı çıkar ve teklif / Bionluk briefi hazırla', type: 'Komut', url: 'proje-yaptir.html#kapsam-hesapla' },
+            { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
+            { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
+            { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
+            { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '20 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
+            { title: 'Google Developer Profilini Aç (g.dev/halitgunes · 24 Rozet)', desc: 'Google Developer Program Premium, GDG Istanbul ve 24 doğrulanmış rozet', type: 'Komut', url: 'https://g.dev/halitgunes', ext: true },
+            { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
+            { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
+            { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
+          ];
 
     const close = () => {
       modal.hidden = true;
@@ -864,11 +885,13 @@
     const renderResults = (items) => {
       list.innerHTML = '';
       activeIdx = 0;
-      if (countEl) countEl.textContent = IS_EN ? `${items.length} results` : `${items.length} sonuç`;
+      if (countEl) countEl.textContent = tr3(`${items.length} sonuç`, `${items.length} results`, `${items.length} نتيجة`);
       if (!items.length) {
-        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">${
-          IS_EN ? 'No matching page, product, or action found.' : 'Eşleşen sayfa, proje veya komut bulunamadı.'
-        }</div>`;
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">${tr3(
+          'Eşleşen sayfa, proje veya komut bulunamadı.',
+          'No matching page, product, or action found.',
+          'لم يتم العثور على صفحة أو مشروع أو أمر مطابق.'
+        )}</div>`;
         return;
       }
       items.slice(0, 15).forEach((it, idx) => {
@@ -876,11 +899,12 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'search-result-item' + (idx === 0 ? ' is-selected' : '');
-          btn.style.cssText = 'width:100%;border:0;background:transparent;text-align:left;';
+          btn.style.cssText = 'width:100%;border:0;background:transparent;text-align:start;';
           btn.innerHTML = `<span><strong>${escHtml(it.title)}</strong><small>${escHtml(it.desc)}</small></span><span class="tag tag-accent">${escHtml(it.type)}</span>`;
           btn.addEventListener('click', () => {
             close();
-            if (it.action === 'theme') toggleTheme(true);
+            if (it.action === 'order' && openOrderModalFn) openOrderModalFn();
+            else if (it.action === 'theme') toggleTheme(true);
             else if (it.action === 'sound' && toggleSoundFn) toggleSoundFn();
             else if (it.action === 'cli') {
               if (switchHeroStageMode) {
@@ -913,9 +937,9 @@
       if (activeScope === 'action') {
         pool = QUICK_ACTIONS;
       } else if (activeScope === 'Proje') {
-        pool = data.filter((x) => x.type === 'Proje' || x.type === 'Product');
+        pool = data.filter((x) => ['Proje', 'Product', 'منتج'].includes(x.type));
       } else if (activeScope === 'yazi') {
-        pool = data.filter((x) => !['Proje', 'Product', 'Katalog', 'Catalog', 'Durum', 'Status'].includes(x.type));
+        pool = data.filter((x) => !['Proje', 'Product', 'منتج', 'Katalog', 'Catalog', 'الكتالوج', 'Durum', 'Status', 'الحالة'].includes(x.type));
       } else {
         pool = [...data, ...QUICK_ACTIONS];
       }
@@ -1053,7 +1077,7 @@
 
       const whatsNewHtml = (p.whatsNew || []).length
         ? `<div class="quickview-box-block">
-            <h4>${IS_EN ? `Latest Release Highlights (${escHtml(p.version)})` : `Son Sürüm Yenilikleri (${escHtml(p.version)})`}</h4>
+            <h4>${tr3(`Son Sürüm Yenilikleri (${escHtml(p.version)})`, `Latest Release Highlights (${escHtml(p.version)})`, `أبرز جديد الإصدار (${escHtml(p.version)})`)}</h4>
             <ul>${p.whatsNew.map((w) => `<li>${escHtml(w)}</li>`).join('')}</ul>
           </div>`
         : '';
@@ -1070,11 +1094,11 @@
         </div>
         <div class="grid-2" style="gap:12px;">
           <div class="quickview-box-block">
-            <h4>${IS_EN ? 'What It Solves' : 'Hangi İşler İçin Kullanılır?'}</h4>
+            <h4>${tr3('Hangi İşler İçin Kullanılır?', 'What It Solves', 'ما المشكلة التي يحلها؟')}</h4>
             <p style="font-size:0.88rem;margin:0;">${escHtml(p.useCase)}</p>
           </div>
           <div class="quickview-box-block">
-            <h4>${IS_EN ? 'Audience &amp; Tech Stack' : 'Hedef Kitle &amp; Teknoloji Yığını'}</h4>
+            <h4>${tr3('Hedef Kitle &amp; Teknoloji Yığını', 'Audience &amp; Tech Stack', 'الجمهور والتقنيات المستخدمة')}</h4>
             <p style="font-size:0.86rem;margin:0 0 8px;">${escHtml(p.audience)}</p>
             <div class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</div>
           </div>
@@ -1083,17 +1107,17 @@
       `;
 
       const liveBtn = p.liveUrl
-        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || (IS_EN ? 'Launch Live App' : 'Canlı Siteye Git'))} ↗</a>`
+        ? `<a class="btn btn-accent btn-sm" href="${escHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.downloadLabel || tr3('Canlı Siteye Git', 'Launch Live App', 'افتح الموقع الحي'))} ↗</a>`
         : '';
       const secBtn = p.secondaryLiveUrl
-        ? `<a class="btn btn-forest btn-sm" href="${escHtml(p.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.secondaryLiveLabel || (IS_EN ? 'Explore' : 'Özel Sayfa'))} ↗</a>`
+        ? `<a class="btn btn-forest btn-sm" href="${escHtml(p.secondaryLiveUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(p.secondaryLiveLabel || tr3('Özel Sayfa', 'Explore', 'استكشف'))} ↗</a>`
         : '';
 
       footEl.innerHTML = `
         ${liveBtn}
         ${secBtn}
-        <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">${IS_EN ? 'Full Technical Breakdown →' : 'Tam Teknik İnceleme →'}</a>
-        <a class="text-link" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-size:0.85rem;">${IS_EN ? 'GitHub Repo ↗' : 'GitHub Deposu ↗'}</a>
+        <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">${tr3('Tam Teknik İnceleme →', 'Full Technical Breakdown →', 'التحليل التقني الكامل ←')}</a>
+        <a class="text-link" href="${escHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" style="margin-inline-start:auto;font-size:0.85rem;">${tr3('GitHub Deposu ↗', 'GitHub Repo ↗', 'مستودع GitHub ↗')}</a>
       `;
 
       modal.hidden = false;
@@ -1176,7 +1200,11 @@
       const saved = list.some((x) => x.url === url);
       const compact = btn.classList.contains('mini-util-btn') || btn.classList.contains('proj-util-chip');
       btn.setAttribute('aria-pressed', String(saved));
-      if (IS_EN) {
+      if (IS_AR) {
+        btn.textContent = compact
+          ? (saved ? '★ محفوظ' : '☆ حفظ')
+          : (saved ? '★ في قائمة القراءة' : '☆ حفظ للقراءة');
+      } else if (IS_EN) {
         btn.textContent = compact
           ? (saved ? '★ Saved' : '☆ Save')
           : (saved ? '★ In reading list' : '☆ Save to reading list');
@@ -1189,25 +1217,25 @@
     const drawerList = $('#bookmarks-list');
     if (drawerList) {
       if (!list.length) {
-        drawerList.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">${
-          IS_EN
-            ? 'Your saved list is empty. Use the Save button on any product or guide page.'
-            : 'Henüz kaydettiğiniz yazı veya proje yok. Makale ve proje sayfalarındaki “Okuma listesine ekle” düğmesini kullanabilirsiniz.'
-        }</div>`;
+        drawerList.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.9rem;">${tr3(
+          'Henüz kaydettiğiniz yazı veya proje yok. Makale ve proje sayfalarındaki “Okuma listesine ekle” düğmesini kullanabilirsiniz.',
+          'Your saved list is empty. Use the Save button on any product or guide page.',
+          'قائمة المحفوظات فارغة حالياً. يمكنك الحفظ من أي صفحة مشروع أو مقال.'
+        )}</div>`;
       } else {
         drawerList.innerHTML = list.map((it) => `
           <div class="search-result-item" style="cursor:default;">
             <a href="${escHtml(it.url)}" style="flex:1;text-decoration:none;">
               <strong>${escHtml(it.title)}</strong>
-              <small>${escHtml(it.type || (IS_EN ? 'Saved' : 'İçerik'))}</small>
+              <small>${escHtml(it.type || tr3('İçerik', 'Saved', 'محفوظ'))}</small>
             </a>
-            <button type="button" class="btn btn-secondary btn-sm" data-remove-bookmark="${escHtml(it.url)}">${IS_EN ? 'Remove' : 'Kaldır'}</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-remove-bookmark="${escHtml(it.url)}">${tr3('Kaldır', 'Remove', 'حذف')}</button>
           </div>
         `).join('');
         $$('[data-remove-bookmark]', drawerList).forEach((b) => {
           b.addEventListener('click', () => {
             saveBookmarks(getBookmarks().filter((x) => x.url !== b.dataset.removeBookmark));
-            showToast(IS_EN ? 'Removed from saved list' : 'Okuma listesinden kaldırıldı');
+            showToast(tr3('Okuma listesinden kaldırıldı', 'Removed from saved list', 'تم الحذف من قائمة القراءة'));
           });
         });
       }
@@ -1219,14 +1247,14 @@
       btn.addEventListener('click', () => {
         const url = btn.dataset.url;
         const title = btn.dataset.title || document.title;
-        const type = btn.dataset.type || (IS_EN ? 'Item' : 'Makale');
+        const type = btn.dataset.type || tr3('Makale', 'Item', 'محتوى');
         const list = getBookmarks();
         const exists = list.some((x) => x.url === url);
         saveBookmarks(exists ? list.filter((x) => x.url !== url) : [{ url, title, type }, ...list]);
         showToast(
           exists
-            ? IS_EN ? 'Removed from saved list' : 'Okuma listesinden çıkarıldı'
-            : IS_EN ? 'Saved to reading list ★' : 'Okuma listesine kaydedildi ★'
+            ? tr3('Okuma listesinden çıkarıldı', 'Removed from saved list', 'تمت الإزالة من القائمة')
+            : tr3('Okuma listesine kaydedildi ★', 'Saved to reading list ★', 'تم الحفظ في قائمة القراءة ★')
         );
       });
     });
@@ -1313,8 +1341,8 @@
         try {
           await navigator.clipboard.writeText(pre.innerText);
           const orig = btn.textContent;
-          btn.textContent = IS_EN ? 'Copied ✓' : 'Kopyalandı ✓';
-          showToast(IS_EN ? 'Code copied to clipboard ✓' : 'Kod panoya kopyalandı ✓');
+          btn.textContent = tr3('Kopyalandı ✓', 'Copied ✓', 'تم النسخ ✓');
+          showToast(tr3('Kod panoya kopyalandı ✓', 'Code copied to clipboard ✓', 'تم نسخ الكود ✓'));
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {}
       });
@@ -1325,8 +1353,8 @@
         try {
           await navigator.clipboard.writeText(btn.dataset.copyText);
           const orig = btn.textContent;
-          btn.textContent = IS_EN ? 'Copied ✓' : 'Kopyalandı ✓';
-          showToast(IS_EN ? 'Copied to clipboard ✓' : 'Panoya kopyalandı ✓');
+          btn.textContent = tr3('Kopyalandı ✓', 'Copied ✓', 'تم النسخ ✓');
+          showToast(tr3('Panoya kopyalandı ✓', 'Copied to clipboard ✓', 'تم النسخ للحافظة ✓'));
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {}
       });
@@ -1408,7 +1436,7 @@
         if (levelSelect) levelSelect.value = 'all';
         if (searchInput) searchInput.value = '';
         update();
-        showToast(IS_EN ? 'Filters reset' : 'Filtreler sıfırlandı');
+        showToast(tr3('Filtreler sıfırlandı', 'Filters reset', 'تمت إعادة تعيين الفلاتر'));
       });
     }
 
@@ -1424,7 +1452,7 @@
         update();
         const projSec = $('#projeler') || $('#project-grid-root');
         if (projSec) smoothScrollToTarget(projSec);
-        showToast(IS_EN ? `Tech filter: ${tech}` : `Teknoloji filtresi: ${tech}`);
+        showToast(tr3(`Teknoloji filtresi: ${tech}`, `Tech filter: ${tech}`, `تصفية بالتقنية: ${tech}`));
       });
     }
     update();
@@ -1480,43 +1508,56 @@
     const status = $('#brief-status');
 
     const buildBrief = () => {
-      const type = $('#brief-type')?.value || (IS_EN ? 'Web Application' : 'Web Uygulaması');
-      const timeline = $('#brief-timeline')?.value || (IS_EN ? 'Flexible' : 'Esnek');
-      const name = $('#brief-name')?.value.trim() || (IS_EN ? '[Your Name]' : '[Adınız]');
-      const email = $('#brief-email')?.value.trim() || (IS_EN ? '[Email]' : '[E-posta]');
-      const notes = $('#brief-notes')?.value.trim() || (IS_EN ? 'We can refine the details on a quick discovery message.' : 'Ayrıntıları görüşmede netleştirebiliriz.');
+      const type = $('#brief-type')?.value || tr3('Web Uygulaması', 'Web Application', 'تطبيق ويب');
+      const timeline = $('#brief-timeline')?.value || tr3('Esnek', 'Flexible', 'مرن');
+      const name = $('#brief-name')?.value.trim() || tr3('[Adınız]', '[Your Name]', '[اسمك]');
+      const email = $('#brief-email')?.value.trim() || tr3('[E-posta]', '[Email]', '[البريد]');
+      const notes = $('#brief-notes')?.value.trim() || tr3('Ayrıntıları görüşmede netleştirebiliriz.', 'We can refine the details on a quick discovery message.', 'يمكننا مناقشة التفاصيل في رسالة قصيرة.');
       const features = $$('input[name="feature"]:checked', form).map((c) => `- ${c.value}`);
 
-      const text = IS_EN
+      const text = IS_AR
         ? [
-            `PROJECT INQUIRY — Halit Gunes (haking.tr)`,
+            `طلب مشروع — خالط غونيش (haking.tr)`,
             `────────────────────────`,
-            `From: ${name} (${email})`,
-            `Project Type: ${type}`,
-            `Target Timeline: ${timeline}`,
-            `Priority Scope:`,
-            features.length ? features.join('\n') : '- To be finalized during discovery',
+            `المرسل: ${name} (${email})`,
+            `نوع المشروع: ${type}`,
+            `الجدول الزمني: ${timeline}`,
+            `الميزات المطلوبة:`,
+            features.length ? features.join('\n') : '- تُحدد أثناء النقاش',
             ``,
-            `Project Summary & Goals:`,
+            `ملخص المشروع والأهداف:`,
             notes,
           ].join('\n')
-        : [
-            `PROJE TALEBİ — Halit Güneş (haking.tr)`,
-            `────────────────────────`,
-            `Gönderen: ${name} (${email})`,
-            `Proje Türü: ${type}`,
-            `Hedef Zaman Çizelgesi: ${timeline}`,
-            `Öncelikli Kapsam:`,
-            features.length ? features.join('\n') : '- Keşif görüşmesinde belirlenecek',
-            ``,
-            `Proje Özeti & Hedefler:`,
-            notes,
-          ].join('\n');
+        : IS_EN
+          ? [
+              `PROJECT INQUIRY — Halit Gunes (haking.tr)`,
+              `────────────────────────`,
+              `From: ${name} (${email})`,
+              `Project Type: ${type}`,
+              `Target Timeline: ${timeline}`,
+              `Priority Scope:`,
+              features.length ? features.join('\n') : '- To be finalized during discovery',
+              ``,
+              `Project Summary & Goals:`,
+              notes,
+            ].join('\n')
+          : [
+              `PROJE TALEBİ — Halit Güneş (haking.tr)`,
+              `────────────────────────`,
+              `Gönderen: ${name} (${email})`,
+              `Proje Türü: ${type}`,
+              `Hedef Zaman Çizelgesi: ${timeline}`,
+              `Öncelikli Kapsam:`,
+              features.length ? features.join('\n') : '- Keşif görüşmesinde belirlenecek',
+              ``,
+              `Proje Özeti & Hedefler:`,
+              notes,
+            ].join('\n');
 
       if (preview) preview.textContent = text;
       if (copyBtn) copyBtn.dataset.copyText = text;
       if (mailBtn) {
-        const subj = encodeURIComponent(`${IS_EN ? 'Project Inquiry' : 'Proje Talebi'}: ${type} — ${name}`);
+        const subj = encodeURIComponent(`${tr3('Proje Talebi', 'Project Inquiry', 'طلب مشروع')}: ${type} — ${name}`);
         const body = encodeURIComponent(text);
         mailBtn.href = `mailto:merhaba@haking.tr?subject=${subj}&body=${body}`;
       }
@@ -1529,9 +1570,11 @@
       e.preventDefault();
       buildBrief();
       if (status) {
-        status.textContent = IS_EN
-          ? 'Project brief is ready. Send via your email client or copy for Bionluk.'
-          : 'Proje özeti hazırlandı. E-posta uygulamanızla gönderebilir veya Bionluk için metni kopyalayabilirsiniz.';
+        status.textContent = tr3(
+          'Proje özeti hazırlandı. E-posta uygulamanızla gönderebilir veya Bionluk için metni kopyalayabilirsiniz.',
+          'Project brief is ready. Send via your email client or copy for Bionluk.',
+          'ملخص المشروع جاهز. يمكنك الإرسال عبر بريدك أو نسخه إلى Bionluk.'
+        );
       }
       if (mailBtn) window.location.href = mailBtn.href;
     });
@@ -1549,121 +1592,175 @@
     const listEl = $('[data-hc-deliverables]', root);
     const applyBtn = $('[data-hc-apply]', root);
 
-    const TYPES = IS_EN
+    const TYPES = IS_AR
       ? {
           kurumsal: {
-            title: 'Corporate / Portfolio Website',
-            briefType: 'Corporate / Portfolio Website & SEO',
+            title: 'موقع شركة / معرض أعمال',
+            briefType: 'موقع تعريفي / شركة وSEO',
             baseDays: [5, 9],
             stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
-            baseItems: ['Bespoke layout architecture & full mobile responsiveness (360px–4K)', 'Fast static output, 100% source code & Git repository handoff'],
+            baseItems: ['تصميم فريد وتجاوب كامل للجوال (360px–4K)', 'ملفات سريعة وتسليم %100 من الكود ومستودع Git'],
           },
           webapp: {
-            title: 'Custom Web App / SaaS',
-            briefType: 'Custom Web App / SaaS Platform',
+            title: 'تطبيق ويب مخصص / SaaS',
+            briefType: 'تطبيق ويب مخصص / أداة SaaS',
             baseDays: [14, 26],
             stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
-            baseItems: ['Interactive dashboard, workflows & real-time state management', 'PWA readiness, automated checks & clean handoff documentation'],
+            baseItems: ['لوحة تحكم تفاعلية وسير عمل متكامل بقاعدة بيانات', 'دعم PWA واختبارات آلية وتوثيق هندسي نظيف'],
           },
           ai: {
-            title: 'AI Assistant & Workflow Tool',
-            briefType: 'AI Chat / LLM API Integration',
+            title: 'مساعد ذكاء اصطناعي وأتمتة',
+            briefType: 'دمج ذكاء اصطناعي / شات بوت API',
             baseDays: [10, 18],
             stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
-            baseItems: ['Streaming (SSE) chat or on-device ONNX Web Worker integration', 'Prompt guardrails, quota control & resilient multi-provider routing'],
+            baseItems: ['محادثة متدفقة (SSE) أو نموذج ONNX يعمل داخل المتصفح', 'ضوابط أمان للأوامر وإدارة الحصص وتوجيه ذكي'],
           },
           extension: {
-            title: 'Browser Extension (Chrome / Edge / Firefox)',
-            briefType: 'Browser Extension (Chrome / Edge / Firefox)',
+            title: 'إضافة متصفح (Chrome / Edge / Firefox)',
+            briefType: 'إضافة متصفح (Chrome / Edge / Firefox)',
             baseDays: [7, 14],
             stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
-            baseItems: ['Least-privilege Manifest V3 cross-browser package', 'Store-ready zip build & privacy-first local storage'],
+            baseItems: ['حزمة Manifest V3 خفيفة بأقل الأذونات لعدة متصفحات', 'تجهيز للنشر في المتجر وتخزين محلي يحمي الخصوصية'],
           },
           '3d': {
-            title: '3D WebGL & Interactive Launch',
-            briefType: '3D WebGL / Three.js Showcase',
+            title: 'موقع WebGL 3D تفاعلي',
+            briefType: 'عرض منتجات ثلاثي الأبعاد Three.js',
             baseDays: [12, 21],
             stack: 'Three.js · GSAP ScrollTrigger · Lenis · GLTF/PBR',
-            baseItems: ['Smooth 60 FPS interactive 3D showcase inside the browser', 'Mobile fallback tuning & GPU performance optimization'],
+            baseItems: ['مشهد تفاعلي ثلاثي الأبعاد بسرعة 60 FPS داخل المتصفح', 'تحسين أداء GPU وتجربة سلسة على الهواتف'],
           },
           revamp: {
-            title: 'Site Redesign & Speed/SEO Audit',
-            briefType: 'Existing Site Redesign & Speed/SEO',
+            title: 'تحديث موقع وتحسين SEO',
+            briefType: 'تحديث موقع حالي وتحسين السرعة',
             baseDays: [4, 8],
             stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
-            baseItems: ['UI modernization, mobile overflow fixes & performance tuning', 'Technical SEO, canonicals, JSON-LD & XML sitemap setup'],
+            baseItems: ['تحديث التصميم وإصلاح مشاكل الجوال ومضاعفة السرعة', 'إعداد SEO تقني كامل وJSON-LD وخريطة XML'],
           },
         }
-      : {
-          kurumsal: {
-            title: 'Kurumsal / Portfolyo Web Sitesi',
-            briefType: 'Kurumsal / Portfolyo Web Sitesi & SEO',
-            baseDays: [5, 9],
-            stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
-            baseItems: ['Özgün sayfa mimarisi & tam mobil uyumluluk (360px–4K)', 'Hızlı statik çıktı, %100 kaynak kod ve Git deposu teslimi'],
-          },
-          webapp: {
-            title: 'Özel Web Uygulaması / SaaS',
-            briefType: 'Özel Web Uygulaması / SaaS Aracı',
-            baseDays: [14, 26],
-            stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
-            baseItems: ['Etkileşimli kullanıcı paneli, araç ve veri iş akışı', 'PWA desteği, otomatik test ve temiz dokümantasyon'],
-          },
-          ai: {
-            title: 'Yapay Zekâ & Chatbot Aracı',
-            briefType: 'Yapay Zekâ Sohbet / API Entegrasyonu',
-            baseDays: [10, 18],
-            stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
-            baseItems: ['Akışlı (SSE) sohbet veya cihaz içi ONNX AI entegrasyonu', 'Prompt güvenliği, kota yönetimi ve hata toleranslı yönlendirme'],
-          },
-          extension: {
-            title: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
-            briefType: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
-            baseDays: [7, 14],
-            stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
-            baseItems: ['Minimum izinli Manifest V3 çoklu tarayıcı derlemesi', 'Mağaza paketleme ve gizlilik dostu yerel depolama'],
-          },
-          '3d': {
-            title: '3D WebGL & İnteraktif Lansman',
-            briefType: '3D WebGL / Three.js Ürün Vitrini',
-            baseDays: [12, 21],
-            stack: 'Three.js 0.187 · GSAP ScrollTrigger · Lenis · GLTF/PBR',
-            baseItems: ['Tarayıcı içi 60 FPS etkileşimli 3D sahne & ürün vitrini', 'Mobilde akıcı fallback ve GPU performans optimizasyonu'],
-          },
-          revamp: {
-            title: 'Mevcut Site Yenileme & SEO',
-            briefType: 'Mevcut Site Yenileme & Hız Optimizasyonu',
-            baseDays: [4, 8],
-            stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
-            baseItems: ['Arayüz modernizasyonu, mobil taşma & hız hatalarının giderilmesi', 'Teknik SEO, canonical, JSON-LD ve XML sitemap yapılandırması'],
-          },
-        };
+      : IS_EN
+        ? {
+            kurumsal: {
+              title: 'Corporate / Portfolio Website',
+              briefType: 'Corporate / Portfolio Website & SEO',
+              baseDays: [5, 9],
+              stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
+              baseItems: ['Bespoke layout architecture & full mobile responsiveness (360px–4K)', 'Fast static output, 100% source code & Git repository handoff'],
+            },
+            webapp: {
+              title: 'Custom Web App / SaaS',
+              briefType: 'Custom Web Application / SaaS Tool',
+              baseDays: [14, 26],
+              stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
+              baseItems: ['Interactive dashboard, workflows & real-time state management', 'PWA readiness, automated checks & clean handoff documentation'],
+            },
+            ai: {
+              title: 'AI Assistant & Workflow Tool',
+              briefType: 'AI Chat / LLM API Integration',
+              baseDays: [10, 18],
+              stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
+              baseItems: ['Streaming (SSE) chat or on-device ONNX Web Worker integration', 'Prompt guardrails, quota control & resilient multi-provider routing'],
+            },
+            extension: {
+              title: 'Browser Extension (Chrome / Edge / Firefox)',
+              briefType: 'Browser Extension (Chrome / Edge / Firefox)',
+              baseDays: [7, 14],
+              stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
+              baseItems: ['Least-privilege Manifest V3 cross-browser package', 'Store-ready zip build & privacy-first local storage'],
+            },
+            '3d': {
+              title: '3D WebGL & Interactive Launch',
+              briefType: '3D WebGL / Three.js Product Stage',
+              baseDays: [12, 21],
+              stack: 'Three.js · GSAP ScrollTrigger · Lenis · GLTF/PBR',
+              baseItems: ['Smooth 60 FPS interactive 3D showcase inside the browser', 'Mobile fallback tuning & GPU performance optimization'],
+            },
+            revamp: {
+              title: 'Site Redesign & Speed/SEO Audit',
+              briefType: 'Site Modernization & Speed Optimization',
+              baseDays: [4, 8],
+              stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
+              baseItems: ['UI modernization, mobile overflow fixes & performance tuning', 'Technical SEO, canonicals, JSON-LD & XML sitemap setup'],
+            },
+          }
+        : {
+            kurumsal: {
+              title: 'Kurumsal / Portfolyo Web Sitesi',
+              briefType: 'Kurumsal / Portfolyo Web Sitesi & SEO',
+              baseDays: [5, 9],
+              stack: 'HTML5 · Modern CSS · ES2024 · Cloudflare Pages',
+              baseItems: ['Özgün sayfa mimarisi & tam mobil uyumluluk (360px–4K)', 'Hızlı statik çıktı, %100 kaynak kod ve Git deposu teslimi'],
+            },
+            webapp: {
+              title: 'Özel Web Uygulaması / SaaS',
+              briefType: 'Özel Web Uygulaması / SaaS Aracı',
+              baseDays: [14, 26],
+              stack: 'React / Astro · FastAPI / Node.js · PostgreSQL / Workers',
+              baseItems: ['Etkileşimli kullanıcı paneli, araç ve veri iş akışı', 'PWA desteği, otomatik test ve temiz dokümantasyon'],
+            },
+            ai: {
+              title: 'Yapay Zekâ & Chatbot Aracı',
+              briefType: 'Yapay Zekâ Sohbet / API Entegrasyonu',
+              baseDays: [10, 18],
+              stack: 'FastAPI SSE · Gemini / Groq / OpenAI · ONNX Web Worker',
+              baseItems: ['Akışlı (SSE) sohbet veya cihaz içi ONNX AI entegrasyonu', 'Prompt güvenliği, kota yönetimi ve hata toleranslı yönlendirme'],
+            },
+            extension: {
+              title: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
+              briefType: 'Tarayıcı Eklentisi (Chrome / Edge / Firefox)',
+              baseDays: [7, 14],
+              stack: 'Manifest V3 · ES2024 · Shadow DOM · WebExtensions API',
+              baseItems: ['Minimum izinli Manifest V3 çoklu tarayıcı derlemesi', 'Mağaza paketleme ve gizlilik dostu yerel depolama'],
+            },
+            '3d': {
+              title: '3D WebGL & İnteraktif Lansman',
+              briefType: '3D WebGL / Three.js Ürün Vitrini',
+              baseDays: [12, 21],
+              stack: 'Three.js 0.187 · GSAP ScrollTrigger · Lenis · GLTF/PBR',
+              baseItems: ['Tarayıcı içi 60 FPS etkileşimli 3D sahne & ürün vitrini', 'Mobilde akıcı fallback ve GPU performans optimizasyonu'],
+            },
+            revamp: {
+              title: 'Mevcut Site Yenileme & SEO',
+              briefType: 'Mevcut Site Yenileme & Hız Optimizasyonu',
+              baseDays: [4, 8],
+              stack: 'Modern CSS/JS · Core Web Vitals · Schema.org · Cloudflare',
+              baseItems: ['Arayüz modernizasyonu, mobil taşma & hız hatalarının giderilmesi', 'Teknik SEO, canonical, JSON-LD ve XML sitemap yapılandırması'],
+            },
+          };
 
-    const ADDONS = IS_EN
+    const ADDONS = IS_AR
       ? {
-          design: { days: [1, 2], label: 'Custom Dark & Light theme design system' },
-          seo: { days: [1, 2], label: 'Technical SEO, Schema.org JSON-LD & Sitemap' },
-          motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kinetic choreography' },
-          api: { days: [4, 7], label: 'Backend API, database & admin integration' },
-          i18n: { days: [2, 4], label: 'Bilingual TR/EN architecture with hreflang SEO' },
-          deploy: { days: [0, 1], label: 'Custom domain (DNS), SSL & Cloudflare Edge launch' },
+          design: { days: [1, 2], label: 'نظام تصميم مخصص بالمظهر الليلي والنهاري' },
+          seo: { days: [1, 2], label: 'SEO تقني كامل وSchema.org JSON-LD وخريطة XML' },
+          motion: { days: [1, 2], label: 'حركات تمرير سينمائية بـ GSAP / Scroll Cinema' },
+          api: { days: [4, 7], label: 'خلفية API وقاعدة بيانات ولوحة إدارة' },
+          i18n: { days: [2, 4], label: 'واجهة متعددة اللغات (AR / EN / TR) مع hreflang' },
+          deploy: { days: [0, 1], label: 'ربط النطاق الخاص وشهادة SSL والنشر على Cloudflare' },
         }
-      : {
-          design: { days: [1, 2], label: 'Özgün koyu/açık tema tasarım sistemi' },
-          seo: { days: [1, 2], label: 'Teknik SEO, Schema.org JSON-LD, Sitemap & Google Search Console' },
-          motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kaydırma animasyonları' },
-          api: { days: [4, 7], label: 'Backend API, veritabanı & yönetim entegrasyonu' },
-          i18n: { days: [2, 4], label: 'Çok dilli arayüz ve hreflang SEO yapısı (TR/EN+)' },
-          deploy: { days: [0, 1], label: 'Özel alan adı (DNS), SSL & Cloudflare yüksek hızlı yayın' },
-        };
+      : IS_EN
+        ? {
+            design: { days: [1, 2], label: 'Custom Dark & Light theme design system' },
+            seo: { days: [1, 2], label: 'Technical SEO, Schema.org JSON-LD & Sitemap' },
+            motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kinetic choreography' },
+            api: { days: [4, 7], label: 'Backend API, database & admin integration' },
+            i18n: { days: [2, 4], label: 'Multi-language (TR/EN/AR) with hreflang SEO' },
+            deploy: { days: [0, 1], label: 'Custom domain (DNS), SSL & Cloudflare Edge launch' },
+          }
+        : {
+            design: { days: [1, 2], label: 'Özgün koyu/açık tema tasarım sistemi' },
+            seo: { days: [1, 2], label: 'Teknik SEO, Schema.org JSON-LD, Sitemap & Google Search Console' },
+            motion: { days: [1, 2], label: 'GSAP / Scroll Cinema kaydırma animasyonları' },
+            api: { days: [4, 7], label: 'Backend API, veritabanı & yönetim entegrasyonu' },
+            i18n: { days: [2, 4], label: 'Çok dilli arayüz ve hreflang SEO yapısı (TR/EN/AR)' },
+            deploy: { days: [0, 1], label: 'Özel alan adı (DNS), SSL & Cloudflare yüksek hızlı yayın' },
+          };
 
     let currentType = 'kurumsal';
 
     const formatEta = (minD, maxD) => {
-      if (maxD <= 12) return IS_EN ? `${minD} – ${maxD} Days` : `${minD} – ${maxD} Gün`;
+      if (maxD <= 12) return tr3(`${minD} – ${maxD} Gün`, `${minD} – ${maxD} Days`, `${minD} – ${maxD} أيام`);
       const w1 = Math.max(1, Math.round(minD / 7));
       const w2 = Math.max(w1 + 1, Math.round(maxD / 7));
-      return IS_EN ? `${w1} – ${w2} Weeks` : `${w1} – ${w2} Hafta`;
+      return tr3(`${w1} – ${w2} Hafta`, `${w1} – ${w2} Weeks`, `${w1} – ${w2} أسابيع`);
     };
 
     const render = () => {
@@ -1716,7 +1813,7 @@
         form.dispatchEvent(new Event('input', { bubbles: true }));
       }
       playSynthFn('tick');
-      showToast(IS_EN ? 'Selected scope synced to your brief ✓' : 'Seçtiğin plan brief formuna aktarıldı ✓');
+      showToast(tr3('Seçtiğin plan brief formuna aktarıldı ✓', 'Selected scope synced to your brief ✓', 'تمت مزامنة الخطة مع نموذج الطلب ✓'));
       if (scrollAfter) {
         const target = $('#brief-olustur');
         if (target) smoothScrollToTarget(target);
@@ -1799,11 +1896,13 @@
         const { body } = buildText();
         try {
           await navigator.clipboard.writeText(body);
-          showToast(IS_EN ? 'Message copied to clipboard ✓' : 'Mesaj panoya kopyalandı ✓');
+          showToast(tr3('Mesaj panoya kopyalandı ✓', 'Message copied to clipboard ✓', 'تم نسخ الرسالة للحافظة ✓'));
           if (status) {
-            status.textContent = IS_EN
-              ? 'Copied! Paste it into Bionluk, LinkedIn, or your email client.'
-              : 'Mesaj kopyalandı. Bionluk, LinkedIn veya e-posta üzerinden yapıştırıp gönderebilirsiniz.';
+            status.textContent = tr3(
+              'Mesaj kopyalandı. Bionluk, LinkedIn veya e-posta üzerinden yapıştırıp gönderebilirsiniz.',
+              'Copied! Paste it into Bionluk, LinkedIn, or your email client.',
+              'تم النسخ! يمكنك لصقها في Bionluk أو LinkedIn أو البريد الإلكتروني.'
+            );
           }
         } catch {}
       });
@@ -1816,9 +1915,11 @@
       const mailSubject = encodeURIComponent(`[HaKING · ${topic}] ${subject}`);
       const mailBody = encodeURIComponent(body);
       if (status) {
-        status.textContent = IS_EN
-          ? 'Preparing your email draft. Confirm delivery in your email app.'
-          : 'E-posta taslağı hazırlanıyor. Gönderimi kendi e-posta uygulamanızda onaylayın.';
+        status.textContent = tr3(
+          'E-posta taslağı hazırlanıyor. Gönderimi kendi e-posta uygulamanızda onaylayın.',
+          'Preparing your email draft. Confirm delivery in your email app.',
+          'جارٍ تجهيز مسودة البريد الإلكتروني. أكّد الإرسال من تطبيق البريد.'
+        );
       }
       window.location.href = `mailto:merhaba@haking.tr?subject=${mailSubject}&body=${mailBody}`;
     });
@@ -2178,7 +2279,40 @@
     const pills = $$('[data-finder]', root);
     const out = $('[data-finder-out]', root);
 
-    const RECS = IS_EN
+    const RECS = IS_AR
+      ? {
+          sistem: [
+            { slug: 'ritavo', name: 'Ritavo (v1.4.0 · C++20)', desc: 'برنامج نقر وماكرو أصلي لنظام ويندوز بحجم 473 KB (1 مللي ثانية–60 ثانية، 256 نقطة) ومسجل ماكرو F7.', live: 'https://ritavo.haking.tr/', page: 'proje-ritavo.html' },
+            { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'محلل سجلات أخطاء بدون إنترنت بـ Python 3.13 + Qt مع بحث BM25 + TF-IDF.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'تحميل ↗' },
+            { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 أداة لتحويل الملفات (52 محلياً داخل المتصفح + 22 HTTPS) واستوديو PDF مرئي.', live: 'https://to.haking.tr/', page: 'proje-to.html' }
+          ],
+          ai: [
+            { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: 'إزالة خلفية الصور بالذكاء الاصطناعي MODNet FP16 ONNX محلياً مع 74 أداة.', live: 'https://to.haking.tr/remove-background/', page: 'proje-to.html' },
+            { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'توجيه نماذج Gemini 3.8 Flash وGroq GPT-OSS-120B مع وضع البرومبت وبحث الوثائق.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
+            { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'مصحح أخطاء وسجلات يعمل دون إنترنت مع فهرسة BM25 + TF-IDF.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'تحميل ↗' }
+          ],
+          web: [
+            { slug: 'tuval-web', name: 'TUVAL Web Studio (v21.0)', desc: '102 كتلة و21 محرراً مخصصاً واستوديو Hover/Parallax ونشر فوري متعدد الصفحات /s/.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
+            { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'محاكاة مدينة ذكية Three.js ثلاثية الأبعاد مع تحكم بالجوال عبر Durable Object.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
+            { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: 'أكثر من 6,000 لون HEX ومولد تدرجات OKLCH وفحص تباين WCAG AA/AAA.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
+          ],
+          cs2: [
+            { slug: 'cs2studio', name: 'CS2 Studio (v0.20.0)', desc: '25 لغة و15,496 صفحة وساحة Spray ثلاثية الأبعاد v3.0 وأرشيف 25 بطولة Major.', live: 'https://cs2studio.haking.tr/spray-arena/', page: 'proje-cs2studio.html' },
+            { slug: 'spread', name: 'SPREAD (v14.3.1)', desc: '12 استراتيجية ومُحسِّن Knapsack DP ومخطط /cashout واختبار خلفي عبر D1.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
+            { slug: 'csell', name: 'CSELL (v1.2.1)', desc: 'مخطط أرباح تراكمي لـ 12 شهراً وتتبع العائد ROI وقفل التداول لـ 8 أيام.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
+          ],
+          topluluk: [
+            { slug: 'haking-chat', name: 'Haking Chat (v2.0.2)', desc: 'دردشة Socket.IO فورية وغرف صوت WebRTC وألعاب Okey/طاولة ثلاثية الأبعاد.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
+            { slug: 'cosmic', name: 'COSMIC Universe (v12.0)', desc: '60 لعبة فضاء متصفح جاهزة فوراً بدون تثبيت مع حملة قصة من 24 فصلاً.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' },
+            { slug: 'haking-3d', name: 'HaKING 3D Vault (v2.6.2)', desc: 'معرض Three.js WebGL تفاعلي وفاحص نماذج GLB محلي بدون خادم.', live: 'https://3d.haking.tr/', page: 'proje-haking-3d.html' }
+          ],
+          arac: [
+            { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.7)', desc: 'تحكم دقيق بالسرعة 0.01x ومضاعفة 2x بزر المسافة واستئناف موثّق لبثوث Kick.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
+            { slug: 'notmatik', name: 'NotMatik (v3.0)', desc: 'حاسبة المعدل الجامعي وتقدير درجة الامتحان النهائي كتطبيق PWA.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
+            { slug: 'qr-scanner', name: 'QR Scanner & CevirmenX', desc: 'ماسح ومولد QR محلي بدقة 2048px وإضافة ترجمة فورية لـ 18 لغة.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
+          ]
+        }
+      : IS_EN
       ? {
           sistem: [
             { slug: 'ritavo', name: 'Ritavo (v1.4.0 · C++20)', desc: '473 KB single-file native Windows auto clicker (1 ms–60 s, 256 points) & F7 mouse macro recorder.', live: 'https://ritavo.haking.tr/', page: 'proje-ritavo.html' },
@@ -2252,9 +2386,9 @@
           <strong>${escHtml(it.name)}</strong>
           <p>${escHtml(it.desc)}</p>
           <div class="finder-card-foot">
-            <a class="btn btn-accent btn-sm" href="${escHtml(it.live)}" target="_blank" rel="noopener noreferrer">${escHtml(it.liveLabel || (IS_EN ? 'Open Live ↗' : 'Canlı Site ↗'))}</a>
-            <button type="button" class="btn btn-secondary btn-sm" data-quickview="${escHtml(it.slug)}">${IS_EN ? 'Preview' : 'Önizle'}</button>
-            <a class="text-link" href="${escHtml(it.page)}" style="font-size:0.8rem;margin-left:auto;">${IS_EN ? 'Details →' : 'Detay →'}</a>
+            <a class="btn btn-accent btn-sm" href="${escHtml(it.live)}" target="_blank" rel="noopener noreferrer">${escHtml(it.liveLabel || tr3('Canlı Site ↗', 'Open Live ↗', 'فتح مباشر ↗'))}</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-quickview="${escHtml(it.slug)}">${tr3('Önizle', 'Preview', 'معاينة')}</button>
+            <a class="text-link" href="${escHtml(it.page)}" style="font-size:0.8rem;margin-inline-start:auto;">${tr3('Detay →', 'Details →', 'تفاصيل ←')}</a>
           </div>
         </div>
       `).join('');
@@ -2471,19 +2605,26 @@
     const spineFill = $('[data-cinema-spine]', cinema);
     const hudEngine = $('[data-cinema-hud-engine]', cinema);
     const hudScale = $('[data-cinema-hud-scale]', cinema);
-    const hudMeta = IS_EN
+    const hudMeta = IS_AR
       ? [
-          ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRY'],
-          ['ASTRO 5 · 25 LANGS', '29 SUB-SITEMAPS'],
-          ['LOCAL-FIRST + ONNX', '102 BLOCKS · 74 TOOLS'],
-          ['QUANT V14 + AI', '19 LIVE SERVICES'],
+          ['C++20 · WIN32 + D1', '473 KB · بدون تتبع'],
+          ['ASTRO 5 · 25 لغة', '29 خريطة موقع'],
+          ['محلي أولاً + ONNX', '102 كتلة · 74 أداة'],
+          ['QUANT V14 + AI', '19 خدمة حية'],
         ]
-      : [
-          ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRİ'],
-          ['ASTRO 5 · 25 DİL', '29 ALT SİTEMAP'],
-          ['LOCAL-FIRST + ONNX', '102 BLOK · 74 ARAÇ'],
-          ['QUANT V14 + AI', '19 CANLI SERVİS'],
-        ];
+      : IS_EN
+        ? [
+            ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRY'],
+            ['ASTRO 5 · 25 LANGS', '29 SUB-SITEMAPS'],
+            ['LOCAL-FIRST + ONNX', '102 BLOCKS · 74 TOOLS'],
+            ['QUANT V14 + AI', '19 LIVE SERVICES'],
+          ]
+        : [
+            ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRİ'],
+            ['ASTRO 5 · 25 DİL', '29 ALT SİTEMAP'],
+            ['LOCAL-FIRST + ONNX', '102 BLOK · 74 ARAÇ'],
+            ['QUANT V14 + AI', '19 CANLI SERVİS'],
+          ];
 
     let activeIndex = 0;
     const activate = (idx, fromUser = false) => {
@@ -2637,8 +2778,8 @@
         imgEl.src = btn.dataset.lbSrc || '';
         imgEl.alt = btn.dataset.lbAlt || btn.dataset.lbTitle || 'Görsel';
       }
-      if (badgeEl) badgeEl.textContent = btn.dataset.lbBadge || (IS_EN ? 'SHOWCASE' : 'VİTRİN');
-      if (titleEl) titleEl.textContent = btn.dataset.lbTitle || (IS_EN ? 'Preview' : 'Görsel Önizleme');
+      if (badgeEl) badgeEl.textContent = btn.dataset.lbBadge || tr3('VİTRİN', 'SHOWCASE', 'معرض');
+      if (titleEl) titleEl.textContent = btn.dataset.lbTitle || tr3('Görsel Önizleme', 'Preview', 'معاينة مرئية');
       if (descEl) descEl.textContent = btn.dataset.lbDesc || '';
       if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${activeList.length}`;
       const multi = activeList.length > 1;
@@ -2649,8 +2790,8 @@
         const live = btn.dataset.lbLive;
         const href = btn.dataset.lbHref;
         actionsEl.innerHTML =
-          (live ? `<a class="btn btn-accent btn-sm" href="${escHtml(live)}" target="_blank" rel="noopener noreferrer">${IS_EN ? 'Open Live ↗' : 'Canlı Aç ↗'}</a>` : '') +
-          (href ? `<a class="btn btn-secondary btn-sm" href="${escHtml(href)}">${IS_EN ? 'Technical Breakdown →' : 'Teknik İnceleme →'}</a>` : '');
+          (live ? `<a class="btn btn-accent btn-sm" href="${escHtml(live)}" target="_blank" rel="noopener noreferrer">${tr3('Canlı Aç ↗', 'Open Live ↗', 'فتح مباشر ↗')}</a>` : '') +
+          (href ? `<a class="btn btn-secondary btn-sm" href="${escHtml(href)}">${tr3('Teknik İnceleme →', 'Technical Breakdown →', 'التحليل التقني ←')}</a>` : '');
       }
     };
 
@@ -2732,14 +2873,14 @@
         <div class="project-level-line mono">${escHtml(p.level)}</div>
         <p class="compare-tagline">${escHtml(p.tagline)}</p>
         <dl class="compare-specs">
-          <div><dt class="mono">${IS_EN ? 'PRIMARY USE CASE' : 'KULLANIM AMACI'}</dt><dd>${escHtml(p.useCase)}</dd></div>
-          <div><dt class="mono">${IS_EN ? 'TARGET AUDIENCE' : 'HEDEF KİTLE'}</dt><dd>${escHtml(p.audience)}</dd></div>
-          <div><dt class="mono">${IS_EN ? 'SCALE / METRICS' : 'ÖLÇEK / METRİK'}</dt><dd>${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join(' ') || escHtml(p.language)}</dd></div>
-          <div><dt class="mono">${IS_EN ? 'TECH STACK' : 'TEKNOLOJİ YIĞINI'}</dt><dd class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</dd></div>
+          <div><dt class="mono">${tr3('KULLANIM AMACI', 'PRIMARY USE CASE', 'حالة الاستخدام')}</dt><dd>${escHtml(p.useCase)}</dd></div>
+          <div><dt class="mono">${tr3('HEDEF KİTLE', 'TARGET AUDIENCE', 'الفئة المستهدفة')}</dt><dd>${escHtml(p.audience)}</dd></div>
+          <div><dt class="mono">${tr3('ÖLÇEK / METRİK', 'SCALE / METRICS', 'المؤشرات')}</dt><dd>${(p.metrics || []).map((m) => `<span class="spec-pill mono">${escHtml(m)}</span>`).join(' ') || escHtml(p.language)}</dd></div>
+          <div><dt class="mono">${tr3('TEKNOLOJİ YIĞINI', 'TECH STACK', 'التقنيات')}</dt><dd class="chips">${(p.stack || []).map((s) => `<span class="chip">${escHtml(s)}</span>`).join('')}</dd></div>
         </dl>
         <div class="actions" style="margin-top:auto;padding-top:12px;">
           ${liveBtn}
-          <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">${IS_EN ? 'Technical Breakdown →' : 'Teknik İnceleme →'}</a>
+          <a class="btn btn-secondary btn-sm" href="${escHtml(p.page)}">${tr3('Teknik İnceleme →', 'Technical Breakdown →', 'التحليل التقني ←')}</a>
         </div>
       </article>`;
     };
@@ -2748,7 +2889,7 @@
       const map = await loadQuickViewData();
       const a = map.get(selA.value);
       const b = map.get(selB.value);
-      out.innerHTML = renderCard(a, IS_EN ? 'PRODUCT A' : 'ÜRÜN A') + renderCard(b, IS_EN ? 'PRODUCT B' : 'ÜRÜN B');
+      out.innerHTML = renderCard(a, tr3('ÜRÜN A', 'PRODUCT A', 'المنتج أ')) + renderCard(b, tr3('ÜRÜN B', 'PRODUCT B', 'المنتج ب'));
     };
 
     selA.addEventListener('change', () => { update(); playSynthFn('tick'); });
@@ -2789,12 +2930,12 @@
         p.classList.toggle('is-active', on);
         p.setAttribute('aria-selected', String(on));
       });
-      if (countEl) countEl.textContent = IS_EN ? `Showing ${shown} / ${total} badges` : `${shown} / ${total} rozet gösteriliyor`;
+      if (countEl) countEl.textContent = tr3(`${shown} / ${total} rozet gösteriliyor`, `Showing ${shown} / ${total} badges`, `عرض ${shown} / ${total} شارة`);
       if (toggleAllBtn) {
         toggleAllBtn.textContent =
           filter === 'all'
-            ? IS_EN ? 'Show Featured Only ↑' : 'Yalnızca Öne Çıkanları Göster ↑'
-            : IS_EN ? `Show All ${total} Badges ↓` : `Tüm ${total} Rozeti Göster ↓`;
+            ? tr3('Yalnızca Öne Çıkanları Göster ↑', 'Show Featured Only ↑', 'عرض المميزة فقط ↑')
+            : tr3(`Tüm ${total} Rozeti Göster ↓`, `Show All ${total} Badges ↓`, `عرض جميع الشارات (${total}) ↓`);
       }
       if (play) playSynthFn('tick');
       if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
@@ -2892,8 +3033,8 @@
       if (enabled) play('flip');
       showToast(
         enabled
-          ? IS_EN ? 'Web Audio micro-synth enabled' : 'Web Audio mikro ses efektleri açık'
-          : IS_EN ? 'Micro-synth sounds muted' : 'Mikro ses efektleri kapatıldı'
+          ? tr3('Web Audio mikro ses efektleri açık', 'Web Audio micro-synth enabled', 'تم تفعيل المؤثرات الصوتية الخفيفة')
+          : tr3('Mikro ses efektleri kapatıldı', 'Micro-synth sounds muted', 'تم كتم المؤثرات الصوتية')
       );
     };
 
@@ -2914,6 +3055,7 @@
      20. Cipher Text Scramble (Subtle 1-Shot Mechanical Decode on Eyebrows)
      ----------------------------------------------------------------------- */
   function initScrambleText() {
+    if (IS_AR) return;
     const els = $$('[data-scramble]');
     if (!els.length || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
     const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
@@ -2969,7 +3111,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20270101-2'),
+          import('./ecosystem-3d.js?v=20270101-3'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -2979,9 +3121,11 @@
       } catch {
         const statusEl = $('[data-eco3d-status]', root);
         if (statusEl) {
-          statusEl.textContent = IS_EN
-            ? '3D map unavailable — explore all 20 products in the interactive catalog below.'
-            : '3D harita yüklenemedi — tüm 20 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
+          statusEl.textContent = tr3(
+            '3D harita yüklenemedi — tüm 20 projeyi aşağıdaki katalogdan inceleyebilirsiniz.',
+            '3D map unavailable — explore all 20 products in the interactive catalog below.',
+            'خريطة 3D غير متوفرة حالياً — استعرض جميع المشاريع الـ 20 في الكتالوج أدناه.'
+          );
         }
       }
     };
@@ -3002,6 +3146,330 @@
     }
   }
 
+  /* -----------------------------------------------------------------------
+     22. v12.0 Sleek Glass Globe Language Menu & Scroll-Preserving Sync
+     ----------------------------------------------------------------------- */
+  function computeLangRestoreY(d) {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (d.anchorId) {
+      const target = document.getElementById(d.anchorId);
+      if (target) {
+        const y = Math.round(target.getBoundingClientRect().top + window.scrollY - (Number(d.anchorOffset) || 0));
+        return Math.max(0, Math.min(maxScroll, y));
+      }
+    }
+    if (typeof d.ratio === 'number' && d.ratio > 0) {
+      return Math.max(0, Math.min(maxScroll, Math.round(d.ratio * maxScroll)));
+    }
+    return Math.max(0, Math.min(maxScroll, Number(d.scrollY) || 0));
+  }
+
+  function applyPendingLangScroll(announce = false) {
+    if (!pendingLangScrollData) {
+      document.documentElement.classList.remove('lang-restoring');
+      return;
+    }
+    const y = computeLangRestoreY(pendingLangScrollData);
+    if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
+      lenisInstance.scrollTo(y, { immediate: true });
+    } else {
+      window.scrollTo(0, y);
+    }
+    // Ensure elements already above or in viewport are fully visible
+    $$('[data-reveal]').forEach((el) => {
+      if (el.getBoundingClientRect().top <= window.innerHeight * 1.05) {
+        el.style.opacity = '1';
+        el.style.transform = '';
+        el.classList.add('is-revealed');
+        el.classList.remove('will-reveal');
+      }
+    });
+    if (typeof window.ScrollTrigger !== 'undefined') {
+      try { window.ScrollTrigger.refresh(); } catch {}
+    }
+    document.documentElement.classList.remove('lang-restoring');
+    if (announce) {
+      showToast(
+        tr3(
+          'Dil değiştirildi · Kaldığınız yerden devam ediliyor ✓',
+          'Language switched · Continuing right where you left off ✓',
+          'تم تغيير اللغة · متابعة من نفس موضع القراءة ✓'
+        )
+      );
+    }
+  }
+
+  function initLanguageMenuAndScrollSync() {
+    // 1. Read any scroll-handoff payload saved before cross-language navigation
+    try {
+      const raw = sessionStorage.getItem(STORAGE_LANG_SCROLL);
+      if (raw) {
+        sessionStorage.removeItem(STORAGE_LANG_SCROLL);
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          Date.now() - parsed.ts < 8000 &&
+          parsed.pageKey === document.documentElement.dataset.pageKey &&
+          (parsed.scrollY > 36 || parsed.anchorId)
+        ) {
+          pendingLangScrollData = parsed;
+          applyPendingLangScroll(true);
+        }
+      }
+    } catch {}
+    document.documentElement.classList.remove('lang-restoring');
+
+    // 2. Wire sleek glass globe dropdown trigger + outside click + Escape
+    const menu = $('[data-lang-menu]');
+    const trigger = $('[data-lang-trigger]');
+    const popover = $('[data-lang-popover]');
+
+    const setMenuOpen = (open) => {
+      if (!menu || !trigger || !popover) return;
+      menu.classList.toggle('is-open', open);
+      popover.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+
+    if (menu && trigger && popover) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = popover.hidden;
+        setMenuOpen(next);
+        playSynthFn('tick');
+      });
+      document.addEventListener('click', (e) => {
+        if (!popover.hidden && !e.target.closest('[data-lang-menu]')) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !popover.hidden) {
+          setMenuOpen(false);
+          trigger.focus({ preventScroll: true });
+        }
+      });
+    }
+
+    // 3. Save exact scroll position & section anchor before switching TR <-> EN <-> AR
+    const captureScrollAnchor = () => {
+      const y = Math.round(window.scrollY);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Number((y / maxScroll).toFixed(5));
+      let anchorId = '';
+      let anchorOffset = 0;
+      if (y > 40) {
+        const candidates = $$('main section[id], main header[id], main h2[id], main article[id]');
+        for (const el of candidates) {
+          if (el.hidden || el.offsetParent === null) continue;
+          const top = el.getBoundingClientRect().top;
+          if (top <= 165) {
+            anchorId = el.id;
+            anchorOffset = Math.round(top);
+          } else {
+            break;
+          }
+        }
+      }
+      return { anchorId, anchorOffset, scrollY: y, ratio };
+    };
+
+    $$('[data-lang-choice]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const choiceLang = link.dataset.langChoice;
+        const targetKey = link.dataset.targetKey || '';
+        if (choiceLang === LANG && targetKey === document.documentElement.dataset.pageKey) {
+          e.preventDefault();
+          setMenuOpen(false);
+          return;
+        }
+        try {
+          const snap = captureScrollAnchor();
+          sessionStorage.setItem(
+            STORAGE_LANG_SCROLL,
+            JSON.stringify({ ...snap, pageKey: targetKey, ts: Date.now() })
+          );
+        } catch {}
+      });
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     23. v12.0 Global Quick Order & Direct Contact Modal (#order-modal)
+     ----------------------------------------------------------------------- */
+  function initQuickOrderModal() {
+    const modal = $('#order-modal');
+    if (!modal) return;
+    const form = $('#quick-order-form', modal);
+    const serviceBtns = $$('[data-order-service]', modal);
+    const budgetEl = $('#qo-budget', modal);
+    const timelineEl = $('#qo-timeline', modal);
+    const nameEl = $('#qo-name', modal);
+    const contactEl = $('#qo-contact', modal);
+    const notesEl = $('#qo-notes', modal);
+    const ticketIdEl = $('#qo-ticket-id', modal);
+    const previewEl = $('#qo-preview', modal);
+    const statusEl = $('#qo-status', modal);
+    const copyBtn = $('#qo-copy-btn', modal);
+    const mailtoBtn = $('#qo-mailto-btn', modal);
+    const bionlukBtn = $('#qo-bionluk-btn', modal);
+    const linkedinBtn = $('#qo-linkedin-btn', modal);
+
+    const ticketCode = `HK-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    if (ticketIdEl) ticketIdEl.textContent = `TICKET #${ticketCode}`;
+
+    let selectedBtn = serviceBtns.find((b) => b.classList.contains('is-active')) || serviceBtns[0];
+    let lastFocus = null;
+    let lastAutoNote = '';
+
+    const buildOrderText = () => {
+      const svcLabel = selectedBtn?.dataset.orderLabel || tr3('Özel Web / Yazılım', 'Custom Web / Software', 'موقع أو تطبيق مخصص');
+      const svcEta = selectedBtn?.dataset.orderEta || '';
+      const budget = budgetEl?.value || '';
+      const timeline = timelineEl?.value || '';
+      const name = nameEl?.value.trim() || tr3('[Adınız / Marka]', '[Your Name / Brand]', '[الاسم / العلامة التجارية]');
+      const contact = contactEl?.value.trim() || tr3('[E-posta / Kanal]', '[Email / Handle]', '[البريد / وسيلة التواصل]');
+      const notes = notesEl?.value.trim() || tr3('Kısa görüşmede kapsamı netleştirmek istiyorum.', 'Let’s align on exact goals in a quick message.', 'أرغب في مناقشة التفاصيل بسرعة.');
+
+      const text = IS_AR
+        ? [
+            `بطاقة طلب مشروع #${ticketCode} — Halit Güneş (haking.tr)`,
+            `─────────────────────────────`,
+            `الخدمة: ${svcLabel}${svcEta ? ` (${svcEta})` : ''}`,
+            `الباقة: ${budget}`,
+            `المدة المطلوبة: ${timeline}`,
+            `العميل: ${name} · ${contact}`,
+            `الملاحظات: ${notes}`,
+          ].join('\n')
+        : IS_EN
+          ? [
+              `PROJECT ORDER #${ticketCode} — Halit Gunes (haking.tr)`,
+              `─────────────────────────────`,
+              `Service: ${svcLabel}${svcEta ? ` (${svcEta})` : ''}`,
+              `Tier: ${budget}`,
+              `Timeline: ${timeline}`,
+              `Client: ${name} · ${contact}`,
+              `Summary: ${notes}`,
+            ].join('\n')
+          : [
+              `PROJE SİPARİŞİ #${ticketCode} — Halit Güneş (haking.tr)`,
+              `─────────────────────────────`,
+              `Hizmet: ${svcLabel}${svcEta ? ` (${svcEta})` : ''}`,
+              `Paket: ${budget}`,
+              `Teslim Hedefi: ${timeline}`,
+              `Müşteri: ${name} · ${contact}`,
+              `Not: ${notes}`,
+            ].join('\n');
+
+      if (previewEl) previewEl.textContent = text;
+      if (mailtoBtn) {
+        const subj = encodeURIComponent(`[HaKING #${ticketCode}] ${svcLabel} — ${name}`);
+        mailtoBtn.href = `mailto:merhaba@haking.tr?subject=${subj}&body=${encodeURIComponent(text)}`;
+      }
+      return text;
+    };
+
+    const close = () => {
+      modal.hidden = true;
+      syncBodyScrollLock();
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    };
+
+    const open = (opts = {}) => {
+      closeMobileDrawerIfOpen();
+      lastFocus = document.activeElement;
+      if (opts.preset) {
+        const targetBtn = serviceBtns.find((b) => b.dataset.orderService === opts.preset);
+        if (targetBtn) {
+          selectedBtn = targetBtn;
+          serviceBtns.forEach((b) => {
+            const on = b === targetBtn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+        }
+      }
+      if (opts.ref && notesEl && (!notesEl.value.trim() || notesEl.value === lastAutoNote)) {
+        lastAutoNote = tr3(
+          `${opts.ref} projesi kalitesinde ve hızında benzer bir özel çözüm yaptırmak istiyorum.`,
+          `I’d like to commission a custom build inspired by ${opts.ref}.`,
+          `أرغب في طلب مشروع مخصص بمستوى وجودة ${opts.ref}.`
+        );
+        notesEl.value = lastAutoNote;
+      }
+      buildOrderText();
+      if (statusEl) statusEl.textContent = '';
+      modal.hidden = false;
+      const bodyScroll = $('.order-modal-body', modal);
+      if (bodyScroll) bodyScroll.scrollTop = 0;
+      syncBodyScrollLock();
+      playSynthFn('tick');
+      $('[data-close-order]', modal)?.focus({ preventScroll: true });
+    };
+    openOrderModalFn = open;
+
+    serviceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedBtn = btn;
+        serviceBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        buildOrderText();
+        playSynthFn('tick');
+      });
+    });
+
+    form?.addEventListener('input', buildOrderText);
+    form?.addEventListener('change', buildOrderText);
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      buildOrderText();
+      if (mailtoBtn) window.location.href = mailtoBtn.href;
+    });
+
+    const copySummary = async (channelName = '') => {
+      const txt = buildOrderText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        const msg = channelName
+          ? tr3(
+              `Sipariş özeti (#${ticketCode}) kopyalandı — ${channelName} mesajına yapıştırabilirsiniz ✓`,
+              `Order summary (#${ticketCode}) copied — ready to paste in ${channelName} ✓`,
+              `تم نسخ ملخص الطلب (#${ticketCode}) — جاهز للصق في ${channelName} ✓`
+            )
+          : tr3(
+              `Sipariş kartı (#${ticketCode}) panoya kopyalandı ✓`,
+              `Order ticket (#${ticketCode}) copied to clipboard ✓`,
+              `تم نسخ بطاقة الطلب (#${ticketCode}) للحافظة ✓`
+            );
+        if (statusEl) statusEl.textContent = msg;
+        showToast(msg);
+      } catch {}
+    };
+
+    copyBtn?.addEventListener('click', () => copySummary(''));
+    bionlukBtn?.addEventListener('click', () => copySummary('Bionluk'));
+    linkedinBtn?.addEventListener('click', () => copySummary('LinkedIn'));
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open-order]');
+      if (!trigger) return;
+      e.preventDefault();
+      open({
+        ref: trigger.dataset.orderRef || '',
+        preset: trigger.dataset.orderPreset || '',
+      });
+    });
+
+    $$('[data-close-order]', modal).forEach((b) => b.addEventListener('click', close));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+
+    buildOrderText();
+  }
+
   function initCookieBanner() {
     const bar = $('#cookie-bar');
     if (!bar) return;
@@ -3020,6 +3488,7 @@
   /* Boot */
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initLanguageMenuAndScrollSync();
     initNav();
     initHeroCanvas();
     initKineticPointers();
@@ -3029,6 +3498,7 @@
     initHakingCLI();
     initSearchModal();
     initProjectQuickView();
+    initQuickOrderModal();
     initMobileBottomSheets();
     initBookmarks();
     initReadingUX();
@@ -3049,7 +3519,7 @@
       countSelector: '#project-count',
       emptySelector: '#project-empty',
       enableChipFilters: true,
-      unit: IS_EN ? 'projects' : 'proje'
+      unit: tr3('proje', 'projects', 'مشروع')
     });
     initFilterableGrid({
       cardSelector: '[data-reading-card]',
@@ -3057,7 +3527,7 @@
       searchSelector: '#reading-search',
       countSelector: '#reading-count',
       emptySelector: '#reading-empty',
-      unit: IS_EN ? 'articles' : 'yazı'
+      unit: tr3('yazı', 'articles', 'مقال')
     });
     initPromptComparator();
     initProjectBriefBuilder();
@@ -3067,6 +3537,16 @@
     initGitHubRefresh();
     initCookieBanner();
     initMotionEngine();
+    if (pendingLangScrollData) {
+      let userTouchedScroll = false;
+      const markTouched = () => { userTouchedScroll = true; };
+      window.addEventListener('wheel', markTouched, { once: true, passive: true });
+      window.addEventListener('touchstart', markTouched, { once: true, passive: true });
+      applyPendingLangScroll(false);
+      requestAnimationFrame(() => { if (!userTouchedScroll) applyPendingLangScroll(false); });
+      document.fonts?.ready.then(() => { if (!userTouchedScroll) applyPendingLangScroll(false); });
+      setTimeout(() => { pendingLangScrollData = null; }, 1200);
+    }
     initScrollCinema();
     initHoloCards();
     initLightbox();

@@ -2,17 +2,14 @@
 Founder & Lead Developer: Halit Güneş (HaKING06 / halitguns06)
 Site: https://haking.tr
 English: https://haking.tr/en/
-About: https://haking.tr/hakkimda.html
+Arabic: https://haking.tr/ar/
+Contact: merhaba@haking.tr
+Bionluk: https://bionluk.com/halitguns06
+LinkedIn: https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
 GitHub: https://github.com/HaKING06
 Google Developer: https://g.dev/halitgunes
-LinkedIn: https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/
-Bionluk: https://bionluk.com/halitguns06
-Contact: merhaba@haking.tr
-Location: Istanbul, Turkey
-Education: Istanbul Kultur University — Computer Programming
 
 /* SITE */
 Last update: 2027-01-01
-Languages: Turkish (tr-TR), English (en-US)
-Standards: HTML5, CSS3, ES2024, Schema.org JSON-LD, hreflang, WCAG 2.1 AA, OpenGraph, PWA
-Architecture: Zero-Dependency Modular Node.js Static Site Generator (107 HTML pages: TR + EN)
+Languages: Turkish (tr-TR), English (en-US), Arabic (ar-SA · RTL)
+Architecture: Zero-Dependency Modular Node.js SSG (142 HTML pages: TR + EN + AR)

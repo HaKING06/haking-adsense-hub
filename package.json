@@ -1,6 +1,6 @@
 {
   "name": "haking-adsense-hub",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "private": true,
   "type": "module",
   "description": "HaKING (haking.tr) — Halit Güneş bağımsız yazılım stüdyosu, TR/EN iki dilli portfolyo, 20 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI), 19 canlı *.haking.tr servisi.",
