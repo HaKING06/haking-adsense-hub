@@ -3,9 +3,9 @@
   <channel>
     <title>Halit Güneş (HaKING) | Yazılım Geliştirici, Açık Kaynak Projeler &amp; haking.tr</title>
     <link>https://haking.tr/</link>
-    <description>Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: TO v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI, TUVAL v16.2 ve SPREAD v12.4.0 dahil 20 açık kaynak proje, 19 canlı *.haking.tr servisi.</description>
+    <description>Halit Güneş (HaKING / haking / HaKING06 / halitguns06) bağımsız yazılım stüdyosu: Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · Steam Cashout), TO v0.6.1 ve HaKING AI dahil 21 açık kaynak proje, 20 canlı *.haking.tr servisi.</description>
     <language>tr-tr</language>
-    <lastBuildDate>Tue, 15 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:00:00 GMT</lastBuildDate>
     <atom:link href="https://haking.tr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>HaKING AI v1.23.2 &amp; Prompt Modu: AI Uygulamalarını Tanıyan Görev Kartı ve Resmî Kaynaklı Çılgın Mod</title>
@@ -14,6 +14,14 @@
       <pubDate>Mon, 07 Dec 2026 10:00:00 +0300</pubDate>
       <category>Yapay Zekâ</category>
       <description>Görev kartı (prompt_state), ücretsiz keşif soruları, 7+ görev türü, resmî doküman taraması ve canlı öncesi/sonrası prompt karşılaştırıcısı.</description>
+    </item>
+    <item>
+      <title>Ocak 2027 Büyük Ekosistem Sıçraması: Yeni C++20/Win32 Ürünü Ritavo, CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa), TUVAL v21.0 ve SPREAD v14.3.1</title>
+      <link>https://haking.tr/haber-ocak-2027-ritavo-cs2studio-v020-tuval-v21-spread-v14.html</link>
+      <guid isPermaLink="true">https://haking.tr/haber-ocak-2027-ritavo-cs2studio-v020-tuval-v21-spread-v14.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 GMT</pubDate>
+      <category>Masaüstü &amp; Sistem</category>
+      <description>473 KB taşınabilir C++20 Windows otomatik tıklayıcı ve fare makro kaydedici Ritavo lansmanı, 25 dilli 3D Spray Arena v3.0’lı CS2 Studio v0.20.0, 102 bloklu TUVAL v21.0 ve 12 stratejili SPREAD v14.3.1 mimari analizi.</description>
     </item>
     <item>
       <title>TO by HaKING v0.6.1 &amp; CS2 Studio v0.13.1 Yayında: 74 Araçlı ONNX Dönüştürücü, 25 Valve Major Arşivi (12.054 Sayfa) ve SPREAD v12.4.0</title>

@@ -620,13 +620,13 @@
 
     const runLivePing = async () => {
       const targets = [
-        ['to.haking.tr', 'https://to.haking.tr/'],
+        ['ritavo.haking.tr', 'https://ritavo.haking.tr/'],
         ['cs2studio.haking.tr', 'https://cs2studio.haking.tr/'],
-        ['ai.haking.tr', 'https://ai.haking.tr/'],
         ['web.haking.tr', 'https://web.haking.tr/'],
         ['spread.haking.tr', 'https://spread.haking.tr/'],
+        ['to.haking.tr', 'https://to.haking.tr/'],
+        ['ai.haking.tr', 'https://ai.haking.tr/'],
         ['forum.haking.tr', 'https://forum.haking.tr/'],
-        ['vectra.haking.tr', 'https://vectra.haking.tr/'],
         ['vod.haking.tr', 'https://vod.haking.tr/'],
       ];
       appendLine('Tarayıcınızdan 8 amiral *.haking.tr servisine paralel RTT ölçümü başlatılıyor…', 'cli-line-dim');
@@ -646,7 +646,7 @@
           }
         })
       );
-      appendLine('Tam 20 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>', 'cli-line-dim');
+      appendLine('Tam 21 servislik canlı durum panosu: <a href="durum.html">durum.html →</a>', 'cli-line-dim');
     };
 
     const exec = (raw) => {
@@ -662,30 +662,30 @@
       }
       if (cmd === 'whoami' || cmd === 'halit' || cmd === 'haking') {
         appendLine('Halit Güneş (HaKING / HaKING06 / halitguns06)', 'cli-line-accent');
-        appendLine('Rol       : Full-Stack Web, AI & 3D WebGL Ürün Mimarı');
+        appendLine('Rol       : Full-Stack Web, C++20/Win32 Sistem, AI & 3D Ürün Mimarı');
         appendLine('Üniversite: İstanbul Kültür Üniversitesi — Bilgisayar Programcılığı (2025–)');
         appendLine('Lise      : Şehit Büyükelçi İsmail Erez MTAL — Bilişim Teknolojileri (Mezun)');
-        appendLine('Konum     : İstanbul, Türkiye · 20 Açık Kaynak Proje · 19 Canlı Servis');
+        appendLine('Konum     : İstanbul, Türkiye · 21 Açık Kaynak Proje · 20 Canlı Servis');
         appendLine('Profil    : <a href="hakkimda.html">hakkimda.html</a> · <a href="https://g.dev/halitgunes" target="_blank" rel="noopener">g.dev/halitgunes (24 Rozet) ↗</a> · <a href="https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://bionluk.com/halitguns06" target="_blank" rel="noopener">Bionluk ↗</a>', 'cli-line-ok');
         return;
       }
       if (cmd.startsWith('project') || cmd === 'ls' || cmd === 'projeler') {
-        appendLine('Öne çıkan Aralık 2026 canlı sürümleri (20 toplam):', 'cli-line-ok');
+        appendLine('Öne çıkan Ocak 2027 canlı sürümleri (21 toplam):', 'cli-line-ok');
+        appendLine('  • Ritavo            v1.4.0  → <a href="proje-ritavo.html">ritavo.haking.tr</a> (473 KB C++20 Win32 + Web v1.6.0 D1)');
+        appendLine('  • CS2 Studio        v0.20.0 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (25 dil, 15.496 sayfa, 3D Spray v3, Map Veto 2027)');
+        appendLine('  • TUVAL Web Studio  v21.0   → <a href="proje-tuval.html">web.haking.tr</a> (102 blok, 21 düzenleyici, Hover/Parallax, /s/)');
+        appendLine('  • SPREAD            v14.3.1 → <a href="proje-spread.html">spread.haking.tr</a> (12 strateji, Knapsack DP, /cashout, D1 backtest)');
         appendLine('  • TO by HaKING      v0.6.1  → <a href="proje-to.html">to.haking.tr</a> (74 araç, MODNet FP16 ONNX + PDF Stüdyosu)');
-        appendLine('  • CS2 Studio        v0.13.1 → <a href="proje-cs2studio.html">cs2studio.haking.tr</a> (12.054 sayfa, 25 Valve Major, 568 Valve varlığı)');
-        appendLine('  • SPREAD            v12.4.0 → <a href="proje-spread.html">spread.haking.tr</a> (Sepet çeşitlendirme + Monte Carlo CVaR)');
         appendLine('  • HaKING AI         v1.23.2 → <a href="proje-haking-ai.html">ai.haking.tr</a> (Gemini 3.8 / Groq GPT-OSS-120B + Prompt Modu)');
-        appendLine('  • TUVAL Web Studio  v16.2   → <a href="proje-tuval.html">web.haking.tr</a> (74 blok, AES-256-GCM, Edge QR)');
-        appendLine('  • VECTRA Gen-2      v2.1    → <a href="proje-vectra.html">vectra.haking.tr</a> (3D C-V2X + Durable Object mobil kumanda)');
-        appendLine('  • HaKING Forum      v0.16.1 → <a href="proje-haking-forum.html">forum.haking.tr</a> (NodeBB + Gemini AI + Yama Testi)');
+        appendLine('  • HaKING Forum      v0.17.2 → <a href="proje-haking-forum.html">forum.haking.tr</a> (NodeBB + Cihaz İçi Çeviri + AI + Yama Testi)');
         appendLine('Tam katalog: <a href="projects.html">projects.html →</a>', 'cli-line-dim');
         return;
       }
       if (cmd === 'stack' || cmd === 'tech') {
-        appendLine('Frontend : ES2024 JS, TypeScript, Astro 5, React 19 + Vite 7, GSAP 3 + Lenis, OKLCH CSS', 'cli-line-ok');
+        appendLine('Sistem   : C++20, Win32 API, GDI+, Static-CRT x64, Python 3.13 + Qt, GitHub Provenance', 'cli-line-ok');
+        appendLine('Frontend : ES2024 JS, TypeScript, Astro 5 (25 Dil), React 19 + Vite 7, GSAP 3, View Transitions');
         appendLine('AI & ML  : ONNX Web Worker (MODNet FP16 / U²-Net), Gemini 3.8 Flash, Groq GPT-OSS-120B & Qwen 3.8');
-        appendLine('Backend  : Python FastAPI, Node.js 22 (Express, Socket.IO, NodeBB), LibreOffice/FFmpeg Worker');
-        appendLine('Edge/3D  : Cloudflare Workers, SQLite Durable Objects, Neon PostgreSQL, Three.js 0.187, MV3');
+        appendLine('Edge/3D  : Cloudflare Workers, D1 SQLite, Durable Objects, Knapsack DP, Three.js PBR, FastAPI, Node 22');
         return;
       }
       if (cmd === 'ping' || cmd === 'status' || cmd === 'durum') {
@@ -724,7 +724,7 @@
       appendLine(`Bilinmeyen komut: "${escHtml(raw)}". Yardım için "help" yazın.`, 'cli-line-accent');
     };
 
-    appendLine('HaKING Interactive Console v9.4 — Halit Güneş (haking.tr)', 'cli-line-ok');
+    appendLine('HaKING Interactive Console v10.0 — Halit Güneş (haking.tr)', 'cli-line-ok');
     appendLine('Aşağıdaki hızlı komutlara tıklayın veya "whoami", "projects", "site-yaptir", "ping" yazın.', 'cli-line-dim');
 
     form.addEventListener('submit', (e) => {
@@ -781,11 +781,11 @@
       { title: 'Temayı Değiştir (Koyu Obsidyen / Açık Kâğıt)', desc: 'Anlık tema geçişi (Kısayol: T)', type: 'Komut', action: 'theme' },
       { title: 'Web Audio Mikro Ses Efektleri', desc: 'Sıfır dosyalı prosedürel etkileşim seslerini aç/kapat', type: 'Komut', action: 'sound' },
       { title: 'HaKING CLI Terminalini Aç', desc: 'Ana sayfadaki etkileşimli geliştirici konsoluna geç', type: 'Komut', action: 'cli' },
-      { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '20 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
+      { title: 'İki Projeyi Yan Yana Karşılaştır', desc: '21 açık kaynak HaKING ürününün mimari ve teknoloji kıyaslaması', type: 'Komut', url: 'projects.html#karsilastir' },
       { title: 'Google Developer Profilini Aç (g.dev/halitgunes · 24 Rozet)', desc: 'Google Developer Program Premium, GDG Istanbul ve 24 doğrulanmış rozet', type: 'Komut', url: 'https://g.dev/halitgunes', ext: true },
       { title: 'Bionluk Freelance Profilini Aç (bionluk.com/halitguns06)', desc: 'Halit Güneş üzerinden güvenli freelance sipariş oluştur', type: 'Komut', url: 'https://bionluk.com/halitguns06', ext: true },
       { title: 'LinkedIn Profilini Aç (linkedin.com/in/halitgüneş06)', desc: 'Profesyonel bağlantı ve özgeçmiş profili', type: 'Komut', url: 'https://www.linkedin.com/in/halitg%C3%BCne%C5%9F06/', ext: true },
-      { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 20 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
+      { title: 'Canlı Servis Durumu & RTT Ping Testi', desc: 'Tüm 21 haking.tr servisini tarayıcından ölç', type: 'Komut', url: 'durum.html' },
     ];
 
     const close = () => {
@@ -1962,28 +1962,33 @@
     const out = $('[data-finder-out]', root);
 
     const RECS = {
+      sistem: [
+        { slug: 'ritavo', name: 'Ritavo (v1.4.0 · C++20)', desc: '473 KB tek dosya Windows otomatik tıklayıcı (1 ms–60 sn, 256 nokta) ve F7 fare makro kaydedici.', live: 'https://ritavo.haking.tr/tr/', page: 'proje-ritavo.html' },
+        { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Python 3.13 + Qt tabanlı %100 çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' },
+        { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 araçlı evrensel dönüştürücü (52 %100 cihaz içi + 22 HTTPS) ve sıfırdan görsel PDF stüdyosu.', live: 'https://to.haking.tr/tr/', page: 'proje-to.html' }
+      ],
       ai: [
         { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: 'Cihaz içi Web Worker MODNet FP16 ONNX arka plan kaldırma, fırça maske editörü ve 74 dönüştürücü.', live: 'https://to.haking.tr/tr/arka-plan-kaldir/', page: 'proje-to.html' },
         { slug: 'haking-ai', name: 'HaKING AI (v1.23.2)', desc: 'Gemini 3.8 Flash & Groq GPT-OSS-120B yönlendirmesi, Prompt Modu ve resmî kaynaklı Çılgın Mod.', live: 'https://ai.haking.tr/', page: 'proje-haking-ai.html' },
         { slug: 'ai-desktop', name: 'HaKING AI Desktop (v0.4.0)', desc: 'Qt tabanlı çevrimdışı hata günlüğü / traceback inceleyici ve BM25 + TF-IDF arama.', live: 'https://ai.haking.tr/download.html', page: 'proje-ai-desktop.html', liveLabel: 'İndir ↗' }
       ],
       web: [
-        { slug: 'to-converter', name: 'TO by HaKING (v0.6.1)', desc: '74 araçlı evrensel dosya dönüştürücü (52 cihaz içi + 22 HTTPS) ve sıfırdan görsel PDF stüdyosu.', live: 'https://to.haking.tr/tr/', page: 'proje-to.html' },
-        { slug: 'tuval-web', name: 'TUVAL Web Studio (v16.2)', desc: '74 blok, 36 şablon, AES-256-GCM şifreli paylaşım, Edge Mini QR ve Monaco Web IDE.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
-        { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' }
+        { slug: 'tuval-web', name: 'TUVAL Web Studio (v21.0)', desc: '102 blok, 21 bileşene özel düzenleyici, Hover/Parallax stüdyosu, çok sayfalı /s/ ve AES-256-GCM.', live: 'https://web.haking.tr/', page: 'proje-tuval.html' },
+        { slug: 'vectra', name: 'VECTRA Gen-2 (v2.1)', desc: 'Three.js 3D C-V2X şehir simülasyonu ve Cloudflare Durable Object mobil sunum kumandası.', live: 'https://vectra.haking.tr/', page: 'proje-vectra.html' },
+        { slug: 'copyhex', name: 'CopyHex (v1.0.6)', desc: '6.000+ HEX renk, OKLCH 50–950 tema üretici, WCAG AA/AAA denetimi ve 12 dil PWA.', live: 'https://copyhex.haking.tr/', page: 'proje-copyhex.html' }
       ],
       cs2: [
-        { slug: 'cs2studio', name: 'CS2 Studio (v0.13.1)', desc: '12.054 sayfa, 25 Valve Major arşivi (1.478 maç), 6 sütunlu Swiss, 568 Valve varlığı ve 507 pro crosshair.', live: 'https://cs2studio.haking.tr/tournaments/', page: 'proje-cs2studio.html' },
-        { slug: 'spread', name: 'SPREAD (v12.4.0)', desc: 'Sürdürülebilir hacim sepet çeşitlendirme, 354+ Doppler fazı ve 500 senaryo Monte Carlo CVaR.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
+        { slug: 'cs2studio', name: 'CS2 Studio (v0.20.0)', desc: '25 dil, 15.496 sayfa, 3D Spray Arena v3.0, Map Veto 2027, 35 Utility Lineup, 149+ CVar ve 25 Major.', live: 'https://cs2studio.haking.tr/tr/spray-arena/', page: 'proje-cs2studio.html' },
+        { slug: 'spread', name: 'SPREAD (v14.3.1)', desc: '12 strateji, Knapsack DP optimizatör, ayrılmış /cashout sayfası, Aktif Döngü Editörü ve D1 backtest.', live: 'https://spread.haking.tr/', page: 'proje-spread.html' },
         { slug: 'csell', name: 'CSELL (v1.2.1)', desc: '12 aylık kümülatif kâr grafiği, ROI, satış süresi ve 8 günlük takas kilidi günlüğü.', live: 'https://csell.haking.tr/', page: 'proje-csell.html' }
       ],
       topluluk: [
-        { slug: 'haking-forum', name: 'HaKING Forum (v0.16.1)', desc: 'NodeBB topluluğu, Gündem Masası ve Steam/Deck/Game Pass Türkçe yama uyumluluk testi.', live: 'https://forum.haking.tr/', page: 'proje-haking-forum.html' },
+        { slug: 'haking-forum', name: 'HaKING Forum (v0.17.2)', desc: 'NodeBB topluluğu, cihaz içi haber çevirisi, Gündem Masası ve Türkçe yama uyumluluk testi.', live: 'https://forum.haking.tr/', page: 'proje-haking-forum.html' },
         { slug: 'haking-chat', name: 'Haking Chat (v2.0.2)', desc: 'Socket.IO gerçek zamanlı sohbet, WebRTC sesli oda ve sunucu doğrulamalı 3D Okey/Tavla.', live: 'https://chat.haking.tr/', page: 'proje-haking-chat.html' },
         { slug: 'cosmic', name: 'COSMIC Universe (v12.0)', desc: 'Kurulumsuz 60 oynanabilir uzay tarayıcı oyunu ve 24 bölümlük hikâye modu.', live: 'https://cosmic.haking.tr/', page: 'proje-cosmic.html' }
       ],
       arac: [
-        { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.6)', desc: 'Kick yayın tekrarları için 0,01x hız ayarı, basılı Boşluk 2x ve kaldığın yerden devam.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
+        { slug: 'vod-studio', name: 'VOD Studio for Kick (v2.0.7)', desc: 'Kick yayın tekrarları için 0,01x hız ayarı, basılı Boşluk 2x ve doğrulamalı kaldığın yerden devam.', live: 'https://vod.haking.tr/', page: 'proje-vod-studio.html' },
         { slug: 'notmatik', name: 'NotMatik (v3.0)', desc: 'Üniversite vize/final ağırlıklı ortalama, hedef final hesabı ve çevrimdışı PWA.', live: 'https://notmatik.haking.tr/', page: 'proje-notmatik.html' },
         { slug: 'qr-scanner', name: 'QR Scanner & ÇevirmenX', desc: 'Cihaz içi 2048px QR tarayıcı/üretici ve Alt+T sayfa içi 18 dilli çeviri uzantıları.', live: 'https://qr.haking.tr/', page: 'proje-qr-scanner.html' }
       ]
@@ -1991,7 +1996,7 @@
 
     const show = (key) => {
       pills.forEach((p) => p.classList.toggle('is-active', p.dataset.finder === key));
-      const items = RECS[key] || RECS.ai;
+      const items = RECS[key] || RECS.sistem;
       out.innerHTML = items.map((it) => `
         <div class="finder-card">
           <strong>${escHtml(it.name)}</strong>
@@ -2006,7 +2011,7 @@
     };
 
     pills.forEach((p) => p.addEventListener('click', () => show(p.dataset.finder)));
-    show('ai');
+    show('sistem');
   }
 
   /* -----------------------------------------------------------------------
@@ -2217,10 +2222,10 @@
     const hudEngine = $('[data-cinema-hud-engine]', cinema);
     const hudScale = $('[data-cinema-hud-scale]', cinema);
     const hudMeta = [
-      ['ONNX WASM WORKER', '52 YEREL + 22 HTTPS'],
-      ['ASTRO 5 · 20 DİL', '24 ALT SİTEMAP'],
-      ['FASTAPI SSE ROUTER', 'ÇOKLU MODEL YEDEK'],
-      ['WEBGL + EDGE DO', '19 CANLI SERVİS'],
+      ['C++20 · WIN32 + D1', '473 KB · 0 TELEMETRİ'],
+      ['ASTRO 5 · 25 DİL', '29 ALT SİTEMAP'],
+      ['LOCAL-FIRST + ONNX', '102 BLOK · 74 ARAÇ'],
+      ['QUANT V14 + AI', '20 CANLI SERVİS'],
     ];
 
     let activeIndex = 0;
@@ -2700,7 +2705,7 @@
       mounted = true;
       try {
         const [mod, map] = await Promise.all([
-          import('./ecosystem-3d.js?v=20261215-1'),
+          import('./ecosystem-3d.js?v=20270101-1'),
           loadQuickViewData(),
         ]);
         const list = [...map.values()];
@@ -2709,7 +2714,7 @@
         });
       } catch {
         const statusEl = $('[data-eco3d-status]', root);
-        if (statusEl) statusEl.textContent = '3D harita yüklenemedi — tüm 20 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
+        if (statusEl) statusEl.textContent = '3D harita yüklenemedi — tüm 21 projeyi aşağıdaki katalogdan inceleyebilirsiniz.';
       }
     };
 

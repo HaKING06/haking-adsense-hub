@@ -41,7 +41,7 @@ export function renderStatusPage() {
         ${renderBreadcrumbs(breadcrumbs)}
         <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> GERÇEK ZAMANLI ERİŞİLEBİLİRLİK &amp; MİMARİ HARİTA</div>
         <h1>HaKING Canlı Ekosistem Durumu (${liveServices.length} Servis).</h1>
-        <p class="lead"><strong>haking.tr</strong> ve tüm <strong>${LIVE_SERVICES_COUNT} aktif <code>*.haking.tr</code></strong> alt alan adı servislerinin barındırma mimarisi, güncel Aralık 2026 sürümleri ve tarayıcınızdan anlık erişilebilirlik / tepki süresi (RTT) doğrulama panosu.</p>
+        <p class="lead"><strong>haking.tr</strong> ve tüm <strong>${LIVE_SERVICES_COUNT} aktif <code>*.haking.tr</code></strong> alt alan adı servislerinin barındırma mimarisi, güncel Ocak 2027 sürümleri ve tarayıcınızdan anlık erişilebilirlik / tepki süresi (RTT) doğrulama panosu.</p>
         <div class="actions" style="margin-top:20px;">
           <button type="button" class="btn btn-accent btn-magnetic" id="status-ping-all">Tüm ${liveServices.length} Servisi Tarayıcımdan Test Et</button>
           <a class="btn btn-secondary" href="projects.html">${PROJECTS.length} Proje Kataloğu →</a>
@@ -90,7 +90,7 @@ export function renderStatusPage() {
         <p>HaKING ekosistemindeki her ürün, tek bir monolitik sunucuya bağımlı kalmamak için sorumluluk alanına göre ayrılmış alt alan adları (<code>*.haking.tr</code>) üzerinde yayınlanır. Bu ayrım üç önemli mühendislik avantajı sağlar:</p>
         <ul>
           <li><strong>Hata İzolasyonu (Blast Radius):</strong> Gerçek zamanlı Socket.IO sunucusundaki bir yeniden başlatma (<code>chat.haking.tr</code>, <code>forum.haking.tr</code>) veya yapay zekâ API güncellemesi (<code>ai.haking.tr</code>), Cloudflare Edge üzerinden sunulan <code>haking.tr</code>, <code>web.haking.tr</code>, <code>spread.haking.tr</code>, <code>cs2studio.haking.tr</code> veya <code>notmatik.haking.tr</code> servislerini hiçbir şekilde etkilemez.</li>
-          <li><strong>Kenar (Edge) Hızı ve Durable Objects:</strong> TUVAL’daki SQLite Durable Objects mini QR kısaltıcısı ve statik varlıklar kenar ağdan milisaniyelerde servis edilir.</li>
+          <li><strong>Kenar (Edge) Hızı, Cloudflare D1 ve Durable Objects:</strong> Ritavo’daki per-response CSP nonce &amp; Cloudflare D1 etkileşim sayacı, SPREAD’deki D1 backtest veritabanı ve TUVAL’daki SQLite Durable Objects çok sayfalı <code>/s/</code> barındırma kenar ağdan milisaniyelerde servis edilir.</li>
           <li><strong>Şeffaf Durum ve Açık Kaynak İzlenebilirlik:</strong> Her servisin son sürüm numarası, kullanım amacı ve kaynak kodu doğrudan ilgili <code>proje-*.html</code> dosyasında ve <a href="github.html">GitHub Sayfam</a> tablosunda belgelenir.</li>
         </ul>
 

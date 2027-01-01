@@ -2,4 +2,4 @@ Contact: mailto:merhaba@haking.tr
 Canonical: https://haking.tr/.well-known/security.txt
 Policy: https://haking.tr/iletisim.html
 Preferred-Languages: tr, en
-Expires: 2027-12-31T23:59:59.000Z
+Expires: 2028-12-31T23:59:59.000Z

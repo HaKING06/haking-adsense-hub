@@ -23,11 +23,11 @@ export function esc(str = '') {
 export function renderLayout({
   title,
   description,
-  keywords = 'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, TO by HaKING, to.haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, MODNet ONNX, CS2 Studio, SPREAD, TUVAL, Three.js, Cloudflare Workers, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+  keywords = 'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Ritavo, ritavo.haking.tr, C++20 Win32, TO by HaKING, to.haking.tr, yazılım geliştirici, full-stack web geliştirici, açık kaynak projeler, yapay zekâ, MODNet ONNX, CS2 Studio v0.20.0, SPREAD v14.3.1, TUVAL v21.0, Three.js, Cloudflare Workers D1, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
   canonicalPath = '',
   activeNav = '',
   ogImage = 'assets/images/brand/haking-studio-og.jpg',
-  ogImageAlt = 'Halit Güneş (HaKING) — Yazılım Stüdyosu, 20 Açık Kaynak Proje ve haking.tr Ekosistemi',
+  ogImageAlt = 'Halit Güneş (HaKING) — Yazılım Stüdyosu, 21 Açık Kaynak Proje ve haking.tr Ekosistemi',
   ogImageWidth = 1200,
   ogImageHeight = 630,
   secondaryOgImage = '',
@@ -116,7 +116,7 @@ export function renderLayout({
       alternateName: SITE.author.altHandles,
       identifier: 'HaKING06',
       disambiguatingDescription:
-        'Halit Güneş (HaKING / HaKING06 / halitguns06), İstanbul merkezli bağımsız full-stack yazılım geliştirici, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, haking.tr kurucusu ve TO, HaKING AI, TUVAL, CS2 Studio ile SPREAD açık kaynak ürünlerinin geliştiricisidir.',
+        'Halit Güneş (HaKING / HaKING06 / halitguns06), İstanbul merkezli bağımsız full-stack ve sistem yazılım geliştiricisi, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, haking.tr kurucusu ve Ritavo (C++20/Win32), CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO ile HaKING AI açık kaynak ürünlerinin geliştiricisidir.',
       url: `${SITE.domain}/hakkimda.html`,
       mainEntityOfPage: { '@id': `${SITE.domain}/hakkimda.html#profile` },
       image: [
@@ -131,7 +131,7 @@ export function renderLayout({
           representativeOfPage: true,
           caption: SITE.author.photoAlt,
           creditText: 'Halit Güneş (HaKING)',
-          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          copyrightNotice: '© 2027 Halit Güneş (haking.tr)',
           creator: { '@id': `${SITE.domain}/#person` },
           acquireLicensePage: `${SITE.domain}/hakkimda.html`,
         },
@@ -144,7 +144,7 @@ export function renderLayout({
           height: 900,
           caption: 'Halit Güneş — Yazılım Geliştirici ve HaKING Kurucusu Portresi',
           creditText: 'Halit Güneş (HaKING)',
-          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          copyrightNotice: '© 2027 Halit Güneş (haking.tr)',
           creator: { '@id': `${SITE.domain}/#person` },
           acquireLicensePage: `${SITE.domain}/hakkimda.html`,
         },
@@ -157,7 +157,7 @@ export function renderLayout({
           height: 630,
           caption: 'Halit Güneş (HaKING / HaKING06) — Yazılım Geliştirici Resmî Profil Kartı',
           creditText: 'Halit Güneş (HaKING)',
-          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          copyrightNotice: '© 2027 Halit Güneş (haking.tr)',
           creator: { '@id': `${SITE.domain}/#person` },
           acquireLicensePage: `${SITE.domain}/hakkimda.html`,
         },
@@ -170,7 +170,7 @@ export function renderLayout({
           height: 630,
           caption: 'Halit Güneş — HaKING Yazılım Stüdyosu (haking.tr) Afişi',
           creditText: 'Halit Güneş (HaKING)',
-          copyrightNotice: '© 2026 Halit Güneş (haking.tr)',
+          copyrightNotice: '© 2027 Halit Güneş (haking.tr)',
           creator: { '@id': `${SITE.domain}/#person` },
         },
       ],
@@ -286,12 +286,12 @@ export function renderLayout({
   <meta name="pinterest-rich-pin" content="true">
   <meta name="DC.title" content="${esc(title)}">
   <meta name="DC.creator" content="Halit Güneş (HaKING06)">
-  <meta name="DC.subject" content="Halit Güneş, HaKING, Yazılım Geliştirme, Açık Kaynak Projeler, TO by HaKING, Yapay Zekâ">
+  <meta name="DC.subject" content="Halit Güneş, HaKING, Yazılım Geliştirme, Açık Kaynak Projeler, Ritavo C++20, CS2 Studio, TUVAL, SPREAD, TO by HaKING, Yapay Zekâ">
   <meta name="DC.description" content="${esc(description)}">
   <meta name="DC.publisher" content="HaKING (haking.tr)">
   <meta name="DC.language" content="tr-TR">
   <meta name="DC.identifier" content="${esc(canonicalUrl)}">
-  <meta name="DC.rights" content="© 2026 Halit Güneş (haking.tr)">
+  <meta name="DC.rights" content="© 2027 Halit Güneş (haking.tr)">
   <meta name="geo.region" content="TR-34">
   <meta name="geo.placename" content="İstanbul">
   <meta name="geo.position" content="41.0082;28.9784">
@@ -422,7 +422,7 @@ export function renderLayout({
     <a href="#amiral" data-rail-link="amiral" aria-label="Amiral Ürünler"><span>Amiral</span></a>
     <a href="#ekosistem-3d" data-rail-link="ekosistem-3d" aria-label="3D Ekosistem Haritası"><span>3D Harita</span></a>
     <a href="#surumler" data-rail-link="surumler" aria-label="Son Sürümler"><span>Sürümler</span></a>
-    <a href="#projeler" data-rail-link="projeler" aria-label="20 Proje"><span>Projeler</span></a>
+    <a href="#projeler" data-rail-link="projeler" aria-label="${PROJECTS.length} Proje"><span>Projeler</span></a>
     <a href="#haberler" data-rail-link="haberler" aria-label="Haberler"><span>Haberler</span></a>
     <a href="#haking-nedir" data-rail-link="haking-nedir" aria-label="HaKING & SSS"><span>HaKING</span></a>
   </nav>`
@@ -458,11 +458,11 @@ ${bodyHtml}
         <div class="footer-col">
           <h4>Amiral Ürünler</h4>
           <ul>
+            <li><a href="proje-ritavo.html">Ritavo (C++20 · v1.4.0)</a></li>
+            <li><a href="proje-cs2studio.html">CS2 Studio (v0.20.0)</a></li>
+            <li><a href="proje-tuval.html">TUVAL Web Studio (v21.0)</a></li>
+            <li><a href="proje-spread.html">SPREAD (v14.3.1)</a></li>
             <li><a href="proje-to.html">TO by HaKING (v0.6.1)</a></li>
-            <li><a href="proje-cs2studio.html">CS2 Studio (v0.13.1)</a></li>
-            <li><a href="proje-haking-ai.html">HaKING AI (v1.23.2)</a></li>
-            <li><a href="proje-tuval.html">TUVAL Web Studio (v16.2)</a></li>
-            <li><a href="proje-spread.html">SPREAD (v12.4.0)</a></li>
             <li><a href="projects.html">Tüm ${PROJECTS.length} Proje →</a></li>
           </ul>
         </div>
@@ -500,7 +500,7 @@ ${bodyHtml}
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> HaKING (haking.tr) · ${esc(SITE.author.name)} (${esc(SITE.author.handle)}) · ${esc(SITE.author.city)}</span>
+        <span>© <span data-year>2027</span> HaKING (haking.tr) · ${esc(SITE.author.name)} (${esc(SITE.author.handle)}) · ${esc(SITE.author.city)}</span>
         <div class="footer-bottom-links">
           <a href="hakkimda.html">Halit Güneş</a>
           <a href="site-haritasi.html">Site Haritası</a>
@@ -575,7 +575,7 @@ ${bodyHtml}
       <div class="modal-search-bar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <label for="global-search-input" id="search-modal-title" class="sr-only">Site içinde ara</label>
-        <input id="global-search-input" type="search" placeholder="Halit Güneş, HaKING, TUVAL, AI, SPREAD, CS2 Studio, Forum..." autocomplete="off">
+        <input id="global-search-input" type="search" placeholder="Halit Güneş, Ritavo, CS2 Studio, TUVAL, SPREAD, TO, HaKING AI..." autocomplete="off">
         <button type="button" class="btn btn-secondary btn-sm" data-close-search>Kapat</button>
       </div>
       <div class="cmd-scope-bar" role="tablist" aria-label="Arama kapsamı">
@@ -682,7 +682,7 @@ export function renderHoloPass({ eager = false } = {}) {
           <dl class="holo-back-specs">
             <div><dt class="mono">Üniversite</dt><dd>İstanbul Kültür Üni. · Bilgisayar Prog.</dd></div>
             <div><dt class="mono">Ekosistem</dt><dd>${PROJECTS.length} Açık Kaynak · ${LIVE_SERVICES_COUNT} Canlı Servis</dd></div>
-            <div><dt class="mono">Yığın</dt><dd>JS/TS, ONNX AI, FastAPI, Three.js, Workers</dd></div>
+            <div><dt class="mono">Yığın</dt><dd>C++20, JS/TS, ONNX AI, FastAPI, Three.js, D1/Workers</dd></div>
             <div><dt class="mono">E-posta</dt><dd class="mono">${SITE.author.email}</dd></div>
           </dl>
           <div class="holo-back-socials" data-holo-stop>

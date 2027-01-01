@@ -37,12 +37,12 @@ export function renderProjectCard(p) {
 }
 
 export function renderHomePage(allArticles, newsArticles) {
-  const showcaseSlugs = ['to-converter', 'cs2studio', 'haking-ai', 'tuval-web', 'spread', 'haking-forum', 'vectra', 'vod-studio'];
+  const showcaseSlugs = ['ritavo', 'cs2studio', 'tuval-web', 'spread', 'to-converter', 'haking-ai', 'haking-forum', 'vectra'];
   const showcaseProjects = showcaseSlugs
     .map((slug) => PROJECTS.find((p) => p.slug === slug))
     .filter(Boolean);
 
-  const flagshipTop = ['to-converter', 'cs2studio', 'haking-ai', 'tuval-web', 'spread']
+  const flagshipTop = ['ritavo', 'cs2studio', 'tuval-web', 'spread', 'to-converter']
     .map((slug) => PROJECTS.find((p) => p.slug === slug))
     .filter(Boolean);
 
@@ -57,15 +57,15 @@ export function renderHomePage(allArticles, newsArticles) {
   const homeFaqs = [
     {
       q: 'HaKING (haking.tr) nedir?',
-      a: `HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI v1.23.2, TUVAL v16.2, SPREAD v12.4.0, HaKING Forum ve VECTRA Gen-2 v2.1 dahil ${PROJECTS.length} aktif ürün ile ${LIVE_SERVICES_COUNT} canlı *.haking.tr servisini tek ekosistemde birleştirir.`,
+      a: `HaKING (webde haking, HAKING, HaKING06 ve haking.tr olarak bilinir), Halit Güneş tarafından kurulan bağımsız açık kaynak yazılım stüdyosu ve Türkçe teknoloji yayınıdır. Yeni C++20/Win32 Windows otomasyon uygulaması Ritavo, 25 dilli 15.496 sayfalık CS2 Studio v0.20.0, 102 bloklu TUVAL v21.0, 12 stratejili SPREAD v14.3.1, TO by HaKING v0.6.1, HaKING AI v1.23.2 ve HaKING Forum v0.17.2 dahil ${PROJECTS.length} aktif ürün ile ${LIVE_SERVICES_COUNT} canlı *.haking.tr servisini tek ekosistemde birleştirir.`,
     },
     {
       q: 'Halit Güneş kimdir?',
-      a: 'Halit Güneş (GitHub: HaKING06, Bionluk: halitguns06, LinkedIn: halitgüneş06), İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi ve Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu bağımsız full-stack yazılım geliştiricidir. Web uygulamaları, cihaz içi ONNX/WebAssembly yapay zekâ araçları, LLM sohbet arayüzleri, 3D WebGL projeleri, tarayıcı eklentileri ve teknik SEO çözümleri üretmektedir.',
+      a: 'Halit Güneş (GitHub: HaKING06, Google Dev: g.dev/halitgunes, Bionluk: halitguns06, LinkedIn: halitgüneş06), İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi ve Şehit Büyükelçi İsmail Erez MTAL Bilişim Teknolojileri mezunu bağımsız full-stack ve sistem yazılım geliştiricisidir. Native C++20/Win32 Windows araçları, Cloudflare Workers/D1 web uygulamaları, cihaz içi ONNX/WebAssembly yapay zekâ araçları, LLM sohbet arayüzleri, 3D WebGL projeleri, tarayıcı eklentileri ve teknik SEO çözümleri üretmektedir.',
     },
     {
-      q: 'Yeni proje TO by HaKING (to.haking.tr) ne işe yarar?',
-      a: 'TO by HaKING (v0.6.1), 6 format ailesinde 74 doğrulanmış dönüştürme yönü (52 tanesi %100 cihaz içi, 22 tanesi HTTPS işçi) sunan reklamsız ve üyeliksiz evrensel dosya dönüştürücüdür. Web Worker üzerinde çalışan MODNet FP16 & U²-Net Lite yapay zekâ arka plan kaldırma, fırça maske editörü ve sıfırdan Türkçe görsel PDF oluşturucu içerir.',
+      q: 'Yeni proje Ritavo (ritavo.haking.tr) ne işe yarar?',
+      a: 'Ritavo (Binary v1.4.0 · Web v1.6.0), Windows 10/11 x64 için C++20, Win32 ve GDI+ ile tek bir 473 KB taşınabilir EXE olarak derlenen kurulumsuz, reklamsız ve sıfır telemetrili otomatik tıklayıcı ve fare makro kaydedicisidir. 1 ms–60 sn tıklama aralığı, 256 sabit ekran noktası, F7 fare makro kaydı (sıfır tuş kaydı), Esc acil durdurma ve SHA256SUMS.txt doğrulaması sunar.',
     },
     {
       q: 'Halit Güneş ile özel yazılım veya freelance proje için nasıl çalışabilirim?',
@@ -87,16 +87,17 @@ export function renderHomePage(allArticles, newsArticles) {
     { text: 'arayüz', accent: false },
     { text: 'boyamak', accent: false },
     { text: 'değil;', accent: false },
-    { text: 'cihaz', accent: false },
-    { text: 'içinde', accent: false },
-    { text: 'yapay', accent: true },
-    { text: 'zekâ', accent: true },
-    { text: 'çalıştıran,', accent: false },
-    { text: '12.054', accent: true },
+    { text: '473 KB', accent: true },
+    { text: 'C++20', accent: true },
+    { text: 'masaüstü', accent: false },
+    { text: 'araçları,', accent: false },
+    { text: '15.496', accent: true },
     { text: 'sayfayı', accent: true },
-    { text: '20', accent: false },
+    { text: '25', accent: false },
     { text: 'dilde', accent: false },
     { text: 'derleyen,', accent: false },
+    { text: 'ONNX AI', accent: true },
+    { text: 've', accent: false },
     { text: '3D', accent: true },
     { text: 'dünyaları', accent: true },
     { text: 'tarayıcıya', accent: false },
@@ -111,56 +112,56 @@ export function renderHomePage(allArticles, newsArticles) {
   const cinemaChapters = [
     {
       num: '01 / 04',
-      tag: 'CİHAZ İÇİ ONNX AI · TO v0.6.1',
-      title: 'Dosyanı buluta göndermeden, doğrudan tarayıcıda yapay zekâyla işle.',
-      desc: 'TO by HaKING (to.haking.tr), Web Worker üzerinde çalışan MODNet FP16 & U²-Net Lite modelleriyle fotoğraf arka planını tarayıcıda keser, fırça maske editörüyle inceltir ve 74 dönüştürme yönünde reklamsız çalışır.',
-      image: 'assets/images/posters/to-remove-bg.webp',
-      alt: 'TO by HaKING v0.6.1 MODNet FP16 ONNX Web Worker arka plan silme afişi',
-      metrics: ['74 Dönüştürme Yönü', 'MODNet FP16 ONNX', '%93,8 Akıcı UI'],
-      hudEngine: 'ONNX WASM WORKER',
-      hudScale: '52 YEREL + 22 HTTPS',
-      liveUrl: 'https://to.haking.tr/tr/',
-      detailHref: 'proje-to.html',
+      tag: 'YENİ ÜRÜN · RITAVO C++20 / WIN32',
+      title: '473 KB saf C++20 Windows otomatik tıklayıcı ve fare makro kaydedici.',
+      desc: 'Kurulumsuz, reklamsız ve sıfır telemetrili taşınabilir Ritavo.exe: 1 ms–60 sn aralık, 256 sabit ekran noktası, F7 fare makro kaydı (sıfır tuş kaydı), Esc acil durdurma, SHA-256 build provenance ve Cloudflare D1 + 3D mekanik tuşlu web sitesi.',
+      image: 'assets/images/projects/ritavo.webp',
+      alt: 'Ritavo v1.4.0 473 KB taşınabilir C++20 Win32 Windows otomatik tıklayıcı ve fare makro kaydedici afişi',
+      metrics: ['473 KB Portable EXE', '256 Nokta · F7 Makro', 'Cloudflare D1 + CSP Nonce'],
+      hudEngine: 'C++20 · WIN32 + D1',
+      hudScale: '473 KB · 0 TELEMETRİ',
+      liveUrl: 'https://ritavo.haking.tr/tr/',
+      detailHref: 'proje-ritavo.html',
       tone: 'accent',
     },
     {
       num: '02 / 04',
-      tag: 'CS2 STUDIO v0.13.1 · 25 VALVE MAJOR',
-      title: '12.054 statik sayfa, 20 dil ve 2013–2026 tam Valve Major arşivi.',
-      desc: 'Astro 5 statik motoruyla derlenen CS2 Studio v0.13.1; 25 resmî Valve Major + 2020 RMR (1.478 maç), 6 sütunlu PGL Swiss ağacı, 568 yerel Valve Steam varlığı, 507 Pro Crosshair ve PGL Major Singapore 2026 final arşivini tek platformda sunar.',
-      image: 'assets/images/posters/cs2-tournaments-hub.webp',
-      alt: 'CS2 Studio v0.13.1 25 Valve Major Turnuva Arşivi ve 6 sütunlu İsviçre ağacı kapağı',
-      metrics: ['12.054 Statik Sayfa', '25 Valve Major · 1.478 Maç', '568 Valve Varlığı'],
-      hudEngine: 'ASTRO 5 · 20 DİL',
-      hudScale: '24 ALT SİTEMAP',
-      liveUrl: 'https://cs2studio.haking.tr/tournaments/',
+      tag: 'CS2 STUDIO v0.20.0 · 25 DİL & 3D v3.0',
+      title: '15.496 statik sayfa, 25 dil, 3D Spray Arena v3.0 ve Active Duty 2027.',
+      desc: 'Astro 5 statik motoruyla 25 dilde derlenen CS2 Studio v0.20.0; yeni 3D Pro Taktik Poligon & 28 CC0 silah sesi, Premier Map Veto 2027, 35 Utility Lineup + prac.cfg, Launch Options Mit Avcısı, 149+ CVar, 25 Valve Major ve 2.195 yerel poster sunar.',
+      image: 'assets/images/posters/cs2-spray-arena-v3.webp',
+      alt: 'CS2 Studio v0.20.0 3D Nişangâh ve Sprey Arenası v3.0 Türkçe tanıtım afişi',
+      metrics: ['15.496 Statik Sayfa', '25 Dil · 2.195 Poster', '3D Spray v3 & Map Veto'],
+      hudEngine: 'ASTRO 5 · 25 DİL',
+      hudScale: '29 ALT SİTEMAP',
+      liveUrl: 'https://cs2studio.haking.tr/tr/spray-arena/',
       detailHref: 'proje-cs2studio.html',
       tone: 'ochre',
     },
     {
       num: '03 / 04',
-      tag: 'ÇOKLU MODEL LLM · HAKING AI v1.23.2',
-      title: 'Gemini 3.8 Flash & Groq GPT-OSS-120B yedekli gerçek zamanlı AI akışı.',
-      desc: 'FastAPI SSE motoru üzerinden çalışan HaKING AI; yapay zekâ uygulamalarını tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve Qt Masaüstü istemcisiyle kesintisiz Türkçe mühendislik asistanı sunar.',
-      image: 'assets/images/brand/ai-routing-prism.webp',
-      alt: 'HaKING AI Gemini 3.8 Flash ve Groq GPT-OSS-120B yönlendirme prizması',
-      metrics: ['Gemini 3.8 & Groq', 'Prompt Görev Kartı', 'SSE Akışlı Yanıt'],
-      hudEngine: 'FASTAPI SSE ROUTER',
-      hudScale: 'ÇOKLU MODEL YEDEK',
-      liveUrl: 'https://ai.haking.tr/',
-      detailHref: 'haking-ai-prompt-modu.html',
-      tone: 'accent',
+      tag: 'TUVAL v21.0 & TO v0.6.1 · SIFIR BULUT',
+      title: '102 bloklu Framer kalitesinde web tuvali ve cihaz içi ONNX yapay zekâ.',
+      desc: 'TUVAL v21.0’da 21 bileşene özel akıllı düzenleyici, Hover/Parallax stüdyosu ve salt-okunur çok sayfalı /s/ yayınıyla sıfır bulut siteler kur; TO v0.6.1’de MODNet FP16 ONNX Web Worker ile arka plan sil ve 74 formatta dosya dönüştür.',
+      image: 'assets/images/projects/tuval-web.webp',
+      alt: 'TUVAL v21.0 102 bloklu kodsuz web stüdyosu ve TO by HaKING ONNX dosya dönüştürücü',
+      metrics: ['102 Blok · 21 Düzenleyici', 'MODNet FP16 ONNX', 'Çok Sayfalı /s/ & AES-256'],
+      hudEngine: 'LOCAL-FIRST + ONNX',
+      hudScale: '102 BLOK · 74 ARAÇ',
+      liveUrl: 'https://web.haking.tr/',
+      detailHref: 'proje-tuval.html',
+      tone: 'forest',
     },
     {
       num: '04 / 04',
-      tag: '3D WEBGL · QUANT & SIFIR BULUT',
-      title: 'Three.js 3D sahneler, Durable Object kumanda ve SPREAD quant motoru.',
-      desc: 'VECTRA Gen-2’de telefonundan 3D otonom şehri yönet, SPREAD v12.4.0’da 500 senaryo Monte Carlo CVaR ile CS2 arbitraj sepetleri kur, TUVAL v16.2’de AES-256-GCM şifreli sıfır bulut siteler üret.',
+      tag: 'SPREAD v14.3.1 & HAKING AI · QUANT & LLM',
+      title: 'V14 Knapsack DP arbitraj zekâsı, Steam Cashout ve çoklu model AI akışı.',
+      desc: 'SPREAD v14.3.1’de 12 strateji profili, özel /cashout motoru, manipülasyon kalkanı ve Cloudflare D1 walk-forward backtest çalıştır; HaKING AI v1.23.2’de Gemini 3.8 Flash & Groq GPT-OSS-120B ile denetlenmiş promptlar üret.',
       image: 'assets/images/posters/cs2-quant-esports.webp',
-      alt: 'SPREAD v12.4.0 CS2 arbitraj terminali, VECTRA 3D ve TUVAL mühendislik vitrini',
-      metrics: ['Three.js 0.187 PBR', 'SPREAD v12.4.0 CVaR', 'TUVAL AES-256-GCM'],
-      hudEngine: 'WEBGL + EDGE DO',
-      hudScale: '19 CANLI SERVİS',
+      alt: 'SPREAD v14.3.1 V14 CS2 arbitraj terminali, Steam Cashout ve HaKING AI vitrini',
+      metrics: ['12 Strateji & /cashout', 'Knapsack DP + D1 Backtest', 'Gemini 3.8 & Groq LLM'],
+      hudEngine: 'QUANT V14 + AI',
+      hudScale: '20 CANLI SERVİS',
       liveUrl: 'https://spread.haking.tr/',
       detailHref: 'proje-spread.html',
       tone: 'forest',
@@ -176,7 +177,7 @@ export function renderHomePage(allArticles, newsArticles) {
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> <span data-scramble>HALİT GÜNEŞ · HAKING YAZILIM STÜDYOSU (${SITE.studioVersion})</span></div>
           <h1 class="kinetic-title">Gerçek problemler için<br><span class="hero-title-accent">yüksek hızlı</span> ürünler<br>ve açık kaynak mimari.</h1>
-          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yeni nesil dosya dönüştürücü <strong>TO (MODNet FP16 ONNX)</strong>, <strong>Gemini 3.8 Flash / Groq</strong> destekli yapay zekâ asistanı, sıfır bulut web stüdyosu, <strong>12.054 sayfalık 25 Valve Major arşivli CS2 Studio v0.13.1</strong> ve 3D WebGL projeleri geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> son sürümleriyle keşfedin.</p>
+          <p class="lead">Merhaba, ben <strong>Halit Güneş</strong> — <strong>HaKING</strong> (<code>haking.tr</code> · <code>HaKING06</code>) kurucusu. Yeni 473 KB C++20 Windows aracı <strong>Ritavo</strong>, <strong>25 dilli 15.496 sayfalık CS2 Studio v0.20.0</strong>, <strong>102 bloklu TUVAL v21.0</strong>, <strong>12 stratejili SPREAD v14.3.1</strong>, <strong>TO (MODNet FP16 ONNX)</strong> ve <strong>HaKING AI</strong> geliştiriyorum. <strong>${PROJECTS.length} aktif açık kaynak ürünü</strong> ve <strong>${LIVE_SERVICES_COUNT} canlı servisi</strong> 2027 son sürümleriyle keşfedin.</p>
           <div class="actions hero-actions">
             <a class="btn btn-accent btn-magnetic" href="projects.html">Tüm ${PROJECTS.length} Projeyi Keşfet →</a>
             <a class="btn btn-secondary btn-magnetic" href="hakkimda.html">Halit Güneş Kimdir?</a>
@@ -311,8 +312,8 @@ export function renderHomePage(allArticles, newsArticles) {
             </div>
             <div class="identity-fact">
               <span class="mono identity-fact-lbl">UZMANLIK ALANI</span>
-              <strong>Full-Stack, AI &amp; 3D WebGL</strong>
-              <small>JS/TS, ONNX AI, FastAPI, Node.js, React, Astro 5, Workers, Three.js</small>
+              <strong>Full-Stack, C++20, AI &amp; 3D</strong>
+              <small>C++20/Win32, JS/TS, ONNX AI, FastAPI, Astro 5, D1/Workers, Three.js</small>
             </div>
             <div class="identity-fact">
               <span class="mono identity-fact-lbl">FREELANCE &amp; İŞ ALIMI</span>
@@ -334,9 +335,9 @@ export function renderHomePage(allArticles, newsArticles) {
       <!-- High-Visibility Halit Güneş Authority & Proof Strip -->
       <div class="halit-authority-bar" data-reveal>
         <div class="authority-stat"><span class="mono">AD &amp; MARKA</span><strong>Halit Güneş · HaKING</strong></div>
-        <div class="authority-stat"><span class="mono">EN YENİ ÜRÜN</span><strong>TO v0.6.1 · 74 Araç</strong></div>
-        <div class="authority-stat"><span class="mono">YAPAY ZEKÂ MODELLERİ</span><strong>MODNet FP16 · Gemini 3.8 · GPT-OSS-120B</strong></div>
-        <div class="authority-stat"><span class="mono">ÖLÇEK &amp; E-SPOR</span><strong>CS2 Studio v0.13.1 · 12.054 Sayfa · 25 Major</strong></div>
+        <div class="authority-stat"><span class="mono">EN YENİ ÜRÜN</span><strong>Ritavo C++20 · 473 KB EXE</strong></div>
+        <div class="authority-stat"><span class="mono">WEB &amp; YAPAY ZEKÂ</span><strong>TUVAL v21 (102 Blok) · TO ONNX · AI</strong></div>
+        <div class="authority-stat"><span class="mono">ÖLÇEK &amp; E-SPOR</span><strong>CS2 v0.20 (25 Dil · 15.496 Sayfa) · SPREAD v14.3</strong></div>
       </div>
     </section>
 
@@ -407,7 +408,7 @@ export function renderHomePage(allArticles, newsArticles) {
                   .map(
                     (ch, idx) => `<button type="button" class="cinema-nav-pill${idx === 0 ? ' is-active' : ''}" data-cinema-jump="${idx}">
                       <span class="mono">${String(idx + 1).padStart(2, '0')}</span>
-                      <span>${idx === 0 ? 'TO ONNX' : idx === 1 ? 'CS2 Major' : idx === 2 ? 'HaKING AI' : '3D & Quant'}</span>
+                      <span>${idx === 0 ? 'Ritavo C++' : idx === 1 ? 'CS2 v0.20' : idx === 2 ? 'TUVAL & TO' : 'SPREAD & AI'}</span>
                     </button>`
                   )
                   .join('')}
@@ -418,15 +419,15 @@ export function renderHomePage(allArticles, newsArticles) {
       </div>
     </section>
 
-    <!-- Prominent Poster Showcase Gallery: "Öne Çıkan Afişler & Aralık 2026 Lansman Galerisi" -->
+    <!-- Prominent Poster Showcase Gallery: "Öne Çıkan Afişler & Ocak 2027 Lansman Galerisi" -->
     <section class="section wrap" id="afisler" aria-labelledby="afisler-title">
       <div class="section-head">
         <div class="section-head-copy">
-          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ · ÖNE ÇIKAN AFİŞLER &amp; ARALIK 2026 VİTRİNİ</div>
-          <h2 id="afisler-title">Yeni TO afişleri, CS2 Studio kapakları ve HaKING stüdyo posterleri.</h2>
-          <p><strong>Halit Güneş (HaKING)</strong> ekosisteminin en yeni ürün afişleri, cihaz içi <strong>MODNet FP16 ONNX</strong> görsel kesim stüdyosu, sıfırdan PDF oluşturucu ve 20 dilli CS2 Studio kapak serisi. <span class="mobile-swipe-label mono">Mobilde yana kaydır →</span></p>
+          <div class="eyebrow"><span class="eyebrow-dot is-pulse"></span> HALİT GÜNEŞ · ÖNE ÇIKAN AFİŞLER &amp; OCAK 2027 VİTRİNİ</div>
+          <h2 id="afisler-title">Yeni Ritavo afişi, CS2 Studio v0.20 kapakları ve 2027 stüdyo posterleri.</h2>
+          <p><strong>Halit Güneş (HaKING)</strong> ekosisteminin en yeni ürün afişleri: 473 KB C++20 <strong>Ritavo</strong>, 25 dilli <strong>CS2 Studio v0.20.0</strong> (3D Spray Arena v3 &amp; Map Veto 2027), <strong>SPREAD v14.3.1</strong> ve <strong>TO ONNX</strong>. <span class="mobile-swipe-label mono">Mobilde yana kaydır →</span></p>
         </div>
-        <a class="btn btn-accent btn-sm" href="https://to.haking.tr/tr/" target="_blank" rel="noopener noreferrer">Yeni TO’yu Dene ↗</a>
+        <a class="btn btn-accent btn-sm" href="https://ritavo.haking.tr/tr/" target="_blank" rel="noopener noreferrer">Yeni Ritavo’yu İncele ↗</a>
       </div>
 
       <div class="poster-gallery-grid mobile-snap-row" data-lightbox-group="afisler">
@@ -468,8 +469,8 @@ export function renderHomePage(allArticles, newsArticles) {
       <div class="wrap">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">01 / AMİRAL GEMİSİ ÜRÜNLER · ARALIK 2026 SON SÜRÜMLER</div>
-            <h2>Üretim kalitesinde canlı sistemler ve yeni nesil sürümler.</h2>
+            <div class="eyebrow">01 / AMİRAL GEMİSİ ÜRÜNLER · OCAK 2027 SON SÜRÜMLER</div>
+            <h2>Üretim kalitesinde canlı sistemler ve 2027 büyük sürümleri.</h2>
             <p>Her kartta güncel sürümü, mühendislik seviyesini, kullanım amacını ve yenilikleri inceleyin; <strong>Hızlı Bakış</strong> ile tüm detayları anında açın.</p>
           </div>
           <a class="btn btn-secondary" href="projects.html">Tüm ${PROJECTS.length} Ürünlük Katalog →</a>
@@ -487,7 +488,7 @@ export function renderHomePage(allArticles, newsArticles) {
                 </a>
                 <div class="bento-body">
                   <div class="project-top-meta">
-                    <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'YENİ · EVRENSEL DÖNÜŞTÜRÜCÜ + ONNX' : 'GÜNCEL · 12.054 SAYFA · 25 MAJOR'}</span>
+                    <span class="tag ${idx === 0 ? 'tag-accent' : 'tag-forest'}">${idx === 0 ? 'YENİ · C++20 WIN32 & CLOUDFLARE D1' : 'GÜNCEL · 25 DİL · 15.496 SAYFA'}</span>
                     <span class="live-pill" style="font-size:0.74rem;">Yayında</span>
                   </div>
                   <h3><a href="${p.page}" style="text-decoration:none;font-size:1.48rem;">${esc(p.name)}</a></h3>
@@ -568,6 +569,7 @@ export function renderHomePage(allArticles, newsArticles) {
         <div class="eco3d-hud-foot">
           <span class="mono" data-eco3d-status>${PROJECTS.length} ürün yörüngede · Sürükle &amp; döndür, bir düğüme tıkla</span>
           <div class="eco3d-legend mono">
+            <span><i style="background:#2dd4bf"></i>Sistem</span>
             <span><i style="background:#ef6f48"></i>AI</span>
             <span><i style="background:#3dd19b"></i>Web</span>
             <span><i style="background:#f2b94b"></i>CS2</span>
@@ -579,44 +581,44 @@ export function renderHomePage(allArticles, newsArticles) {
 
       <!-- Bespoke Architectural Visual Craft Showcase (Parallax Editorial Triptych) -->
       <div class="craft-triptych" id="mimari-vizyon" style="margin-top:26px;">
-        <a class="craft-card" href="proje-to.html" data-spotlight data-reveal>
+        <a class="craft-card" href="proje-ritavo.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/posters/to-wasm-engine.webp?v=${SITE.assetVersion}" alt="TO by HaKING WebAssembly ONNX MODNet FP16 dosya dönüştürme ve yerel AI mimari afişi — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">01 · TO · ONNX WEBASSEMBLY</span>
+            <img src="assets/images/projects/ritavo.webp?v=${SITE.assetVersion}" alt="Ritavo v1.4.0 C++20 Win32 473 KB Windows otomatik tıklayıcı ve Cloudflare D1 mimarisi — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">01 · RITAVO · C++20 &amp; EDGE D1</span>
           </div>
           <div class="craft-body">
-            <h3>Cihaz İçi ONNX &amp; Sıfır Bulut Motoru</h3>
-            <p>TO v0.6.1’de Web Worker MODNet FP16 yapay zekâ kesim, 74 dönüştürme yönü ve TUVAL’da AES-256-GCM istemci şifrelemesi.</p>
+            <h3>Native C++20 Masaüstü &amp; Edge D1</h3>
+            <p>473 KB tek dosya Win32/GDI+ Windows ikilisi, SHA-256 build provenance, CSP nonce güvenliği ve Cloudflare D1 canlı etkileşim sayacı.</p>
           </div>
         </a>
-        <a class="craft-card" href="haking-ai-prompt-modu.html" data-spotlight data-reveal>
+        <a class="craft-card" href="proje-to.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/brand/ai-routing-prism.webp?v=${SITE.assetVersion}" alt="HaKING AI Gemini 3.8 Flash ve Groq GPT-OSS-120B yönlendirme prizması görseli — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">02 · GEMINI 3.8 &amp; GROQ ROUTING</span>
+            <img src="assets/images/posters/to-wasm-engine.webp?v=${SITE.assetVersion}" alt="TO by HaKING ONNX MODNet FP16 ve HaKING AI Gemini 3.8 Flash mimari afişi — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">02 · ONNX AI &amp; TUVAL v21.0</span>
           </div>
           <div class="craft-body">
-            <h3>Son Nesil LLM &amp; Prompt Mimarisi</h3>
-            <p>Gemini 3.8 Flash, Groq GPT-OSS-120B ve Qwen 3.8 otomatik yedekli akış, resmî doküman taramalı Çılgın Mod ve Prompt Modu.</p>
+            <h3>Cihaz İçi ONNX AI &amp; 102 Bloklu Stüdyo</h3>
+            <p>TO v0.6.1’de MODNet FP16 Web Worker, HaKING AI’da Gemini 3.8 / Groq akışı ve TUVAL v21.0’da 21 özel düzenleyicili sıfır bulut tasarım motoru.</p>
           </div>
         </a>
         <a class="craft-card" href="proje-cs2studio.html" data-spotlight data-reveal>
           <div class="craft-media">
-            <img src="assets/images/brand/spatial-geodesic.webp?v=${SITE.assetVersion}" alt="Halit Güneş 3D WebGL, Astro 5 12.054 sayfalık SEO ve uzamsal mühendislik stüdyo afişi" width="1200" height="675" loading="lazy" data-parallax>
-            <span class="craft-badge mono">03 · 3D WEBGL &amp; 12.054 SAYFA</span>
+            <img src="assets/images/posters/cs2-spray-arena-v3.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.20.0 25 dilli 15.496 sayfalık platform ve SPREAD v14.3.1 nicel motor afişi — Halit Güneş" width="1200" height="675" loading="lazy" data-parallax>
+            <span class="craft-badge mono">03 · 25 DİL · 15.496 SAYFA &amp; QUANT</span>
           </div>
           <div class="craft-body">
-            <h3>3D WebGL, 25 Major &amp; Küresel SEO Ölçeği</h3>
-            <p>CS2 Studio v0.13.1 (20 dil, 12.054 sayfa, 25 Valve Major), SPREAD v12.4.0 quant motoru, VECTRA Durable Object sunumu ve GSAP + Three.js.</p>
+            <h3>3D Spray v3.0, 25 Dil &amp; V14 Quant</h3>
+            <p>CS2 Studio v0.20.0 (15.496 sayfa, 2.195 yerel poster, Map Veto 2027) ve SPREAD v14.3.1 (12 strateji, Knapsack DP, /cashout ve D1 backtest).</p>
           </div>
         </a>
       </div>
     </section>
 
-    <!-- December 2026 Release Pulse Timeline (Horizontal Snap Carousel on Mobile!) -->
+    <!-- January 2027 Release Pulse Timeline (Horizontal Snap Carousel on Mobile!) -->
     <section class="section wrap" id="surumler" aria-label="Son sürüm güncellemeleri">
       <div class="section-head">
         <div class="section-head-copy">
-          <div class="eyebrow">02 / CANLI SÜRÜM NABZI · ARALIK 2026 YENİLİKLERİ</div>
+          <div class="eyebrow">02 / CANLI SÜRÜM NABZI · OCAK 2027 YENİLİKLERİ</div>
           <h2>Tüm GitHub depolarından en son sürüm notları.</h2>
           <p>HaKING ekosistemindeki her aktif projenin son güncelleme tarihi, yeni sürümü ve öne çıkan geliştirme notu. <span class="mobile-swipe-label mono">Mobilde yana kaydır →</span></p>
         </div>
@@ -659,9 +661,10 @@ export function renderHomePage(allArticles, newsArticles) {
           <div class="finder-head">
             <span class="eyebrow" style="margin:0;">AKILLI ÖNERİCİ · HANGİ İŞ İÇİN HANGİ ÜRÜN?</span>
             <div class="finder-pills mobile-pill-scroll" role="group" aria-label="Kullanım amacına göre proje önerisi">
-              <button type="button" class="finder-pill is-active" data-finder="ai">Yapay Zekâ &amp; Prompt</button>
+              <button type="button" class="finder-pill is-active" data-finder="sistem">Masaüstü &amp; Sistem</button>
+              <button type="button" class="finder-pill" data-finder="ai">Yapay Zekâ &amp; Prompt</button>
               <button type="button" class="finder-pill" data-finder="web">Web Tasarım &amp; 3D</button>
-              <button type="button" class="finder-pill" data-finder="cs2">CS2 Ekonomi &amp; Major</button>
+              <button type="button" class="finder-pill" data-finder="cs2">CS2 Ekonomi &amp; 3D</button>
               <button type="button" class="finder-pill" data-finder="topluluk">Forum, Sohbet &amp; Oyun</button>
               <button type="button" class="finder-pill" data-finder="arac">Eklenti &amp; Öğrenci</button>
             </div>
@@ -859,15 +862,15 @@ export function renderHomePage(allArticles, newsArticles) {
   return renderLayout({
     title: SITE.fullTitle,
     description:
-      `Halit Güneş (HaKING / HaKING06 / haking.tr) resmi yazılım geliştirici portföyü: TO by HaKING v0.6.1 (MODNet FP16 ONNX), CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI ve TUVAL dahil ${PROJECTS.length} açık kaynak proje.`,
+      `Halit Güneş (HaKING / HaKING06 / haking.tr) resmi yazılım geliştirici portföyü: Ritavo (C++20 / Win32 473 KB), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1 ve HaKING AI dahil ${PROJECTS.length} açık kaynak proje.`,
     keywords:
-      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, TO by HaKING, to.haking.tr, MODNet FP16, TUVAL web studio, HaKING AI, Gemini 3.8 Flash, SPREAD v12.4.0, CS2 Studio v0.13.1, Valve Major Archive, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, HaKING06, haking06, halitguns06, haking.tr, Halit Güneş kimdir, HaKING nedir, Ritavo, ritavo.haking.tr, C++20 auto clicker, TO by HaKING, to.haking.tr, MODNet FP16, TUVAL v21.0, HaKING AI, SPREAD v14.3.1, CS2 Studio v0.20.0, 3D Spray Arena, Premier Map Veto 2027, HaKING Forum, VECTRA, VOD Studio, Bionluk yazılımcı, İstanbul Kültür Üniversitesi Bilgisayar Programcılığı',
     canonicalPath: '',
     activeNav: 'home',
     showSectionRail: true,
     ogImage: SITE.author.photoOg,
     secondaryOgImage: SITE.author.photoJpg,
-    ogImageAlt: `Halit Güneş (HaKING) — Yazılım Geliştirici, ${PROJECTS.length} Açık Kaynak Proje (TO, CS2 Studio, HaKING AI, TUVAL, SPREAD) ve haking.tr Kurucusu`,
+    ogImageAlt: `Halit Güneş (HaKING) — Yazılım Geliştirici, ${PROJECTS.length} Açık Kaynak Proje (Ritavo, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO, HaKING AI) ve haking.tr Kurucusu`,
     extraHead: `<link rel="image_src" href="${SITE.domain}/${SITE.author.photoJpg}">`,
     bodyHtml,
     schemas: [

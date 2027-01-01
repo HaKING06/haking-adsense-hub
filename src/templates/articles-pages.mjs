@@ -2,7 +2,7 @@ import { SITE } from '../data/site.mjs';
 import { PROJECTS } from '../data/projects.mjs';
 import { renderLayout, renderBreadcrumbs, renderAuthorBox, renderReadingControls, esc } from './layout.mjs';
 
-const ARTICLE_CATS = ['Tümü', 'Yapay Zekâ', 'CS2 Ekonomi & Oyun', 'Tasarım & Web', 'Tarayıcı Eklentileri', 'Eğitim & Topluluk'];
+const ARTICLE_CATS = ['Tümü', 'Masaüstü & Sistem', 'Yapay Zekâ', 'CS2 Ekonomi & Oyun', 'Tasarım & Web', 'Tarayıcı Eklentileri', 'Eğitim & Topluluk'];
 
 export function renderBlogArchive(allArticles) {
   const breadcrumbs = [
@@ -104,14 +104,13 @@ export function renderNewsHub(allArticles, newsArticles) {
   ];
 
   const releases = [
-    { date: '6 Aralık 2026', product: 'CS2 Studio v0.6.0 & HaKING Forum v0.16.1', note: 'Singapore Major 2026 11 görevli Viewer Pass Pick’Em + 20 dilde 252 makale / 462 URL sitemap; HaKING Forum Socket.IO CSRF sertleştirmesi ve Türkçe yama test panosu.', href: 'proje-cs2studio.html' },
-    { date: '5 Aralık 2026', product: 'TUVAL Web Studio v16.2 & HaKING 3D Vault v2.6.0', note: 'TUVAL 1:1 hizalama, 74 blok, AES-256-GCM şifreli paylaşım ve SQLite Durable Object Mini QR; 3D Vault zamanlanmış Steam seviye ve değerleme senkronizasyonu.', href: 'proje-tuval.html' },
-    { date: '4 Aralık 2026', product: 'VECTRA Gen-2 (v2.0)', note: 'Three.js 3D kemerli C-V2X akıllı şehir simülasyonu, Gen-1 vs Gen-2 karşılaştırıcısı ve 20 slaytlık İsviçre ızgaralı lansman sunumu yayına alındı.', href: 'proje-vectra.html' },
-    { date: '3 Aralık 2026', product: 'SPREAD v12.0.1, VOD Studio v2.0.6 & CSELL v1.2.1', note: 'SPREAD kanıt tabanlı yürütme fiyatlandırması ve tam USD/wear eşleşmesi; Kick için 0,01x VOD Studio eklentisi; CSELL kümülatif kâr ve ROI analizi.', href: 'proje-spread.html' },
-    { date: '2 Aralık 2026', product: 'HaKING AI v1.23.2 (Backend v1.23.0) & Desktop v0.4.0', note: 'AI uygulama tanıyan Prompt Modu, resmî doküman taramalı Çılgın Mod ve Qt tabanlı çevrimdışı HaKING AI Desktop v0.4.0 yayımlandı.', href: 'proje-haking-ai.html' },
-    { date: '24 Kasım 2026', product: 'Haking Chat v2.0.2', note: 'WebRTC sesli oda desteği, 101 Okey 3D ve sunucu doğrulamalı turnuva/blöf modları güncellendi.', href: 'proje-haking-chat.html' },
-    { date: '22 Kasım 2026', product: 'NotMatik v3.0 & UTRZONE v0.11.5', note: 'Çevrimdışı PWA kurulumlu NotMatik v3.0 ve kalıcı oyun slugları + dinamik sitemap API’li UTRZONE v0.11.5.', href: 'proje-notmatik.html' },
-    { date: '14 Kasım 2026', product: 'COSMIC v12.0, QR Scanner v1.1.4 & ÇevirmenX v1.4.0', note: '60 uzay oyunlu COSMIC v12.0 portalı ile Chrome/Edge/Firefox uzantı paketleri yayımlandı.', href: 'proje-cosmic.html' },
+    { date: '1 Ocak 2027', product: 'Ritavo (Binary v1.4.0 · Web v1.6.0 — YENİ)', note: '473 KB saf C++20/Win32 taşınabilir Windows otomatik tıklayıcı ve F7 fare makro kaydedici (256 nokta, sıfır tuş kaydı, SHA-256 provenance) + 3D mekanik 4-tuşlu Cloudflare D1 web sitesi.', href: 'proje-ritavo.html' },
+    { date: '31 Aralık 2026', product: 'CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa)', note: '+5 yeni dil (id/vi/th/hi/hu), 3D Spray Arena v3.0 (Pro Poligon & 28 CC0 ses), Premier Map Veto 2027, 35 Smoke/Utility Lineup + prac.cfg, Launch Options Mit Avcısı, 149+ CVar ve 2.195 yerel poster.', href: 'proje-cs2studio.html' },
+    { date: '29 Aralık 2026', product: 'SPREAD v14.3.1 (V14 Zekâ & /cashout)', note: 'İki Bacaklı Knapsack DP optimizatör, 12 strateji profili, ayrılmış Steam Cashout (/cashout) sayfası, Aktif Döngü Editörü, manipülasyon kalkanı ve Cloudflare D1 yalıtılmış 6 saatlik backtest.', href: 'proje-spread.html' },
+    { date: '21 Aralık 2026', product: 'TUVAL Web Studio v21.0 (102 Blok · 21 Düzenleyici)', note: '102 profesyonel interaktif blok, 21 bileşene özel akıllı düzenleyici, Framer düzeyinde Hover/Parallax/Spotlight stüdyosu, satır içi RTE çubuğu ve salt-okunur çok sayfalı web.haking.tr/s/ yayını.', href: 'proje-tuval.html' },
+    { date: '15 Aralık 2026', product: 'VOD Studio v2.0.7, HaKING Forum v0.17.2 & 3D Vault v2.6.2', note: 'Kick oynatıcıda doğrulamalı saniye devamı, Forum cihaz içi haber çevirisi + 15 dk planlı konular ve 3D Vault portre/mobil yenilemesi.', href: 'proje-vod-studio.html' },
+    { date: '12 Aralık 2026', product: 'TO by HaKING v0.6.1 & VECTRA Gen-2 v2.1', note: '74 araçlı evrensel dönüştürücüde Web Worker MODNet FP16 ONNX (%93,8 akıcı UI) + fırça maske editörü ve VECTRA Cloudflare Durable Object mobil sunum kumandası.', href: 'proje-to.html' },
+    { date: '8 Aralık 2026', product: 'UTRZONE v0.11.7 & HaKING AI v1.23.2', note: 'React 19.2 + Vite 7.2 Edge Worker UTRZONE yükseltmesi, Gemini 3.8 Flash / Groq GPT-OSS-120B yönlendirmeli HaKING AI ve Qt Desktop v0.4.0.', href: 'proje-haking-ai.html' },
   ];
 
   const bodyHtml = `
@@ -178,7 +177,7 @@ export function renderNewsHub(allArticles, newsArticles) {
         <div class="section-head">
           <div class="section-head-copy">
             <div class="eyebrow">ÜRÜN SÜRÜM GÜNLÜĞÜ</div>
-            <h2>Kasım – Aralık 2026 canlı sürüm notları</h2>
+            <h2>Aralık 2026 – Ocak 2027 canlı sürüm notları</h2>
           </div>
           <a class="btn btn-secondary btn-sm" href="blog.html">Tüm ${allArticles.length} Yazıya Geç →</a>
         </div>

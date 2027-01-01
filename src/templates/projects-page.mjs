@@ -129,7 +129,7 @@ export function renderProjectsCatalog() {
         <div class="prose prose-wide" style="margin-top:34px;">
           <h2>Mühendislik ve şeffaflık standartlarımız</h2>
           <p>HaKING ekosistemindeki her ürün, yayına alınmadan önce üç temel sorudan geçer: <strong>Kullanıcıdan gereksiz veri isteniyor mu?</strong>, <strong>hata ve sınır durumları açıkça yönetiliyor mu?</strong> ve <strong>kaynak kodu şeffaf biçimde incelenebilir mi?</strong></p>
-          <p>TUVAL, SPREAD, CS2 Studio, VECTRA Gen-2, VOD Studio, CSELL, CopyHex, NotMatik, QR Scanner, ÇevirmenX ve TradeCalc gibi araçlar mümkün olan en yüksek oranda tarayıcı içinde (Local-First / client-side) veya Cloudflare Edge üzerinde çalışır; böylece kullanıcılar hesap açmadan, beklemeden ve verilerini üçüncü taraf bulutlara hapsetmeden sonuç alır. Sunucu gerektiren HaKING AI, HaKING Forum, Haking Chat ve UTRZONE projelerinde ise ön yüz, API ve güvenlik sınırları kesin biçimde ayrıştırılır.</p>
+          <p>Ritavo, TUVAL, SPREAD, CS2 Studio, VECTRA Gen-2, VOD Studio, CSELL, CopyHex, NotMatik, QR Scanner, ÇevirmenX ve TradeCalc gibi araçlar mümkün olan en yüksek oranda yerel (C++20 / Local-First / client-side) veya Cloudflare Edge/D1 üzerinde çalışır; böylece kullanıcılar hesap açmadan, beklemeden ve verilerini üçüncü taraf bulutlara hapsetmeden sonuç alır. Sunucu gerektiren HaKING AI, HaKING Forum, Haking Chat ve UTRZONE projelerinde ise ön yüz, API ve güvenlik sınırları kesin biçimde ayrıştırılır.</p>
         </div>
       </div>
     </section>
@@ -138,9 +138,9 @@ export function renderProjectsCatalog() {
   return renderLayout({
     title: `Açık Kaynak Projeler (${PROJECTS.length} Aktif Ürün) | Halit Güneş — HaKING`,
     description:
-      `Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje: TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA Gen-2 v2.1 ve daha fazlası.`,
+      `Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje: Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok), SPREAD v14.3.1 (12 strateji · /cashout), TO by HaKING v0.6.1, HaKING AI v1.23.2, HaKING Forum v0.17.2 ve daha fazlası.`,
     keywords:
-      'Halit Güneş projeler, HaKING açık kaynak, TUVAL web studio, HaKING AI, SPREAD CS2, CS2 Studio, HaKING Forum, VECTRA Gen-2, VOD Studio Kick, CSELL, Haking Chat, UTRZONE, COSMIC, CopyHex, NotMatik',
+      'Halit Güneş projeler, HaKING açık kaynak, Ritavo C++20, TUVAL v21.0 web studio, HaKING AI, SPREAD v14.3.1 CS2, CS2 Studio v0.20.0, TO by HaKING, HaKING Forum, VECTRA Gen-2, VOD Studio Kick, CSELL, Haking Chat, UTRZONE, COSMIC, CopyHex, NotMatik',
     canonicalPath: 'projects.html',
     activeNav: 'projects',
     breadcrumbs,
@@ -327,7 +327,13 @@ export function renderProjectDetail(project, allArticles) {
         </div>
 
         ${
-          project.slug === 'to-converter'
+          project.slug === 'ritavo'
+            ? `<div class="poster-mini-strip" style="margin:22px 0;">
+                <figure><img src="assets/images/posters/ritavo-clicker.webp?v=${SITE.assetVersion}" alt="Ritavo v1.4.0 Windows otomatik tıklayıcı 1 ms-60 sn ve 256 nokta Türkçe koyu arayüzü" width="1200" height="675" loading="lazy"><figcaption>Otomatik Tıklayıcı — 1 ms–60 sn &amp; 256 Sabit Nokta</figcaption></figure>
+                <figure><img src="assets/images/posters/ritavo-macro.webp?v=${SITE.assetVersion}" alt="Ritavo v1.4.0 F7 fare makro kaydedici ve 0.25x-4x oynatma zaman çizelgesi Türkçe arayüzü" width="1200" height="675" loading="lazy"><figcaption>F7 Fare Makro Kaydedici — 0,25×–4× Oynatma &amp; Sıfır Tuş Kaydı</figcaption></figure>
+                <figure><img src="assets/images/posters/ritavo-settings.webp?v=${SITE.assetVersion}" alt="Ritavo v1.4.0 kısayollar, zamanlayıcı ve taşınabilir .ritavo profil ayarları Türkçe arayüzü" width="1200" height="675" loading="lazy"><figcaption>Kısayollar (F9 / Esc), Zamanlayıcılar &amp; .ritavo Profilleri</figcaption></figure>
+              </div>`
+            : project.slug === 'to-converter'
             ? `<div class="poster-mini-strip" style="margin:22px 0;">
                 <figure><img src="assets/images/posters/to-remove-bg.webp?v=${SITE.assetVersion}" alt="TO by HaKING MODNet FP16 ONNX fotoğraf arka plan kaldırma afişi" width="1200" height="675" loading="lazy"><figcaption>Web Worker MODNet FP16 &amp; Fırça Maske Editörü</figcaption></figure>
                 <figure><img src="assets/images/posters/to-pdf-studio.webp?v=${SITE.assetVersion}" alt="TO by HaKING tarayıcı içi görsel PDF oluşturma stüdyosu afişi" width="1200" height="675" loading="lazy"><figcaption>Sıfırdan Görsel PDF Stüdyosu &amp; Belge Dönüştürücü</figcaption></figure>
@@ -335,9 +341,9 @@ export function renderProjectDetail(project, allArticles) {
               </div>`
             : project.slug === 'cs2studio'
               ? `<div class="poster-mini-strip" style="margin:22px 0;">
-                  <figure><img src="assets/images/posters/cs2-tournaments-hub.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.13.1 25 Valve Major Turnuva Arşivi ve 6 sütunlu Swiss ağacı kapağı" width="1200" height="675" loading="lazy"><figcaption>25 Valve Major Turnuva Arşivi (2013–2026) &amp; 6 Sütunlu Swiss</figcaption></figure>
-                  <figure><img src="assets/images/posters/cs2-pro-crosshair.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.13.1 507 Pro Crosshair arşivi editoryal kapağı" width="1200" height="675" loading="lazy"><figcaption>507 Doğrulanmış Pro Crosshair &amp; Yan Yana Karşılaştırma</figcaption></figure>
-                  <figure><img src="assets/images/posters/cs2-pro-arena.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.13.1 Config Lab ve Performans Testi sahne kapağı" width="1200" height="675" loading="lazy"><figcaption>20 Dilli CS2 Config Lab (.cfg) &amp; Performans Testi</figcaption></figure>
+                  <figure><img src="assets/images/posters/cs2-spray-arena-v3.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.20.0 3D Nişangâh ve Sprey Arenası v3.0 Pro Taktik Poligon ve Dust2 afişi" width="1200" height="675" loading="lazy"><figcaption>3D Spray Arena v3.0 — Pro Taktik Poligon, PBR Hedef &amp; 28 CC0 Ses</figcaption></figure>
+                  <figure><img src="assets/images/posters/cs2-map-veto-2027.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.20.0 Premier Harita Veto ve Active Duty 2027 Simülatörü afişi" width="1200" height="675" loading="lazy"><figcaption>Premier Map Veto 2027 (Active Duty 7 Harita · BO3/BO5)</figcaption></figure>
+                  <figure><img src="assets/images/posters/cs2-grenades-2027.webp?v=${SITE.assetVersion}" alt="CS2 Studio v0.20.0 35 Active Duty 2027 Smoke ve Utility Lineup kapağı" width="1200" height="675" loading="lazy"><figcaption>35 Active Duty 2027 Smoke/Utility Lineup &amp; 1-Tık prac.cfg</figcaption></figure>
                 </div>`
               : ''
         }

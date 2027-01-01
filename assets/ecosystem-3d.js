@@ -2,6 +2,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 const CAT_COLORS = {
+  'Masaüstü & Sistem': 0x2dd4bf,
   'Yapay Zekâ': 0xef6f48,
   'Tasarım & Web': 0x3dd19b,
   'CS2 Ekonomi & Oyun': 0xf2b94b,
@@ -10,6 +11,7 @@ const CAT_COLORS = {
 };
 
 const CAT_HEX = {
+  'Masaüstü & Sistem': '#2dd4bf',
   'Yapay Zekâ': '#ef6f48',
   'Tasarım & Web': '#3dd19b',
   'CS2 Ekonomi & Oyun': '#f2b94b',
@@ -45,7 +47,7 @@ export async function mountEcosystem3D(root, projects, onSelectSlug) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.domElement.className = 'eco3d-webgl-canvas';
-  renderer.domElement.setAttribute('aria-label', 'HaKING 19 proje etkileşimli 3D yörünge haritası');
+  renderer.domElement.setAttribute('aria-label', `HaKING ${projects.length} proje etkileşimli 3D yörünge haritası`);
   stage.innerHTML = '';
   stage.appendChild(renderer.domElement);
 

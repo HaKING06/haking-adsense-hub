@@ -20,12 +20,13 @@ export function renderAboutPage() {
   ];
 
   const skillMatrix = [
-    { area: 'Frontend & Tasarım Sistemleri', tech: 'HTML5, Modern CSS (OKLCH, Grid), ES2024 JS, TypeScript, React 19 + Vite 7, Astro 5, GSAP 3 + Lenis, PWA', level: 'İleri Seviye', projects: 'TO v0.6.1, TUVAL v16.2, CS2 Studio v0.13.1, CopyHex, UTRZONE v0.11.7, haking.tr' },
-    { area: 'Yapay Zekâ, ONNX & LLM Yönlendirme', tech: 'ONNX WebAssembly (MODNet FP16, U²-Net Lite) Web Worker, Gemini 3.8 Flash, Groq GPT-OSS-120B / Qwen 3.8, Prompt Engineering', level: 'İleri Seviye', projects: 'TO Arka Plan Kaldır, HaKING AI v1.23.2, HaKING Forum AI, AI Desktop v0.4.0' },
-    { area: 'Backend, API & Gerçek Zamanlı', tech: 'Python (FastAPI, Uvicorn, LibreOffice/FFmpeg Worker), Node.js 22 (Express, Socket.IO, NodeBB), WebRTC, SSE, Laravel 12', level: 'İleri Seviye', projects: 'TO Worker, HaKING AI, HaKING Forum v0.16.1, Haking Chat v2.0.2, UTRZONE API' },
-    { area: 'Edge, Bulut & Veritabanı', tech: 'Cloudflare Workers & Static Assets, SQLite Durable Objects, Neon PostgreSQL, Render Docker, Vercel, Northflank, GitHub Actions', level: 'İleri Seviye', projects: 'TO Proxy, TUVAL Mini QR, VECTRA Sunum, SPREAD v12.4.0, CSNAME, 3D Vault' },
-    { area: '3D WebGL & Etkileşimli Grafik', tech: 'Three.js 0.187 (GLTF, PBR, RoomEnvironment, Reflector), HTML5 Canvas, Oyun Fizik Döngüsü', level: 'İleri Seviye', projects: 'VECTRA Gen-2 v2.1, HaKING 3D Vault v2.6, CS2 Studio 3D Arena, COSMIC v12, haking.tr 3D Harita' },
-    { area: 'Tarayıcı Eklentileri & Teknik SEO', tech: 'Manifest V3 (Chrome/Edge/Firefox/Safari), Çok Dilli Sitemap Index (12.054 Sayfa · 24 Sitemap), Schema.org JSON-LD, Core Web Vitals, C#, Android Temel', level: 'İleri Seviye', projects: 'CS2 Studio v0.13.1 (20 Dil · 25 Major), VOD Studio v2.0.6, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
+    { area: 'Native Masaüstü & Sistem Yazılımı', tech: 'C++20, Win32 API, GDI+, Static-CRT Windows x64, Compiler Hardening, GitHub Provenance, SHA-256, Python 3.13 + Qt', level: 'İleri Seviye', projects: 'Ritavo v1.4.0 (473 KB EXE), HaKING AI Desktop v0.4.0' },
+    { area: 'Frontend, Görsel Motor & Hareket', tech: 'HTML5, Modern CSS (OKLCH, View Transitions API), ES2024 JS, TypeScript, React 19 + Vite 7, Astro 5, GSAP 3 + ScrollTrigger + Lenis, Web Animations API', level: 'İleri Seviye', projects: 'TUVAL v21.0 (102 Blok · 21 Düzenleyici), Ritavo Web v1.6.0, CS2 Studio v0.20.0, TO v0.6.1, CopyHex, UTRZONE v0.11.7' },
+    { area: 'Yapay Zekâ, ONNX & LLM Yönlendirme', tech: 'ONNX WebAssembly (MODNet FP16, U²-Net Lite) Web Worker, Gemini 3.8 Flash, Groq GPT-OSS-120B / Qwen 3.8, Prompt Engineering & Cihaz İçi Çeviri', level: 'İleri Seviye', projects: 'TO Arka Plan Kaldır, HaKING AI v1.23.2, HaKING Forum v0.17.2, AI Desktop v0.4.0' },
+    { area: 'Nicel Algoritmalar, Edge & Veritabanı', tech: 'Cloudflare Workers, D1 SQLite, KV & Durable Objects, Knapsack DP Optimizasyonu, Student-t Monte Carlo, Walk-Forward Backtest, Neon PostgreSQL, Per-Response CSP Nonce', level: 'İleri Seviye', projects: 'SPREAD v14.3.1 (/cashout + D1 Backtest), Ritavo D1/CSP, TUVAL Çok Sayfalı /s/, VECTRA Sunum, TO Proxy' },
+    { area: 'Backend, API & Gerçek Zamanlı', tech: 'Python (FastAPI, Uvicorn, LibreOffice/FFmpeg Worker), Node.js 22 (Express, Socket.IO, NodeBB), WebRTC, SSE, Laravel 12', level: 'İleri Seviye', projects: 'HaKING AI Backend, HaKING Forum v0.17.2, Haking Chat v2.0.2, TO Worker, UTRZONE API' },
+    { area: '3D WebGL, Oyun Motoru & Ses', tech: 'Three.js (PBR, GLB, InstancedMesh, Procedural Sky Shaders, RoomEnvironment, Reflector), Web Audio DynamicsCompressorNode, HTML5 Canvas', level: 'İleri Seviye', projects: 'CS2 Studio 3D Spray Arena v3.0, VECTRA Gen-2 v2.1, HaKING 3D Vault v2.6.2, COSMIC v12, haking.tr 3D Harita' },
+    { area: 'Tarayıcı Eklentileri & Küresel SEO', tech: 'Manifest V3 (Chrome/Edge/Firefox/Safari), 25 Dilli Statik MPA (15.496 Sayfa · 29 Sitemap · 2.195 Yerel Poster), Schema.org JSON-LD, Core Web Vitals, C#', level: 'İleri Seviye', projects: 'CS2 Studio v0.20.0 (25 Dil), TUVAL v21.0 (4 Sitemap), VOD Studio v2.0.7, ÇevirmenX v1.4.0, QR Scanner v1.1.4' },
   ];
 
   const timeline = [
@@ -40,19 +41,19 @@ export function renderAboutPage() {
       desc: 'İstanbul Kültür Üniversitesi Bilgisayar Programcılığı bölümüne başladım. Üniversite derslerindeki not hesaplama ihtiyacından doğan NotMatik ve ilk kişisel portfolyo sürümleriyle modern web geliştirme ve SQL temellerini üretim projelerine taşıdım.',
     },
     {
-      date: '2026 İlkbahar – Yaz',
-      title: 'Çoklu Tarayıcı Eklentileri, 3D WebGL ve İlk Ürün Ağı',
-      desc: 'QR Scanner, ÇevirmenX ve Three.js denemeleriyle Manifest V3 izin disiplini, çoklu tarayıcı derleme boru hatları ve tarayıcı içi 3D sahne optimizasyonu üzerine yoğunlaştım.',
+      date: '2026 İlkbahar – Kasım',
+      title: 'Tarayıcı Eklentileri, 3D WebGL, AI ve İlk Büyük Ürün Ağı',
+      desc: 'QR Scanner, ÇevirmenX, 6.000+ renkli CopyHex, 60 oyunlu COSMIC v12.0, Socket.IO + WebRTC tabanlı Haking Chat v2.0.2, React/Neon UTRZONE, CSELL, TradeCalc, CSNAME ve 20 dilli 3D Müze vitrini HaKING Vault yayımlandı.',
     },
     {
-      date: '2026 Ekim – Kasım',
-      title: 'SPREAD, COSMIC v12, CopyHex, Haking Chat, UTRZONE ve 3D Vault',
-      desc: '6.000+ renkli CopyHex, 60 oyunlu COSMIC v12.0, Socket.IO + WebRTC tabanlı Haking Chat v2.0.2, React/Neon UTRZONE v0.11.5, CSELL, TradeCalc, CSNAME ve 20 dilli 3D Müze vitrini HaKING Vault yayımlandı.',
+      date: '2026 Aralık',
+      title: 'TO by HaKING v0.6.1, HaKING AI v1.23.2, HaKING Forum v0.17.2, VECTRA v2.1 & Google Dev Premium (24 Rozet)',
+      desc: 'Web Worker MODNet FP16 ONNX yapay zekâ kesimli 74 araçlı TO by HaKING (to.haking.tr), cihaz içi haber çevirili HaKING Forum v0.17.2, Durable Object mobil kumandalı VECTRA v2.1, VOD Studio v2.0.7 ve GDG Istanbul / Google Developer Program Premium (24 doğrulanmış rozet) dönemi.',
     },
     {
-      date: '2026 Aralık (Güncel)',
-      title: 'TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 Sayfa · 25 Valve Major), SPREAD v12.4.0, TUVAL v16.2, VECTRA v2.1 & UTRZONE v0.11.7',
-      desc: 'Web Worker MODNet FP16 ONNX yapay zekâ kesimli 74 araçlı evrensel dosya dönüştürücü TO by HaKING (to.haking.tr), 20 dilde 25 resmî Valve Major (2013–2026 · 1.478 maç · 568 Valve varlığı) + 6 sütunlu PGL Swiss ağacı + 507 pro crosshair + 12.054 sayfalık CS2 Studio v0.13.1, sürdürülebilir hacim sepetli SPREAD v12.4.0, Cloudflare Durable Object mobil sunum kumandalı VECTRA v2.1, TUVAL v16.2, HaKING Forum v0.16.1 ve HaKING AI v1.23.2 ile 20 açık kaynak ürünlü ekosisteme ulaşıldı.',
+      date: '2027 Ocak (Güncel)',
+      title: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa), TUVAL v21.0 (102 Blok) & SPREAD v14.3.1',
+      desc: '473 KB saf C++20/Win32 taşınabilir Windows otomatik tıklayıcı ve fare makro kaydedici Ritavo (v1.4.0 + Cloudflare D1/3D mekanik tuşlu Web v1.6.0) ile sistem yazılımı katmanı açıldı; CS2 Studio v0.20.0 25 dile ve 15.496 sayfaya (3D Spray Arena v3.0, Premier Map Veto 2027, 35 Utility Lineup, 149+ CVar, 2.195 yerel poster), TUVAL v21.0 102 bloğa ve 21 özel bileşen düzenleyicisine, SPREAD v14.3.1 ise 12 strateji profili, özel /cashout sayfası ve Cloudflare D1 walk-forward backtest motoruna yükseldi.',
     },
   ];
 
@@ -113,7 +114,7 @@ export function renderAboutPage() {
           <p><strong>HaKING (haking.tr)</strong> çatısı altında geliştirdiğim her projede üç temel disipline bağlı kalıyorum: <strong>gereksiz karmaşıklıktan kaçınan yüksek performans</strong>, <strong>kullanıcı verisini mümkün olduğunca cihazda tutan yerel öncelikli gizlilik (Local-First)</strong> ve <strong>mimari kararları açık kaynak kod + dürüst teknik dokümantasyonla paylaşmak</strong>.</p>
 
           <h2>Ne iş yaparım? Hangi alanlarda ürün üretiyorum?</h2>
-          <p>Portfolyomda 74 araçlı evrensel dosya dönüştürücü + MODNet FP16 ONNX AI arka plan silici (<a href="proje-to.html">TO by HaKING v0.6.1</a>), Gemini 3.8 Flash / Groq destekli yapay zekâ asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), sıfır bulut görsel web stüdyosu + Monaco IDE (<a href="proje-tuval.html">TUVAL v16.2</a>), 20 dilde 12.054 sayfalık ve 25 Valve Major arşivli rekabetçi oyun paketi (<a href="proje-cs2studio.html">CS2 Studio v0.13.1</a>), nicel CS2 arbitraj terminali (<a href="proje-spread.html">SPREAD v12.4.0</a>), NodeBB + AI topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.16.1</a>), mobil kumandalı 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2 v2.1</a>), Kick VOD tarayıcı eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.6</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
+          <p>Portfolyomda 473 KB saf C++20/Win32 taşınabilir Windows otomatik tıklayıcı ve fare makro kaydedici (<a href="proje-ritavo.html">Ritavo v1.4.0 · Web v1.6.0</a>), 25 dilde 15.496 sayfalık 3D Spray Arena v3.0 &amp; Map Veto 2027 destekli rekabetçi CS2 paketi (<a href="proje-cs2studio.html">CS2 Studio v0.20.0</a>), 102 bloklu ve 21 özel düzenleyicili sıfır bulut görsel web stüdyosu (<a href="proje-tuval.html">TUVAL v21.0</a>), 12 stratejili Knapsack DP &amp; Cloudflare D1 backtestli nicel arbitraj platformu (<a href="proje-spread.html">SPREAD v14.3.1</a>), 74 araçlı evrensel dosya dönüştürücü + MODNet FP16 ONNX AI arka plan silici (<a href="proje-to.html">TO by HaKING v0.6.1</a>), Gemini 3.8 Flash / Groq yazılım asistanı (<a href="proje-haking-ai.html">HaKING AI v1.23.2</a>), NodeBB + cihaz içi haber çevirili topluluk forumu (<a href="proje-haking-forum.html">HaKING Forum v0.17.2</a>), mobil kumandalı 3D otonom şehir lansmanı (<a href="proje-vectra.html">VECTRA Gen-2 v2.1</a>), Kick VOD eklentisi (<a href="proje-vod-studio.html">VOD Studio v2.0.7</a>), 60 oyunlu arcade portalı (<a href="proje-cosmic.html">COSMIC v12.0</a>), OKLCH renk stüdyosu (<a href="proje-copyhex.html">CopyHex</a>) ve çevrimdışı öğrenci/verimlilik araçları yer alır.</p>
           <p>Bireysel açık kaynak çalışmalarımın yanı sıra <a href="${SITE.author.bionluk}" target="_blank" rel="noopener noreferrer">Bionluk</a> ve <a href="proje-yaptir.html">haking.tr/proje-yaptir.html</a> üzerinden modern kurumsal/portfolyo web siteleri, özel SaaS/hesaplayıcı web uygulamaları, AI entegrasyonları, Chrome/Edge/Firefox uzantıları ve teknik SEO/hız dönüşümü hizmetleri sunuyorum.</p>
 
           <h2>Yayın sorumluluğu ve şeffaflık</h2>
@@ -361,9 +362,9 @@ export function renderAboutPage() {
   return renderLayout({
     title: 'Halit Güneş Kimdir? | Yazılım Geliştirici & HaKING06 Özgeçmişi',
     description:
-      `Halit Güneş (HaKING / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, TO v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), HaKING AI, TUVAL ve SPREAD dahil ${PROJECTS.length} açık kaynak projenin geliştiricisi. Özgeçmiş, fotoğraflar, LinkedIn, Bionluk ve GitHub.`,
+      `Halit Güneş (HaKING / HaKING06 / halitguns06) kimdir? İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi, Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok), SPREAD v14.3.1, TO v0.6.1 ve HaKING AI dahil ${PROJECTS.length} açık kaynak projenin geliştiricisi. Özgeçmiş, Google Dev 24 rozet, LinkedIn, Bionluk ve GitHub.`,
     keywords:
-      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Google Developer, g.dev/halitgunes, GDG Istanbul, Halit Güneş Bionluk, halitguns06, HaKING06, TO by HaKING, haking.tr',
+      'Halit Güneş, Halit Gunes, Halit, HaKING, haking, HAKING, Halit Güneş kimdir, HaKING kimdir, Halit Güneş özgeçmiş, Halit Güneş yazılım geliştirici, Halit Güneş İstanbul Kültür Üniversitesi, Halit Güneş LinkedIn, Halit Güneş Google Developer, g.dev/halitgunes, GDG Istanbul, Halit Güneş Bionluk, halitguns06, HaKING06, Ritavo, C++20 Win32, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO by HaKING, haking.tr',
     canonicalPath: 'hakkimda.html',
     activeNav: 'about',
     ogType: 'profile',
@@ -568,7 +569,7 @@ export function renderHirePage() {
       title: 'Özel Web Uygulaması, SaaS & Hesaplayıcı',
       subtitle: 'Sadece tanıtım değil; kullanıcıların içinde işlem yaptığı modern araçlar, paneller, hesaplayıcılar ve veritabanlı sistemler.',
       duration: '2 – 4 Hafta',
-      proofLabel: 'Canlı Kanıt: TO v0.6.1 & TUVAL v16.2',
+      proofLabel: 'Canlı Kanıt: TUVAL v21.0 & TO v0.6.1',
       proofHref: 'proje-to.html',
       items: [
         'React / Astro / ES2024 modern etkileşimli arayüz',

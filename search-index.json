@@ -1,7 +1,7 @@
 [
   {
-    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 20 Açık Kaynak Proje",
-    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 20 açık kaynak proje (TO v0.6.1, CS2 Studio v0.13.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve 19 canlı servis.",
+    "title": "HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & 21 Açık Kaynak Proje",
+    "desc": "HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen 21 açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve 20 canlı servis.",
     "url": "index.html",
     "type": "HaKING",
     "tags": [
@@ -13,13 +13,14 @@
       "halit gunes",
       "stüdyo",
       "ana sayfa",
+      "ritavo",
       "to",
       "afişler"
     ]
   },
   {
     "title": "Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş",
-    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (24 rozet · g.dev/halitgunes), GDG Istanbul, LinkedIn, Bionluk ve 20 açık kaynak proje.",
+    "desc": "Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (24 rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & 21 açık kaynak proje.",
     "url": "hakkimda.html",
     "type": "Halit Güneş",
     "tags": [
@@ -35,6 +36,7 @@
       "gdg istanbul",
       "rozet",
       "rozetler",
+      "c++20",
       "linkedin",
       "bionluk",
       "halitguns06",
@@ -43,8 +45,8 @@
     ]
   },
   {
-    "title": "Açık Kaynak Projeler Kataloğu (20 Ürün)",
-    "desc": "TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.",
+    "title": "Açık Kaynak Projeler Kataloğu (21 Ürün)",
+    "desc": "Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2, HaKING Forum v0.17.2 ve daha fazlası.",
     "url": "projects.html",
     "type": "Katalog",
     "tags": [
@@ -52,9 +54,12 @@
       "tüm projeler",
       "açık kaynak",
       "github",
+      "ritavo",
+      "c++20",
       "to",
       "modnet",
-      "valve major"
+      "spray arena",
+      "map veto"
     ]
   },
   {
@@ -73,7 +78,7 @@
     ]
   },
   {
-    "title": "Canlı Ekosistem Durumu & Mimari Harita (20 Servis)",
+    "title": "Canlı Ekosistem Durumu & Mimari Harita (21 Servis)",
     "desc": "Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.",
     "url": "durum.html",
     "type": "Durum",
@@ -119,8 +124,8 @@
     ]
   },
   {
-    "title": "GitHub Sayfam (github.com/HaKING06 · 20 Ürün)",
-    "desc": "20 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
+    "title": "GitHub Sayfam (github.com/HaKING06 · 21 Ürün)",
+    "desc": "21 büyük public açık kaynak GitHub deposu, son sürümleri ve canlı GitHub API doğrulaması.",
     "url": "github.html",
     "type": "Açık Kaynak",
     "tags": [
@@ -145,12 +150,30 @@
     ]
   },
   {
+    "title": "Ritavo (v1.4.0 · Web v1.6.0)",
+    "desc": "473 KB taşınabilir C++20 / Win32 Windows otomatik tıklayıcı (1 ms–60 sn, 256 nokta) ve F7 fare makro kaydedici + 3D mekanik tuşlu, Cloudflare D1 sayaçlı çift dilli (EN/TR) web platformu.",
+    "url": "proje-ritavo.html",
+    "type": "Proje",
+    "tags": [
+      "Masaüstü & Sistem",
+      "C++20 / Win32 / Cloudflare D1",
+      "İleri Seviye · Native C++20/Win32 & Cloudflare D1",
+      "C++20 & Win32 / GDI+",
+      "473 KB Static-CRT EXE",
+      "Cloudflare Workers + D1",
+      "Per-Response CSP Nonce",
+      "GSAP + View Transitions",
+      "GitHub Provenance & SHA-256",
+      "ritavo"
+    ]
+  },
+  {
     "title": "TO by HaKING (v0.6.1)",
     "desc": "6 format ailesinde 74 doğrulanmış araç (52 cihaz içi + 22 HTTPS işçi), Web Worker MODNet FP16 yapay zekâ arka plan kaldırma + fırça editörü ve sıfırdan görsel PDF stüdyosu.",
     "url": "proje-to.html",
     "type": "Proje",
     "tags": [
-      "Tasarım & Web",
+      "Yapay Zekâ",
       "TypeScript / Astro 5 / Python",
       "İleri Seviye · ONNX Web Worker, Astro 5 & Edge",
       "Astro 5 + TypeScript",
@@ -182,62 +205,62 @@
     ]
   },
   {
-    "title": "TUVAL (Web Studio) (v16.2)",
-    "desc": "Sıfır bulut kodsuz web tasarım tuvali (74 blok, 36 şablon), AES-256-GCM şifreli URL paylaşımı, yerel Edge SQLite Mini QR ve VS Code Monaco IDE.",
+    "title": "TUVAL (Web Studio) (v21.0)",
+    "desc": "102 profesyonel blok, 21 bileşene özel akıllı düzenleyici, Framer düzeyinde Görsel Hover/Parallax/Spotlight stüdyosu, satır içi RTE çubuğu, salt-okunur çok sayfalı /s/ Edge yayını ve AES-256-GCM şifreli paylaşım.",
     "url": "proje-tuval.html",
     "type": "Proje",
     "tags": [
       "Tasarım & Web",
       "JavaScript / Cloudflare Workers",
-      "İleri Seviye · Görsel Editör, Kripto & Edge SQLite",
-      "GrapesJS + Custom Runtime",
+      "İleri Seviye · 102 Blok, 21 Düzenleyici & Edge SQLite",
+      "102 Blok & 21 Özel Düzenleyici",
+      "Hover / Parallax / Spotlight",
       "VS Code Monaco IDE",
       "AES-256-GCM Web Crypto",
       "SQLite Durable Objects",
       "Figma-to-Code",
-      "OKLCH & WCAG",
       "WEB"
     ]
   },
   {
-    "title": "SPREAD (v12.4.0)",
-    "desc": "6.000+ skin ve 354+ Doppler fazıyla sürdürülebilir hacim bazlı sepet çeşitlendirme, bağımsız vs sabırlı rota kıyaslaması ve 500 senaryolu Monte Carlo CVaR sunan CS2 quant terminali.",
+    "title": "SPREAD (v14.3.1)",
+    "desc": "V14 Yeni Nesil CS2 Arbitraj Zekâ Platformu: Ortak İki Bacaklı Knapsack DP optimizatörü, 12 strateji profili, ayrılmış /cashout sayfası, 10 bayraklı manipülasyon kalkanı ve Cloudflare D1 walk-forward backtest.",
     "url": "proje-spread.html",
     "type": "Proje",
     "tags": [
       "CS2 Ekonomi & Oyun",
-      "JavaScript / Node.js",
-      "İleri Seviye · Nicel Finans, Risk & Edge",
-      "Cloudflare Workers",
-      "Evidence Pricing v12.4",
-      "Monte Carlo CVaR",
-      "Steam 7g/30g Veri",
-      "Valve Cent Matematiği",
-      "354+ Doppler Fazı",
+      "JavaScript / Cloudflare Workers + D1",
+      "İleri Seviye · V14 Knapsack DP, D1 Backtest & Quant",
+      "Cloudflare Workers + KV + D1",
+      "V14 Knapsack DP Optimizer",
+      "12 Strateji & /cashout",
+      "5-Senaryo Clearing Price",
+      "Student-t Monte Carlo (500)",
+      "Walk-Forward Backtest",
       "SPREAD"
     ]
   },
   {
-    "title": "CS2 Studio (v0.13.1)",
-    "desc": "12.054 sayfalık 20 dilli Astro MPA: 2013–2026 tüm 25 Valve Major & 1.478 maç arşivi (6 sütunlu Swiss + Playoffs + 568 Valve varlığı), 507 Pro Crosshair & Karşılaştırıcı, Config Lab ve 3D Spray Arena.",
+    "title": "CS2 Studio (v0.20.0)",
+    "desc": "25 dilde 15.496 statik sayfalı dev Astro 5 CS2 paketi: 3D Spray Arena v3.0, Premier Map Veto 2027, 35 Utility Lineup, Launch Options Mit Avcısı, 149+ CVar, 30 Silah Balistik, Aim Lab, 59 Sunucu, 515 Pro ve 25 Valve Major.",
     "url": "proje-cs2studio.html",
     "type": "Proje",
     "tags": [
       "CS2 Ekonomi & Oyun",
       "Astro 5 / TypeScript / Three.js",
-      "İleri Seviye · 12.054 Sayfa MPA, 25 Valve Major & 3D WebGL",
-      "Astro 5 Static MPA (12.054 Sayfa)",
-      "25 Valve Major & 568 Valve Varlığı",
-      "6 Sütunlu Swiss & Playoffs Ağacı",
-      "507 Pro Crosshair & Compare",
-      "CS2 Config Lab (.cfg)",
-      "Three.js 0.187 GLB Arena",
+      "İleri Seviye · 25 Dil, 15.496 Sayfa & 3D WebGL v3",
+      "Astro 5 MPA (15.496 Sayfa · 25 Dil)",
+      "3D Spray Arena v3.0 (Three.js + CC0 Audio)",
+      "Premier Map Veto 2027 & Grenades",
+      "30 Silah Balistik + Aim Lab + PSA",
+      "25 Valve Major & 515 Pro Crosshair",
+      "2.195 Yerel Poster & 29 Sitemap",
       "CS2Studio"
     ]
   },
   {
-    "title": "HaKING Forum (v0.16.1)",
-    "desc": "Kaynaklı HaKING AI ilk yanıtı, kategori filtreli Gündem Masası ve Steam/Steam Deck/Game Pass Türkçe Yama Uyumluluk Karnesi sunan NodeBB topluluğu.",
+    "title": "HaKING Forum (v0.17.2)",
+    "desc": "Cihaz içi haber çevirisi, 15 dakikalık planlı konu motoru, kaynaklı HaKING AI ilk yanıtı, Gündem Masası ve Steam/Deck/Game Pass Türkçe Yama Uyumluluk Karnesi sunan NodeBB topluluğu.",
     "url": "proje-haking-forum.html",
     "type": "Proje",
     "tags": [
@@ -245,9 +268,9 @@
       "JavaScript / Node.js (NodeBB)",
       "İleri Seviye · NodeBB, Socket.IO & AI Topluluk",
       "NodeBB 4.16.9",
+      "Cihaz İçi Haber Çevirisi",
       "Socket.IO CSRF",
       "Gemini AI Kaynaklı Yanıt",
-      "Gündem Masası",
       "Yama Uyumluluk Testi",
       "Northflank",
       "forum"
@@ -272,8 +295,8 @@
     ]
   },
   {
-    "title": "VOD Studio for Kick (v2.0.6)",
-    "desc": "Kick yayın tekrarları için 0,25x–4,00x arası 0,01 adımlı hız ayarı, Boşluk basılıyken geçici 2x hız ve kaldığın saniyeden otomatik devam sağlayan çoklu tarayıcı eklentisi.",
+    "title": "VOD Studio for Kick (v2.0.7)",
+    "desc": "Kick yayın tekrarları için 0,25x–4,00x arası 0,01 adımlı hız ayarı, Boşluk basılıyken geçici 2x hız ve doğrulamalı kaldığın saniyeden devam sağlayan çoklu tarayıcı eklentisi.",
     "url": "proje-vod-studio.html",
     "type": "Proje",
     "tags": [
@@ -290,8 +313,8 @@
     ]
   },
   {
-    "title": "HaKING 3D Vault (v2.6.0)",
-    "desc": "WASD & FPS modlu WebGL 3D Sanal Müze turu, zamanlanmış Steam seviye/değerleme senkronizasyonu ve Arapça RTL dahil 20 dilli dijital oyun arşivi.",
+    "title": "HaKING 3D Vault (v2.6.2)",
+    "desc": "WASD & FPS modlu WebGL 3D Sanal Müze turu, günlük zamanlanmış Steam seviye/değerleme senkronizasyonu ve Arapça RTL dahil 20 dilli dijital oyun arşivi.",
     "url": "proje-haking-vault.html",
     "type": "Proje",
     "tags": [
@@ -485,7 +508,7 @@
     "url": "proje-ai-desktop.html",
     "type": "Proje",
     "tags": [
-      "Yapay Zekâ",
+      "Masaüstü & Sistem",
       "Python 3.13 / Qt",
       "İleri Seviye · Python Qt Masaüstü & Hibrit ML",
       "Python 3.13",
@@ -495,6 +518,20 @@
       "CSV Toplu Analiz",
       "Markdown / JSON",
       "haking-ai-desktop"
+    ]
+  },
+  {
+    "title": "Ocak 2027 Büyük Ekosistem Sıçraması: Yeni C++20/Win32 Ürünü Ritavo, CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa), TUVAL v21.0 ve SPREAD v14.3.1",
+    "desc": "473 KB taşınabilir C++20 Windows otomatik tıklayıcı ve fare makro kaydedici Ritavo lansmanı, 25 dilli 3D Spray Arena v3.0’lı CS2 Studio v0.20.0, 102 bloklu TUVAL v21.0 ve 12 stratejili SPREAD v14.3.1 mimari analizi.",
+    "url": "haber-ocak-2027-ritavo-cs2studio-v020-tuval-v21-spread-v14.html",
+    "type": "Ocak 2027 Lansman Dosyası",
+    "tags": [
+      "Masaüstü & Sistem",
+      "Ritavo C++20",
+      "CS2 Studio v0.20.0",
+      "TUVAL v21.0",
+      "SPREAD v14.3.1",
+      "Cloudflare D1"
     ]
   },
   {

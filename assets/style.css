@@ -192,8 +192,10 @@ strong { color: var(--ink); font-weight: 700; }
 
 .eyebrow {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
@@ -201,6 +203,11 @@ strong { color: var(--ink); font-weight: 700; }
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 14px;
+}
+.eyebrow .tag {
+  border-radius: 10px;
+  line-height: 1.35;
+  max-width: 100%;
 }
 .eyebrow-dot {
   width: 7px;
@@ -469,9 +476,13 @@ strong { color: var(--ink); font-weight: 700; }
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
+  line-height: 1.35;
   background: var(--surface-2);
   color: var(--ink-2);
   border: 1px solid var(--border);
+}
+td .tag {
+  white-space: nowrap;
 }
 .tag-accent {
   background: var(--accent-soft);

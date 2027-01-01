@@ -1,5 +1,75 @@
 export const NEWS_ARTICLES = [
   {
+    slug: 'haber-ocak-2027-ritavo-cs2studio-v020-tuval-v21-spread-v14',
+    file: 'haber-ocak-2027-ritavo-cs2studio-v020-tuval-v21-spread-v14.html',
+    kind: 'Ocak 2027 Lansman Dosyası',
+    category: 'Masaüstü & Sistem',
+    projectSlug: 'ritavo',
+    date: '2027-01-01',
+    dateDisplay: '1 Ocak 2027',
+    readTime: '12 dk okuma',
+    featured: true,
+    title: 'Ocak 2027 Büyük Ekosistem Sıçraması: Yeni C++20/Win32 Ürünü Ritavo, CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa), TUVAL v21.0 ve SPREAD v14.3.1',
+    shortDesc:
+      '473 KB taşınabilir C++20 Windows otomatik tıklayıcı ve fare makro kaydedici Ritavo lansmanı, 25 dilli 3D Spray Arena v3.0’lı CS2 Studio v0.20.0, 102 bloklu TUVAL v21.0 ve 12 stratejili SPREAD v14.3.1 mimari analizi.',
+    image: 'assets/images/projects/ritavo.webp',
+    tags: ['Ritavo C++20', 'CS2 Studio v0.20.0', 'TUVAL v21.0', 'SPREAD v14.3.1', 'Cloudflare D1'],
+    sections: [
+      {
+        id: 'ocak-2027-ozet',
+        heading: 'HaKING ekosistemi 2027’ye 21 açık kaynak ürün ve 20 canlı *.haking.tr servisiyle giriyor',
+        html: `
+          <p><strong>Halit Güneş (HaKING)</strong> bağımsız yazılım stüdyosu, 2026 Aralık sonu ve 1 Ocak 2027 dalgasıyla yalnızca web ve yapay zekâ katmanını değil, doğrudan <strong>yerel C++20 / Win32 Windows masaüstü mühendisliğini</strong> de açık kaynak ürün ailesine kattı. Yepyeni amiral gemisi <a href="proje-ritavo.html"><strong>Ritavo (ritavo.haking.tr)</strong></a> ile birlikte <a href="proje-cs2studio.html">CS2 Studio v0.20.0</a>, <a href="proje-tuval.html">TUVAL v21.0</a>, <a href="proje-spread.html">SPREAD v14.3.1</a>, <a href="proje-haking-forum.html">HaKING Forum v0.17.2</a>, <a href="proje-vod-studio.html">VOD Studio v2.0.7</a> ve <a href="proje-haking-vault.html">HaKING 3D Vault v2.6.2</a> üretim ortamında güncellendi.</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Ürün</th><th>2027 Sürümü</th><th>Öne Çıkan Yeni Mühendislik Yeteneği</th><th>Canlı Adres</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><a href="proje-ritavo.html">Ritavo</a></strong></td><td class="mono">v1.4.0 · Web v1.6.0 (YENİ)</td><td>473 KB tek dosya C++20/Win32 otomatik tıklayıcı (1 ms–60 sn, 256 nokta), F7 fare makro, sıfır tuş kaydı, 3D mekanik 4-tuşlu web + Cloudflare D1</td><td><code>ritavo.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-cs2studio.html">CS2 Studio</a></strong></td><td class="mono">v0.20.0</td><td>25 dilde 15.496 statik sayfa, 2.195 yerel poster, 3D Spray Arena v3.0 (Pro Poligon &amp; 28 CC0 ses), Premier Map Veto 2027, 35 Utility Lineup &amp; 149+ CVar</td><td><code>cs2studio.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-tuval.html">TUVAL (Web Studio)</a></strong></td><td class="mono">v21.0</td><td>102 pro blok, 21 bileşene özel akıllı düzenleyici, Framer düzeyinde Hover/Parallax/Spotlight stüdyosu, satır içi RTE ve salt-okunur çok sayfalı <code>/s/</code></td><td><code>web.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-spread.html">SPREAD</a></strong></td><td class="mono">v14.3.1</td><td>İki bacaklı Knapsack DP optimizatör, 12 strateji profili, özel <code>/cashout</code> sayfası, Aktif Döngü Editörü ve Cloudflare D1 yalıtılmış 6s backtest</td><td><code>spread.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-haking-forum.html">HaKING Forum</a></strong></td><td class="mono">v0.17.2</td><td>Tarayıcı diliyle otomatik cihaz içi haber çevirisi, çok dilli yayımlanan haberler ve 15 dk planlı konu kontrolü</td><td><code>forum.haking.tr</code></td></tr>
+                <tr><td><strong><a href="proje-vod-studio.html">VOD Studio</a></strong></td><td class="mono">v2.0.7</td><td>Kick izleme geçmişinden kayıtlı saniyeye doğrulamalı otomatik dönüş ve yeniden deneme koruması</td><td><code>vod.haking.tr</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+      },
+      {
+        id: 'ritavo-cpp20-mimarisi',
+        heading: 'Ritavo: Neden Electron değil, 473 KB saf C++20 / Win32 / GDI+?',
+        html: `
+          <p>Windows otomatik tıklayıcı ve fare makro araçlarının çoğu ya reklam yazılımlı kurulum paketleriyle gelir ya da basit bir zamanlayıcı için 150+ MB Electron paketi taşır. <a href="proje-ritavo.html"><strong>Ritavo</strong></a> bu yaklaşımı tersine çeviriyor: tüm çekirdek doğrudan <strong>C++20, Win32 API ve GDI+</strong> üzerinde static-CRT ile derlenerek yalnızca <strong>473 KB</strong> boyutunda tek bir taşınabilir <code>Ritavo.exe</code> dosyası üretiyor.</p>
+          <p><code>1 ms – 60.000 ms</code> tıklama aralığı, <code>F8</code> ile <strong>256 sabit koordinat</strong> yakalama, ekran dışı monitör doğrulaması, <code>F7</code> ile <code>≥8 ms</code> hassasiyetli fare hareketi/sürükleme/kaydırma makro kaydı (<strong>sıfır tuş kaydedici</strong>) ve basılı fare tuşlarını anında bırakan <code>Esc</code> acil durdurma katmanı tamamen çevrimdışı çalışır. Her etiketli sürüm <strong>GitHub build provenance</strong> ve <code>SHA256SUMS.txt</code> ile doğrulanır; <code>ritavo.haking.tr</code> (v1.6.0) ise 3D mekanik 4-tuşlu hero destesi, <strong>View Transitions API</strong> dairesel tema geçişi, her yanıtta benzersiz <strong>CSP nonce</strong> enjeksiyonu ve <strong>Cloudflare D1</strong> canlı etkileşim sayacıyla masaüstü kalitesini web’e taşır.</p>
+        `,
+      },
+      {
+        id: 'cs2-tuval-spread-2027',
+        heading: 'CS2 Studio v0.20.0 (25 Dil · 15.496 Sayfa), TUVAL v21.0 ve SPREAD v14.3.1',
+        html: `
+          <p><strong>CS2 Studio v0.20.0</strong> iki haftalık dev geliştirme serisiyle 20 dilden <strong>25 tam dile</strong> (Endonezce, Vietnamca, Tayca, Hintçe, Macarca eklenerek <strong>15.496 statik HTML sayfası</strong>, <strong>29 alt-sitemap</strong> ve <strong>2.195 yerelleştirilmiş 1200×630 WebP poster</strong>) ulaştı. Yeni <strong>3D Spray Arena v3.0</strong>, <code>&lt;50 ms</code> açılan Pro Taktik Poligonu, Source 2 Akdeniz gökyüzlü Dust2 sahnesi, eklemli PBR Ajan Hedefi ve 28 CC0 gerçek silah sesiyle tarayıcı içi 3D FPS antrenmanını yeni çıtaya taşıdı; yanına <strong>Premier Map Veto 2027</strong>, <strong>35 Active Duty 2027 Smoke/Utility Lineup + <code>prac.cfg</code></strong>, <strong>Steam Launch Options Mit Avcısı</strong>, <strong>149+ CVar</strong>, <strong>30 Silah Balistik/MR12</strong> ve <strong>59 Topluluk Sunucusu</strong> eklendi.</p>
+          <p><strong>TUVAL v21.0</strong> tarafında blok sayısı 74’ten <strong>102 profesyonel interaktif bloğa</strong> çıkarken, <strong>21 bileşene özel akıllı düzenleyici</strong>, Framer düzeyinde görsel <code>:hover</code> / Scroll Parallax / imleç ışıltısı stüdyosu, satır içi RTE çubuğu ve salt-okunur çok sayfalı <code>web.haking.tr/s/</code> canlı barındırma tamamlandı. <strong>SPREAD v14.3.1</strong> ise tam-cent <strong>İki Bacaklı Knapsack DP</strong> optimizatörü, <strong>12 strateji profili</strong>, 10 bayraklı manipülasyon kalkanı, özel <strong><code>/cashout</code></strong> sayfası, Aktif Döngü Editörü ve <strong>Cloudflare D1</strong> üzerinde canlı toplamadan yalıtılmış 6 saatlik walk-forward backtest motoruyla V14 nesline geçti.</p>
+        `,
+      },
+    ],
+    faqs: [
+      {
+        q: 'Ritavo’nun kaynak kodu ve derleme bütünlüğü nasıl doğrulanır?',
+        a: 'Ritavo MIT lisanslıdır; tüm C++20/Win32 kaynak kodu github.com/HaKING06/ritavo deposunda açıktır ve her GitHub Release sürümü imzalı build provenance ile SHA256SUMS.txt doğrulama dosyası içerir.',
+      },
+      {
+        q: 'CS2 Studio v0.20.0 15.496 sayfayla Cloudflare sınırlarını nasıl aşmıyor?',
+        a: 'Pro oyuncu dizini sayfalaması (64 kart/sayfa), ortak statik varlık paylaşımı ve 29 parçalı Sitemap Index optimizasyonu sayesinde tüm 25 dil + 2.195 yerel WebP poster Cloudflare Workers’ın 20.000 varlık sınırının güvenli biçimde altında tutulur.',
+      },
+      {
+        q: 'SPREAD v14.3.1’deki /cashout sayfası ana arbitraj masasından ne farkı var?',
+        a: 'Ana masa nakit → Steam → nakit iki bacaklı döngüyü optimize ederken, /cashout sayfası halihazırda Steam cüzdanında bulunan bakiyeyi V14 Leg-2 motoruyla en yüksek net nakit verimiyle CSFloat veya Youpin898’e çıkarmaya odaklanır.',
+      },
+    ],
+  },
+  {
     slug: 'haber-to-evrensel-donusturme-ve-aralik-guncellemesi',
     file: 'haber-to-evrensel-donusturme-ve-aralik-guncellemesi.html',
     kind: 'Lansman & Mimari Dosyası',

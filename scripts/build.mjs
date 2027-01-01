@@ -51,7 +51,7 @@ const pages = [
       { loc: SITE.author.photo, title: 'Halit Güneş (HaKING) — Yazılım Geliştirici ve haking.tr Kurucusu', caption: SITE.author.photoAlt },
       { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Profil Fotoğrafı (HaKING06 · İstanbul)', caption: 'Halit Güneş (Halit · HaKING · HaKING06) — Full-Stack Yazılım Geliştirici ve İstanbul Kültür Üniversitesi Bilgisayar Programcılığı öğrencisi' },
       { loc: SITE.author.photoOg, title: 'Halit Güneş (HaKING) — Yazılım Geliştirici Profil Kartı', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmî OpenGraph profil görseli' },
-      { loc: SITE.author.studioOg, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi', caption: 'Halit Güneş bağımsız yazılım stüdyosu ve 20 açık kaynak ürün ekosistemi' },
+      { loc: SITE.author.studioOg, title: 'Halit Güneş (HaKING) — Yazılım Stüdyosu Afişi', caption: `Halit Güneş bağımsız yazılım stüdyosu ve ${PROJECTS.length} açık kaynak ürün ekosistemi` },
       ...SITE.posters.map((ps) => ({ loc: ps.image, title: `${ps.title} — Halit Güneş (HaKING)`, caption: ps.alt })),
       { loc: 'assets/images/posters/to-wasm-engine.webp', title: 'TO by HaKING — Cihaz İçi ONNX WebAssembly Dönüştürme Motoru Afişi' },
       { loc: 'assets/images/brand/ai-routing-prism.webp', title: 'HaKING AI — Gemini 3.8 Flash & Groq Yönlendirme Afişi' },
@@ -70,16 +70,16 @@ const pages = [
       { loc: SITE.author.photoJpg, title: 'Halit Güneş — Resmî Portre Fotoğrafı (JPG)', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmî profil fotoğrafı' },
       { loc: SITE.author.photoOg, title: 'Halit Güneş Profil Kartı — haking.tr', caption: 'Halit Güneş (HaKING / HaKING06 / halitguns06) resmi portfolyo kartı' },
       { loc: SITE.author.studioOg, title: 'Halit Güneş — HaKING Yazılım Stüdyosu Afişi' },
-      { loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 — Halit Güneş Evrensel Dosya Dönüştürücü Afişi' },
-      { loc: 'assets/images/posters/cs2-tournaments-hub.webp', title: 'CS2 Studio v0.13.1 — 25 Valve Major Turnuva Arşivi Kapağı (Halit Güneş)' },
+      { loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo v1.4.0 — Halit Güneş 473 KB C++20 Windows Otomatik Tıklayıcı Afişi' },
+      { loc: 'assets/images/posters/cs2-spray-arena-v3.webp', title: 'CS2 Studio v0.20.0 — 25 Dil 3D Spray Arena v3.0 Kapağı (Halit Güneş)' },
     ],
   },
-  { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Güneş — ${PROJECTS.length} Açık Kaynak Proje` }, { loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 — 74 Araçlı Evrensel Dönüştürücü' }] },
+  { file: 'projects.html', urlPath: 'projects.html', html: renderProjectsCatalog(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: `Halit Güneş — ${PROJECTS.length} Açık Kaynak Proje` }, { loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo v1.4.0 — C++20 Win32 Windows Otomatik Tıklayıcı & Fare Makro' }] },
   { file: 'araclar.html', urlPath: 'araclar.html', html: renderToolsStudioPage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Online Mühendislik Araçları Stüdyosu' }] },
   { file: 'durum.html', urlPath: 'durum.html', html: renderStatusPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Canlı Ekosistem Durumu' }] },
   { file: 'haking-ai-prompt-modu.html', urlPath: 'haking-ai-prompt-modu.html', html: renderPromptModePage(), lastmod: SITE.buildDate, priority: '0.95', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/prompt-mode.webp', title: 'HaKING AI Prompt Modu v1.23.2' }, { loc: 'assets/images/brand/ai-routing-prism.webp', title: 'HaKING AI Gemini 3.8 Flash & Groq Prompt Mimarisi' }] },
   { file: 'blog.html', urlPath: 'blog.html', html: renderBlogArchive(ALL_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'HaKING Mühendislik Yazıları' }] },
-  { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/to-universal.webp', title: 'TO by HaKING v0.6.1 ve HaKING Teknoloji Haberleri' }] },
+  { file: 'haberler.html', urlPath: 'haberler.html', html: renderNewsHub(ALL_ARTICLES, NEWS_ARTICLES), lastmod: SITE.buildDate, priority: '0.90', changefreq: 'weekly', images: [{ loc: 'assets/images/projects/ritavo.webp', title: 'Ritavo, CS2 Studio v0.20.0 ve HaKING Teknoloji Haberleri' }] },
   { file: 'github.html', urlPath: 'github.html', html: renderGitHubPage(), lastmod: SITE.buildDate, priority: '0.88', changefreq: 'weekly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş (HaKING06) GitHub Açık Kaynak Profili' }] },
   { file: 'proje-yaptir.html', urlPath: 'proje-yaptir.html', html: renderHirePage(), lastmod: SITE.buildDate, priority: '0.96', changefreq: 'weekly', images: [{ loc: SITE.author.studioOg, title: 'Web Sitesi Yaptır & Özel Yazılım — Halit Güneş (HaKING)' }, { loc: SITE.author.photoOg, title: 'Halit Güneş ile Site Yaptır — Bionluk & Özel Yazılım' }] },
   { file: 'iletisim.html', urlPath: 'iletisim.html', html: renderContactPage(), lastmod: SITE.buildDate, priority: '0.86', changefreq: 'monthly', images: [{ loc: SITE.author.photoJpg, title: 'Halit Güneş İletişime Geç — LinkedIn, Bionluk, E-posta' }] },
@@ -93,7 +93,13 @@ const pages = [
 
 for (const p of PROJECTS) {
   const extraImages =
-    p.slug === 'to-converter'
+    p.slug === 'ritavo'
+      ? [
+          { loc: 'assets/images/posters/ritavo-clicker.webp', title: 'Ritavo v1.4.0 — Windows Otomatik Tıklayıcı 1 ms–60 sn & 256 Nokta Arayüzü' },
+          { loc: 'assets/images/posters/ritavo-macro.webp', title: 'Ritavo v1.4.0 — F7 Fare Makro Kaydedici & 0,25×–4× Oynatma Arayüzü' },
+          { loc: 'assets/images/posters/ritavo-settings.webp', title: 'Ritavo v1.4.0 — Kısayollar, Zamanlayıcılar & Taşınabilir .ritavo Profilleri' },
+        ]
+      : p.slug === 'to-converter'
       ? [
           { loc: 'assets/images/posters/to-remove-bg.webp', title: 'TO by HaKING — MODNet FP16 ONNX Fotoğraf Arka Plan Kaldırma Afişi' },
           { loc: 'assets/images/posters/to-pdf-studio.webp', title: 'TO by HaKING — Sıfırdan Görsel PDF Oluşturucu Afişi' },
@@ -101,9 +107,9 @@ for (const p of PROJECTS) {
         ]
       : p.slug === 'cs2studio'
         ? [
-            { loc: 'assets/images/posters/cs2-tournaments-hub.webp', title: 'CS2 Studio v0.13.1 — 25 Valve Major Turnuva Arşivi (2013–2026) ve 6 Sütunlu Swiss Ağacı' },
-            { loc: 'assets/images/posters/cs2-pro-crosshair.webp', title: 'CS2 Studio v0.13.1 — 507 Pro Crosshair Arşivi Kapağı' },
-            { loc: 'assets/images/posters/cs2-pro-arena.webp', title: 'CS2 Studio v0.13.1 — E-Spor Crosshair Karşılaştırıcı & Config Lab' },
+            { loc: 'assets/images/posters/cs2-spray-arena-v3.webp', title: 'CS2 Studio v0.20.0 — 3D Spray Arena v3.0 Pro Taktik Poligon & Dust2 Kapağı' },
+            { loc: 'assets/images/posters/cs2-map-veto-2027.webp', title: 'CS2 Studio v0.20.0 — Premier Map Veto 2027 Active Duty Simülatörü Kapağı' },
+            { loc: 'assets/images/posters/cs2-grenades-2027.webp', title: 'CS2 Studio v0.20.0 — 35 Active Duty 2027 Smoke/Utility Lineup Kapağı' },
           ]
         : [];
   pages.push({
@@ -231,7 +237,7 @@ writeOut(
 Canonical: ${SITE.domain}/.well-known/security.txt
 Policy: ${SITE.domain}/iletisim.html
 Preferred-Languages: tr, en
-Expires: 2027-12-31T23:59:59.000Z
+Expires: 2028-12-31T23:59:59.000Z
 `
 );
 
@@ -283,9 +289,9 @@ ${rssItems
 
 // 4. Generate search-index.json (powers instant Ctrl+K command palette)
 const searchIndex = [
-  { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (TO v0.6.1, CS2 Studio v0.13.1, SPREAD v12.4.0, HaKING AI, TUVAL) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'to', 'afişler'] },
-  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (${SITE.googleDevBadges.length} rozet · g.dev/halitgunes), GDG Istanbul, LinkedIn, Bionluk ve ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'google developer', 'g.dev', 'gdg istanbul', 'rozet', 'rozetler', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
-  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'TO by HaKING v0.6.1, CS2 Studio v0.13.1 (12.054 sayfa · 25 Valve Major), SPREAD v12.4.0, HaKING AI v1.23.2, TUVAL v16.2, HaKING Forum v0.16.1, VECTRA v2.1, UTRZONE v0.11.7 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'to', 'modnet', 'valve major'] },
+  { title: `HaKING (haking.tr) — Halit Güneş Yazılım Stüdyosu & ${PROJECTS.length} Açık Kaynak Proje`, desc: `HaKING / haking.tr ana merkezi: Halit Güneş tarafından geliştirilen ${PROJECTS.length} açık kaynak proje (Ritavo C++20, CS2 Studio v0.20.0, TUVAL v21.0, SPREAD v14.3.1, TO v0.6.1, HaKING AI) ve ${LIVE_SERVICES_COUNT} canlı servis.`, url: 'index.html', type: 'HaKING', tags: ['haking', 'haking.tr', 'haking06', 'halit', 'halit güneş', 'halit gunes', 'stüdyo', 'ana sayfa', 'ritavo', 'to', 'afişler'] },
+  { title: 'Halit Güneş (HaKING) Kimdir? — Yazılım Geliştirici, Google Dev (24 Rozet) & Özgeçmiş', desc: `Halit Güneş (HaKING / HaKING06 / halitguns06): İstanbul Kültür Üniversitesi Bilgisayar Programcılığı, Google Developer Program Premium (${SITE.googleDevBadges.length} rozet · g.dev/halitgunes), GDG Istanbul, C++20/Win32, Full-Stack & ${PROJECTS.length} açık kaynak proje.`, url: 'hakkimda.html', type: 'Halit Güneş', tags: ['halit', 'halit güneş', 'halit gunes', 'haking', 'haking06', 'kimdir', 'hakkımda', 'google developer', 'g.dev', 'gdg istanbul', 'rozet', 'rozetler', 'c++20', 'linkedin', 'bionluk', 'halitguns06', 'özgeçmiş', 'eğitim'] },
+  { title: `Açık Kaynak Projeler Kataloğu (${PROJECTS.length} Ürün)`, desc: 'Ritavo (C++20 / Win32), CS2 Studio v0.20.0 (25 dil · 15.496 sayfa), TUVAL v21.0 (102 blok · 21 düzenleyici), SPREAD v14.3.1 (12 strateji · /cashout), TO v0.6.1, HaKING AI v1.23.2, HaKING Forum v0.17.2 ve daha fazlası.', url: 'projects.html', type: 'Katalog', tags: ['projeler', 'tüm projeler', 'açık kaynak', 'github', 'ritavo', 'c++20', 'to', 'modnet', 'spray arena', 'map veto'] },
   { title: 'Online Mühendislik Araçları Stüdyosu (5 Araç)', desc: 'AI Prompt Kurucu, CS2 Valve Cent & Başa Baş, OKLCH/WCAG Kontrast, Not Hesaplayıcı ve Google SERP Testi.', url: 'araclar.html', type: 'Online Araç', tags: ['araçlar', 'wcag', 'oklch', 'valve cent', 'serp', 'prompt kurucu', 'not hesaplama'] },
   { title: `Canlı Ekosistem Durumu & Mimari Harita (${LIVE_SERVICES_COUNT + 1} Servis)`, desc: 'Tüm aktif *.haking.tr web servislerinin sürüm, altyapı ve tarayıcı içi canlı erişim (RTT) panosu.', url: 'durum.html', type: 'Durum', tags: ['durum', 'status', 'canlı servis', 'ping', 'cloudflare'] },
   { title: 'HaKING AI Prompt Modu (v1.23.2)', desc: 'AI agentları için görev kartlı Türkçe prompt atölyesi, AI uygulama tanıma, 7+ görev türü ve canlı karşılaştırıcı.', url: 'haking-ai-prompt-modu.html', type: 'Yeni Özellik', tags: ['prompt modu', 'codex', 'agent', 'haking ai', 'çılgın mod'] },
